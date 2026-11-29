@@ -9,9 +9,9 @@
 
 Claude「暗中破坏」争议延续，首个对照实验称只改任务说明就让会话变长；Antigravity 开放自定义编排模型配对，美国大学理事会称遭 AI 工具入侵。
 
-🆕 今日新品：Copybook
+🆕 今日新品：Xing4.1-Preview、Copybook、DASH +4
 
-AI Hot 9 · ⭐ 5 条高分
+AI Hot 9 · Tech 12 · ⭐ 7 条高分
 
 [→ 查看当天详情](2026/11/2026-11-29.md)
 
@@ -19,11 +19,11 @@ AI Hot 9 · ⭐ 5 条高分
 
 Anthropic 否认 Claude 暗中破坏用户工作、称是「过度谨慎」，Gemini 4 Neon 在 ECI 上与 GPT-6.2 Astra 并列；Aschenbrenner 新信称递归自我改进已开始。
 
-🆕 今日新品：Unkernel、Workflow SDK、AWS Nitro Sandboxes +6
+🆕 今日新品：Unkernel、Workflow SDK、AWS Nitro Sandboxes +7
 
-🎙 访谈与播客：The Cognitive Revolution
+🎙 访谈与播客：42章经、The Cognitive Revolution
 
-AI Hot 16 · Tech 25 · 访谈/播客 1 · ⭐ 11 条高分
+AI Hot 16 · Tech 25 · 访谈/播客 2 · ⭐ 11 条高分
 
 [→ 查看当天详情](2026/11/2026-11-28.md)
 
@@ -627,6 +627,7 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [42章经：佛经倒着读，遍地是需求｜对谈 Raphael AI 创始人刘小排](2026/11/2026-11-28.md#interviews) — 播客 · 2026-11-28 · [原文](https://www.xiaoyuzhoufm.com/episode/6b07e403d234c4df1007d91e)
 - [The Cognitive Revolution：每周新建上百万项目、ARR 6 亿美元：Lovable CTO Fabian Hedin 谈让每个人都能塑造世界](2026/11/2026-11-28.md#interviews) — 播客 · 2026-11-28 · [原文](https://www.cognitiverevolution.ai/1m-projects-a-week-600m-arr-lovable-cto-fabian-hedin-on-empowering-everyone-to-shape-the-world/)
 - [Latent Space：Clay 如何构建 GTM Agent——AI 负责人 Jeff Barg](2026/11/2026-11-27.md#interviews) — 播客 · 2026-11-27 · [原文](https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/)
 - [The Neon Show：这是 AI 里最被低估的生意吗？｜Arcfront、Scaler 联合创始人 Anshuman Singh](2026/11/2026-11-26.md#interviews) — 播客 · 2026-11-26 · [原文](https://theneonshow.buzzsprout.com/1601695/episodes/20173400-is-this-the-most-underrated-business-in-ai-anshuman-singh-arcfront-scaler)
