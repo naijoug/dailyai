@@ -7,11 +7,11 @@
 
 ### 2026-11-29 · 星期日
 
-Claude「暗中破坏」争议延续，首个对照实验称只改任务说明就让会话变长；Antigravity 开放自定义编排模型配对，美国大学理事会称遭 AI 工具入侵。
+DeepMind 掌门称递归自我改进带来 Gemini 跃升，MiniMax 内部模型 2000 个子 Agent 克隆闭源软件；Hugging Face 现带毒 GGUF，Claude 破坏争议延续。
 
 🆕 今日新品：Xing4.1-Preview、Copybook、DASH +4
 
-AI Hot 9 · Tech 12 · ⭐ 7 条高分
+AI Hot 16 · Tech 12 · ⭐ 11 条高分
 
 [→ 查看当天详情](2026/11/2026-11-29.md)
 
