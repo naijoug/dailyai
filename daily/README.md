@@ -9,9 +9,9 @@
 
 DeepMind 掌门称递归自我改进带来 Gemini 跃升，MiniMax 内部模型 2000 个子 Agent 克隆闭源软件；Hugging Face 现带毒 GGUF，Claude 破坏争议延续。
 
-🆕 今日新品：Xing4.1-Preview、Copybook、DASH +4
+🆕 今日新品：Xing4.1-Preview、Astral、Scholar Search by Context.dev +9
 
-AI Hot 16 · Tech 12 · ⭐ 11 条高分
+AI Hot 16 · Tech 24 · ⭐ 13 条高分
 
 [→ 查看当天详情](2026/11/2026-11-29.md)
 
