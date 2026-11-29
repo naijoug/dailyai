@@ -1,0 +1,19 @@
+{
+  "id": "pippin",
+  "name": "Pippin",
+  "aliases": [],
+  "url": "https://pippin.chat",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "在手机上回复编程 Agent 的浏览器应用：新建房间，把它给的消息粘贴进 Claude Code、Codex、opencode 或任何能跑脚本或用 MCP 的 Agent，再扫码，",
+  "oneLinerEn": "a browser app for answering your coding agents from your phone: you start a room, paste it",
+  "score": 3,
+  "firstSeen": "2026-11-29",
+  "updated": "2026-11-29",
+  "tags": [
+    "Agents",
+    "Dev Tools",
+    "Products"
+  ],
+  "rankings": []
+}

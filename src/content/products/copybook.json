@@ -8,6 +8,7 @@
   "url": "https://copybook.page",
   "category": "编程/Agent",
   "region": "global",
+  "maker": "Vox（@Voxyz_ai）",
   "oneLiner": "Vox 做的编程 Agent 提示词库：160 条可直接复制的 Claude Code、Codex、Cursor 提示词、规则和技能，附规则文件检查器",
   "oneLinerEn": "Vox's library of 160 copy-paste prompts, rules and skills for Claude Code, Codex and Cursor, with a rules-file checker.",
   "score": 3,
@@ -17,6 +18,5 @@
     "Agents",
     "Dev Tools"
   ],
-  "rankings": [],
-  "maker": "Vox（@Voxyz_ai）"
+  "rankings": []
 }

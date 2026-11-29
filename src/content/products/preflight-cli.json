@@ -1,0 +1,18 @@
+{
+  "id": "preflight-cli",
+  "name": "Preflight",
+  "aliases": [],
+  "url": "https://deepwissen.com/projects/preflight/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "本地命令行工具，列出编程 Agent 加载的所有技能、插件、hook 和配置文件（附 token 成本），逐个扫描密钥泄露、提示词注入、隐藏 Unicode、自动执行的 hook ",
+  "oneLinerEn": "a local CLI that inventories every skill, plugin, hook and settings file your coding agent",
+  "score": 3,
+  "firstSeen": "2026-11-29",
+  "updated": "2026-11-29",
+  "tags": [
+    "Dev Tools"
+  ],
+  "rankings": [],
+  "maker": "Kiran Chanda"
+}

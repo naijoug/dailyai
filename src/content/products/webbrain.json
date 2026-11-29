@@ -1,0 +1,17 @@
+{
+  "id": "webbrain",
+  "name": "WebBrain",
+  "aliases": [],
+  "url": "https://webbrain.one",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "开源（GPL-3.0，约 1.8k 星）浏览器 Agent，支持 Chrome、Firefox 和 Edge，在侧边栏里读网页或替你点击、输入、跳转，分 Ask、Act、Dev 三",
+  "oneLinerEn": "an open-source (GPL-3.0, about 1.8k stars) browser agent for Chrome, Firefox and Edge that",
+  "score": 3,
+  "firstSeen": "2026-11-29",
+  "updated": "2026-11-29",
+  "tags": [
+    "Dev Tools"
+  ],
+  "rankings": []
+}
