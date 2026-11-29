@@ -1,0 +1,22 @@
+{
+  "id": "raphael-ai",
+  "name": "Raphael AI",
+  "aliases": [
+    "Raphael AI",
+    "Raphael",
+    "raphael.app"
+  ],
+  "url": "https://raphael.app",
+  "category": "图像",
+  "region": "global",
+  "maker": "刘小排",
+  "oneLiner": "刘小排创办的免费、不限次数的 AI 图像生成网站，集成 Nano Banana 2 / Pro、Qwen-Image、Seedream 5.0 等模型",
+  "oneLinerEn": "A free, unlimited AI image generator founded by Liu Xiaopai, offering models such as Nano Banana 2 / Pro, Qwen-Image and Seedream 5.0.",
+  "score": 3,
+  "firstSeen": "2026-11-28",
+  "updated": "2026-11-28",
+  "tags": [
+    "Products"
+  ],
+  "rankings": []
+}
