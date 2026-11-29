@@ -1,0 +1,15 @@
+{
+  "id": "context-dev-scholar",
+  "name": "Scholar Search by Context.dev",
+  "aliases": [],
+  "url": "https://www.context.dev/scholar",
+  "category": "搜索",
+  "region": "global",
+  "oneLiner": "Context.dev 为 AI agent 打造的论文检索索引，只返回与任务相关的论文段落。",
+  "oneLinerEn": "Context.dev’s research-paper index for AI agents, returning only the passages relevant to the task.",
+  "score": 3,
+  "firstSeen": "2026-11-29",
+  "updated": "2026-11-29",
+  "tags": [],
+  "rankings": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ming-image",
+  "name": "Ming-Image-0.2-Design",
+  "aliases": [
+    "蚂蚁百灵 Ming-Image-0.2-Design",
+    "Ming-Image"
+  ],
+  "url": "https://modelscope.cn/models/inclusionAI/Ming-Image-0.2-Design",
+  "category": "图像",
+  "region": "cn",
+  "oneLiner": "蚂蚁百灵开源的 6B 文生图模型，强化复杂构图、光照和文字渲染，面向电商主图与设计稿。",
+  "oneLinerEn": "Ant Bailing’s open 6B text-to-image model with stronger composition, lighting and text rendering for design work.",
+  "score": 3,
+  "firstSeen": "2026-11-29",
+  "updated": "2026-11-29",
+  "tags": [
+    "Models",
+    "Open Source"
+  ],
+  "rankings": [],
+  "maker": "蚂蚁百灵（inclusionAI）"
+}

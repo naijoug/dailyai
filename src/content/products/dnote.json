@@ -1,0 +1,18 @@
+{
+  "id": "dnote",
+  "name": "Dnote",
+  "aliases": [],
+  "url": "https://www.getdnote.com/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "命令行笔记本，定位为你和 agent 共享的记忆：单二进制、SQLite 存储、可选自建同步与 MCP。",
+  "oneLinerEn": "Command-line notebook pitched as shared memory for you and your agents: single binary, SQLite, optional sync and MCP.",
+  "score": 3,
+  "firstSeen": "2026-11-29",
+  "updated": "2026-11-29",
+  "tags": [
+    "Agents",
+    "Dev Tools"
+  ],
+  "rankings": []
+}

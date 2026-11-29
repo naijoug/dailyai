@@ -1,0 +1,18 @@
+{
+  "id": "astral-agent",
+  "name": "Astral",
+  "aliases": [],
+  "url": "https://astral.oines.dev",
+  "category": "编程/Agent",
+  "region": "cn",
+  "oneLiner": "开源个人 Agent：一个会话里跨多台电脑和服务器干活，支持 IM 下指令和异步子代理。",
+  "oneLinerEn": "Open-source personal agent that works across all your computers and servers in one session, driven from chat apps.",
+  "score": 3,
+  "firstSeen": "2026-11-29",
+  "updated": "2026-11-29",
+  "tags": [
+    "Agents",
+    "Chinese Community"
+  ],
+  "rankings": []
+}

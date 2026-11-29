@@ -5,6 +5,7 @@
   "url": "https://www.teleai.com.cn/",
   "category": "对话助手",
   "region": "cn",
+  "maker": "中国电信 TeleAI",
   "oneLiner": "中国电信开源千亿级 MoE 模型，总参数 2850 亿、单 token 激活 170 亿、支持百万 token 上下文，主打代码和长程复杂 Agent 任务；",
   "oneLinerEn": "China Telecom open-sourced a 285B-parameter MoE model with 17B active per token and a 1M-t",
   "score": 4,
@@ -14,6 +15,5 @@
     "Models",
     "Agents"
   ],
-  "rankings": [],
-  "maker": "中国电信 TeleAI"
+  "rankings": []
 }

@@ -5,6 +5,7 @@
   "url": "https://dashcanvas.dev/",
   "category": "编程/Agent",
   "region": "global",
+  "maker": "Peter Broas",
   "oneLiner": "Windows 和 macOS 桌面画布，用你已付费的套餐并排跑 Claude Code、Codex、Cursor、Antigravity、Grok、Kimi、OpenCode 等",
   "oneLinerEn": "a Windows and macOS desktop canvas that runs Claude Code, Codex, Cursor, Antigravity, Grok",
   "score": 3,
@@ -14,6 +15,5 @@
     "Agents",
     "Dev Tools"
   ],
-  "rankings": [],
-  "maker": "Peter Broas"
+  "rankings": []
 }

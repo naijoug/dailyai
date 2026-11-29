@@ -1,0 +1,18 @@
+{
+  "id": "makethisbigger",
+  "name": "makethisbigger",
+  "aliases": [],
+  "url": "https://makethisbigger.com",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "边说话边用鼠标指屏幕，把带解说的录屏变成 Claude Code 可执行的改动批次。",
+  "oneLinerEn": "Talk and point at your screen; it turns the narrated recording into change batches for Claude Code.",
+  "score": 3,
+  "firstSeen": "2026-11-29",
+  "updated": "2026-11-29",
+  "tags": [
+    "Agents",
+    "Dev Tools"
+  ],
+  "rankings": []
+}
