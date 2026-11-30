@@ -1,0 +1,18 @@
+{
+  "id": "zeroquarry",
+  "name": "ZeroQuarry skills over MCP",
+  "aliases": [],
+  "url": "https://zeroquarry.com/research/skills-over-mcp/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "这家安全扫描公司现在把每个客户的研发安全与合规政策（用哪个密钥管理器、修安全问题是否要先建工单、漏洞细节能否写进公开提交、改鉴权代码需要几人批准、Agent 写的改动如何署名等）做",
+  "oneLinerEn": "the security-scanning startup now serves each customer’s SDLC and compliance policy (which",
+  "score": 3,
+  "firstSeen": "2026-11-30",
+  "updated": "2026-11-30",
+  "tags": [
+    "Agents",
+    "Dev Tools"
+  ],
+  "rankings": []
+}

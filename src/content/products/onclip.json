@@ -1,0 +1,17 @@
+{
+  "id": "onclip",
+  "name": "OnClip",
+  "aliases": [],
+  "url": "https://useonclip.app/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "一款 Mac 剪贴板历史工具，复制 API Key、token、私钥和密码的瞬间就能识别，只存进本机加密保险库，界面上只显示 sk_live_•••4f2a 这样的提示，需要时用 ",
+  "oneLinerEn": "a Mac clipboard history app that detects API keys, tokens, private keys and passwords the ",
+  "score": 3,
+  "firstSeen": "2026-11-30",
+  "updated": "2026-11-30",
+  "tags": [
+    "Dev Tools"
+  ],
+  "rankings": []
+}

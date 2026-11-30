@@ -1,0 +1,18 @@
+{
+  "id": "comfyreel",
+  "name": "ComfyReel",
+  "aliases": [],
+  "url": "https://comfyreel.org",
+  "category": "视频",
+  "region": "global",
+  "oneLiner": "开源（MIT）的 AI 影视制作节点画布，直接跑在你自己的 ComfyUI 里：写剧本、拆分镜、保持角色一致，生成图片、视频、音乐和配音，用 3D 排布场景并在时间线上剪辑，内置的",
+  "oneLinerEn": "an open-source (MIT) node canvas for AI film and video production that runs inside your ow",
+  "score": 4,
+  "firstSeen": "2026-11-30",
+  "updated": "2026-11-30",
+  "tags": [
+    "Dev Tools",
+    "Open Source"
+  ],
+  "rankings": []
+}
