@@ -7,174 +7,174 @@
  "metric": "trendingScore 排序（API 顺序）",
  "url": "https://huggingface.co/spaces?sort=trending",
  "period": "2026-11-30",
- "fetched": "2026-11-30T03:21:12.697Z",
+ "fetched": "2026-11-30T12:24:52.463Z",
  "rows": [
   {
    "rank": 1,
    "name": "JCisHERE/wan2-2-i2v-v3",
    "url": "https://huggingface.co/spaces/JCisHERE/wan2-2-i2v-v3",
-   "value": "♥ 981",
+   "value": "♥ 1007",
    "extra": "gradio"
   },
   {
    "rank": 2,
    "name": "kandinskylab/Kandinsky-ImageSR-2.0-Demo",
    "url": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo",
-   "value": "♥ 136",
+   "value": "♥ 156",
    "extra": "gradio"
   },
   {
    "rank": 3,
-   "name": "MiniMaxAI/minimax-h3-image",
-   "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
-   "value": "♥ 414",
-   "extra": "gradio"
+   "name": "dlouapre/looped-transformers",
+   "url": "https://huggingface.co/spaces/dlouapre/looped-transformers",
+   "value": "♥ 93",
+   "extra": "docker"
   },
   {
    "rank": 4,
-   "name": "Lakonik/pi-H3",
-   "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
-   "value": "♥ 228",
+   "name": "MiniMaxAI/minimax-h3-image",
+   "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
+   "value": "♥ 417",
    "extra": "gradio"
   },
   {
    "rank": 5,
-   "name": "dlouapre/looped-transformers",
-   "url": "https://huggingface.co/spaces/dlouapre/looped-transformers",
-   "value": "♥ 84",
-   "extra": "docker"
+   "name": "waitinghere/MINIMAX-H3-Ref2VA-Revamped",
+   "url": "https://huggingface.co/spaces/waitinghere/MINIMAX-H3-Ref2VA-Revamped",
+   "value": "♥ 113",
+   "extra": "gradio"
   },
   {
    "rank": 6,
-   "name": "waitinghere/MINIMAX-H3-Ref2VA-Revamped",
-   "url": "https://huggingface.co/spaces/waitinghere/MINIMAX-H3-Ref2VA-Revamped",
-   "value": "♥ 108",
+   "name": "Lakonik/pi-H3",
+   "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
+   "value": "♥ 232",
    "extra": "gradio"
   },
   {
    "rank": 7,
    "name": "hugging-apps/bfs-best-face-swap",
    "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
-   "value": "♥ 1159",
+   "value": "♥ 1164",
    "extra": "gradio"
   },
   {
    "rank": 8,
    "name": "waitinghere/Krea2T-Revamped",
    "url": "https://huggingface.co/spaces/waitinghere/Krea2T-Revamped",
-   "value": "♥ 238",
+   "value": "♥ 244",
    "extra": "gradio"
   },
   {
    "rank": 9,
    "name": "HuggingFaceSwarms/PyBot",
    "url": "https://huggingface.co/spaces/HuggingFaceSwarms/PyBot",
-   "value": "♥ 126",
+   "value": "♥ 130",
    "extra": "docker"
   },
   {
    "rank": 10,
-   "name": "joelniklaus/harness-leaderboard",
-   "url": "https://huggingface.co/spaces/joelniklaus/harness-leaderboard",
-   "value": "♥ 584",
+   "name": "HuggingFaceSwarms/scaling-swarms",
+   "url": "https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms",
+   "value": "♥ 60",
    "extra": "docker"
   },
   {
    "rank": 11,
-   "name": "HuggingFaceSwarms/scaling-swarms",
-   "url": "https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms",
-   "value": "♥ 59",
+   "name": "joelniklaus/harness-leaderboard",
+   "url": "https://huggingface.co/spaces/joelniklaus/harness-leaderboard",
+   "value": "♥ 588",
    "extra": "docker"
   },
   {
    "rank": 12,
+   "name": "mrfakename/voice-isolator",
+   "url": "https://huggingface.co/spaces/mrfakename/voice-isolator",
+   "value": "♥ 81",
+   "extra": "gradio"
+  },
+  {
+   "rank": 13,
+   "name": "amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+   "url": "https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+   "value": "♥ 184",
+   "extra": "gradio"
+  },
+  {
+   "rank": 14,
    "name": "huggingface/moe-blogpost",
    "url": "https://huggingface.co/spaces/huggingface/moe-blogpost",
    "value": "♥ 889",
    "extra": "docker"
   },
   {
-   "rank": 13,
-   "name": "mrfakename/voice-isolator",
-   "url": "https://huggingface.co/spaces/mrfakename/voice-isolator",
-   "value": "♥ 79",
-   "extra": "gradio"
-  },
-  {
-   "rank": 14,
-   "name": "amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
-   "url": "https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
-   "value": "♥ 182",
-   "extra": "gradio"
-  },
-  {
    "rank": 15,
    "name": "rdata92/LTX-2.3-10Eros",
    "url": "https://huggingface.co/spaces/rdata92/LTX-2.3-10Eros",
-   "value": "♥ 304",
+   "value": "♥ 308",
    "extra": "gradio"
   },
   {
    "rank": 16,
    "name": "briaai/BRIA-RMBG-3.0",
    "url": "https://huggingface.co/spaces/briaai/BRIA-RMBG-3.0",
-   "value": "♥ 63",
+   "value": "♥ 67",
    "extra": "gradio"
   },
   {
    "rank": 17,
-   "name": "microsoft/TRELLIS.2",
-   "url": "https://huggingface.co/spaces/microsoft/TRELLIS.2",
-   "value": "♥ 2509",
+   "name": "johnnysnowblind/wan2-2-fp8da-aoti-preview-2c-finishing",
+   "url": "https://huggingface.co/spaces/johnnysnowblind/wan2-2-fp8da-aoti-preview-2c-finishing",
+   "value": "♥ 86",
    "extra": "gradio"
   },
   {
    "rank": 18,
-   "name": "xyzanonimous5/Qwen-Image-2.1-Studio",
-   "url": "https://huggingface.co/spaces/xyzanonimous5/Qwen-Image-2.1-Studio",
-   "value": "♥ 108",
+   "name": "microsoft/TRELLIS.2",
+   "url": "https://huggingface.co/spaces/microsoft/TRELLIS.2",
+   "value": "♥ 2511",
    "extra": "gradio"
   },
   {
    "rank": 19,
-   "name": "cfahlgren1/slack-moji",
-   "url": "https://huggingface.co/spaces/cfahlgren1/slack-moji",
-   "value": "♥ 139",
-   "extra": "static"
+   "name": "rdata92/qwen-image-21-uncensored",
+   "url": "https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored",
+   "value": "♥ 84",
+   "extra": "gradio"
   },
   {
    "rank": 20,
-   "name": "johnnysnowblind/wan2-2-fp8da-aoti-preview-2c-finishing",
-   "url": "https://huggingface.co/spaces/johnnysnowblind/wan2-2-fp8da-aoti-preview-2c-finishing",
-   "value": "♥ 81",
-   "extra": "gradio"
+   "name": "cfahlgren1/slack-moji",
+   "url": "https://huggingface.co/spaces/cfahlgren1/slack-moji",
+   "value": "♥ 142",
+   "extra": "static"
   },
   {
    "rank": 21,
    "name": "aet256/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
    "url": "https://huggingface.co/spaces/aet256/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
-   "value": "♥ 662",
+   "value": "♥ 665",
    "extra": "gradio"
   },
   {
    "rank": 22,
-   "name": "rdata92/qwen-image-21-uncensored",
-   "url": "https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored",
-   "value": "♥ 79",
+   "name": "xyzanonimous5/Qwen-Image-2.1-Studio",
+   "url": "https://huggingface.co/spaces/xyzanonimous5/Qwen-Image-2.1-Studio",
+   "value": "♥ 110",
    "extra": "gradio"
   },
   {
    "rank": 23,
    "name": "Guaryn/qwen-image-2.1-uncensored-aio-loras",
    "url": "https://huggingface.co/spaces/Guaryn/qwen-image-2.1-uncensored-aio-loras",
-   "value": "♥ 312",
+   "value": "♥ 319",
    "extra": "gradio"
   },
   {
    "rank": 24,
    "name": "kulkas2pintu/QWEN_EDIT_IMAGE",
    "url": "https://huggingface.co/spaces/kulkas2pintu/QWEN_EDIT_IMAGE",
-   "value": "♥ 852",
+   "value": "♥ 856",
    "extra": "gradio"
   },
   {
@@ -186,37 +186,37 @@
   },
   {
    "rank": 26,
+   "name": "kazufusa/MiniMax-H3-Turbo-Lora-UNCENSORED-Workflow",
+   "url": "https://huggingface.co/spaces/kazufusa/MiniMax-H3-Turbo-Lora-UNCENSORED-Workflow",
+   "value": "♥ 127",
+   "extra": "gradio"
+  },
+  {
+   "rank": 27,
+   "name": "wank3r/minimax-h3",
+   "url": "https://huggingface.co/spaces/wank3r/minimax-h3",
+   "value": "♥ 461",
+   "extra": "gradio"
+  },
+  {
+   "rank": 28,
    "name": "AST-1320/Qwen-2511-Plus-Flux.2-klein",
    "url": "https://huggingface.co/spaces/AST-1320/Qwen-2511-Plus-Flux.2-klein",
    "value": "♥ 523",
    "extra": "gradio"
   },
   {
-   "rank": 27,
+   "rank": 29,
    "name": "kulkas2pintu/wan222",
    "url": "https://huggingface.co/spaces/kulkas2pintu/wan222",
-   "value": "♥ 309",
-   "extra": "gradio"
-  },
-  {
-   "rank": 28,
-   "name": "wank3r/minimax-h3",
-   "url": "https://huggingface.co/spaces/wank3r/minimax-h3",
-   "value": "♥ 459",
-   "extra": "gradio"
-  },
-  {
-   "rank": 29,
-   "name": "selfit-camera/Omni-Image-Editor",
-   "url": "https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor",
-   "value": "♥ 3031",
+   "value": "♥ 310",
    "extra": "gradio"
   },
   {
    "rank": 30,
-   "name": "linoyts/qwen-image-2-1-realtime",
-   "url": "https://huggingface.co/spaces/linoyts/qwen-image-2-1-realtime",
-   "value": "♥ 329",
+   "name": "selfit-camera/Omni-Image-Editor",
+   "url": "https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor",
+   "value": "♥ 3033",
    "extra": "gradio"
   }
  ]

@@ -1,0 +1,21 @@
+{
+  "id": "chatterfly",
+  "name": "Chatterfly",
+  "aliases": [
+    "Chatterfly（腾讯）",
+    "腾讯 Chatterfly"
+  ],
+  "url": "https://chatterfly.tencent.com/",
+  "category": "音频",
+  "region": "cn",
+  "oneLiner": "腾讯的 AI 原生语音助手，把随口说的话按场景整理成稿，并能用语音下达查询、写稿、翻译等指令。",
+  "oneLinerEn": "Tencent’s AI-native voice assistant that turns casual speech into context-aware text and takes spoken commands for search, drafting and translation.",
+  "score": 3,
+  "firstSeen": "2026-11-30",
+  "updated": "2026-11-30",
+  "tags": [
+    "Products"
+  ],
+  "rankings": [],
+  "maker": "腾讯"
+}

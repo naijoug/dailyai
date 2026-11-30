@@ -7,9 +7,123 @@
  "metric": "Feed 顺序（不是排名）",
  "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
  "period": "2026-11-30",
- "fetched": "2026-11-30T03:21:12.697Z",
+ "fetched": "2026-11-30T12:24:52.463Z",
  "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
  "rows": [
+  {
+   "name": "nullfar",
+   "url": "https://www.producthunt.com/products/nullfar",
+   "value": "Browser video calls over encrypted WebRTC with 0 setup Discussion | Link",
+   "date": "2026-11-29"
+  },
+  {
+   "name": "fastn",
+   "url": "https://www.producthunt.com/products/fastn-ai",
+   "value": "AI agents build integrations your customers can customize Discussion | Link",
+   "date": "2026-11-25"
+  },
+  {
+   "name": "MAI Cyber 2 Flash",
+   "url": "https://www.producthunt.com/products/mai-image-2-3",
+   "value": "Microsoft’s low-cost security AI with a 1M-token context Discussion | Link",
+   "date": "2026-11-18"
+  },
+  {
+   "name": "AEOsome",
+   "url": "https://www.producthunt.com/products/aeosome",
+   "value": "Helps stores get their products recommended by AI Discussion | Link",
+   "date": "2026-11-23"
+  },
+  {
+   "name": "AdCtrl",
+   "url": "https://www.producthunt.com/products/adctrl",
+   "value": "The ad agency inside your AI. Discussion | Link",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Nobody Knows My App",
+   "url": "https://www.producthunt.com/products/nobody-knows-my-app-nykma",
+   "value": "The shortest way from an app to its ad Discussion | Link",
+   "date": "2026-11-22"
+  },
+  {
+   "name": "Trophy 2.0",
+   "url": "https://www.producthunt.com/products/trophy-1-0",
+   "value": "AI lifecycle marketing agents for consumer apps Discussion | Link",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "Kogvio 2.0",
+   "url": "https://www.producthunt.com/products/kogvio",
+   "value": "The System-Wide AI Vision Copilot Discussion | Link",
+   "date": "2026-11-29"
+  },
+  {
+   "name": "not24get.me",
+   "url": "https://www.producthunt.com/products/not24get",
+   "value": "Now with stored page copies, dead-link checks and AI search Discussion | Link",
+   "date": "2026-11-29"
+  },
+  {
+   "name": "Parallel AI for Google Ads",
+   "url": "https://www.producthunt.com/products/parallel-4",
+   "value": "Stop burning ad spend. Audit, build & run campaigns safely Discussion | Link",
+   "date": "2026-11-29"
+  },
+  {
+   "name": "CadYam",
+   "url": "https://www.producthunt.com/products/cadyam",
+   "value": "Design homes, fashion, videos, and more with your AI agent Discussion | Link",
+   "date": "2026-11-23"
+  },
+  {
+   "name": "Fere AI 2.0",
+   "url": "https://www.producthunt.com/products/fere-ai",
+   "value": "Pick an AI agent, fund it, and it trades for you 24/7 Discussion | Link",
+   "date": "2026-11-25"
+  },
+  {
+   "name": "Dekho UI Models",
+   "url": "https://www.producthunt.com/products/dekho-ui-models",
+   "value": "On-device icon recognition models for desktop agents Discussion | Link",
+   "date": "2026-11-29"
+  },
+  {
+   "name": "HeyDot",
+   "url": "https://www.producthunt.com/products/heydot",
+   "value": "Say \"Hey\" + your dot's name and ChatGPT picks up Discussion | Link",
+   "date": "2026-11-29"
+  },
+  {
+   "name": "Adject 3.0",
+   "url": "https://www.producthunt.com/products/adject",
+   "value": "AI agent for product data, listings and visuals Discussion | Link",
+   "date": "2026-11-29"
+  },
+  {
+   "name": "Superserve",
+   "url": "https://www.producthunt.com/products/superserve",
+   "value": "Virtual machines for long-running agents Discussion | Link",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "Rystic",
+   "url": "https://www.producthunt.com/products/rystic",
+   "value": "Realistic API simulators for testing your agents Discussion | Link",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "Voice Cursor",
+   "url": "https://www.producthunt.com/products/voice-cursor",
+   "value": "Speak to your computer. It handles the rest Discussion | Link",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "AdsGroom",
+   "url": "https://www.producthunt.com/products/adsgroom",
+   "value": "Launch Meta & Google Search Ads with AI Discussion | Link",
+   "date": "2026-11-18"
+  },
   {
    "name": "ContentIn for Agents",
    "url": "https://www.producthunt.com/products/contentin",
@@ -23,28 +137,10 @@
    "date": "2026-11-23"
   },
   {
-   "name": "AdsGroom",
-   "url": "https://www.producthunt.com/products/adsgroom",
-   "value": "Launch Meta & Google Search Ads with AI Discussion | Link",
-   "date": "2026-11-18"
-  },
-  {
    "name": "Bobble.do",
    "url": "https://www.producthunt.com/products/bobble-do",
    "value": "Every Mac deserves its own bobblehead Discussion | Link",
    "date": "2026-11-23"
-  },
-  {
-   "name": "Voice Cursor",
-   "url": "https://www.producthunt.com/products/voice-cursor",
-   "value": "Speak to your computer. It handles the rest Discussion | Link",
-   "date": "2026-11-26"
-  },
-  {
-   "name": "Skillland",
-   "url": "https://www.producthunt.com/products/skillland",
-   "value": "Agent skills, scored before you install them Discussion | Link",
-   "date": "2026-11-28"
   },
   {
    "name": "Scholar Search by Context.dev",
@@ -53,64 +149,16 @@
    "date": "2026-11-28"
   },
   {
+   "name": "Skillland",
+   "url": "https://www.producthunt.com/products/skillland",
+   "value": "Agent skills, scored before you install them Discussion | Link",
+   "date": "2026-11-28"
+  },
+  {
    "name": "Munito AI",
    "url": "https://www.producthunt.com/products/munito-ai",
    "value": "EU inference API for open models, private by default Discussion | Link",
    "date": "2026-11-27"
-  },
-  {
-   "name": "Microsoft-Decision-1.1",
-   "url": "https://www.producthunt.com/products/microsoft-decision-1-1",
-   "value": "Microsoft's decision model: calibrated, 2x faster, now GA Discussion | Link",
-   "date": "2026-11-17"
-  },
-  {
-   "name": "GrayPass",
-   "url": "https://www.producthunt.com/products/graypass",
-   "value": "Verify who’s in control before agents make sensitive actions Discussion | Link",
-   "date": "2026-11-11"
-  },
-  {
-   "name": "overads.io",
-   "url": "https://www.producthunt.com/products/overads-io",
-   "value": "Marketing and GTM that run while you sleep Discussion | Link",
-   "date": "2026-10-20"
-  },
-  {
-   "name": "RetainIQ",
-   "url": "https://www.producthunt.com/products/retainiq-2",
-   "value": "Know which customers need attention, why & what to do next Discussion | Link",
-   "date": "2026-11-14"
-  },
-  {
-   "name": "Dex Telemetry",
-   "url": "https://www.producthunt.com/products/dex-by-exmergo",
-   "value": "Open-source Datadog for analytics Discussion | Link",
-   "date": "2026-11-17"
-  },
-  {
-   "name": "NOVA",
-   "url": "https://www.producthunt.com/products/nova-26",
-   "value": "Development to deployment, and everything after. Discussion | Link",
-   "date": "2026-11-27"
-  },
-  {
-   "name": "Superrelay",
-   "url": "https://www.producthunt.com/products/superrelay",
-   "value": "One inbox for every app you ship, never priced per ticket Discussion | Link",
-   "date": "2026-11-25"
-  },
-  {
-   "name": "Cognition SWE-2.1",
-   "url": "https://www.producthunt.com/products/cognition-swe-2-1",
-   "value": "A long-horizon coding model with a 10x faster Ultrafast mode Discussion | Link",
-   "date": "2026-11-24"
-  },
-  {
-   "name": "gutcheck",
-   "url": "https://www.producthunt.com/products/gutcheck-2",
-   "value": "Check your gut against the internet, inside Claude Code Discussion | Link",
-   "date": "2026-11-24"
   },
   {
    "name": "RankTheSearch",
@@ -131,64 +179,16 @@
    "date": "2026-11-07"
   },
   {
-   "name": "Wender Desktop",
-   "url": "https://www.producthunt.com/products/wender",
-   "value": "A 100% free Paper alternative Discussion | Link",
-   "date": "2026-11-27"
+   "name": "overads.io",
+   "url": "https://www.producthunt.com/products/overads-io",
+   "value": "Marketing and GTM that run while you sleep Discussion | Link",
+   "date": "2026-10-20"
   },
   {
-   "name": "Stacktrace",
-   "url": "https://www.producthunt.com/products/stacktrace",
-   "value": "Real-time steering and guardrails for AI agents Discussion | Link",
-   "date": "2026-11-27"
-  },
-  {
-   "name": "OpenCrawl",
-   "url": "https://www.producthunt.com/products/opencrawl",
-   "value": "Multiplayer for your coding agents Discussion | Link",
-   "date": "2026-11-27"
-  },
-  {
-   "name": "Depost AI",
-   "url": "https://www.producthunt.com/products/depost-ai",
-   "value": "The LinkedIn AI agent that learns what works for your brand Discussion | Link",
-   "date": "2026-11-26"
-  },
-  {
-   "name": "Spark AI",
-   "url": "https://www.producthunt.com/products/spark-ai-7",
-   "value": "AI-native permitting & diligence services for data centers Discussion | Link",
-   "date": "2026-11-24"
-  },
-  {
-   "name": "slay",
-   "url": "https://www.producthunt.com/products/slay-3",
-   "value": "AI composition guide camera app for iPhone Discussion | Link",
-   "date": "2026-11-25"
-  },
-  {
-   "name": "Ploid",
-   "url": "https://www.producthunt.com/products/ploid",
-   "value": "People search for AI agents, across 2B+ profiles Discussion | Link",
-   "date": "2026-11-26"
-  },
-  {
-   "name": "Wizstar R1",
-   "url": "https://www.producthunt.com/products/wizstar",
-   "value": "Seedance 2.0-level product videos at a lower cost Discussion | Link",
-   "date": "2026-11-24"
-  },
-  {
-   "name": "Woomool",
-   "url": "https://www.producthunt.com/products/woomool",
-   "value": "AI Canvas where thinking becomes tangible Discussion | Link",
-   "date": "2026-11-26"
-  },
-  {
-   "name": "Onset",
-   "url": "https://www.producthunt.com/products/onset",
-   "value": "AI reviews, titles and thumbnails for YouTube creators Discussion | Link",
-   "date": "2026-11-26"
+   "name": "RetainIQ",
+   "url": "https://www.producthunt.com/products/retainiq-2",
+   "value": "Know which customers need attention, why & what to do next Discussion | Link",
+   "date": "2026-11-14"
   }
  ]
 }

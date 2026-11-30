@@ -1,0 +1,18 @@
+{
+  "id": "bel-0",
+  "name": "Bel-0",
+  "aliases": [
+    "Belfort"
+  ],
+  "url": "https://belfortlabs.com/",
+  "category": "对话助手",
+  "region": "global",
+  "oneLiner": "Belfort Labs 的全同态加密大模型研究预览，服务器在不解密的情况下回答加密提问。",
+  "oneLinerEn": "Belfort Labs’ research-preview LLM built on fully homomorphic encryption, answering encrypted prompts without decrypting them.",
+  "score": 4,
+  "firstSeen": "2026-11-30",
+  "updated": "2026-11-30",
+  "tags": [],
+  "rankings": [],
+  "maker": "Belfort Labs"
+}
