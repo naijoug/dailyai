@@ -5,6 +5,14 @@
 
 ## 2026 年 11 月
 
+### 2026-11-30 · 星期一
+
+传 Anthropic 在格密码分析上取得突破，21 位密码学家组建事件评审组待发声明；谷歌澄清封号与 Gemini 无关；poteto 提示词加「empirically」刷屏。
+
+AI Hot 9 · ⭐ 4 条高分
+
+[→ 查看当天详情](2026/11/2026-11-30.md)
+
 ### 2026-11-29 · 星期日
 
 DeepMind 掌门称递归自我改进带来 Gemini 跃升，MiniMax 内部模型 2000 个子 Agent 克隆闭源软件；Hugging Face 现带毒 GGUF，Claude 破坏争议延续。
