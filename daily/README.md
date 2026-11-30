@@ -21,7 +21,9 @@ DeepMind 掌门称递归自我改进带来 Gemini 跃升，MiniMax 内部模型 
 
 🆕 今日新品：Xing4.1-Preview、Astral、Scholar Search by Context.dev +9
 
-AI Hot 16 · Tech 24 · ⭐ 13 条高分
+🎙 访谈与播客：Lenny's Podcast
+
+AI Hot 16 · Tech 24 · 访谈/播客 1 · ⭐ 13 条高分
 
 [→ 查看当天详情](2026/11/2026-11-29.md)
 
@@ -637,6 +639,7 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [Lenny's Podcast：编程已经被解决了，接下来我们做什么？| Simon Willison](2026/11/2026-11-29.md#interviews) — 播客 · 2026-11-29 · [原文](https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do)
 - [42章经：佛经倒着读，遍地是需求｜对谈 Raphael AI 创始人刘小排](2026/11/2026-11-28.md#interviews) — 播客 · 2026-11-28 · [原文](https://www.xiaoyuzhoufm.com/episode/6b07e403d234c4df1007d91e)
 - [The Cognitive Revolution：每周新建上百万项目、ARR 6 亿美元：Lovable CTO Fabian Hedin 谈让每个人都能塑造世界](2026/11/2026-11-28.md#interviews) — 播客 · 2026-11-28 · [原文](https://www.cognitiverevolution.ai/1m-projects-a-week-600m-arr-lovable-cto-fabian-hedin-on-empowering-everyone-to-shape-the-world/)
 - [Latent Space：Clay 如何构建 GTM Agent——AI 负责人 Jeff Barg](2026/11/2026-11-27.md#interviews) — 播客 · 2026-11-27 · [原文](https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/)
