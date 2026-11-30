@@ -9,7 +9,9 @@
 
 传 Anthropic 在格密码分析上取得突破，21 位密码学家组建事件评审组待发声明；谷歌澄清封号与 Gemini 无关；poteto 提示词加「empirically」刷屏。
 
-AI Hot 9 · ⭐ 4 条高分
+🆕 今日新品：ComfyReel、OnClip、Wideband Coding Plan +1
+
+AI Hot 9 · Tech 11 · ⭐ 6 条高分
 
 [→ 查看当天详情](2026/11/2026-11-30.md)
 
