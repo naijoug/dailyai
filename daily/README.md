@@ -7,11 +7,13 @@
 
 ### 2026-11-30 · 星期一
 
-传 Anthropic 在格密码分析上取得突破，21 位密码学家组建事件评审组待发声明；谷歌澄清封号与 Gemini 无关；poteto 提示词加「empirically」刷屏。
+密码学家证实 Anthropic 本周将发布一项由 Claude 完成的重大密码分析成果，且与 RSA 无关；千问发布全双工语音模型，阶跃 Step 5 预热，Axiom 证明部分扩展黎曼猜想。
 
-🆕 今日新品：ComfyReel、OnClip、Wideband Coding Plan +1
+🆕 今日新品：Bel-0、ComfyReel、Chatterfly +5
 
-AI Hot 9 · Tech 11 · ⭐ 6 条高分
+🎙 访谈与播客：How I AI、硅谷101
+
+AI Hot 18 · Tech 22 · 访谈/播客 2 · ⭐ 13 条高分
 
 [→ 查看当天详情](2026/11/2026-11-30.md)
 
@@ -639,6 +641,8 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [How I AI：我的 AI 视频工具栈：用 Gemini 4 Neon 和 Claude Opus 5.5 跑通的 5 个工作流](2026/11/2026-11-30.md#interviews) — 播客 · 2026-11-30 · [原文](https://podcasters.spotify.com/pod/show/pen-name/episodes/My-AI-video-stack-5-workflows-with-Gemini-4-Neon-and-Claude-Opus-5-5-e3t1j1g)
+- [硅谷101：E262｜Claude证明黎曼猜想背后：AI数学、Lean验证、与数学研究之美](2026/11/2026-11-30.md#interviews) — 播客 · 2026-11-30 · [原文](https://sv101.fireside.fm/276)
 - [Lenny's Podcast：编程已经被解决了，接下来我们做什么？| Simon Willison](2026/11/2026-11-29.md#interviews) — 播客 · 2026-11-29 · [原文](https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do)
 - [42章经：佛经倒着读，遍地是需求｜对谈 Raphael AI 创始人刘小排](2026/11/2026-11-28.md#interviews) — 播客 · 2026-11-28 · [原文](https://www.xiaoyuzhoufm.com/episode/6b07e403d234c4df1007d91e)
 - [The Cognitive Revolution：每周新建上百万项目、ARR 6 亿美元：Lovable CTO Fabian Hedin 谈让每个人都能塑造世界](2026/11/2026-11-28.md#interviews) — 播客 · 2026-11-28 · [原文](https://www.cognitiverevolution.ai/1m-projects-a-week-600m-arr-lovable-cto-fabian-hedin-on-empowering-everyone-to-shape-the-world/)
