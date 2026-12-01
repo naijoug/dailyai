@@ -7,13 +7,13 @@
 
 ### 2026-12-01 · 星期二
 
-Anthropic 公开 Claude 发现的格密码量子攻击论文，密码学界称暂无实际威胁；Dario 宣布推迟下一代预训练、OpenAI 提议给超级智能设上限；Cursor 重写后改名 Grok Build。
+Anthropic 格密码论文余波未平，OpenAI 被曝内部限制模型碰密码学数学；Codex 与 Antigravity 又迎额度重置，Hotz 称 AI 已在部分编程上超过自己，Artificial Analysis 推出安全指数。
 
-🆕 今日新品：Persom、Step 5、CrowdGPT +3
+🆕 今日新品：Hetzner Inference API、iLands、Persom +9
 
-🎙 访谈与播客：Google Keyword Blog、Founder Park
+🎙 访谈与播客：Founder Park、Google Keyword Blog、Founder Park
 
-AI Hot 10 · Tech 13 · 访谈/播客 2 · ⭐ 11 条高分
+AI Hot 17 · Tech 27 · 访谈/播客 3 · ⭐ 19 条高分
 
 [→ 查看当天详情](2026/12/2026-12-01.md)
 
@@ -655,6 +655,7 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [Founder Park：对话 iLands 唐垲鑫：别人在做 Agent 社交网络，我们在做一个 Agent 经济体](2026/12/2026-12-01.md#interviews) — 访谈 · 2026-12-01 · [原文](https://www.163.com/dy/article/LD32CJT405566TJ2.html)
 - [Google Keyword Blog：Agent 如何重塑软件工程](2026/12/2026-12-01.md#interviews) — 访谈 · 2026-12-01 · [原文](https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/)
 - [Founder Park：对话 Persom：记下你在电脑上的完整轨迹，这还不是 Context 层的共识](2026/12/2026-12-01.md#interviews) — 访谈 · 2026-12-01 · [原文](https://www.163.com/dy/article/LD19OC8405566TJ2.html)
 - [How I AI：我的 AI 视频工具栈：用 Gemini 4 Neon 和 Claude Opus 5.5 跑通的 5 个工作流](2026/11/2026-11-30.md#interviews) — 播客 · 2026-11-30 · [原文](https://podcasters.spotify.com/pod/show/pen-name/episodes/My-AI-video-stack-5-workflows-with-Gemini-4-Neon-and-Claude-Opus-5-5-e3t1j1g)
