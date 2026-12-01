@@ -9,12 +9,14 @@
   "url": "https://platform.stepfun.com",
   "category": "编程/Agent",
   "region": "cn",
-  "oneLiner": "阶跃星辰正式发布新一代旗舰基座模型 Step 5，面向 AI 编程、软件工程和专业知识工作等智能体场景。",
-  "oneLinerEn": "StepFun officially released Step 5, its new flagship base model aimed at agent work such a",
+  "oneLiner": "阶跃星辰新一代旗舰基座模型，面向 AI 编程、软件工程和专业知识工作等智能体场景",
+  "oneLinerEn": "StepFun's flagship base model for agent work such as AI coding, software engineering and knowledge work.",
   "score": 4,
   "firstSeen": "2026-12-01",
   "updated": "2026-12-01",
-  "tags": [],
+  "tags": [
+    "Models"
+  ],
   "rankings": [],
   "maker": "阶跃星辰（StepFun）"
 }

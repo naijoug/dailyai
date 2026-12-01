@@ -5,11 +5,13 @@
   "url": "https://sakana.ai/api-platform/",
   "category": "开发者平台",
   "region": "global",
-  "oneLiner": "Sakana AI 推出企业版 API，通过兼容 OpenAI 的接口提供 Fugu 和 Namazu 模型，现有应用只需改接入地址和模型名就能切换。",
-  "oneLinerEn": "Sakana AI launched an enterprise API for its Fugu and Namazu models through an OpenAI-comp",
+  "oneLiner": "Sakana AI 企业版 API 平台，以 OpenAI 兼容接口提供 Fugu、Namazu 模型，带工作区与预算管控",
+  "oneLinerEn": "Sakana AI's enterprise API for Fugu and Namazu models via an OpenAI-compatible endpoint, with workspace and spend controls.",
   "score": 3,
   "firstSeen": "2026-12-01",
   "updated": "2026-12-01",
-  "tags": [],
+  "tags": [
+    "Dev Tools"
+  ],
   "rankings": []
 }
