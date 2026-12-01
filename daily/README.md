@@ -3,6 +3,20 @@
 
 每日 AI 热点（X）与科技速递，按天汇总。由 `scripts/export-md.mjs` 自动生成，请勿手动编辑。网页版：https://naijoug.github.io/dailyai/
 
+## 2026 年 12 月
+
+### 2026-12-01 · 星期二
+
+Anthropic 公开 Claude 发现的格密码量子攻击论文，密码学界称暂无实际威胁；Dario 宣布推迟下一代预训练、OpenAI 提议给超级智能设上限；Cursor 重写后改名 Grok Build。
+
+🆕 今日新品：Persom、Step 5、CrowdGPT +3
+
+🎙 访谈与播客：Google Keyword Blog、Founder Park
+
+AI Hot 10 · Tech 13 · 访谈/播客 2 · ⭐ 11 条高分
+
+[→ 查看当天详情](2026/12/2026-12-01.md)
+
 ## 2026 年 11 月
 
 ### 2026-11-30 · 星期一
@@ -641,6 +655,8 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [Google Keyword Blog：Agent 如何重塑软件工程](2026/12/2026-12-01.md#interviews) — 访谈 · 2026-12-01 · [原文](https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/)
+- [Founder Park：对话 Persom：记下你在电脑上的完整轨迹，这还不是 Context 层的共识](2026/12/2026-12-01.md#interviews) — 访谈 · 2026-12-01 · [原文](https://www.163.com/dy/article/LD19OC8405566TJ2.html)
 - [How I AI：我的 AI 视频工具栈：用 Gemini 4 Neon 和 Claude Opus 5.5 跑通的 5 个工作流](2026/11/2026-11-30.md#interviews) — 播客 · 2026-11-30 · [原文](https://podcasters.spotify.com/pod/show/pen-name/episodes/My-AI-video-stack-5-workflows-with-Gemini-4-Neon-and-Claude-Opus-5-5-e3t1j1g)
 - [硅谷101：E262｜Claude证明黎曼猜想背后：AI数学、Lean验证、与数学研究之美](2026/11/2026-11-30.md#interviews) — 播客 · 2026-11-30 · [原文](https://sv101.fireside.fm/276)
 - [Lenny's Podcast：编程已经被解决了，接下来我们做什么？| Simon Willison](2026/11/2026-11-29.md#interviews) — 播客 · 2026-11-29 · [原文](https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do)
