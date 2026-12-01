@@ -1,0 +1,17 @@
+{
+  "id": "granite-docling",
+  "name": "Granite Docling V2",
+  "aliases": [],
+  "url": "https://docling.ai",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "IBM Docling 团队发布两款小巧的开源视觉语言模型，一步把任意页面转成完整的结构化文档，保留表格、公式、代码、列表、图片和阅读顺序。",
+  "oneLinerEn": "IBM’s Docling team released two compact open vision-language models that convert any page ",
+  "score": 3,
+  "firstSeen": "2026-12-01",
+  "updated": "2026-12-01",
+  "tags": [
+    "Dev Tools"
+  ],
+  "rankings": []
+}

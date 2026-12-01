@@ -1,0 +1,223 @@
+{
+ "source": "hf",
+ "sourceName": "Hugging Face",
+ "kind": "feed",
+ "badge": "HF Spaces",
+ "list": "Trending Spaces",
+ "metric": "trendingScore 排序（API 顺序）",
+ "url": "https://huggingface.co/spaces?sort=trending",
+ "period": "2026-12-01",
+ "fetched": "2026-12-01T03:24:47.847Z",
+ "rows": [
+  {
+   "rank": 1,
+   "name": "JCisHERE/wan2-2-i2v-v3",
+   "url": "https://huggingface.co/spaces/JCisHERE/wan2-2-i2v-v3",
+   "value": "♥ 1041",
+   "extra": "gradio"
+  },
+  {
+   "rank": 2,
+   "name": "kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+   "url": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+   "value": "♥ 181",
+   "extra": "gradio"
+  },
+  {
+   "rank": 3,
+   "name": "dlouapre/looped-transformers",
+   "url": "https://huggingface.co/spaces/dlouapre/looped-transformers",
+   "value": "♥ 104",
+   "extra": "docker"
+  },
+  {
+   "rank": 4,
+   "name": "MiniMaxAI/minimax-h3-image",
+   "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
+   "value": "♥ 431",
+   "extra": "gradio"
+  },
+  {
+   "rank": 5,
+   "name": "waitinghere/MINIMAX-H3-Ref2VA-Revamped",
+   "url": "https://huggingface.co/spaces/waitinghere/MINIMAX-H3-Ref2VA-Revamped",
+   "value": "♥ 124",
+   "extra": "gradio"
+  },
+  {
+   "rank": 6,
+   "name": "hugging-apps/bfs-best-face-swap",
+   "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
+   "value": "♥ 1170",
+   "extra": "gradio"
+  },
+  {
+   "rank": 7,
+   "name": "Lakonik/pi-H3",
+   "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
+   "value": "♥ 237",
+   "extra": "gradio"
+  },
+  {
+   "rank": 8,
+   "name": "waitinghere/Krea2T-Revamped",
+   "url": "https://huggingface.co/spaces/waitinghere/Krea2T-Revamped",
+   "value": "♥ 249",
+   "extra": "gradio"
+  },
+  {
+   "rank": 9,
+   "name": "HuggingFaceSwarms/PyBot",
+   "url": "https://huggingface.co/spaces/HuggingFaceSwarms/PyBot",
+   "value": "♥ 131",
+   "extra": "docker"
+  },
+  {
+   "rank": 10,
+   "name": "HuggingFaceSwarms/scaling-swarms",
+   "url": "https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms",
+   "value": "♥ 61",
+   "extra": "docker"
+  },
+  {
+   "rank": 11,
+   "name": "joelniklaus/harness-leaderboard",
+   "url": "https://huggingface.co/spaces/joelniklaus/harness-leaderboard",
+   "value": "♥ 592",
+   "extra": "docker"
+  },
+  {
+   "rank": 12,
+   "name": "amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+   "url": "https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+   "value": "♥ 188",
+   "extra": "gradio"
+  },
+  {
+   "rank": 13,
+   "name": "mrfakename/voice-isolator",
+   "url": "https://huggingface.co/spaces/mrfakename/voice-isolator",
+   "value": "♥ 82",
+   "extra": "gradio"
+  },
+  {
+   "rank": 14,
+   "name": "huggingface/moe-blogpost",
+   "url": "https://huggingface.co/spaces/huggingface/moe-blogpost",
+   "value": "♥ 890",
+   "extra": "docker"
+  },
+  {
+   "rank": 15,
+   "name": "ibm-granite/granite-docling-v2-playground",
+   "url": "https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground",
+   "value": "♥ 45",
+   "extra": "gradio"
+  },
+  {
+   "rank": 16,
+   "name": "rdata92/LTX-2.3-10Eros",
+   "url": "https://huggingface.co/spaces/rdata92/LTX-2.3-10Eros",
+   "value": "♥ 313",
+   "extra": "gradio"
+  },
+  {
+   "rank": 17,
+   "name": "wank3r/H3EROS",
+   "url": "https://huggingface.co/spaces/wank3r/H3EROS",
+   "value": "♥ 78",
+   "extra": "gradio"
+  },
+  {
+   "rank": 18,
+   "name": "xyzanonimous5/Qwen-Image-2.1-Studio",
+   "url": "https://huggingface.co/spaces/xyzanonimous5/Qwen-Image-2.1-Studio",
+   "value": "♥ 114",
+   "extra": "gradio"
+  },
+  {
+   "rank": 19,
+   "name": "briaai/BRIA-RMBG-3.0",
+   "url": "https://huggingface.co/spaces/briaai/BRIA-RMBG-3.0",
+   "value": "♥ 67",
+   "extra": "gradio"
+  },
+  {
+   "rank": 20,
+   "name": "johnnysnowblind/wan2-2-fp8da-aoti-preview-2c-finishing",
+   "url": "https://huggingface.co/spaces/johnnysnowblind/wan2-2-fp8da-aoti-preview-2c-finishing",
+   "value": "♥ 93",
+   "extra": "gradio"
+  },
+  {
+   "rank": 21,
+   "name": "rdata92/qwen-image-21-uncensored",
+   "url": "https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored",
+   "value": "♥ 100",
+   "extra": "gradio"
+  },
+  {
+   "rank": 22,
+   "name": "Guaryn/qwen-image-2.1-uncensored-aio-loras",
+   "url": "https://huggingface.co/spaces/Guaryn/qwen-image-2.1-uncensored-aio-loras",
+   "value": "♥ 321",
+   "extra": "gradio"
+  },
+  {
+   "rank": 23,
+   "name": "microsoft/TRELLIS.2",
+   "url": "https://huggingface.co/spaces/microsoft/TRELLIS.2",
+   "value": "♥ 2515",
+   "extra": "gradio"
+  },
+  {
+   "rank": 24,
+   "name": "cfahlgren1/slack-moji",
+   "url": "https://huggingface.co/spaces/cfahlgren1/slack-moji",
+   "value": "♥ 143",
+   "extra": "static"
+  },
+  {
+   "rank": 25,
+   "name": "kulkas2pintu/QWEN_EDIT_IMAGE",
+   "url": "https://huggingface.co/spaces/kulkas2pintu/QWEN_EDIT_IMAGE",
+   "value": "♥ 859",
+   "extra": "gradio"
+  },
+  {
+   "rank": 26,
+   "name": "aet256/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
+   "url": "https://huggingface.co/spaces/aet256/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
+   "value": "♥ 667",
+   "extra": "gradio"
+  },
+  {
+   "rank": 27,
+   "name": "agent-memory-leaderboard/leaderboard",
+   "url": "https://huggingface.co/spaces/agent-memory-leaderboard/leaderboard",
+   "value": "♥ 1098",
+   "extra": "static"
+  },
+  {
+   "rank": 28,
+   "name": "kazufusa/MiniMax-H3-Turbo-Lora-UNCENSORED-Workflow",
+   "url": "https://huggingface.co/spaces/kazufusa/MiniMax-H3-Turbo-Lora-UNCENSORED-Workflow",
+   "value": "♥ 131",
+   "extra": "gradio"
+  },
+  {
+   "rank": 29,
+   "name": "cfahlgren1/imagine",
+   "url": "https://huggingface.co/spaces/cfahlgren1/imagine",
+   "value": "♥ 29",
+   "extra": "static"
+  },
+  {
+   "rank": 30,
+   "name": "AST-1320/Qwen-2511-Plus-Flux.2-klein",
+   "url": "https://huggingface.co/spaces/AST-1320/Qwen-2511-Plus-Flux.2-klein",
+   "value": "♥ 524",
+   "extra": "gradio"
+  }
+ ]
+}

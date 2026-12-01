@@ -9,6 +9,7 @@
   "url": "https://phai.phanthy.com/",
   "category": "编程/Agent",
   "region": "cn",
+  "maker": "范式智能",
   "oneLiner": "范式智能开源的基础模型系列：35B MoE 代码与 Agent 模型 Phai-A1，以及音画同步视频生成模型 Phai-M1。",
   "oneLinerEn": "Paradigm’s open-weight model family: Phai-A1, a 35B MoE code and agent model, and Phai-M1, a video generator with synced audio.",
   "score": 3,
@@ -17,6 +18,5 @@
   "tags": [
     "Models"
   ],
-  "rankings": [],
-  "maker": "范式智能"
+  "rankings": []
 }

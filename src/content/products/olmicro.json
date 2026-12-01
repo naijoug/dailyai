@@ -1,0 +1,15 @@
+{
+  "id": "olmicro",
+  "name": "Olmicro",
+  "aliases": [],
+  "url": "https://allenai.org/papers/olmicro",
+  "category": "研究",
+  "region": "global",
+  "oneLiner": "Ai2 发布一组五个完全开放的基座模型，参数从 2.75 亿到 27 亿，采用混合架构，处理长输入时更省内存，各尺寸都支持 64K 上下文；",
+  "oneLinerEn": "Ai2 released a suite of five fully open base models from 275M to 2.7B parameters with a hy",
+  "score": 3,
+  "firstSeen": "2026-12-01",
+  "updated": "2026-12-01",
+  "tags": [],
+  "rankings": []
+}

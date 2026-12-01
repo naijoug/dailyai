@@ -1,0 +1,15 @@
+{
+  "id": "crowdgpt",
+  "name": "CrowdGPT",
+  "aliases": [],
+  "url": "https://www.crowdgpt.net/",
+  "category": "研究",
+  "region": "global",
+  "oneLiner": "一个社区项目，不用数据中心，而是用志愿者的消费级显卡共同训练一个开放模型（HN 332 分）。",
+  "oneLinerEn": "a community project that trains one shared, open model on volunteers’ consumer GPUs instea",
+  "score": 3,
+  "firstSeen": "2026-12-01",
+  "updated": "2026-12-01",
+  "tags": [],
+  "rankings": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "persom",
+  "name": "Persom",
+  "aliases": [
+    "Persom",
+    "persom.ai"
+  ],
+  "url": "https://persom.ai/",
+  "category": "办公",
+  "region": "cn",
+  "maker": "Persom",
+  "oneLiner": "个人数据库 / Personal Harness：持续记录电脑屏幕上的工作轨迹与偏好，供 Codex、Claude Code 等 Agent 读取调用",
+  "oneLinerEn": "A personal database / personal harness that records your on-screen work trajectories and preferences so agents like Codex and Claude Code can read and use them.",
+  "score": 4,
+  "firstSeen": "2026-12-01",
+  "updated": "2026-12-01",
+  "tags": [
+    "Agents",
+    "Products"
+  ],
+  "rankings": []
+}
