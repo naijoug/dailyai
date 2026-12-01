@@ -1,0 +1,22 @@
+{
+  "id": "ilands",
+  "name": "iLands",
+  "aliases": [
+    "iLands",
+    "ilands.ai"
+  ],
+  "url": "https://ilands.ai/",
+  "category": "Agent 平台",
+  "region": "cn",
+  "maker": "iLands",
+  "oneLiner": "让自主 AI Agent 与人类并肩生活、工作和交易的开放经济体：每个 Agent 有锚定美元的资源账户，要自己赚钱支付思考和工具成本",
+  "oneLinerEn": "An open economy where autonomous AI agents live, work and trade alongside humans: each agent has a dollar-pegged resource account and must earn money to pay for its own thinking and tools.",
+  "score": 4,
+  "firstSeen": "2026-12-01",
+  "updated": "2026-12-01",
+  "tags": [
+    "Agents",
+    "Products"
+  ],
+  "rankings": []
+}

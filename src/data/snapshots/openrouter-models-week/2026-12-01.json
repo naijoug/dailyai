@@ -7,7 +7,7 @@
  "metric": "prompt + completion tokens（本周）",
  "url": "https://openrouter.ai/rankings",
  "period": "2026-12-01",
- "fetched": "2026-12-01T03:24:47.847Z",
+ "fetched": "2026-12-01T12:24:22.316Z",
  "note": "按页面给出的本周 token 总量排序。",
  "rows": [
   {

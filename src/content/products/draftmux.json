@@ -1,0 +1,15 @@
+{
+  "id": "draftmux",
+  "name": "Draftmux",
+  "aliases": [],
+  "url": "https://draftmux.raine.dev/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "一个编辑器，用来打磨编码 Agent 写的消息（PR 描述、issue、Slack 更新），旁边实时预览它在目标位置的显示效果。",
+  "oneLinerEn": "an editor for iterating on a message your coding agent writes (a PR description, an issue,",
+  "score": 3,
+  "firstSeen": "2026-12-01",
+  "updated": "2026-12-01",
+  "tags": [],
+  "rankings": []
+}

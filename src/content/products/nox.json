@@ -1,0 +1,15 @@
+{
+  "id": "nox",
+  "name": "Nox",
+  "aliases": [],
+  "url": "https://noxterminal.app/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "用 Rust 基于 GPUI 和 Metal 写的原生 macOS 终端，能识别 AI Agent：iTerm 风格的分屏和标签页、按项目命名的工作区，重启后每个工作区带着标签页、",
+  "oneLinerEn": "a native macOS terminal written in Rust on GPUI and Metal that knows about AI agents: iTer",
+  "score": 3,
+  "firstSeen": "2026-12-01",
+  "updated": "2026-12-01",
+  "tags": [],
+  "rankings": []
+}

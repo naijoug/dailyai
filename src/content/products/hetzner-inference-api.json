@@ -1,0 +1,15 @@
+{
+  "id": "hetzner-inference-api",
+  "name": "Hetzner Inference API",
+  "aliases": [],
+  "url": "https://www.hetzner.com/ai/inference-api/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "Hetzner 现在在自家欧盟数据中心上提供兼容 OpenAI 和 Anthropic 接口的开放权重模型推理，零数据留存、无订阅费。",
+  "oneLinerEn": "Hetzner now sells OpenAI- and Anthropic-compatible inference on open-weight models hosted ",
+  "score": 4,
+  "firstSeen": "2026-12-01",
+  "updated": "2026-12-01",
+  "tags": [],
+  "rankings": []
+}

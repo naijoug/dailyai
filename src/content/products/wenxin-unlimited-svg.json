@@ -1,0 +1,19 @@
+{
+  "id": "wenxin-unlimited-svg",
+  "name": "文心 Unlimited SVG",
+  "aliases": [],
+  "url": "https://unlimited-svg.github.io/",
+  "category": "图像",
+  "region": "cn",
+  "oneLiner": "百度文心多模态团队开源的图像转 SVG 模型，约 0.5B 激活参数，可本地运行；",
+  "oneLinerEn": "an open-source image-to-SVG model from Baidu's ERNIE multimodal team with about 0.5B activ",
+  "score": 3,
+  "firstSeen": "2026-12-01",
+  "updated": "2026-12-01",
+  "tags": [
+    "Models",
+    "Dev Tools",
+    "Open Source"
+  ],
+  "rankings": []
+}

@@ -7,128 +7,128 @@
  "metric": "经 OpenRouter 的 token 总量（本周）",
  "url": "https://openrouter.ai/rankings#apps",
  "period": "2026-12-01",
- "fetched": "2026-12-01T03:24:47.847Z",
+ "fetched": "2026-12-01T12:24:22.316Z",
  "note": "rank 取 OpenRouter 页面原值；页面只公开部分 App，排名可能不连续。",
  "rows": [
   {
    "rank": 3,
    "name": "Claude Code",
    "url": "https://claude.ai/code",
-   "value": "12.23T tokens"
+   "value": "12.85T tokens"
   },
   {
    "rank": 4,
    "name": "Hermes Agent",
    "url": "https://hermes-agent.nousresearch.com/",
-   "value": "13.41T tokens"
+   "value": "14.03T tokens"
   },
   {
    "rank": 5,
    "name": "Kilo Code",
    "url": "https://kilocode.ai/",
-   "value": "7.70T tokens"
+   "value": "8.11T tokens"
   },
   {
    "rank": 6,
    "name": "pi",
    "url": "https://pi.dev/",
-   "value": "6.21T tokens"
+   "value": "6.59T tokens"
   },
   {
    "rank": 8,
    "name": "Codex",
    "url": "https://openai.com/codex/",
-   "value": "3.18T tokens"
+   "value": "3.29T tokens"
   },
   {
    "rank": 9,
    "name": "DeepSeek Harness",
    "url": "https://github.com/deepseek-ai/deepseek-harness",
-   "value": "2.58T tokens"
+   "value": "2.95T tokens"
   },
   {
    "rank": 10,
    "name": "Strix",
    "url": "https://strix.ai/",
-   "value": "2.31T tokens"
+   "value": "2.43T tokens"
   },
   {
    "rank": 11,
    "name": "omp",
    "url": "https://omp.sh/",
-   "value": "2.08T tokens"
+   "value": "2.20T tokens"
   },
   {
    "rank": 12,
    "name": "OpenClaw",
    "url": "https://openclaw.ai/",
-   "value": "1.68T tokens"
+   "value": "1.77T tokens"
   },
   {
    "rank": 13,
    "name": "Portkey AI",
    "url": "https://portkey.ai/",
-   "value": "1.34T tokens"
+   "value": "1.41T tokens"
   },
   {
    "rank": 14,
    "name": "OpenHands",
    "url": "https://docs.all-hands.dev/",
-   "value": "1.10T tokens"
+   "value": "1.14T tokens"
   },
   {
    "rank": 15,
    "name": "ISEKAI ZERO",
    "url": "https://www.isekai.world/",
-   "value": "870.4B tokens"
+   "value": "919.4B tokens"
   },
   {
    "rank": 20,
    "name": "HighLevel",
    "url": "https://www.gohighlevel.com/",
-   "value": "532.5B tokens"
+   "value": "561.0B tokens"
   },
   {
    "rank": 22,
    "name": "Freebuff",
    "url": "https://freebuff.com/",
-   "value": "499.7B tokens"
+   "value": "523.2B tokens"
   },
   {
    "rank": 25,
    "name": "Hello Minds, powered by Ethoswarm",
    "url": "https://www.hellominds.ai/",
-   "value": "431.2B tokens"
+   "value": "454.6B tokens"
   },
   {
    "rank": 26,
    "name": "Nous Research API",
    "url": "https://api.nousresearch.com/",
-   "value": "411.6B tokens"
+   "value": "420.3B tokens"
   },
   {
    "rank": 27,
    "name": "Descript",
    "url": "https://descript.com/",
-   "value": "375.6B tokens"
+   "value": "394.1B tokens"
   },
   {
    "rank": 28,
    "name": "HackerAI",
    "url": "https://hackerai.co/",
-   "value": "338.3B tokens"
+   "value": "353.7B tokens"
   },
   {
    "rank": 29,
    "name": "Aura",
    "url": "https://geniusplugin.vercel.app/",
-   "value": "333.6B tokens"
+   "value": "353.7B tokens"
   },
   {
    "rank": 30,
    "name": "CodeGPT",
    "url": "https://codegpt.co/",
-   "value": "321.9B tokens"
+   "value": "337.2B tokens"
   }
  ]
 }
