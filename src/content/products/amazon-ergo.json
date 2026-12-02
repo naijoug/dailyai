@@ -1,16 +1,22 @@
 {
   "id": "amazon-ergo",
-  "name": "Amazon releases Ergo, a 1.1T-parameter o",
-  "aliases": [],
+  "name": "Amazon Ergo",
+  "aliases": [
+    "Ergo",
+    "Amazon Ergo"
+  ],
   "url": "https://www.aboutamazon.com/amazon-ergo",
   "category": "开发者平台",
   "region": "global",
-  "oneLiner": "贝索斯（10.7 万赞）称它是混合专家模型，每个 token 激活 550 亿参数，可以微调、修改并做进商业产品，在自己的硬件或 Bedrock 上跑。",
-  "oneLinerEn": "Jeff Bezos (107k likes) calls it a mixture-of-experts model with 55B active parameters per",
+  "maker": "Amazon",
+  "oneLiner": "亚马逊首个开放权重模型，1.1 万亿参数 MoE（激活 550 亿），主打编程和 Agent，可商用，Bedrock 可调用",
+  "oneLinerEn": "Amazon's first open-weight model: a 1.1T-parameter MoE (55B active) built for coding and agents, commercially usable and available on Bedrock.",
   "score": 5,
   "firstSeen": "2026-12-02",
   "updated": "2026-12-02",
   "tags": [
+    "Models",
+    "Open Source",
     "Dev Tools"
   ],
   "rankings": []

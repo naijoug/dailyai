@@ -1,0 +1,18 @@
+{
+  "id": "cerium",
+  "name": "Cerium",
+  "aliases": [],
+  "url": "https://cerium.nonlooped.xyz",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "开源 Agent 开发环境，让 Claude Code、Codex、Cursor 等在同一线程里协作，复用已有订阅",
+  "oneLinerEn": "An open-source agentic development environment where Claude Code, Codex, Cursor and others work in one thread on your existing subscriptions.",
+  "score": 3,
+  "firstSeen": "2026-12-02",
+  "updated": "2026-12-02",
+  "tags": [
+    "Dev Tools",
+    "Open Source"
+  ],
+  "rankings": []
+}

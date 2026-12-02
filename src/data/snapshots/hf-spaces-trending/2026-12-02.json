@@ -1,0 +1,223 @@
+{
+ "source": "hf",
+ "sourceName": "Hugging Face",
+ "kind": "feed",
+ "badge": "HF Spaces",
+ "list": "Trending Spaces",
+ "metric": "trendingScore 排序（API 顺序）",
+ "url": "https://huggingface.co/spaces?sort=trending",
+ "period": "2026-12-02",
+ "fetched": "2026-12-02T03:26:25.151Z",
+ "rows": [
+  {
+   "rank": 1,
+   "name": "kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+   "url": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+   "value": "♥ 205",
+   "extra": "gradio"
+  },
+  {
+   "rank": 2,
+   "name": "dlouapre/looped-transformers",
+   "url": "https://huggingface.co/spaces/dlouapre/looped-transformers",
+   "value": "♥ 124",
+   "extra": "docker"
+  },
+  {
+   "rank": 3,
+   "name": "MiniMaxAI/minimax-h3-image",
+   "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
+   "value": "♥ 447",
+   "extra": "gradio"
+  },
+  {
+   "rank": 4,
+   "name": "hugging-apps/bfs-best-face-swap",
+   "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
+   "value": "♥ 1185",
+   "extra": "gradio"
+  },
+  {
+   "rank": 5,
+   "name": "waitinghere/Krea2T-Revamped",
+   "url": "https://huggingface.co/spaces/waitinghere/Krea2T-Revamped",
+   "value": "♥ 261",
+   "extra": "gradio"
+  },
+  {
+   "rank": 6,
+   "name": "HuggingFaceSwarms/scaling-swarms",
+   "url": "https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms",
+   "value": "♥ 64",
+   "extra": "docker"
+  },
+  {
+   "rank": 7,
+   "name": "Lakonik/pi-H3",
+   "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
+   "value": "♥ 238",
+   "extra": "gradio"
+  },
+  {
+   "rank": 8,
+   "name": "baidu/Unlimited-SVG",
+   "url": "https://huggingface.co/spaces/baidu/Unlimited-SVG",
+   "value": "♥ 59",
+   "extra": "gradio"
+  },
+  {
+   "rank": 9,
+   "name": "HuggingFaceSwarms/PyBot",
+   "url": "https://huggingface.co/spaces/HuggingFaceSwarms/PyBot",
+   "value": "♥ 135",
+   "extra": "docker"
+  },
+  {
+   "rank": 10,
+   "name": "amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+   "url": "https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+   "value": "♥ 197",
+   "extra": "gradio"
+  },
+  {
+   "rank": 11,
+   "name": "huggingface/moe-blogpost",
+   "url": "https://huggingface.co/spaces/huggingface/moe-blogpost",
+   "value": "♥ 895",
+   "extra": "docker"
+  },
+  {
+   "rank": 12,
+   "name": "ibm-granite/granite-docling-v2-playground",
+   "url": "https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground",
+   "value": "♥ 54",
+   "extra": "gradio"
+  },
+  {
+   "rank": 13,
+   "name": "harness-hub/harness-leaderboard",
+   "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+   "value": "♥ 598",
+   "extra": "docker"
+  },
+  {
+   "rank": 14,
+   "name": "xyzanonimous5/Qwen-Image-2.1-Studio",
+   "url": "https://huggingface.co/spaces/xyzanonimous5/Qwen-Image-2.1-Studio",
+   "value": "♥ 120",
+   "extra": "gradio"
+  },
+  {
+   "rank": 15,
+   "name": "mrfakename/voice-isolator",
+   "url": "https://huggingface.co/spaces/mrfakename/voice-isolator",
+   "value": "♥ 82",
+   "extra": "gradio"
+  },
+  {
+   "rank": 16,
+   "name": "rdata92/LTX-2.3-10Eros",
+   "url": "https://huggingface.co/spaces/rdata92/LTX-2.3-10Eros",
+   "value": "♥ 321",
+   "extra": "gradio"
+  },
+  {
+   "rank": 17,
+   "name": "rdata92/qwen-image-21-uncensored",
+   "url": "https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored",
+   "value": "♥ 126",
+   "extra": "gradio"
+  },
+  {
+   "rank": 18,
+   "name": "johnnysnowblind/wan2-2-fp8da-aoti-preview-2c-finishing",
+   "url": "https://huggingface.co/spaces/johnnysnowblind/wan2-2-fp8da-aoti-preview-2c-finishing",
+   "value": "♥ 104",
+   "extra": "gradio"
+  },
+  {
+   "rank": 19,
+   "name": "briaai/BRIA-RMBG-3.0",
+   "url": "https://huggingface.co/spaces/briaai/BRIA-RMBG-3.0",
+   "value": "♥ 69",
+   "extra": "gradio"
+  },
+  {
+   "rank": 20,
+   "name": "kazufusa/MiniMax-H3-Turbo-Lora-UNCENSORED-Workflow",
+   "url": "https://huggingface.co/spaces/kazufusa/MiniMax-H3-Turbo-Lora-UNCENSORED-Workflow",
+   "value": "♥ 138",
+   "extra": "gradio"
+  },
+  {
+   "rank": 21,
+   "name": "kulkas2pintu/QWEN_EDIT_IMAGE",
+   "url": "https://huggingface.co/spaces/kulkas2pintu/QWEN_EDIT_IMAGE",
+   "value": "♥ 866",
+   "extra": "gradio"
+  },
+  {
+   "rank": 22,
+   "name": "cfahlgren1/imagine",
+   "url": "https://huggingface.co/spaces/cfahlgren1/imagine",
+   "value": "♥ 36",
+   "extra": "static"
+  },
+  {
+   "rank": 23,
+   "name": "microsoft/TRELLIS.2",
+   "url": "https://huggingface.co/spaces/microsoft/TRELLIS.2",
+   "value": "♥ 2518",
+   "extra": "gradio"
+  },
+  {
+   "rank": 24,
+   "name": "aet256/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
+   "url": "https://huggingface.co/spaces/aet256/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
+   "value": "♥ 669",
+   "extra": "gradio"
+  },
+  {
+   "rank": 25,
+   "name": "Guaryn/qwen-image-2.1-uncensored-aio-loras",
+   "url": "https://huggingface.co/spaces/Guaryn/qwen-image-2.1-uncensored-aio-loras",
+   "value": "♥ 323",
+   "extra": "gradio"
+  },
+  {
+   "rank": 26,
+   "name": "traderharikrishna/Wan_2.2_I2V_14B_Custom_Lora",
+   "url": "https://huggingface.co/spaces/traderharikrishna/Wan_2.2_I2V_14B_Custom_Lora",
+   "value": "♥ 76",
+   "extra": "gradio"
+  },
+  {
+   "rank": 27,
+   "name": "agent-memory-leaderboard/leaderboard",
+   "url": "https://huggingface.co/spaces/agent-memory-leaderboard/leaderboard",
+   "value": "♥ 1098",
+   "extra": "static"
+  },
+  {
+   "rank": 28,
+   "name": "multimodalart/jev-decision-index",
+   "url": "https://huggingface.co/spaces/multimodalart/jev-decision-index",
+   "value": "♥ 995",
+   "extra": "static"
+  },
+  {
+   "rank": 29,
+   "name": "Ridinthatjawn/wan2-2-fp8da-aoti-preview-2c-finishing",
+   "url": "https://huggingface.co/spaces/Ridinthatjawn/wan2-2-fp8da-aoti-preview-2c-finishing",
+   "value": "♥ 35",
+   "extra": "gradio"
+  },
+  {
+   "rank": 30,
+   "name": "cfahlgren1/slack-moji",
+   "url": "https://huggingface.co/spaces/cfahlgren1/slack-moji",
+   "value": "♥ 143",
+   "extra": "static"
+  }
+ ]
+}

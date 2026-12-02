@@ -1,0 +1,16 @@
+{
+  "id": "gomodel",
+  "name": "GoModel",
+  "aliases": [],
+  "url": "https://gomodel.enterpilot.io/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "Go 写的开源自托管 AI 网关和 MCP 代理，兼容 OpenAI/Anthropic API",
+  "oneLinerEn": "An open-source, self-hosted AI gateway and MCP proxy in Go with OpenAI- and Anthropic-compatible APIs.",
+  "score": 3,
+  "firstSeen": "2026-12-02",
+  "updated": "2026-12-02",
+  "tags": [],
+  "rankings": [],
+  "maker": "Enterpilot"
+}

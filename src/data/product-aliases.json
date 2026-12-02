@@ -465,5 +465,15 @@
   "ilands": [
     "iLands",
     "ilands.ai"
+  ],
+  "oceanbase": [
+    "OceanBase",
+    "OceanLake",
+    "oceanbase.com"
+  ],
+  "amazon-ergo": [
+    "Amazon Ergo",
+    "Ergo",
+    "aboutamazon.com/amazon-ergo"
   ]
 }
