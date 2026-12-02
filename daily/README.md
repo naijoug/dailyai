@@ -5,6 +5,16 @@
 
 ## 2026 年 12 月
 
+### 2026-12-02 · 星期三
+
+亚马逊开源 1.1 万亿参数 Ergo，OpenAI 携 GPT-6.2 Cyber 扩大与 AWS 合作；谷歌开源 CellGemma，Claude Code 默认改为 400K 自动压缩，Docker Sandboxes 漏洞可泄露 AI 密钥。
+
+🆕 今日新品：Amazon releases Ergo, a 1.1T-parameter o、OceanBase
+
+AI Hot 10 · ⭐ 7 条高分
+
+[→ 查看当天详情](2026/12/2026-12-02.md)
+
 ### 2026-12-01 · 星期二
 
 Anthropic 格密码论文余波未平，OpenAI 被曝内部限制模型碰密码学数学；Codex 与 Antigravity 又迎额度重置，Hotz 称 AI 已在部分编程上超过自己，Artificial Analysis 推出安全指数。
