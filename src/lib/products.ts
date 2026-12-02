@@ -40,6 +40,10 @@ const strip = (l: string) => l.replace(/^(\d+\.|[-*])\s+/, '').replace(/\[([^\]]
 const cut = (s: string, n = 140) => (s.length > n ? s.slice(0, n).trimEnd() + '…' : s);
 // 反查：本站 digest 里提到该产品的条目（显式 [P:slug] 标记 + 官网域名 + 名称/别名）
 export async function mentionsIndex(products: Product[]) {
+  return (mentionsMemo ||= buildMentionsIndex(products));
+}
+let mentionsMemo: ReturnType<typeof buildMentionsIndex> | undefined;
+async function buildMentionsIndex(products: Product[]) {
   const posts = await allPosts();
   const out = new Map<string, { id: string; day: string; text: string; tr?: string; trLang?: 'en' | 'zh'; date: Date; explicit: boolean; kind: 'discovery' | 'x' | 'news' }[]>();
   const matchers = products.map((p) => {
@@ -80,3 +84,10 @@ export function bjToday() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
 export const addDays = (d: string, n: number) => new Date(new Date(`${d}T12:00:00+08:00`).getTime() + n * 864e5).toISOString().slice(0, 10);
+
+// 最近活跃日期：本站日报里最近一次提到该产品的日期（北京时间），没有提及时退回 updated，再退回 firstSeen
+export function lastActivity(p: Product, idx: Awaited<ReturnType<typeof mentionsIndex>>) {
+  const m = idx.get(p.id)?.[0];
+  const last = m ? m.day : '';
+  return [last, p.updated, p.firstSeen].filter(Boolean).sort().at(-1) || '';
+}

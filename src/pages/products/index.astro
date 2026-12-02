@@ -7,9 +7,10 @@ import { favBtn } from '../../lib/icons';
 import I from '../../components/I.astro';
 import L from '../../components/L.astro';
 import { t, iattr } from '../../lib/i18n';
-import { allProducts, badges, latestSnapshots, bjToday, addDays } from '../../lib/products';
+import { allProducts, badges, latestSnapshots, bjToday, addDays, mentionsIndex, lastActivity } from '../../lib/products';
 import { PRODUCT_CATEGORIES } from '../../content.config';
 const products = await allProducts();
+const mIdx = await mentionsIndex(products);
 const today = bjToday();
 const weekAgo = addDays(today, -7);
 const fresh = products.filter((p) => p.firstSeen > weekAgo).sort((a, b) => (a.firstSeen < b.firstSeen ? 1 : -1));
@@ -58,6 +59,7 @@ const sorted = [...products].sort((a, b) => (b.score || 0) - (a.score || 0) || a
           <I tag="option" value="score" k="p.s.score" />
           <I tag="option" value="trend" k="p.s.trend" />
           <I tag="option" value="new" k="p.s.new" />
+          <I tag="option" value="activity" k="p.s.activity" />
         </select>
       </div>
     </div>
@@ -65,7 +67,7 @@ const sorted = [...products].sort((a, b) => (b.score || 0) - (a.score || 0) || a
     <div class="gallery" data-grid>
       {sorted.map((p) => {
         const bs = badges(p).slice(0, 3);
-        return <article class="gcard pcard" data-id={p.id} data-cat={p.category} data-region={p.region} data-score={p.score || 0} data-growth={p.growth ?? ''} data-first={p.firstSeen}>
+        return <article class="gcard pcard" data-id={p.id} data-cat={p.category} data-region={p.region} data-score={p.score || 0} data-growth={p.growth ?? ''} data-first={p.firstSeen} data-activity={lastActivity(p, mIdx)}>
           <div class="gtitle"><a class="pname" href={url(`/products/${p.id}/`)}>{p.name}</a>{p.score && <span class={`ascore s${p.score}`} {...iattr({ title: 'ai.score', 'aria-label': 'ai.score' }, { n: p.score })}>{p.score}</span>}</div>
           <div class="gmeta"><span class={`gbadge ${p.region === 'cn' ? 'tech' : ''}`}><I k={`region.${p.region}`} /></span><I k={`cat.${p.category}`} />{p.maker && <span>· {p.maker}</span>}</div>
           <div class="gsum"><BL en={p.oneLinerEn} zh={p.oneLiner} /></div>
@@ -112,7 +114,8 @@ const sorted = [...products].sort((a, b) => (b.score || 0) - (a.score || 0) || a
   function apply() {
     const k = sortSel.value;
     const val = (c: HTMLElement) => k === 'score' ? Number(c.dataset.score) : k === 'trend' ? (c.dataset.growth === '' ? -1e9 : Number(c.dataset.growth)) : 0;
-    cards.sort((a, b) => k === 'new' ? (a.dataset.first! < b.dataset.first! ? 1 : a.dataset.first! > b.dataset.first! ? -1 : 0) : val(b) - val(a));
+    const byDate = (f: 'first' | 'activity') => (a: HTMLElement, b: HTMLElement) => (a.dataset[f]! < b.dataset[f]! ? 1 : a.dataset[f]! > b.dataset[f]! ? -1 : Number(b.dataset.score) - Number(a.dataset.score));
+    cards.sort(k === 'new' ? byDate('first') : k === 'activity' ? byDate('activity') : (a, b) => val(b) - val(a));
     let n = 0;
     for (const c of cards) {
       const ok = (!state.cat || c.dataset.cat === state.cat) && (!state.region || c.dataset.region === state.region);

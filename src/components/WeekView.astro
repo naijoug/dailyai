@@ -1,0 +1,71 @@
+---
+import BL from './BL.astro';
+import I from './I.astro';
+import DayTitle from './DayTitle.astro';
+import { url } from '../lib/posts';
+import { catLabel } from '../lib/products';
+import type { Week, WItem } from '../lib/weeks';
+const { week } = Astro.props as { week: Week };
+const wd = (d: string) => new Date(`${d}T12:00:00+08:00`).getUTCDay();
+const link = (x: { day: string; id: string }) => url(`/day/${x.day}/#${x.id.replace(/-\d+$/, '')}`);
+---
+<section class="wk">
+  <p class="muted wkmeta"><I k="week.range" a={{ s: week.start, e: week.end }} /> · <I k="week.stats" a={{ d: week.days.length, r: week.runs, n: week.items, t: week.top }} />{week.partial && <> · <I k="week.live" /></>}</p>
+  <div class="wkdays">{week.days.map((d) => <a class="chip" href={url(`/day/${d}/`)}>{d.slice(5)}</a>)}</div>
+
+  {week.products.length > 0 && <>
+    <I tag="h2" class="wkh" k="week.products" />
+    <I tag="p" class="muted wknote" k="week.products.note" />
+    <div class="wkgrid">{week.products.map((p) => <article class="gcard wkcard">
+      <div class="gtitle"><a class="pname" href={url(`/products/${p.id}/`)}>{p.name}</a>{p.score && <span class={`ascore s${p.score}`}>{p.score}</span>}</div>
+      <div class="gmeta"><I k={`cat.${p.category}`} /> · <I k="week.pdays" a={{ n: p.days, m: p.total }} /></div>
+      <ol class="wkline">{p.line.map((l) => <li><a class="wkd" href={link(l)}>{l.day.slice(5)}</a> <BL en={l.en} zh={l.zh} orig={l.orig} /> {l.sc >= 4 && <span class={`ascore s${l.sc}`}>{l.sc}</span>}</li>)}</ol>
+    </article>)}</div>
+  </>}
+
+  {week.clusters.length > 0 && <>
+    <I tag="h2" class="wkh" k="week.topics" />
+    <I tag="p" class="muted wknote" k="week.topics.note" />
+    <div class="wkgrid">{week.clusters.map((c) => <article class="gcard wkcard">
+      <div class="gtitle wkkw">{c.label}</div>
+      <div class="gmeta"><I k="week.pdays" a={{ n: c.days, m: c.items.length }} /></div>
+      <ol class="wkline">{c.items.map((x: WItem) => <li><a class="wkd" href={link(x)}>{x.day.slice(5)}</a> <BL en={x.en} zh={x.zh} orig={x.orig} /> {x.score >= 4 && <span class={`ascore s${x.score}`}>{x.score}</span>}</li>)}</ol>
+    </article>)}</div>
+  </>}
+
+  {week.must.length > 0 && <>
+    <I tag="h2" class="wkh" k="week.must" />
+    <ol class="wkline wkflat">{week.must.map((x) => <li><a class="wkd" href={link(x)}>{x.day.slice(5)}</a> <BL en={x.en} zh={x.zh} orig={x.orig} /> <span class="ascore s5">5</span></li>)}</ol>
+  </>}
+
+  {week.byDay.length > 0 && <>
+    <I tag="h2" class="wkh" k="week.timeline" />
+    <div class="wktl">{week.byDay.map((g) => <div class="wkday">
+      <h3><a href={url(`/day/${g.day}/`)}><DayTitle date={g.day} wd={wd(g.day)} /></a></h3>
+      <ol class="wkline">{g.items.map((x) => <li><BL en={x.en} zh={x.zh} orig={x.orig} /> <span class={`ascore s${x.score}`}>{x.score}</span> <a class="wkd" href={link(x)}>↗</a></li>)}</ol>
+    </div>)}</div>
+  </>}
+
+  {week.fresh.length > 0 && <>
+    <I tag="h2" class="wkh" k="week.fresh" />
+    <div class="wkdays">{week.fresh.slice(0, 24).map((p) => <a class="chip" href={url(`/products/${p.id}/`)}>{p.name}</a>)}{week.fresh.length > 24 && <span class="muted">+{week.fresh.length - 24}</span>}</div>
+  </>}
+</section>
+<style is:global>
+  .wkh { margin:28px 0 6px; font-size:19px; }
+  .wknote { margin:0 0 12px; font-size:13px; }
+  .wkmeta { margin:6px 0 8px; }
+  .wkdays { margin:0 0 4px; }
+  .wkgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  @media (max-width:760px) { .wkgrid { grid-template-columns:1fr; } }
+  .wkcard { padding:14px 16px; gap:8px; min-height:0; }
+  .wkcard .gtitle { padding:0; font-size:15.5px; }
+  .wkkw { font-weight:700; }
+  .wkline { list-style:none; margin:4px 0 0; padding:0; display:grid; gap:6px; font-size:13.5px; line-height:1.5; }
+  .wkline li { display:block; }
+  .wkd { color:var(--muted); font-variant-numeric:tabular-nums; font-size:12.5px; margin-right:4px; text-decoration:none; }
+  .wkd:hover { text-decoration:underline; }
+  .wkday { margin:0 0 14px; }
+  .wkday h3 { font-size:15px; margin:10px 0 6px; }
+  .wkflat { gap:8px; }
+</style>

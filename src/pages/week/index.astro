@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import WeekView from '../../components/WeekView.astro';
+import I from '../../components/I.astro';
+import { url } from '../../lib/posts';
+import { allWeeks } from '../../lib/weeks';
+const ws = await allWeeks();
+const cur = ws[0];
+---
+<Base tkey="week.index" description="Weekly hot topics: products and topics that recur across days, as a timeline">
+  <I tag="h1" k="week.index" />
+  <I tag="p" class="muted" k="week.intro" />
+  {cur && <>
+    <h2 class="wkh"><a href={url(`/week/${cur.id}/`)}>{cur.id}</a></h2>
+    <WeekView week={cur} />
+  </>}
+  <I tag="h2" class="wkh" k="week.all" />
+  <p>{ws.map((w) => <a class="chip" href={url(`/week/${w.id}/`)}>{w.id} · {w.start.slice(5)}–{w.end.slice(5)}</a>)}</p>
+</Base>
