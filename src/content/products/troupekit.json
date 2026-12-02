@@ -1,0 +1,18 @@
+{
+  "id": "troupekit",
+  "name": "Troupekit",
+  "aliases": [],
+  "url": "https://troupekit.org",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "Rust 写的 LLM Agent 框架：SQLite 检查点断点续跑，支持主流云端 API 和本地 GGUF 模型，可编译到桌面与移动端",
+  "oneLinerEn": "A Rust framework for LLM agents with SQLite checkpoint resume, major cloud APIs or local GGUF models, building for desktop and mobile.",
+  "score": 3,
+  "firstSeen": "2026-12-02",
+  "updated": "2026-12-02",
+  "tags": [
+    "Models",
+    "Agents"
+  ],
+  "rankings": []
+}

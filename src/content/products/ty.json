@@ -8,12 +8,12 @@
   "url": "https://astral.sh/blog/ty-1.0",
   "category": "开发者平台",
   "region": "global",
+  "maker": "Astral",
   "oneLiner": "Astral 用 Rust 写的极速 Python 类型检查器和语言服务器，OpenAI 默认使用",
   "oneLinerEn": "Astral's extremely fast Python type checker and language server written in Rust, the default at OpenAI.",
   "score": 4,
   "firstSeen": "2026-12-02",
   "updated": "2026-12-02",
   "tags": [],
-  "rankings": [],
-  "maker": "Astral"
+  "rankings": []
 }

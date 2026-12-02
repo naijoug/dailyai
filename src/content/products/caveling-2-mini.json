@@ -5,12 +5,12 @@
   "url": "https://caveman.so/news/introducing-caveling-2-mini",
   "category": "开发者平台",
   "region": "global",
+  "maker": "Caveman",
   "oneLiner": "对 Inkling-2-Mini 做后训练减少过度思考，推理 token 少约四成、准确率基本不变",
   "oneLinerEn": "Inkling-2-Mini post-trained to stop overthinking: about 43% fewer reasoning tokens at the same accuracy.",
   "score": 3,
   "firstSeen": "2026-12-02",
   "updated": "2026-12-02",
   "tags": [],
-  "rankings": [],
-  "maker": "Caveman"
+  "rankings": []
 }

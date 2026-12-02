@@ -475,5 +475,10 @@
     "Amazon Ergo",
     "Ergo",
     "aboutamazon.com/amazon-ergo"
+  ],
+  "aws-greenlight": [
+    "AWS Greenlight",
+    "Greenlight",
+    "Amazon Greenlight"
   ]
 }

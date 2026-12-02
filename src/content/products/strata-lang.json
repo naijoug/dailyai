@@ -1,0 +1,18 @@
+{
+  "id": "strata-lang",
+  "name": "Strata",
+  "aliases": [],
+  "url": "https://strata-lang.dev/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "为编程 Agent 设计的 pre-alpha 编程语言：函数契约由 Z3/cvc5 证明或模糊测试检查，代码以语法树存储",
+  "oneLinerEn": "A pre-alpha programming language for coding agents: function contracts proven with Z3/cvc5 or fuzz-checked, with code stored as a syntax tree.",
+  "score": 3,
+  "firstSeen": "2026-12-02",
+  "updated": "2026-12-02",
+  "tags": [
+    "Agents",
+    "Dev Tools"
+  ],
+  "rankings": []
+}

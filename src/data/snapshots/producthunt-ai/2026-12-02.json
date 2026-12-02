@@ -7,14 +7,152 @@
  "metric": "Feed 顺序（不是排名）",
  "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
  "period": "2026-12-02",
- "fetched": "2026-12-02T03:26:25.151Z",
+ "fetched": "2026-12-02T12:31:18.290Z",
  "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
  "rows": [
   {
-   "name": "DripRaven",
-   "url": "https://www.producthunt.com/products/dripraven",
-   "value": "Run WhatsApp campaigns from the AI you already use Discussion | Link",
-   "date": "2026-11-10"
+   "name": "Friday",
+   "url": "https://www.producthunt.com/products/friday-work",
+   "value": "Run an army of Claude Code, Codex, etc. on any task Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "Thrivea",
+   "url": "https://www.producthunt.com/products/thrivea",
+   "value": "Free hiring for startups, HR for every day after Discussion | Link",
+   "date": "2026-11-20"
+  },
+  {
+   "name": "Wellows 2.0",
+   "url": "https://www.producthunt.com/products/wellows-3",
+   "value": "Get cited in ChatGPT and Google AI, and stay cited Discussion | Link",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "REA Cloud",
+   "url": "https://www.producthunt.com/products/rea-cloud",
+   "value": "Reverse engineer software in your browser Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "Atelier Social MCP",
+   "url": "https://www.producthunt.com/products/atelier-social-mcp",
+   "value": "Let your AI agent run your social media Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "HobCrew",
+   "url": "https://www.producthunt.com/products/hobcrew",
+   "value": "Ready-made AI crews for everyday routines Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "GWork",
+   "url": "https://www.producthunt.com/products/gptbots-ai",
+   "value": "A safe way to bring AI to employees where they already work Discussion | Link",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "Phanera",
+   "url": "https://www.producthunt.com/products/phanera",
+   "value": "Open-source AI personas that usability test your website Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "Atelier by Drippy",
+   "url": "https://www.producthunt.com/products/drippy-beta",
+   "value": "AI-Powered 3D Creative Studio for Modern Streetwear Brands Discussion | Link",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "Software Factory Security",
+   "url": "https://www.producthunt.com/products/permit-io",
+   "value": "Access control for fleets of AI coding agents Discussion | Link",
+   "date": "2026-11-30"
+  },
+  {
+   "name": "Localhero.ai",
+   "url": "https://www.producthunt.com/products/localhero-ai",
+   "value": "Make your app multilingual Discussion | Link",
+   "date": "2026-11-23"
+  },
+  {
+   "name": "Landbase",
+   "url": "https://www.producthunt.com/products/landbase",
+   "value": "Go beyond web search with business data built for AI agents. Discussion | Link",
+   "date": "2026-11-18"
+  },
+  {
+   "name": "Amazon Ergo",
+   "url": "https://www.producthunt.com/products/amazon-ergo",
+   "value": "Amazon's open-weight coding AI at 400+ tokens/sec Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "SoKal: Shared Calendar",
+   "url": "https://www.producthunt.com/products/sokal",
+   "value": "Plan with friends & family through Claude, ChatGPT or Gemini Discussion | Link",
+   "date": "2026-11-23"
+  },
+  {
+   "name": "opencommerce for Muse",
+   "url": "https://www.producthunt.com/products/opencommerce",
+   "value": "Muse finds the best price and buys it for you Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "HRun",
+   "url": "https://www.producthunt.com/products/hrun",
+   "value": "Launch AI coding sessions across Mac & SSH hosts in 1 click Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "withvibe",
+   "url": "https://www.producthunt.com/products/withvibe",
+   "value": "Self-hosted AI dev environments your whole team can join Discussion | Link",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "AssemblyAI now on SageMaker",
+   "url": "https://www.producthunt.com/products/assemblyai",
+   "value": "Real-time Speech-to-Text for voice agents, inside your VPC Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "Willow for Android",
+   "url": "https://www.producthunt.com/products/willow-voice",
+   "value": "Turn your voice into ready-to-send text in any app Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "Next Gen Zaps by Zapier",
+   "url": "https://www.producthunt.com/products/zapier",
+   "value": "Your agent builds the workflow. Zapier keeps it running. Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "Singularity",
+   "url": "https://www.producthunt.com/products/hawky-3",
+   "value": "Paid Marketing Agentified Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "Referat",
+   "url": "https://www.producthunt.com/products/referat",
+   "value": "Private meeting recorder: transcript, speakers, summary Discussion | Link",
+   "date": "2026-11-30"
+  },
+  {
+   "name": "Squire",
+   "url": "https://www.producthunt.com/products/squire-7",
+   "value": "Run a 24/7 company of AI agents in the cloud Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "Wafflenote",
+   "url": "https://www.producthunt.com/products/wafflenote",
+   "value": "Meeting notes for any call, on your PC or in the cloud Discussion | Link",
+   "date": "2026-12-01"
   },
   {
    "name": "Responsly AI",
@@ -23,70 +161,10 @@
    "date": "2026-11-12"
   },
   {
-   "name": "Browser Layer",
-   "url": "https://www.producthunt.com/products/browser-layer",
-   "value": "A terminal browser for AI agents Discussion | Link",
-   "date": "2026-11-30"
-  },
-  {
-   "name": "One",
-   "url": "https://www.producthunt.com/products/one-11",
-   "value": "The trust layer for AI agents Discussion | Link",
-   "date": "2026-11-23"
-  },
-  {
-   "name": "Xiaomi-Lens-0",
-   "url": "https://www.producthunt.com/products/xiaomi-lens-0",
-   "value": "A 4B open model that points to objects at pixel level Discussion | Link",
-   "date": "2026-11-30"
-  },
-  {
    "name": "RELAI Agent Eval Loop",
    "url": "https://www.producthunt.com/products/relai-agent-eval-loop",
    "value": "Make your coding agent measurably better at your codebase Discussion | Link",
    "date": "2026-11-20"
-  },
-  {
-   "name": "Human+",
-   "url": "https://www.producthunt.com/products/human-6",
-   "value": "AI roleplay for sales, management & difficult conversations. Discussion | Link",
-   "date": "2026-11-17"
-  },
-  {
-   "name": "KCAP Desktop App",
-   "url": "https://www.producthunt.com/products/capacitor-shared-mem-for-coding-agents",
-   "value": "Shared memory for coding agents, on your own machine Discussion | Link",
-   "date": "2026-11-23"
-  },
-  {
-   "name": "Obvious",
-   "url": "https://www.producthunt.com/products/obvious",
-   "value": "Build your dream software factory Discussion | Link",
-   "date": "2026-11-26"
-  },
-  {
-   "name": "Arcangel",
-   "url": "https://www.producthunt.com/products/arcangel-ai",
-   "value": "Snap a sketch, patent your idea and license it for income Discussion | Link",
-   "date": "2026-11-18"
-  },
-  {
-   "name": "QuickVOC",
-   "url": "https://www.producthunt.com/products/quickvoc",
-   "value": "The CRM with an AI agent that answers, follows up and calls Discussion | Link",
-   "date": "2026-11-25"
-  },
-  {
-   "name": "Wrap",
-   "url": "https://www.producthunt.com/products/wrap-for-mac",
-   "value": "The Mac recorder that knows what you did Discussion | Link",
-   "date": "2026-11-30"
-  },
-  {
-   "name": "Inba : Slack for Agents & Humans",
-   "url": "https://www.producthunt.com/products/inba",
-   "value": "A group chat where your AI agents share context Discussion | Link",
-   "date": "2026-11-30"
   },
   {
    "name": "Samva",
@@ -95,76 +173,10 @@
    "date": "2026-11-12"
   },
   {
-   "name": "RecPix",
-   "url": "https://www.producthunt.com/products/recpix",
-   "value": "Your AI agent records and edits your product tutorials Discussion | Link",
-   "date": "2026-11-24"
-  },
-  {
-   "name": "Hexby.ai",
-   "url": "https://www.producthunt.com/products/hexby-ai",
-   "value": "Design directly in your codebase with your agents & team Discussion | Link",
-   "date": "2026-11-24"
-  },
-  {
-   "name": "AWS Quick Docs, Sheets & Slides",
-   "url": "https://www.producthunt.com/products/aws-quick-docs-sheets-slides",
-   "value": "Amazon's AI-native alternative to Microsoft Office Discussion | Link",
-   "date": "2026-11-30"
-  },
-  {
-   "name": "Reckon",
-   "url": "https://www.producthunt.com/products/reckon-2",
-   "value": "a natural-language calculator Discussion | Link",
-   "date": "2026-11-30"
-  },
-  {
-   "name": "Besydr",
-   "url": "https://www.producthunt.com/products/besydr",
-   "value": "A self-learning supervisor for coding agents Discussion | Link",
-   "date": "2026-11-30"
-  },
-  {
-   "name": "Dear Santa",
-   "url": "https://www.producthunt.com/products/dear-santa-2",
-   "value": "Personalized Santa video that says your child's name Discussion | Link",
-   "date": "2026-11-20"
-  },
-  {
    "name": "Gander",
    "url": "https://www.producthunt.com/products/gander",
    "value": "Your own hands-free tour guide. Just look and ask! Discussion | Link",
    "date": "2026-10-13"
-  },
-  {
-   "name": "Aulopolis 2.0",
-   "url": "https://www.producthunt.com/products/aulopolis-slides",
-   "value": "Turn ideas into interactive web presentations with AI Discussion | Link",
-   "date": "2026-11-30"
-  },
-  {
-   "name": "Tend",
-   "url": "https://www.producthunt.com/products/tend-6",
-   "value": "let anyone book a paid meeting with you Discussion | Link",
-   "date": "2026-11-30"
-  },
-  {
-   "name": "Watari",
-   "url": "https://www.producthunt.com/products/watari",
-   "value": "Turn support tickets into draft PRs and customer updates Discussion | Link",
-   "date": "2026-11-24"
-  },
-  {
-   "name": "Tably",
-   "url": "https://www.producthunt.com/products/tably-5",
-   "value": "A new way to type: autocomplete that knows your work Discussion | Link",
-   "date": "2026-11-30"
-  },
-  {
-   "name": "Tally",
-   "url": "https://www.producthunt.com/products/tally-15",
-   "value": "Your expenses, tracked by AI Discussion | Link",
-   "date": "2026-11-30"
   },
   {
    "name": "Mistral Clipstral",
@@ -173,22 +185,10 @@
    "date": "2026-11-30"
   },
   {
-   "name": "Papaya",
-   "url": "https://www.producthunt.com/products/papaya-5",
-   "value": "Continuously improve the quality of your AI agents Discussion | Link",
-   "date": "2026-11-27"
-  },
-  {
-   "name": "Orthogonal",
-   "url": "https://www.producthunt.com/products/orthogonal",
-   "value": "The data marketplace for agents Discussion | Link",
-   "date": "2026-11-30"
-  },
-  {
-   "name": "Nevermind",
-   "url": "https://www.producthunt.com/products/nevermind-2",
-   "value": "The agent-native knowledge base Discussion | Link",
-   "date": "2026-11-29"
+   "name": "Arcangel",
+   "url": "https://www.producthunt.com/products/arcangel-ai",
+   "value": "Snap a sketch, patent your idea and license it for income Discussion | Link",
+   "date": "2026-11-18"
   }
  ]
 }

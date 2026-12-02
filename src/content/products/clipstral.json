@@ -8,6 +8,7 @@
   "url": "https://mistral.ai/news/mistral-multimodal-embed/",
   "category": "开发者平台",
   "region": "global",
+  "maker": "Mistral AI",
   "oneLiner": "Mistral 首个开放多模态嵌入模型，图片、视频、文字共享向量空间，Apache 2.0",
   "oneLinerEn": "Mistral's first open multimodal embedding model, mapping images, video and text into one vector space, Apache 2.0.",
   "score": 4,
@@ -17,6 +18,5 @@
     "Models",
     "Dev Tools"
   ],
-  "rankings": [],
-  "maker": "Mistral AI"
+  "rankings": []
 }

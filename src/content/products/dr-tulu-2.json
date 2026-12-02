@@ -5,12 +5,12 @@
   "url": "https://allenai.org/papers/dr-tulu2",
   "category": "研究",
   "region": "global",
+  "maker": "Ai2",
   "oneLiner": "Ai2 完全开放的 4B 深度研究 Agent，配套 DR-Anything 自动生成本地搜索训练环境",
   "oneLinerEn": "Ai2's fully open 4B deep research agent, with DR-Anything for auto-building local search training environments.",
   "score": 4,
   "firstSeen": "2026-12-02",
   "updated": "2026-12-02",
   "tags": [],
-  "rankings": [],
-  "maker": "Ai2"
+  "rankings": []
 }

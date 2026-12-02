@@ -8,6 +8,7 @@
   "url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro",
   "category": "音频",
   "region": "cn",
+  "maker": "ByteDance Seed",
   "oneLiner": "字节 Seed 的语音合成模型：支持 80 多种情绪与气息标签、1000 多个音色、100 多种语言和 17 种方言及声音克隆，登顶 Artificial Analysis 受控音色竞技场",
   "oneLinerEn": "ByteDance Seed's text-to-speech model with 80+ inline emotion and breathing tags, 1,000+ voices, 100+ languages, 17 Chinese dialects and voice cloning; #1 in Artificial Analysis's controlled voice arena.",
   "score": 4,
@@ -17,6 +18,5 @@
     "Models",
     "Products"
   ],
-  "rankings": [],
-  "maker": "ByteDance Seed"
+  "rankings": []
 }

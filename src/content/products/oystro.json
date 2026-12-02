@@ -1,0 +1,17 @@
+{
+  "id": "oystro",
+  "name": "Oystro",
+  "aliases": [],
+  "url": "https://oystro.com/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "Agent 代码的发布闸门：签名锁定计划和测试，重新运行约定测试并附防篡改证明后才放行",
+  "oneLinerEn": "A release gate for agent-written code: signs and locks the plan and tests, reruns the agreed tests and attaches a tamper-evident proof before shipping.",
+  "score": 3,
+  "firstSeen": "2026-12-02",
+  "updated": "2026-12-02",
+  "tags": [
+    "Agents"
+  ],
+  "rankings": []
+}
