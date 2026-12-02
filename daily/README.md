@@ -7,13 +7,13 @@
 
 ### 2026-12-02 · 星期三
 
-亚马逊开源 1.1 万亿参数 Ergo，OpenAI 携 GPT-6.2 Cyber 扩大与 AWS 合作；谷歌开源 CellGemma，Claude Code 默认改为 400K 自动压缩，Docker Sandboxes 漏洞可泄露 AI 密钥。
+亚马逊开源 Ergo、OpenAI 发 GPT-6.2 Cyber；午后智谱开放 GLM-5.4 API，字节 Seed TTS 3.0 登顶语音榜，微软极简 Freehand 外壳全面胜过官方 harness，Codex 额度再度重置。
 
-🆕 今日新品：Amazon Ergo、Mistral Multimodal Embed、DR Tulu 2 +5
+🆕 今日新品：Amazon Ergo、Mistral Multimodal Embed、DR Tulu 2 +7
 
 🎙 访谈与播客：硅谷101、Latent Space
 
-AI Hot 10 · Tech 14 · 访谈/播客 2 · ⭐ 13 条高分
+AI Hot 20 · Tech 14 · 访谈/播客 2 · ⭐ 19 条高分
 
 [→ 查看当天详情](2026/12/2026-12-02.md)
 
@@ -771,6 +771,7 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 全文文章
 
+- [Your Ambition is your Agent's Bottleneck.](articles/addy-osmani-your-ambition-is-your-agents-bottleneck.md) — Addy Osmani · 2026-12-02
 - [How to build a knowledge factory](articles/harrison-chase-knowledge-factory.md) — Harrison Chase · 2026-11-22
 - [Automate Anything with Grok Bot](articles/lauren-tan-automate-anything-with-grok-bot.md) — lauren · 2026-11-19
 - [How the Claude Code team thinks about verification](articles/claude-code-team-verification.md) — Addy Osmani · 2026-11-17
