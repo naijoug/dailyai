@@ -9,9 +9,11 @@
 
 亚马逊开源 1.1 万亿参数 Ergo，OpenAI 携 GPT-6.2 Cyber 扩大与 AWS 合作；谷歌开源 CellGemma，Claude Code 默认改为 400K 自动压缩，Docker Sandboxes 漏洞可泄露 AI 密钥。
 
-🆕 今日新品：Amazon releases Ergo, a 1.1T-parameter o、OceanBase
+🆕 今日新品：Amazon Ergo、Mistral Multimodal Embed、DR Tulu 2 +5
 
-AI Hot 10 · ⭐ 7 条高分
+🎙 访谈与播客：硅谷101、Latent Space
+
+AI Hot 10 · Tech 14 · 访谈/播客 2 · ⭐ 13 条高分
 
 [→ 查看当天详情](2026/12/2026-12-02.md)
 
@@ -665,6 +667,8 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [硅谷101：E263｜OceanBase融资有望超40亿创行业记录，与CTO杨传辉聊聊Agent时代的数据库行业](2026/12/2026-12-02.md#interviews) — 播客 · 2026-12-02 · [原文](https://sv101.fireside.fm/277)
+- [Latent Space：Gemini 4 如何让 Google DeepMind 重回前沿：Melvin Johnson 与 Omar Sanseviero](2026/12/2026-12-02.md#interviews) — 播客 · 2026-12-02 · [原文](https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/)
 - [Founder Park：对话 iLands 唐垲鑫：别人在做 Agent 社交网络，我们在做一个 Agent 经济体](2026/12/2026-12-01.md#interviews) — 访谈 · 2026-12-01 · [原文](https://www.163.com/dy/article/LD32CJT405566TJ2.html)
 - [Google Keyword Blog：Agent 如何重塑软件工程](2026/12/2026-12-01.md#interviews) — 访谈 · 2026-12-01 · [原文](https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/)
 - [Founder Park：对话 Persom：记下你在电脑上的完整轨迹，这还不是 Context 层的共识](2026/12/2026-12-01.md#interviews) — 访谈 · 2026-12-01 · [原文](https://www.163.com/dy/article/LD19OC8405566TJ2.html)
