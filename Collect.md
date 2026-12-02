@@ -56,7 +56,10 @@
 | [GitHub Changelog](https://github.blog/changelog/) | Copilot、GitHub 开发工作流、弃用与正式发布 | 新增入口；页面提供官方 RSS 链接 |
 | [Hugging Face Blog](https://huggingface.co/blog) | 开放模型、库、训练与部署实践 | 新增博客入口；仓库已有 HF 模型 / Spaces 引用。站内含社区作者文章，逐篇核对作者，不能全部称为平台官方结论 |
 | [arXiv cs.AI recent](https://arxiv.org/list/cs.AI/recent) | 找论文，再读摘要、方法、限制与版本 | 既有 arXiv 论文引用；新增分类入口。预印本不等于同行评审结论 |
-| [Simon Willison](https://simonwillison.net/) | 模型实测、Agent 工具、提示注入与开发实践 | 既有作者博客引用；区分作者实验与转引材料 |
+| [Simon Willison](https://simonwillison.net/) | 模型实测、Agent 工具、提示注入与开发实践 | 既有作者博客引用；2026-12-02 起固定抓取 [Atom](https://simonwillison.net/atom/everything/)；区分作者实验与转引材料 |
+| [Epoch AI](https://epoch.ai/) | 基准、算力与数据洞察；ECI 综合能力指数可核对新模型排名 | 2026-12-02 起固定抓取 [atom.xml](https://epoch.ai/atom.xml)，榜单用 [ECI 页面](https://epoch.ai/benchmarks/eci)与 [CSV](https://epoch.ai/data/eci_scores.csv)；指数带置信区间，区间重叠的模型不写成明确排名 |
+| [Phil Schmid](https://www.philschmid.de/) | Agent 工程概念拆解、Gemini 开发者实践；服务 `tech` / `x-ai` | 2026-12-02 起固定抓取 [RSS](https://www.philschmid.de/rss)；作者在 Google DeepMind 任职，涉及自家产品时注明 |
+| [Armin Ronacher](https://lucumr.pocoo.org/) | 资深开源开发者对 AI 辅助开发与工程组织的评论 | 2026-12-02 起固定抓取 [Atom](https://lucumr.pocoo.org/feed.atom)；多为观点文，区分事实与作者判断 |
 | [Shopify Engineering](https://shopify.engineering/) | 英文一手工程实践，补足移动端 Agent 验证与生产架构；服务 `x-ai` / `tech` | 2026-11-06 读到首页及 [Reflex 原文](https://shopify.engineering/reflex)（11/05，Thiago Magalhaes）；云浏览器可读，公开网页工具直开曾失败；性能数字属团队自报 |
 | [Meta Newsroom](https://about.fb.com/news/) | 英文一手消费 AI、Muse 与平台产品更新；服务 `tech`，区分开放范围与路线图 | 2026-11-07 已验证入口与 [Muse Spaces 原文](https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/)；正文可读，功能描述属厂商公告，新来源观察中 |
 | [Meta AI Research](https://research.meta.ai/) | 英文一手模型、评测与 API 发布；补充 Newsroom 未列出的技术更新，服务 `tech` | 2026-11-10 已读官方列表、[Muse Ember 公告](https://research.meta.ai/blog/muse-ember)与[开发者说明](https://dev.meta.ai/resources/blog/build-with-muse-ember)；观察中。价格须核对长输入分档，内部评测与外部基准分开，不把 API 发布等同于开放权重 |
@@ -82,9 +85,9 @@
 | [掘金](https://juejin.cn/) | 中文代码教程与工作流；检查是否有源码、实测和适用版本 | 可读；既有引用 |
 | [少数派](https://sspai.com/) | 实际工作流、效率工具与使用体验；辨别 Matrix / 编辑 / 商业稿 | 可读；既有引用；付费全文另行判断 |
 | [阮一峰周刊 / 博客](https://www.ruanyifeng.com/blog/) | 周度工具与开发阅读补充；追条目原始链接 | 可读；既有引用；不是日更源 |
-| [机器之心](https://www.jiqizhixin.com/) | 中文研究与产业线索；回查论文或官方来源 | 首页可读，含会员内容；既有格式文档列名，本轮补入口 |
+| 机器之心 | 中文研究与产业线索 | **已移除（2026-11-29）**：RSS 持续返回「数据服务」网页而非订阅内容，不再作为固定源，也不加回抓取清单；找到可用入口后再重新核验 |
 | [量子位](https://www.qbitai.com/) | 中文 AI 产品、产业与应用线索；辨别推广内容 | 可读；既有格式文档列名，本轮补入口 |
-| [36氪](https://36kr.com/) | 创业、产业报道补充 | 既有引用；本轮仅返回安全检测页，正文待核验 |
+| 36氪 | 创业、产业报道补充 | **已移除（2026-11-29）**：订阅持续返回安全验证页而非内容，不再作为固定源，也不加回抓取清单；找到可用入口后再重新核验 |
 | [开源中国](https://www.oschina.net/) | 中文开源与版本发布线索 | 既有引用；本轮入口超时，待核验 |
 
 仓库还引用过 Reuters、WIRED、The Register、LWN 等媒体和大量作者博客。按具体线索补查，不把“历史出现过”误写成固定全量覆盖。付费墙、登录墙或安全检测不绕过；不可读时记录限制并找允许访问的一手证据。
@@ -160,6 +163,7 @@
 | 状态与限制 | `已验证入口`、`观察中`、`受限/待核验`、`停用`；写明登录、付费、日期滞后等 |
 
 - 新来源先观察，不仅因一次热门就升为优先；持续提供原创、相关、可核实内容后再提高优先级。
+- 抓取清单和健康状态在仓库之外：`/workspace/sources/feeds.txt`（唯一抓取清单）与 `/workspace/sources/fetch-status.json`。每次收集用 `node scripts/fetch-check.mjs --dir <run 目录>` 抓取并判定（验证页、空内容、非订阅页、服务器错误、超时都算失败）；新增源连续失败 6 次自动降级，固定源只标记。发布后用 `--suggest-promote --apply` 转正被两期引用的「观察中」来源，用 `--cleanup` 删除原始抓取目录，周日用 `--report` 汇总。36氪、机器之心已移除，不得加回。
 - 没有更新和抓取失败分别记录。临时超时不永久删除；反复失败、停更、改址或内容质量下降后降级并注明原因，恢复后重新验证。
 - 每次使用复核相关入口和日期，定期整理重复项、陈旧链接和无效候选。维护状态与核验范围，不把此文档变成每次运行的冗长日志。
 - RSS / API 优先，但必须从官网链接或已核验接口获得。页面提供 RSS 链接只证明入口存在，不代表 feed 已成功解析。本轮额外发现的官方入口包括 GitHub Changelog feed、IT之家 RSS 和 V2EX Atom，未把它们写成已接入采集器。
