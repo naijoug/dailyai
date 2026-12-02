@@ -9,11 +9,11 @@
 
 亚马逊开源 Ergo、OpenAI 发 GPT-6.2 Cyber；午后智谱开放 GLM-5.4 API，字节 Seed TTS 3.0 登顶语音榜，微软极简 Freehand 外壳全面胜过官方 harness，Codex 额度再度重置。
 
-🆕 今日新品：Amazon Ergo、Mistral Multimodal Embed、DR Tulu 2 +12
+🆕 今日新品：Amazon Ergo、Mistral Multimodal Embed、DR Tulu 2 +13
 
-🎙 访谈与播客：硅谷101、Latent Space
+🎙 访谈与播客：Machine Gods (NPR)、科技早知道、硅谷101、Latent Space
 
-AI Hot 20 · Tech 27 · 访谈/播客 2 · ⭐ 25 条高分
+AI Hot 20 · Tech 27 · 访谈/播客 4 · ⭐ 25 条高分
 
 [→ 查看当天详情](2026/12/2026-12-02.md)
 
@@ -667,6 +667,8 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [Machine Gods (NPR)：2028 年实现超级智能？+ AWS CEO 谈数据中心反弹 + Dots 对决 Duet](2026/12/2026-12-02.md#interviews) — 播客 · 2026-12-02 · [原文](https://www.npr.org/2026/12/02/nx-s1-6060845/a-hedge-funds-superintelligence-bet-and-awss-ceo-on-the-data-center-backlash)
+- [科技早知道：年终总结2：AI 奇点已过？Agent、中美模型与人类的下一步 | S10E38](2026/12/2026-12-02.md#interviews) — 播客 · 2026-12-02 · [原文](https://guiguzaozhidao.fireside.fm/20240453)
 - [硅谷101：E263｜OceanBase融资有望超40亿创行业记录，与CTO杨传辉聊聊Agent时代的数据库行业](2026/12/2026-12-02.md#interviews) — 播客 · 2026-12-02 · [原文](https://sv101.fireside.fm/277)
 - [Latent Space：Gemini 4 如何让 Google DeepMind 重回前沿：Melvin Johnson 与 Omar Sanseviero](2026/12/2026-12-02.md#interviews) — 播客 · 2026-12-02 · [原文](https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/)
 - [Founder Park：对话 iLands 唐垲鑫：别人在做 Agent 社交网络，我们在做一个 Agent 经济体](2026/12/2026-12-01.md#interviews) — 访谈 · 2026-12-01 · [原文](https://www.163.com/dy/article/LD32CJT405566TJ2.html)
