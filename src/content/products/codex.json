@@ -6,7 +6,8 @@
     "Codex CLI",
     "Codex App",
     "OpenAI",
-    "OpenAI’s Performance Factory"
+    "OpenAI’s Performance Factory",
+    "OpenAI Devs"
   ],
   "url": "https://openai.com/codex/",
   "domains": [
@@ -20,7 +21,7 @@
   "oneLinerEn": "OpenAI's coding agent across CLI, IDE extension, desktop app and cloud, writing code, fixing bugs and opening PRs in parallel.",
   "score": 5,
   "firstSeen": "2026-10-04",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "tags": [
     "Agents",
     "Dev Tools"

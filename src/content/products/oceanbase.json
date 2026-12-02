@@ -1,0 +1,22 @@
+{
+  "id": "oceanbase",
+  "name": "OceanBase",
+  "aliases": [
+    "OceanBase",
+    "OceanLake"
+  ],
+  "url": "https://www.oceanbase.com",
+  "category": "开发者平台",
+  "region": "cn",
+  "maker": "OceanBase（蚂蚁集团孵化）",
+  "oneLiner": "源自蚂蚁支付与金融场景的分布式数据库，正扩展为面向 Agent 的 AI 数据平台 OceanLake",
+  "oneLinerEn": "A distributed database born from Ant Group's payment and finance workloads, now expanding into OceanLake, an AI data platform for agents.",
+  "score": 4,
+  "firstSeen": "2026-12-02",
+  "updated": "2026-12-02",
+  "tags": [
+    "Agents",
+    "Industry"
+  ],
+  "rankings": []
+}
