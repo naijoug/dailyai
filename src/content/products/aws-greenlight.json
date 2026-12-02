@@ -1,0 +1,21 @@
+{
+  "id": "aws-greenlight",
+  "name": "AWS Greenlight",
+  "aliases": [
+    "Greenlight",
+    "Amazon Greenlight"
+  ],
+  "url": "https://aws.amazon.com/greenlight/",
+  "category": "开发者平台",
+  "region": "global",
+  "maker": "Amazon Web Services",
+  "oneLiner": "AWS 的 Agent 自动推理护栏服务：根据文档和运行轨迹起草规则并验证，部署到 AgentCore Gateway 等处，在 Agent 外部确定性地拦截违规调用（预览中）",
+  "oneLinerEn": "AWS's automated-reasoning guardrail service for agents: drafts and verifies rules from documents and traces, then enforces them deterministically outside the agent via AgentCore Gateway and similar (in preview).",
+  "firstSeen": "2026-12-02",
+  "updated": "2026-12-02",
+  "tags": [
+    "Agents",
+    "Security"
+  ],
+  "rankings": []
+}
