@@ -1,0 +1,24 @@
+{
+  "id": "freehand",
+  "name": "Freehand",
+  "aliases": [
+    "FreeHand",
+    "Microsoft Freehand"
+  ],
+  "url": "https://microsoft.github.io/FreeHand/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "微软研究院的极简 Agent 外壳：只有约 200 字提示词、一个 bash 工具、可自修剪的对话记录和计量状态栏，在前沿模型上胜过各家官方 harness",
+  "oneLinerEn": "Microsoft Research's minimal agent harness: a ~200-word prompt, one bash tool, a self-pruned transcript and a cost meter, beating first-party harnesses on frontier models.",
+  "score": 4,
+  "firstSeen": "2026-12-02",
+  "updated": "2026-12-02",
+  "tags": [
+    "Models",
+    "Agents",
+    "Dev Tools",
+    "Open Source"
+  ],
+  "rankings": [],
+  "maker": "Microsoft Research"
+}
