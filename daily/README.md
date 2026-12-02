@@ -9,11 +9,11 @@
 
 亚马逊开源 Ergo、OpenAI 发 GPT-6.2 Cyber；午后智谱开放 GLM-5.4 API，字节 Seed TTS 3.0 登顶语音榜，微软极简 Freehand 外壳全面胜过官方 harness，Codex 额度再度重置。
 
-🆕 今日新品：Amazon Ergo、Mistral Multimodal Embed、DR Tulu 2 +7
+🆕 今日新品：Amazon Ergo、Mistral Multimodal Embed、DR Tulu 2 +12
 
 🎙 访谈与播客：硅谷101、Latent Space
 
-AI Hot 20 · Tech 14 · 访谈/播客 2 · ⭐ 19 条高分
+AI Hot 20 · Tech 27 · 访谈/播客 2 · ⭐ 25 条高分
 
 [→ 查看当天详情](2026/12/2026-12-02.md)
 
