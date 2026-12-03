@@ -7,13 +7,13 @@
 
 ### 2026-12-03 · 星期四
 
-Claude 否定不变子空间问题并附 Lean 证明；NSA 促立即换后量子密码，Gemini 4 Live 发布，OpenAI 模型重回 Grok Build，Jeff Dean 新公司融 12 亿美元。
+八家科技巨头联名呼吁立即换后量子密码，比特币应声大跌；Claude 否定不变子空间问题，DeepMind 用 Gemini 4 证明 Cohen-Lenstra 5 挠部分猜想；Gemini 4 Live 发布。
 
-🆕 今日新品：Fish Audio S3 Pro、MagicPath、MolmoWeb 2 +4
+🆕 今日新品：Fish Audio S3 Pro、MagicPath、MolmoWeb 2 +8
 
 🎙 访谈与播客：The Growth Podcast、The Pragmatic Engineer
 
-AI Hot 10 · Tech 12 · 访谈/播客 2 · ⭐ 12 条高分
+AI Hot 18 · Tech 24 · 访谈/播客 2 · ⭐ 22 条高分
 
 [→ 查看当天详情](2026/12/2026-12-03.md)
 
@@ -788,6 +788,7 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 全文文章
 
+- [Getting Claude to learn my taste using Projects](articles/dan-fein-claude-learn-my-taste.md) — Dan Fein · 2026-12-03
 - [Your Ambition is your Agent's Bottleneck.](articles/addy-osmani-your-ambition-is-your-agents-bottleneck.md) — Addy Osmani · 2026-12-02
 - [How to build a knowledge factory](articles/harrison-chase-knowledge-factory.md) — Harrison Chase · 2026-11-22
 - [Automate Anything with Grok Bot](articles/lauren-tan-automate-anything-with-grok-bot.md) — lauren · 2026-11-19
