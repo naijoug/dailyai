@@ -5,6 +5,14 @@
 
 ## 2026 年 12 月
 
+### 2026-12-03 · 星期四
+
+Claude 否定不变子空间问题并附 Lean 证明；NSA 促立即换后量子密码，Gemini 4 Live 发布，OpenAI 模型重回 Grok Build，Jeff Dean 新公司融 12 亿美元。
+
+AI Hot 10 · ⭐ 7 条高分
+
+[→ 查看当天详情](2026/12/2026-12-03.md)
+
 ### 2026-12-02 · 星期三
 
 亚马逊开源 Ergo、OpenAI 发 GPT-6.2 Cyber；午后智谱开放 GLM-5.4 API，字节 Seed TTS 3.0 登顶语音榜，微软极简 Freehand 外壳全面胜过官方 harness，Codex 额度再度重置。
