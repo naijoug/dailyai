@@ -1,0 +1,21 @@
+{
+  "id": "magicpath",
+  "name": "MagicPath",
+  "aliases": [
+    "MagicPath"
+  ],
+  "url": "https://www.magicpath.ai",
+  "category": "图像",
+  "region": "global",
+  "maker": "MagicPath（Pietro Schirano）",
+  "oneLiner": "人和 Agent 共用的 AI 设计画布，可作为 ChatGPT 插件在对话里生成和修改界面",
+  "oneLinerEn": "An AI design canvas shared by humans and agents, also available as a ChatGPT plugin that creates and refines interfaces inside the chat.",
+  "score": 4,
+  "firstSeen": "2026-12-03",
+  "updated": "2026-12-03",
+  "tags": [
+    "Products",
+    "Agents"
+  ],
+  "rankings": []
+}

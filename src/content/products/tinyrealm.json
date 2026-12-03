@@ -5,12 +5,12 @@
   "url": "https://udgamlabs.com/models/tinyrealm",
   "category": "研究",
   "region": "global",
+  "maker": "Udgam Labs",
   "oneLiner": "Udgam Labs 的 4500 万参数世界模型，借助 WebGPU 在浏览器里按键盘输入实时生成画面，Apache-2.0",
   "oneLinerEn": "Udgam Labs' 45M-parameter world model that generates frames from keyboard input in the browser via WebGPU, Apache-2.0.",
   "score": 3,
   "firstSeen": "2026-12-02",
   "updated": "2026-12-02",
   "tags": [],
-  "rankings": [],
-  "maker": "Udgam Labs"
+  "rankings": []
 }

@@ -1,0 +1,17 @@
+{
+  "id": "subq-savant",
+  "name": "SubQ Savant",
+  "aliases": [],
+  "url": "https://subq.ai/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "Subquadratic 的首个模型，400 万 token 上下文，基于自研「次二次稀疏注意力」，每百万 token 输入 0.10 美元、输出 0.50 美元、缓存 0.01 ",
+  "oneLinerEn": "Subquadratic's first model, an LLM with a 4M-token context window built on a proprietary \"",
+  "score": 4,
+  "firstSeen": "2026-12-03",
+  "updated": "2026-12-03",
+  "tags": [
+    "Models"
+  ],
+  "rankings": []
+}

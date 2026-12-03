@@ -480,5 +480,14 @@
     "AWS Greenlight",
     "Greenlight",
     "Amazon Greenlight"
+  ],
+  "ramp-inspect": [
+    "Inspect by Ramp",
+    "Ramp Inspect",
+    "inspect.com"
+  ],
+  "magicpath": [
+    "MagicPath",
+    "magicpath.ai"
   ]
 }

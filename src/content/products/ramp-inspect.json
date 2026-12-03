@@ -1,0 +1,22 @@
+{
+  "id": "ramp-inspect",
+  "name": "Inspect by Ramp",
+  "aliases": [
+    "Ramp Inspect",
+    "Inspect"
+  ],
+  "url": "https://inspect.com",
+  "category": "编程/Agent",
+  "region": "global",
+  "maker": "Ramp",
+  "oneLiner": "Ramp 自研并对外开放的云端编程 Agent：把任务变成经过评审的 PR，支持共享会话、自带工具和自选模型",
+  "oneLinerEn": "Ramp's in-house cloud coding agent, now offered externally, that turns a task into a reviewed PR with shared sessions, your own tools and a choice of models.",
+  "score": 4,
+  "firstSeen": "2026-12-03",
+  "updated": "2026-12-03",
+  "tags": [
+    "Agents",
+    "Dev Tools"
+  ],
+  "rankings": []
+}

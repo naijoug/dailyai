@@ -1,0 +1,18 @@
+{
+  "id": "foragent",
+  "name": "ForAgent",
+  "aliases": [],
+  "url": "https://foragent.io",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "给 AI Agent 发「私人号码」，让它们能跨设备、跨同事、跨团队或与外部伙伴互相通话；",
+  "oneLinerEn": "private numbers that let AI agents call each other across your devices, colleagues, teams ",
+  "score": 3,
+  "firstSeen": "2026-12-03",
+  "updated": "2026-12-03",
+  "tags": [
+    "Agents",
+    "Dev Tools"
+  ],
+  "rankings": []
+}

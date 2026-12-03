@@ -1,0 +1,17 @@
+{
+  "id": "molmoweb-2",
+  "name": "MolmoWeb 2",
+  "aliases": [],
+  "url": "https://allenai.org/blog/molmoweb2",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "Ai2 开源的视觉网页 Agent，4B 到 27B 多个尺寸，基于 Qwen3.5，经两阶段 SFT 再在真实网站上做异步 RL，权重、训练数据、训练代码、数据管线和评测框架全部",
+  "oneLinerEn": "Ai2's open visual web agents in 4B to 27B sizes, built on Qwen3.5 and trained with two SFT",
+  "score": 4,
+  "firstSeen": "2026-12-03",
+  "updated": "2026-12-03",
+  "tags": [
+    "Models"
+  ],
+  "rankings": []
+}

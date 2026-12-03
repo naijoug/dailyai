@@ -1,0 +1,19 @@
+{
+  "id": "tierwyn",
+  "name": "Tierwyn",
+  "aliases": [],
+  "url": "https://tierwyn.dev/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "一个自托管的「元 harness」（npx tierwyn），把你已在用的编程 Agent，包括 Claude Code、Codex、Cursor、Grok Build、Qwen ",
+  "oneLinerEn": "a self-hosted \"meta harness\" (npx tierwyn) that puts the coding agents you already run, in",
+  "score": 3,
+  "firstSeen": "2026-12-03",
+  "updated": "2026-12-03",
+  "tags": [
+    "Models",
+    "Agents",
+    "Dev Tools"
+  ],
+  "rankings": []
+}

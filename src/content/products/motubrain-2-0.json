@@ -5,6 +5,7 @@
   "url": "https://www.motubrain.com",
   "category": "研究",
   "region": "cn",
+  "maker": "生数科技",
   "oneLiner": "生数科技开源的具身大模型：200 亿参数世界动作模型加 Motubrain-Harness，配套开放真机数据，非商用协议",
   "oneLinerEn": "ShengShu Technology's open embodied model: a 20B world action model plus Motubrain-Harness with open real-robot data, under a non-commercial license.",
   "score": 4,
@@ -13,6 +14,5 @@
   "tags": [
     "Models"
   ],
-  "rankings": [],
-  "maker": "生数科技"
+  "rankings": []
 }
