@@ -7,44 +7,128 @@
  "metric": "Feed 顺序（不是排名）",
  "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
  "period": "2026-12-03",
- "fetched": "2026-12-03T03:27:16.184Z",
+ "fetched": "2026-12-03T12:24:00.318Z",
  "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
  "rows": [
   {
-   "name": "Software Factory Security",
-   "url": "https://www.producthunt.com/products/permit-io",
-   "value": "Access control for fleets of AI coding agents Discussion | Link",
+   "name": "Faraday for iPhone",
+   "url": "https://www.producthunt.com/products/faraday-4",
+   "value": "The tidy & clever email inbox for organized mail Discussion | Link",
    "date": "2026-11-30"
   },
   {
-   "name": "Atelier by Drippy",
-   "url": "https://www.producthunt.com/products/drippy-beta",
-   "value": "AI-Powered 3D Creative Studio for Modern Streetwear Brands Discussion | Link",
-   "date": "2026-11-27"
+   "name": "hiCreator",
+   "url": "https://www.producthunt.com/products/hicreator",
+   "value": "Turn a product link into a signed influencer campaign Discussion | Link",
+   "date": "2026-11-23"
   },
   {
-   "name": "Kai",
-   "url": "https://www.producthunt.com/products/kai-9001",
-   "value": "AI sticky notes: your memories at the speed of AI Discussion | Link",
+   "name": "Rook for Agent Assurance",
+   "url": "https://www.producthunt.com/products/lambdatest",
+   "value": "Test your AI agents across workflows, tools and actions Discussion | Link",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Dark Studio",
+   "url": "https://www.producthunt.com/products/dark-studio",
+   "value": "Turns AI agents into skilled video editors Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "athletedata MCP",
+   "url": "https://www.producthunt.com/products/athletedata-mcp",
+   "value": "Garmin, WHOOP and 40+ apps, all inside Claude and ChatGPT Discussion | Link",
+   "date": "2026-11-30"
+  },
+  {
+   "name": "Backdrop",
+   "url": "https://www.producthunt.com/products/backdrop",
+   "value": "Create AI coworkers for any workflow Discussion | Link",
    "date": "2026-12-01"
   },
   {
-   "name": "HobCrew",
-   "url": "https://www.producthunt.com/products/hobcrew",
-   "value": "Ready-made AI crews for everyday routines Discussion | Link",
+   "name": "BiteBye",
+   "url": "https://www.producthunt.com/products/bitebye",
+   "value": "Catch nail biting in real time with your webcam Discussion | Link",
+   "date": "2026-06-01"
+  },
+  {
+   "name": "MAI Realtime 1",
+   "url": "https://www.producthunt.com/products/mai-image-2-3",
+   "value": "Microsoft's first speech-to-speech model, from $0.01/min Discussion | Link",
+   "date": "2026-11-17"
+  },
+  {
+   "name": "Muse Charm",
+   "url": "https://www.producthunt.com/products/meta",
+   "value": "Your Muse has a new home Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Waku Agent",
+   "url": "https://www.producthunt.com/products/waku-one",
+   "value": "Say it once on your phone, and every AI agent remembers Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Wiro AI",
+   "url": "https://www.producthunt.com/products/wiro-ai",
+   "value": "AI agents with their own computer do the work you outsource Discussion | Link",
+   "date": "2026-11-20"
+  },
+  {
+   "name": "Aera",
+   "url": "https://www.producthunt.com/products/aera-browser",
+   "value": "A team of agents, built for you, that get real work done Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Eevi",
+   "url": "https://www.producthunt.com/products/eevi",
+   "value": "An AI language tutor you talk with, now with Apple CarPlay Discussion | Link",
    "date": "2026-12-01"
   },
   {
-   "name": "Wellows 2.0",
-   "url": "https://www.producthunt.com/products/wellows-3",
-   "value": "Get cited in ChatGPT and Google AI, and stay cited Discussion | Link",
-   "date": "2026-11-27"
+   "name": "Reverbot",
+   "url": "https://www.producthunt.com/products/reverbot",
+   "value": "Voice assistant that answers in your earbuds, hands-free Discussion | Link",
+   "date": "2026-12-02"
   },
   {
-   "name": "Amazon Ergo",
-   "url": "https://www.producthunt.com/products/amazon-ergo",
-   "value": "Amazon's open-weight coding AI at 400+ tokens/sec Discussion | Link",
+   "name": "siliXon",
+   "url": "https://www.producthunt.com/products/silixon",
+   "value": "Design and order circuit boards from ChatGPT or Claude Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "AltaSec",
+   "url": "https://www.producthunt.com/products/altasec",
+   "value": "Quality and security testing for AI chat and voice agents Discussion | Link",
+   "date": "2026-11-02"
+  },
+  {
+   "name": "CLIPZO",
+   "url": "https://www.producthunt.com/products/clipzo",
+   "value": "Animate anything with one sentence Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Grok Build",
+   "url": "https://www.producthunt.com/products/grok-build",
+   "value": "Cursor is now Grok Build, rewritten from scratch Discussion | Link",
    "date": "2026-12-01"
+  },
+  {
+   "name": "SocialTap",
+   "url": "https://www.producthunt.com/products/socialtap",
+   "value": "Social media data API for developers and AI agents Discussion | Link",
+   "date": "2026-11-29"
+  },
+  {
+   "name": "pagent",
+   "url": "https://www.producthunt.com/products/pagent",
+   "value": "A/B tests without the work. Your AI Experiment Engineer Discussion | Link",
+   "date": "2026-10-13"
   },
   {
    "name": "REA Cloud",
@@ -53,28 +137,10 @@
    "date": "2026-12-01"
   },
   {
-   "name": "Friday",
-   "url": "https://www.producthunt.com/products/friday-work",
-   "value": "Claude Code writes it. Codex reviews it. You ship it. Discussion | Link",
-   "date": "2026-12-01"
-  },
-  {
-   "name": "Phanera",
-   "url": "https://www.producthunt.com/products/phanera",
-   "value": "Open-source AI personas that usability test your website Discussion | Link",
-   "date": "2026-12-01"
-  },
-  {
-   "name": "Thrivea",
-   "url": "https://www.producthunt.com/products/thrivea",
-   "value": "Free hiring for startups, HR for every day after Discussion | Link",
-   "date": "2026-11-20"
-  },
-  {
-   "name": "Localhero.ai",
-   "url": "https://www.producthunt.com/products/localhero-ai",
-   "value": "Make your app multilingual Discussion | Link",
-   "date": "2026-11-23"
+   "name": "Software Factory Security",
+   "url": "https://www.producthunt.com/products/permit-io",
+   "value": "Access control for fleets of AI coding agents Discussion | Link",
+   "date": "2026-11-30"
   },
   {
    "name": "Atelier Social MCP",
@@ -89,106 +155,40 @@
    "date": "2026-11-27"
   },
   {
-   "name": "Landbase",
-   "url": "https://www.producthunt.com/products/landbase",
-   "value": "Go beyond web search with business data built for AI agents. Discussion | Link",
-   "date": "2026-11-18"
-  },
-  {
-   "name": "Next Gen Zaps by Zapier",
-   "url": "https://www.producthunt.com/products/zapier",
-   "value": "Your agent builds the workflow. Zapier keeps it running. Discussion | Link",
+   "name": "Phanera",
+   "url": "https://www.producthunt.com/products/phanera",
+   "value": "Open-source AI personas that usability test your website Discussion | Link",
    "date": "2026-12-01"
   },
   {
-   "name": "Wafflenote",
-   "url": "https://www.producthunt.com/products/wafflenote",
-   "value": "Meeting notes for any call, on your PC or in the cloud Discussion | Link",
-   "date": "2026-12-01"
-  },
-  {
-   "name": "Squire",
-   "url": "https://www.producthunt.com/products/squire-7",
-   "value": "Run a 24/7 company of AI agents in the cloud Discussion | Link",
-   "date": "2026-12-01"
-  },
-  {
-   "name": "opencommerce for Muse",
-   "url": "https://www.producthunt.com/products/opencommerce",
-   "value": "Muse finds the best price and buys it for you Discussion | Link",
-   "date": "2026-12-01"
-  },
-  {
-   "name": "AssemblyAI now on SageMaker",
-   "url": "https://www.producthunt.com/products/assemblyai",
-   "value": "Real-time Speech-to-Text for voice agents, inside your VPC Discussion | Link",
-   "date": "2026-12-01"
-  },
-  {
-   "name": "Referat",
-   "url": "https://www.producthunt.com/products/referat",
-   "value": "Private meeting recorder: transcript, speakers, summary Discussion | Link",
-   "date": "2026-11-30"
-  },
-  {
-   "name": "SoKal: Shared Calendar",
-   "url": "https://www.producthunt.com/products/sokal",
-   "value": "Plan with friends & family through Claude, ChatGPT or Gemini Discussion | Link",
-   "date": "2026-11-23"
-  },
-  {
-   "name": "withvibe",
-   "url": "https://www.producthunt.com/products/withvibe",
-   "value": "Self-hosted AI dev environments your whole team can join Discussion | Link",
+   "name": "Wellows 2.0",
+   "url": "https://www.producthunt.com/products/wellows-3",
+   "value": "Get cited in ChatGPT and Google AI, and stay cited Discussion | Link",
    "date": "2026-11-27"
   },
   {
-   "name": "HRun",
-   "url": "https://www.producthunt.com/products/hrun",
-   "value": "Launch AI coding sessions across Mac & SSH hosts in 1 click Discussion | Link",
+   "name": "Localhero.ai",
+   "url": "https://www.producthunt.com/products/localhero-ai",
+   "value": "Make your app multilingual Discussion | Link",
+   "date": "2026-11-23"
+  },
+  {
+   "name": "Kai",
+   "url": "https://www.producthunt.com/products/kai-9001",
+   "value": "AI sticky notes: never make a mistake again Discussion | Link",
    "date": "2026-12-01"
   },
   {
-   "name": "Singularity",
-   "url": "https://www.producthunt.com/products/hawky-3",
-   "value": "Paid Marketing Agentified Discussion | Link",
+   "name": "Thrivea",
+   "url": "https://www.producthunt.com/products/thrivea",
+   "value": "Free hiring for startups, HR for every day after Discussion | Link",
+   "date": "2026-11-20"
+  },
+  {
+   "name": "Amazon Ergo",
+   "url": "https://www.producthunt.com/products/amazon-ergo",
+   "value": "Amazon's open-weight coding AI at 400+ tokens/sec Discussion | Link",
    "date": "2026-12-01"
-  },
-  {
-   "name": "Willow for Android",
-   "url": "https://www.producthunt.com/products/willow-voice",
-   "value": "Turn your voice into ready-to-send text in any app Discussion | Link",
-   "date": "2026-12-01"
-  },
-  {
-   "name": "Browser Layer",
-   "url": "https://www.producthunt.com/products/browser-layer",
-   "value": "A terminal browser for AI agents Discussion | Link",
-   "date": "2026-11-30"
-  },
-  {
-   "name": "Obvious",
-   "url": "https://www.producthunt.com/products/obvious",
-   "value": "Build your dream software factory Discussion | Link",
-   "date": "2026-11-26"
-  },
-  {
-   "name": "Watari",
-   "url": "https://www.producthunt.com/products/watari",
-   "value": "Turn support tickets into draft PRs and customer updates Discussion | Link",
-   "date": "2026-11-24"
-  },
-  {
-   "name": "Samva",
-   "url": "https://www.producthunt.com/products/samva",
-   "value": "Give your AI agent an inbox and a WhatsApp number Discussion | Link",
-   "date": "2026-11-12"
-  },
-  {
-   "name": "Human+",
-   "url": "https://www.producthunt.com/products/human-6",
-   "value": "AI roleplay for sales, management & difficult conversations. Discussion | Link",
-   "date": "2026-11-17"
   }
  ]
 }

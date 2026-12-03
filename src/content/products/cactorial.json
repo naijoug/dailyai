@@ -1,0 +1,17 @@
+{
+  "id": "cactorial",
+  "name": "Cactorial",
+  "aliases": [],
+  "url": "https://cactorial.com/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "一款 Mac 应用，让你的编程 Agent 制作可以「重拍」的软件教程：你让 Agent 做「一个两分钟的导出报表教程」，Agent 负责规划分镜和撰写旁白，Cactorial 在",
+  "oneLinerEn": "a Mac app that lets your coding agent make software tutorials that can be re-made: you ask",
+  "score": 3,
+  "firstSeen": "2026-12-03",
+  "updated": "2026-12-03",
+  "tags": [
+    "Agents"
+  ],
+  "rankings": []
+}

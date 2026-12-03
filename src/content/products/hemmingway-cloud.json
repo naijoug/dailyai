@@ -1,0 +1,15 @@
+{
+  "id": "hemmingway-cloud",
+  "name": "Hemmingway Cloud",
+  "aliases": [],
+  "url": "https://cloud.hemmingway.io/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "主打「超快」的推理服务，宣称 Inkling 2 Mini 单用户最高 1500 token/秒、25 万上下文，约为同模型在 OpenRouter 上 75 token/秒的 2",
+  "oneLinerEn": "an \"ultrafast\" inference service claiming up to 1,500 tokens/s per user for Inkling 2 Mini",
+  "score": 3,
+  "firstSeen": "2026-12-03",
+  "updated": "2026-12-03",
+  "tags": [],
+  "rankings": []
+}

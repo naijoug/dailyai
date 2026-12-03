@@ -1,0 +1,15 @@
+{
+  "id": "dark-studio",
+  "name": "Dark Studio",
+  "aliases": [],
+  "url": "https://darkstud.io/",
+  "category": "视频",
+  "region": "global",
+  "oneLiner": "由 Agent 负责剪辑的视频编辑器：它挑最佳镜头、剪掉重录和口头禅、加字幕、叠加层和推近镜头，先自查草稿、修掉被截断的词、跳切和字幕错误，再导出 1080p 或 4K、16:9/",
+  "oneLinerEn": "a video editor where your agent does the editing: it picks the best takes, cuts retakes an",
+  "score": 3,
+  "firstSeen": "2026-12-03",
+  "updated": "2026-12-03",
+  "tags": [],
+  "rankings": []
+}

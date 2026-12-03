@@ -1,0 +1,18 @@
+{
+  "id": "agentproof",
+  "name": "AgentProof",
+  "aliases": [],
+  "url": "https://agentproofchain.com/claude/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "给 Claude Code 和任意 MCP Agent 用的「飞行记录仪」插件：两条命令装好后，每次工具调用（改文件、跑 shell、抓网页、调 MCP）都会用你自己的 Ed255",
+  "oneLinerEn": "a \"flight recorder\" plugin for Claude Code and any MCP agent: after two install commands, ",
+  "score": 3,
+  "firstSeen": "2026-12-03",
+  "updated": "2026-12-03",
+  "tags": [
+    "Agents",
+    "Dev Tools"
+  ],
+  "rankings": []
+}
