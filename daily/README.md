@@ -11,7 +11,9 @@ Claude 否定不变子空间问题并附 Lean 证明；NSA 促立即换后量子
 
 🆕 今日新品：Fish Audio S3 Pro、MagicPath、MolmoWeb 2 +4
 
-AI Hot 10 · Tech 12 · ⭐ 12 条高分
+🎙 访谈与播客：The Growth Podcast、The Pragmatic Engineer
+
+AI Hot 10 · Tech 12 · 访谈/播客 2 · ⭐ 12 条高分
 
 [→ 查看当天详情](2026/12/2026-12-03.md)
 
@@ -21,9 +23,9 @@ AI Hot 10 · Tech 12 · ⭐ 12 条高分
 
 🆕 今日新品：Amazon Ergo、Mistral Multimodal Embed、DR Tulu 2 +13
 
-🎙 访谈与播客：Machine Gods (NPR)、科技早知道、硅谷101、Latent Space
+🎙 访谈与播客：AI炼金术、Machine Gods (NPR)、科技早知道、硅谷101、Latent Space
 
-AI Hot 20 · Tech 27 · 访谈/播客 4 · ⭐ 25 条高分
+AI Hot 20 · Tech 27 · 访谈/播客 5 · ⭐ 25 条高分
 
 [→ 查看当天详情](2026/12/2026-12-02.md)
 
@@ -677,6 +679,9 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [The Growth Podcast：ChatGPT 插件终极指南：靠插件一周多赚 50 万美元 ARR 的人](2026/12/2026-12-03.md#interviews) — 播客 · 2026-12-03 · [原文](https://www.news.aakashg.com/p/build-chatgpt-plugin)
+- [The Pragmatic Engineer：Ramp 如何用 AI 做开发](2026/12/2026-12-03.md#interviews) — 播客 · 2026-12-03 · [原文](https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai)
+- [AI炼金术：AIAgent工程实战：瓶颈不在模型，而在人适应的速度](2026/12/2026-12-02.md#interviews) — 播客 · 2026-12-02 · [原文](https://www.ximalaya.com/sound/1037648950)
 - [Machine Gods (NPR)：2028 年实现超级智能？+ AWS CEO 谈数据中心反弹 + Dots 对决 Duet](2026/12/2026-12-02.md#interviews) — 播客 · 2026-12-02 · [原文](https://www.npr.org/2026/12/02/nx-s1-6060845/a-hedge-funds-superintelligence-bet-and-awss-ceo-on-the-data-center-backlash)
 - [科技早知道：年终总结2：AI 奇点已过？Agent、中美模型与人类的下一步 | S10E38](2026/12/2026-12-02.md#interviews) — 播客 · 2026-12-02 · [原文](https://guiguzaozhidao.fireside.fm/20240453)
 - [硅谷101：E263｜OceanBase融资有望超40亿创行业记录，与CTO杨传辉聊聊Agent时代的数据库行业](2026/12/2026-12-02.md#interviews) — 播客 · 2026-12-02 · [原文](https://sv101.fireside.fm/277)
