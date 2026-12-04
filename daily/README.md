@@ -9,9 +9,11 @@
 
 MiniMax 发布 2.74 万亿参数 M4、千问开源 Qwen4-35B-A3B；FT 称 NSA 警报源自 OpenAI 和 Anthropic 的突破，白宫给前沿实验室定下年底安全期限；poteto 劝删掉写给 Agent 的说明文字。
 
-🆕 今日新品：MiniMax M4
+🆕 今日新品：MiniMax M4、MedGemma 2、Prelude 9B +4
 
-AI Hot 9 · ⭐ 7 条高分
+🎙 访谈与播客：Y Combinator Startup Podcast (Lightcone)
+
+AI Hot 9 · Tech 13 · 访谈/播客 1 · ⭐ 12 条高分
 
 [→ 查看当天详情](2026/12/2026-12-04.md)
 
@@ -689,6 +691,7 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [Y Combinator Startup Podcast (Lightcone)：参与打造 Grok 的人，如今押注与大实验室相反的方向：River AI 创始人 Igor Babuschkin 做客 YC Lightcone](2026/12/2026-12-04.md#interviews) — 播客 · 2026-12-04 · [原文](https://podcasts.apple.com/us/podcast/he-helped-build-grok-now-hes-betting-against-the-labs/id1236907421?i=1000805510462)
 - [The Growth Podcast：ChatGPT 插件终极指南：靠插件一周多赚 50 万美元 ARR 的人](2026/12/2026-12-03.md#interviews) — 播客 · 2026-12-03 · [原文](https://www.news.aakashg.com/p/build-chatgpt-plugin)
 - [The Pragmatic Engineer：Ramp 如何用 AI 做开发](2026/12/2026-12-03.md#interviews) — 播客 · 2026-12-03 · [原文](https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai)
 - [AI炼金术：AIAgent工程实战：瓶颈不在模型，而在人适应的速度](2026/12/2026-12-02.md#interviews) — 播客 · 2026-12-02 · [原文](https://www.ximalaya.com/sound/1037648950)
