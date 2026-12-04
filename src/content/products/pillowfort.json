@@ -1,0 +1,16 @@
+{
+  "id": "pillowfort",
+  "name": "Pillowfort",
+  "aliases": [],
+  "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "Google Labs 的实验产品，借助 Gemini 4 系列模型在浏览器里做 2D 和 3D 游戏。",
+  "oneLinerEn": "A Google Labs experiment for making 2D and 3D games in the browser with Gemini 4 models.",
+  "score": 3,
+  "firstSeen": "2026-12-04",
+  "updated": "2026-12-04",
+  "tags": [],
+  "rankings": [],
+  "maker": "Google Labs"
+}

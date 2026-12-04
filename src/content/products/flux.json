@@ -6,7 +6,8 @@
     "Black Forest Labs",
     "BFL",
     "FLUX 3",
-    "FLUX Kontext"
+    "FLUX Kontext",
+    "FLUX 3.1 Image"
   ],
   "url": "https://bfl.ai/",
   "category": "图像",
@@ -16,7 +17,7 @@
   "oneLinerEn": "Black Forest Labs' image and video generation model family; FLUX 3 trains on stills, video and sound together, and FLUX Kontext handles identity-preserving image edits.",
   "score": 4,
   "firstSeen": "2026-11-17",
-  "updated": "2026-11-17",
+  "updated": "2026-12-04",
   "tags": [
     "Models",
     "Research"

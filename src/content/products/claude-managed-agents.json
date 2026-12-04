@@ -14,11 +14,49 @@
   "oneLiner": "Anthropic Claude 平台上的托管 Agent 运行时：harness 与执行沙箱分离，内置凭据隔离、记忆与 Dreaming",
   "oneLinerEn": "Anthropic's hosted agent runtime on the Claude Platform: the harness is separated from the execution sandbox, with credential isolation, memory and Dreaming built in.",
   "score": 4,
+  "growth": -0.61,
+  "growthNote": "AICPB 全球网站 2026-06 环比",
   "firstSeen": "2026-10-28",
   "updated": "2026-12-04",
   "tags": [
     "Agents",
     "Dev Tools"
   ],
-  "rankings": []
+  "rankings": [
+    {
+      "source": "a16z",
+      "list": "第5版 · Web Top 50",
+      "badge": "a16z Web",
+      "rank": 7,
+      "metric": "Web 月独立访问（Similarweb，2025-08）",
+      "date": "2025-08",
+      "url": "https://a16z.com/100-gen-ai-apps-5/",
+      "snap": "a16z-web/2025-08"
+    },
+    {
+      "source": "aicpb",
+      "list": "AI ChatBot 榜 · 网站",
+      "badge": "AICPB ChatBot",
+      "rank": 3,
+      "metric": "网站月访问量",
+      "value": "965.59M",
+      "mom": "-0.61%",
+      "date": "2026-06",
+      "url": "https://www.aicpb.com/ai-rankings/products/ai-chatbot-rankings",
+      "snap": "aicpb-ai-chatbot-web/2026-06"
+    },
+    {
+      "source": "aicpb",
+      "list": "全球 AI 榜 · 网站",
+      "badge": "AICPB 全球网站",
+      "rank": 4,
+      "metric": "网站月访问量",
+      "value": "965.59M",
+      "mom": "-0.61%",
+      "date": "2026-06",
+      "url": "https://www.aicpb.com/ai-rankings/products/global-ai-rankings",
+      "snap": "aicpb-global-ai-web/2026-06"
+    }
+  ],
+  "growthDate": "2026-06"
 }

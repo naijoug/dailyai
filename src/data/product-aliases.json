@@ -489,5 +489,14 @@
   "magicpath": [
     "MagicPath",
     "magicpath.ai"
+  ],
+  "river-ai": [
+    "River AI",
+    "River API",
+    "river.ai"
+  ],
+  "minimax-m4": [
+    "MiniMax M4",
+    "MiniMax-M4"
   ]
 }

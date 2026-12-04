@@ -1,0 +1,24 @@
+{
+  "id": "river-ai",
+  "name": "River AI",
+  "aliases": [
+    "River AI",
+    "River API",
+    "river.ai"
+  ],
+  "url": "https://river.ai/",
+  "category": "开发者平台",
+  "region": "global",
+  "maker": "River AI（Igor Babuschkin）",
+  "oneLiner": "xAI 联合创始人 Igor Babuschkin 创办的训练平台：用 River API 对开源权重模型做 LoRA 微调和强化学习并直接部署，让公司拥有自己的模型",
+  "oneLinerEn": "Training platform founded by xAI co-founder Igor Babuschkin: the River API runs LoRA fine-tuning and reinforcement learning on open-weight models and serves the result, so companies own their models.",
+  "score": 4,
+  "firstSeen": "2026-12-04",
+  "updated": "2026-12-04",
+  "tags": [
+    "Models",
+    "Dev Tools",
+    "Open Source"
+  ],
+  "rankings": []
+}

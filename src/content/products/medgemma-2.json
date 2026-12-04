@@ -1,0 +1,19 @@
+{
+  "id": "medgemma-2",
+  "name": "MedGemma 2",
+  "aliases": [],
+  "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "谷歌基于 Gemma 4 的新一代开放医疗模型，从问答走向 Agent 式临床工具：可通过 FHIR 查询病历、按指南计算临床评分、检索 PubMed 等文献。",
+  "oneLinerEn": "Google's next-generation open health model built on Gemma 4, moving from Q&A to agent-style clinical tools: querying records via FHIR, computing guideline-based clinical scores and searching PubMed.",
+  "score": 4,
+  "firstSeen": "2026-12-04",
+  "updated": "2026-12-04",
+  "tags": [
+    "Models",
+    "Dev Tools"
+  ],
+  "rankings": [],
+  "maker": "Google"
+}

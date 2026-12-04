@@ -1,0 +1,18 @@
+{
+  "id": "prelude",
+  "name": "Prelude 9B",
+  "aliases": [],
+  "url": "https://openeurollm.eu/blog/prelude-announcement",
+  "category": "研究",
+  "region": "global",
+  "oneLiner": "欧盟资助的 OpenEuroLLM 联盟推出的首个模型：90 亿参数稠密纯文本基座模型，在 Leonardo 超算上训练，主攻欧洲多语言。",
+  "oneLinerEn": "The first model from the EU-funded OpenEuroLLM consortium: a dense, text-only 9B base model trained on the Leonardo supercomputer with a focus on European languages.",
+  "score": 4,
+  "firstSeen": "2026-12-04",
+  "updated": "2026-12-04",
+  "tags": [
+    "Models"
+  ],
+  "rankings": [],
+  "maker": "OpenEuroLLM"
+}
