@@ -4,7 +4,8 @@
   "aliases": [
     "Managed Agents",
     "Claude Managed Agents",
-    "CMA"
+    "CMA",
+    "Claude"
   ],
   "url": "https://platform.claude.com/docs/en/managed-agents/overview",
   "category": "开发者平台",
@@ -14,7 +15,7 @@
   "oneLinerEn": "Anthropic's hosted agent runtime on the Claude Platform: the harness is separated from the execution sandbox, with credential isolation, memory and Dreaming built in.",
   "score": 4,
   "firstSeen": "2026-10-28",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "tags": [
     "Agents",
     "Dev Tools"
