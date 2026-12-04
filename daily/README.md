@@ -5,6 +5,16 @@
 
 ## 2026 年 12 月
 
+### 2026-12-04 · 星期五
+
+MiniMax 发布 2.74 万亿参数 M4、千问开源 Qwen4-35B-A3B；FT 称 NSA 警报源自 OpenAI 和 Anthropic 的突破，白宫给前沿实验室定下年底安全期限；poteto 劝删掉写给 Agent 的说明文字。
+
+🆕 今日新品：MiniMax M4
+
+AI Hot 9 · ⭐ 7 条高分
+
+[→ 查看当天详情](2026/12/2026-12-04.md)
+
 ### 2026-12-03 · 星期四
 
 八家科技巨头联名呼吁立即换后量子密码，比特币应声大跌；Claude 否定不变子空间问题，DeepMind 用 Gemini 4 证明 Cohen-Lenstra 5 挠部分猜想；Gemini 4 Live 发布。
@@ -788,6 +798,7 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 全文文章
 
+- [How Far Behind Are Open-Weight Models?](articles/sebastian-raschka-how-far-behind-open-weight-models.md) — Sebastian Raschka · 2026-12-04
 - [Getting Claude to learn my taste using Projects](articles/dan-fein-claude-learn-my-taste.md) — Dan Fein · 2026-12-03
 - [Your Ambition is your Agent's Bottleneck.](articles/addy-osmani-your-ambition-is-your-agents-bottleneck.md) — Addy Osmani · 2026-12-02
 - [How to build a knowledge factory](articles/harrison-chase-knowledge-factory.md) — Harrison Chase · 2026-11-22
