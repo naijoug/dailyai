@@ -5,6 +5,16 @@
 
 ## 2026 年 12 月
 
+### 2026-12-05 · 星期六
+
+Anthropic 公开预训练损失曲线；Copilot Fusion 登顶编程 Agent 榜且更便宜；Claude Code 可代写 CLAUDE.md；Neon 已用掉 100 万亿 token。
+
+🆕 今日新品：Copilot Code、Ode、Ash +2
+
+AI Hot 8 · Tech 12 · ⭐ 11 条高分
+
+[→ 查看当天详情](2026/12/2026-12-05.md)
+
 ### 2026-12-04 · 星期五
 
 MiniMax 发布 2.74 万亿参数 M4、千问开源 Qwen4-35B-A3B；FT 称 NSA 警报源自 OpenAI 和 Anthropic 的突破，白宫给前沿实验室定下年底安全期限；poteto 劝删掉写给 Agent 的说明文字。
