@@ -11,7 +11,9 @@ Anthropic 公开预训练损失曲线；Copilot Fusion 登顶编程 Agent 榜且
 
 🆕 今日新品：Copilot Code、Ode、Ash +2
 
-AI Hot 8 · Tech 12 · ⭐ 11 条高分
+🎙 访谈与播客：Latent Space
+
+AI Hot 8 · Tech 12 · 访谈/播客 1 · ⭐ 11 条高分
 
 [→ 查看当天详情](2026/12/2026-12-05.md)
 
@@ -21,9 +23,9 @@ MiniMax 发布 2.74 万亿参数 M4、千问开源 Qwen4-35B-A3B；FT 称 NSA �
 
 🆕 今日新品：MiniMax M4、MedGemma 2、Prelude 9B +4
 
-🎙 访谈与播客：Y Combinator Startup Podcast (Lightcone)
+🎙 访谈与播客：Founder Park、Y Combinator Startup Podcast (Lightcone)
 
-AI Hot 9 · Tech 13 · 访谈/播客 1 · ⭐ 12 条高分
+AI Hot 9 · Tech 13 · 访谈/播客 2 · ⭐ 12 条高分
 
 [→ 查看当天详情](2026/12/2026-12-04.md)
 
@@ -701,6 +703,8 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [Latent Space：Ode 的第一场播客：Eddie Siegel 与 Hugh Wimberly 谈 Anthropic 参投的 15 亿美元 AI 服务公司](2026/12/2026-12-05.md#interviews) — 播客 · 2026-12-05 · [原文](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_ode_with_anthropic_s_1_5b_ai_services_bet_eddie_siegel_hugh_wimberly)
+- [Founder Park：阶跃首席科学家张祥雨复盘 Step 5，更大参数的 Step 5 Pro 已完成预训练](2026/12/2026-12-04.md#interviews) — 访谈 · 2026-12-04 · [原文](https://www.163.com/dy/article/LDAMSBES05566TJ2.html)
 - [Y Combinator Startup Podcast (Lightcone)：参与打造 Grok 的人，如今押注与大实验室相反的方向：River AI 创始人 Igor Babuschkin 做客 YC Lightcone](2026/12/2026-12-04.md#interviews) — 播客 · 2026-12-04 · [原文](https://podcasts.apple.com/us/podcast/he-helped-build-grok-now-hes-betting-against-the-labs/id1236907421?i=1000805510462)
 - [The Growth Podcast：ChatGPT 插件终极指南：靠插件一周多赚 50 万美元 ARR 的人](2026/12/2026-12-03.md#interviews) — 播客 · 2026-12-03 · [原文](https://www.news.aakashg.com/p/build-chatgpt-plugin)
 - [The Pragmatic Engineer：Ramp 如何用 AI 做开发](2026/12/2026-12-03.md#interviews) — 播客 · 2026-12-03 · [原文](https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai)
