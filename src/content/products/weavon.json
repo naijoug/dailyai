@@ -1,0 +1,22 @@
+{
+  "id": "weavon",
+  "name": "Weavon",
+  "aliases": [
+    "Weavon"
+  ],
+  "url": "https://github.com/weavon/weavon",
+  "category": "开发者平台",
+  "region": "global",
+  "maker": "Weavon",
+  "oneLiner": "用 Rust 写的 Pandoc 兼容文档转换器，体积约 9.3MB，自称不用 TeX 也能出 PDF。",
+  "oneLinerEn": "A Pandoc-compatible document converter written in Rust, about 9.3 MB, that the authors say can produce PDF without TeX.",
+  "score": 3,
+  "firstSeen": "2026-12-05",
+  "updated": "2026-12-05",
+  "tags": [
+    "Open Source",
+    "Dev Tools",
+    "Products"
+  ],
+  "rankings": []
+}

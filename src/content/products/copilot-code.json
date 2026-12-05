@@ -1,0 +1,24 @@
+{
+  "id": "copilot-code",
+  "name": "Copilot Code",
+  "aliases": [
+    "Copilot Code",
+    "Microsoft Copilot Code",
+    "Windows Copilot Code"
+  ],
+  "url": "https://blogs.windows.com/windows-insider/2026/12/04/copilot-code-preview-now-available-to-windows-insiders-build-the-tool-youve-been-wishing-for/",
+  "category": "编程/Agent",
+  "region": "global",
+  "maker": "Microsoft",
+  "oneLiner": "Windows Copilot 应用里的预览功能：用自然语言在本地生成小应用、仪表盘、网站和脚本。",
+  "oneLinerEn": "A preview feature in the Copilot app on Windows that builds small apps, dashboards, websites and scripts from plain language, on the PC.",
+  "score": 4,
+  "firstSeen": "2026-12-05",
+  "updated": "2026-12-05",
+  "tags": [
+    "Agents",
+    "Dev Tools",
+    "Products"
+  ],
+  "rankings": []
+}

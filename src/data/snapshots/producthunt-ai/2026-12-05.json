@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2026-12-05",
+ "fetched": "2026-12-05T03:03:15.152Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "Pictory",
+   "url": "https://www.producthunt.com/products/pictory",
+   "value": "Make complete videos in Pictory, Claude, or ChatGPT Discussion | Link",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "MiniMax M4",
+   "url": "https://www.producthunt.com/products/minimax",
+   "value": "Scaling intelligence under compute constraints Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Glen",
+   "url": "https://www.producthunt.com/products/glen",
+   "value": "A shared memory for all your companies agents. Discussion | Link",
+   "date": "2026-11-04"
+  },
+  {
+   "name": "AI Mobile Testing",
+   "url": "https://www.producthunt.com/products/qa-tech",
+   "value": "QA agents test and verify your app before every release Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "MAI Transcribe 2.5",
+   "url": "https://www.producthunt.com/products/mai-image-2-3",
+   "value": "Speech-to-text for 65 languages at $0.10 per audio hour Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Deeta",
+   "url": "https://www.producthunt.com/products/deeta",
+   "value": "Remembers what you need to know about your contacts Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "SoduWork",
+   "url": "https://www.producthunt.com/products/soduwork",
+   "value": "AI that works for every role Discussion | Link",
+   "date": "2026-11-03"
+  },
+  {
+   "name": "Doodle 1.0 for Windows",
+   "url": "https://www.producthunt.com/products/doodle-5",
+   "value": "Talk into any app, get meeting notes, grow new skills Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Google Search Console AI Insights",
+   "url": "https://www.producthunt.com/products/google",
+   "value": "Track your website's visibility in Google AI Search Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Otari by Mozilla AI",
+   "url": "https://www.producthunt.com/products/mozilla-ai",
+   "value": "Every model and tool your agents need Discussion | Link",
+   "date": "2026-07-02"
+  },
+  {
+   "name": "NotchOne",
+   "url": "https://www.producthunt.com/products/notchone",
+   "value": "Claude Code and Codex, living in your notch Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Zeniscan",
+   "url": "https://www.producthunt.com/products/zeniscan",
+   "value": "Accessibility risk scan & AI agent readiness, in 5 minutes Discussion | Link",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "Daymoon",
+   "url": "https://www.producthunt.com/products/daymoon",
+   "value": "Can ChatGPT read your docs? Find out and fix what it can't Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Ripply Notes",
+   "url": "https://www.producthunt.com/products/ripply-notes",
+   "value": "Sticky notes for your ChatGPT, Claude and Gemini chats Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Notchy",
+   "url": "https://www.producthunt.com/products/notchy-2",
+   "value": "The notch Windows never had. Now it talks back. Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Propello",
+   "url": "https://www.producthunt.com/products/propello-2",
+   "value": "Turn Claude / Codex sub into an app builder like lovable Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Trotta Mail",
+   "url": "https://www.producthunt.com/products/trotta",
+   "value": "Email for AI agents, screened before they read it Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Experiential Observability",
+   "url": "https://www.producthunt.com/products/experiential-labs",
+   "value": "Agent first observability Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Loupe",
+   "url": "https://www.producthunt.com/products/loupe-7",
+   "value": "Point at your Mac app. Your agent fixes it. Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Invio Xero MCP Connector",
+   "url": "https://www.producthunt.com/products/invio-xero-mcp-connector",
+   "value": "Xero MCP Connector for Multi-Entity Businesses Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Thren",
+   "url": "https://www.producthunt.com/products/thren",
+   "value": "AI agents that reason over your team's real knowledge Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "CLIPZO",
+   "url": "https://www.producthunt.com/products/clipzo",
+   "value": "Animate anything with one sentence Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "BiteBye",
+   "url": "https://www.producthunt.com/products/bitebye",
+   "value": "Catch nail biting in real time with your webcam Discussion | Link",
+   "date": "2026-06-01"
+  },
+  {
+   "name": "Dark Studio",
+   "url": "https://www.producthunt.com/products/dark-studio",
+   "value": "Turns AI agents into skilled video editors Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Muse Charm",
+   "url": "https://www.producthunt.com/products/meta",
+   "value": "Your Muse has a new home Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Wiro AI",
+   "url": "https://www.producthunt.com/products/wiro-ai",
+   "value": "AI agents with their own computer do the work you outsource Discussion | Link",
+   "date": "2026-11-20"
+  },
+  {
+   "name": "Eevi",
+   "url": "https://www.producthunt.com/products/eevi",
+   "value": "An AI language tutor you talk with, now with Apple CarPlay Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "MAI Realtime 1",
+   "url": "https://www.producthunt.com/products/mai-image-2-3",
+   "value": "Microsoft's first speech-to-speech model, from $0.01/min Discussion | Link",
+   "date": "2026-11-17"
+  },
+  {
+   "name": "Faraday for iPhone",
+   "url": "https://www.producthunt.com/products/faraday-4",
+   "value": "The quickest, most organised inbox for you. Web, Mac, iOS Discussion | Link",
+   "date": "2026-11-30"
+  },
+  {
+   "name": "Dockito",
+   "url": "https://www.producthunt.com/products/dockito",
+   "value": "Every document your product needs. Discussion | Link",
+   "date": "2026-12-01"
+  }
+ ]
+}

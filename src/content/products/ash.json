@@ -1,0 +1,24 @@
+{
+  "id": "ash",
+  "name": "Ash",
+  "aliases": [
+    "Ash-Droid",
+    "Ash-Libero",
+    "Ash (Multiverse Computing)"
+  ],
+  "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+  "category": "研究",
+  "region": "global",
+  "maker": "Multiverse Computing",
+  "oneLiner": "把 Physical Intelligence 的 π0.5 压到约四成大小的端侧视觉-语言-动作模型，分通才 Ash-Droid 和桌面专才 Ash-Libero。",
+  "oneLinerEn": "Compact vision-language-action models made by shrinking Physical Intelligence's π0.5 to about 40% of its size: generalist Ash-Droid and tabletop specialist Ash-Libero.",
+  "score": 3,
+  "firstSeen": "2026-12-05",
+  "updated": "2026-12-05",
+  "tags": [
+    "Models",
+    "Open Source",
+    "Research"
+  ],
+  "rankings": []
+}

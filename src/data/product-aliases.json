@@ -498,5 +498,27 @@
   "minimax-m4": [
     "MiniMax M4",
     "MiniMax-M4"
+  ],
+  "copilot-code": [
+    "Copilot Code",
+    "Microsoft Copilot Code",
+    "Windows Copilot Code"
+  ],
+  "ash": [
+    "Ash-Droid",
+    "Ash-Libero",
+    "Ash (Multiverse Computing)"
+  ],
+  "strands-stash": [
+    "Stash",
+    "AWS Strands Stash",
+    "Strands Agents Stash"
+  ],
+  "weavon": [
+    "Weavon"
+  ],
+  "ode": [
+    "Ode with Anthropic",
+    "Ode（Anthropic）"
   ]
 }

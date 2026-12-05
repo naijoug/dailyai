@@ -1,0 +1,24 @@
+{
+  "id": "strands-stash",
+  "name": "Strands Stash",
+  "aliases": [
+    "Stash",
+    "AWS Strands Stash",
+    "Strands Agents Stash"
+  ],
+  "url": "https://strandsagents.com/blog/introducing-strands-stash/",
+  "category": "编程/Agent",
+  "region": "global",
+  "maker": "AWS / Strands Agents",
+  "oneLiner": "给编程 Agent 用的开源文件系统工作区，把工具结果和记忆存成文件，只把需要的上下文送给模型。",
+  "oneLinerEn": "An open-source filesystem workspace for coding agents that stores tool results and memory as files and sends the model only the context it needs.",
+  "score": 3,
+  "firstSeen": "2026-12-05",
+  "updated": "2026-12-05",
+  "tags": [
+    "Agents",
+    "Dev Tools",
+    "Open Source"
+  ],
+  "rankings": []
+}

@@ -8,6 +8,7 @@
   "url": "https://mistral.ai/news/mistral-crash-dynamics/",
   "category": "研究",
   "region": "global",
+  "maker": "Mistral AI",
   "oneLiner": "Mistral 第一款物理基础模型，属于和 Timestral、Clipstral 同一个「Forged」系列，可在几秒内预测车辆在正面碰撞中整个车身结构如何变形。",
   "oneLinerEn": "Mistral's first physics foundation model, part of its \"Forged\" family alongside Timestral and Clipstral, predicting in seconds how a car body deforms in a frontal crash.",
   "score": 3,
@@ -16,6 +17,5 @@
   "tags": [
     "Models"
   ],
-  "rankings": [],
-  "maker": "Mistral AI"
+  "rankings": []
 }

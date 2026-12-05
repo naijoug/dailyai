@@ -5,6 +5,7 @@
   "url": "https://allenai.org/blog/molmo3",
   "category": "研究",
   "region": "global",
+  "maker": "Ai2",
   "oneLiner": "Ai2 的开放视觉语言模型（4B/8B，开放数据和代码），在图像和视频理解之上加入 3D 空间理解、分割蒙版和 3D 边界框。",
   "oneLinerEn": "Ai2's open vision-language models (4B and 8B, with data and code) that add 3D spatial understanding, segmentation masks and 3D bounding boxes on top of image and video understanding.",
   "score": 3,
@@ -13,6 +14,5 @@
   "tags": [
     "Models"
   ],
-  "rankings": [],
-  "maker": "Ai2"
+  "rankings": []
 }

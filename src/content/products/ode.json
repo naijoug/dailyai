@@ -1,0 +1,23 @@
+{
+  "id": "ode",
+  "name": "Ode",
+  "aliases": [
+    "Ode with Anthropic",
+    "Ode（Anthropic）"
+  ],
+  "url": "https://www.ode.com/",
+  "category": "办公",
+  "region": "global",
+  "maker": "Ode with Anthropic",
+  "oneLiner": "Anthropic、Blackstone 等投资的企业 AI 落地服务公司，把前沿模型做成客户内部可上线的系统。",
+  "oneLinerEn": "An enterprise AI implementation firm backed by Anthropic, Blackstone and others, turning frontier models into production systems inside client companies.",
+  "score": 4,
+  "firstSeen": "2026-12-05",
+  "updated": "2026-12-05",
+  "tags": [
+    "Agents",
+    "Industry",
+    "Products"
+  ],
+  "rankings": []
+}
