@@ -1,0 +1,15 @@
+{
+  "id": "arewepostquantum",
+  "name": "arewepostquantum.com",
+  "aliases": [],
+  "url": "https://arewepostquantum.com",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "用来检查一个网站是否已经启用后量子 TLS。",
+  "oneLinerEn": "a site that checks whether a website already uses post-quantum TLS.",
+  "score": 3,
+  "firstSeen": "2026-12-06",
+  "updated": "2026-12-06",
+  "tags": [],
+  "rankings": []
+}

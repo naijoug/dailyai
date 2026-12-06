@@ -1,0 +1,15 @@
+{
+  "id": "labshelf",
+  "name": "LabShelf",
+  "aliases": [],
+  "url": "https://labshelf.org/",
+  "category": "研究",
+  "region": "global",
+  "oneLiner": "装在 VS Code 里的研究资料库，把论文、阅读笔记和稿件放在本地文件夹中，可以在 LaTeX 或 Typst 里引用划过的段落并跳回原页。",
+  "oneLinerEn": "a research library that lives in VS Code, keeping papers, reading notes and manuscripts in",
+  "score": 3,
+  "firstSeen": "2026-12-06",
+  "updated": "2026-12-06",
+  "tags": [],
+  "rankings": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "d20-bench",
+  "name": "D20 Bench",
+  "aliases": [],
+  "url": "https://d20bench.com",
+  "category": "研究",
+  "region": "global",
+  "oneLiner": "一套独立的、用代码打分的基准，衡量大模型当《龙与地下城》第五版地下城主的表现，跑的是真正的 D20 Adventures 引擎，而不是用另一个模型当评委。",
+  "oneLinerEn": "an independent, code-graded benchmark for LLMs acting as Dungeons & Dragons 5E game master",
+  "score": 3,
+  "firstSeen": "2026-12-06",
+  "updated": "2026-12-06",
+  "tags": [
+    "Models"
+  ],
+  "rankings": []
+}

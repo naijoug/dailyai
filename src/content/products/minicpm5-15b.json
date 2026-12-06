@@ -1,0 +1,15 @@
+{
+  "id": "minicpm5-15b",
+  "name": "MiniCPM5-15B-A2.5B",
+  "aliases": [],
+  "url": "https://openbmb.cn/docs/models/minicpm-text/minicpm5-15b-a2.5b",
+  "category": "研究",
+  "region": "cn",
+  "oneLiner": "面壁智能推出的稀疏混合专家端侧模型，总参数 15B、每个 token 约激活 2.5B，Apache-2.0 开源，面向手机和电脑本地运行。",
+  "oneLinerEn": "OpenBMB's sparse mixture-of-experts on-device model, with 15B total parameters and about 2",
+  "score": 4,
+  "firstSeen": "2026-12-06",
+  "updated": "2026-12-06",
+  "tags": [],
+  "rankings": []
+}

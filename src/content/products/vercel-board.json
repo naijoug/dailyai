@@ -1,0 +1,21 @@
+{
+  "id": "vercel-board",
+  "name": "Vercel Board",
+  "aliases": [
+    "Vercel Board"
+  ],
+  "url": "https://vercel.com/docs/board",
+  "category": "编程/Agent",
+  "region": "global",
+  "maker": "Vercel",
+  "oneLiner": "给人和编程 Agent 协同分活的实验性看板，用频道、线程和带租约的任务状态协调多 Agent 工作",
+  "oneLinerEn": "An experimental shared board for humans and coding agents, coordinating work with channels, threads and leased task states.",
+  "score": 3,
+  "firstSeen": "2026-12-06",
+  "updated": "2026-12-06",
+  "tags": [
+    "Agents",
+    "Dev Tools"
+  ],
+  "rankings": []
+}
