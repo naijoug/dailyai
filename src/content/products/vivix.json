@@ -1,0 +1,22 @@
+{
+  "id": "vivix",
+  "name": "Vivix",
+  "aliases": [
+    "Vivix",
+    "vivix.ai"
+  ],
+  "url": "https://www.vivix.ai/",
+  "category": "视频",
+  "region": "cn",
+  "maker": "Vivix",
+  "oneLiner": "面向 AI 时代 C 端内容格式的实时交互多模态模型；Vivix-W1 总参数超百 B、激活 28.5B，5 秒视频核心生成约 3.5 秒",
+  "oneLinerEn": "A real-time interactive multimodal model aimed at consumer content formats in the AI era; Vivix-W1 has 100B+ total parameters and 28.5B active, and generates a 5-second clip in about 3.5 seconds of core time.",
+  "score": 4,
+  "firstSeen": "2026-12-05",
+  "updated": "2026-12-05",
+  "tags": [
+    "Models",
+    "Products"
+  ],
+  "rankings": []
+}
