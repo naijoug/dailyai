@@ -5,15 +5,25 @@
 
 ## 2026 年 12 月
 
+### 2026-12-06 · 星期日
+
+Anthropic 与 OpenAI 联合声明加密弱点，后量子迁移提前到 2027 上半年；Antigravity 周活 500 万并重置额度；面壁开源 15B 奥数金牌端侧模型。
+
+🆕 今日新品：MiniCPM5-15B-A2.5B、arewepostquantum.com、D20 Bench +2
+
+AI Hot 7 · Tech 11 · ⭐ 8 条高分
+
+[→ 查看当天详情](2026/12/2026-12-06.md)
+
 ### 2026-12-05 · 星期六
 
 Anthropic 公开预训练损失曲线；Copilot Fusion 登顶编程 Agent 榜且更便宜；Claude Code 可代写 CLAUDE.md；Neon 已用掉 100 万亿 token。
 
-🆕 今日新品：Copilot Code、Ode、Ash +2
+🆕 今日新品：Copilot Code、Ode、Vivix +3
 
-🎙 访谈与播客：Latent Space
+🎙 访谈与播客：Founder Park、Latent Space
 
-AI Hot 8 · Tech 12 · 访谈/播客 1 · ⭐ 11 条高分
+AI Hot 8 · Tech 12 · 访谈/播客 2 · ⭐ 11 条高分
 
 [→ 查看当天详情](2026/12/2026-12-05.md)
 
@@ -23,9 +33,9 @@ MiniMax 发布 2.74 万亿参数 M4、千问开源 Qwen4-35B-A3B；FT 称 NSA �
 
 🆕 今日新品：MiniMax M4、MedGemma 2、Prelude 9B +4
 
-🎙 访谈与播客：Founder Park、Y Combinator Startup Podcast (Lightcone)
+🎙 访谈与播客：Founder Park、Latent Space、Y Combinator Startup Podcast (Lightcone)
 
-AI Hot 9 · Tech 13 · 访谈/播客 2 · ⭐ 12 条高分
+AI Hot 9 · Tech 13 · 访谈/播客 3 · ⭐ 12 条高分
 
 [→ 查看当天详情](2026/12/2026-12-04.md)
 
@@ -703,8 +713,10 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [Founder Park：对话 Vivix 刘宇：今天的视频模型，还在给上一个时代做工具](2026/12/2026-12-05.md#interviews) — 访谈 · 2026-12-05 · [原文](https://www.163.com/dy/article/LDDT6NO605566TJ2.html)
 - [Latent Space：Ode 的第一场播客：Eddie Siegel 与 Hugh Wimberly 谈 Anthropic 参投的 15 亿美元 AI 服务公司](2026/12/2026-12-05.md#interviews) — 播客 · 2026-12-05 · [原文](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_ode_with_anthropic_s_1_5b_ai_services_bet_eddie_siegel_hugh_wimberly)
 - [Founder Park：阶跃首席科学家张祥雨复盘 Step 5，更大参数的 Step 5 Pro 已完成预训练](2026/12/2026-12-04.md#interviews) — 访谈 · 2026-12-04 · [原文](https://www.163.com/dy/article/LDAMSBES05566TJ2.html)
+- [Latent Space：Grok Bot 1.0 深访：Lauren Tan 与 Matt Palmer（SpaceXSI）](2026/12/2026-12-04.md#interviews) — 播客 · 2026-12-04 · [原文](https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/)
 - [Y Combinator Startup Podcast (Lightcone)：参与打造 Grok 的人，如今押注与大实验室相反的方向：River AI 创始人 Igor Babuschkin 做客 YC Lightcone](2026/12/2026-12-04.md#interviews) — 播客 · 2026-12-04 · [原文](https://podcasts.apple.com/us/podcast/he-helped-build-grok-now-hes-betting-against-the-labs/id1236907421?i=1000805510462)
 - [The Growth Podcast：ChatGPT 插件终极指南：靠插件一周多赚 50 万美元 ARR 的人](2026/12/2026-12-03.md#interviews) — 播客 · 2026-12-03 · [原文](https://www.news.aakashg.com/p/build-chatgpt-plugin)
 - [The Pragmatic Engineer：Ramp 如何用 AI 做开发](2026/12/2026-12-03.md#interviews) — 播客 · 2026-12-03 · [原文](https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai)
