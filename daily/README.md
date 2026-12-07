@@ -9,9 +9,9 @@
 
 Axios、路透社曝 NSA 要求三大实验室暂停 AI 密码学研究并拟设审查；OpenAI 自称否定光滑 4 维庞加莱猜想，Nature 跟进；吴恩达开源 OpenWorker 登上热榜。
 
-🆕 今日新品：Paseo
+🆕 今日新品：HyProver、MAI Transcribe、OpenWorker +3
 
-AI Hot 10 · ⭐ 7 条高分
+AI Hot 10 · Tech 13 · ⭐ 11 条高分
 
 [→ 查看当天详情](2026/12/2026-12-07.md)
 
@@ -21,7 +21,9 @@ Anthropic 与 OpenAI 联合声明加密弱点，后量子迁移提前到 2027 �
 
 🆕 今日新品：MiniCPM5-15B-A2.5B、arewepostquantum.com、D20 Bench +2
 
-AI Hot 7 · Tech 11 · ⭐ 8 条高分
+🎙 访谈与播客：Lenny's Podcast、The a16z Show
+
+AI Hot 7 · Tech 11 · 访谈/播客 2 · ⭐ 8 条高分
 
 [→ 查看当天详情](2026/12/2026-12-06.md)
 
@@ -723,6 +725,8 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [Lenny's Podcast：科技行业增长最快的岗位：为什么人人都在招前线部署工程师｜Jack Gaul（Serval 创始部署工程师）](2026/12/2026-12-06.md#interviews) — 播客 · 2026-12-06 · [原文](https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role)
+- [The a16z Show：Sam Altman：「我们正处在奇点前夜」](2026/12/2026-12-06.md#interviews) — 播客 · 2026-12-06 · [原文](https://a16z.simplecast.com/episodes/sam-altman-were-on-the-eve-of-the-singularity-SWw0UeIm)
 - [Founder Park：对话 Vivix 刘宇：今天的视频模型，还在给上一个时代做工具](2026/12/2026-12-05.md#interviews) — 访谈 · 2026-12-05 · [原文](https://www.163.com/dy/article/LDDT6NO605566TJ2.html)
 - [Latent Space：Ode 的第一场播客：Eddie Siegel 与 Hugh Wimberly 谈 Anthropic 参投的 15 亿美元 AI 服务公司](2026/12/2026-12-05.md#interviews) — 播客 · 2026-12-05 · [原文](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_ode_with_anthropic_s_1_5b_ai_services_bet_eddie_siegel_hugh_wimberly)
 - [Founder Park：阶跃首席科学家张祥雨复盘 Step 5，更大参数的 Step 5 Pro 已完成预训练](2026/12/2026-12-04.md#interviews) — 访谈 · 2026-12-04 · [原文](https://www.163.com/dy/article/LDAMSBES05566TJ2.html)
