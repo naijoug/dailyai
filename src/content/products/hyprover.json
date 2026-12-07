@@ -1,0 +1,21 @@
+{
+  "id": "hyprover",
+  "name": "HyProver",
+  "aliases": [
+    "HY-Math",
+    "Tencent HyProver"
+  ],
+  "url": "https://hy.tencent.ai/research/hymath",
+  "category": "研究",
+  "region": "cn",
+  "oneLiner": "腾讯开源的多 Agent 定理证明系统，同时发布了由 140 个真正未解数学问题组成的基准 HYM140。",
+  "oneLinerEn": "Tencent's open-source multi-agent theorem-proving system, released with a 140-problem benc",
+  "score": 4,
+  "firstSeen": "2026-12-07",
+  "updated": "2026-12-07",
+  "tags": [
+    "Open Source"
+  ],
+  "rankings": [],
+  "maker": "腾讯混元 Hy"
+}

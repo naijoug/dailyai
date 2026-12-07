@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2026-12-07",
+ "fetched": "2026-12-07T03:11:06.837Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "SixWings",
+   "url": "https://www.producthunt.com/products/sixwings",
+   "value": "Turn GEO into a service your agency can sell and deliver Discussion | Link",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "dl.new",
+   "url": "https://www.producthunt.com/products/dl-new",
+   "value": "A router with a flat bill for your coding agent Discussion | Link",
+   "date": "2026-11-24"
+  },
+  {
+   "name": "Mira",
+   "url": "https://www.producthunt.com/products/mirasim",
+   "value": "The agent workspace for builders who can't stop shipping Discussion | Link",
+   "date": "2026-11-18"
+  },
+  {
+   "name": "TixSight",
+   "url": "https://www.producthunt.com/products/tixsight",
+   "value": "Know what your tickets are worth and when to sell Discussion | Link",
+   "date": "2026-11-17"
+  },
+  {
+   "name": "Qwen4-35B-A3B",
+   "url": "https://www.producthunt.com/products/qwen3",
+   "value": "The first open-weight Qwen4 model built for local setups Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Human Required",
+   "url": "https://www.producthunt.com/products/human-required",
+   "value": "Human Required is a Mac focus app for AI coding Discussion | Link",
+   "date": "2026-11-24"
+  },
+  {
+   "name": "PandaProbe",
+   "url": "https://www.producthunt.com/products/pandaprobe",
+   "value": "Help your agents make fewer mistakes. Discussion | Link",
+   "date": "2026-12-04"
+  },
+  {
+   "name": "Marsell",
+   "url": "https://www.producthunt.com/products/marsell",
+   "value": "Content, marketing and sales on autopilot Discussion | Link",
+   "date": "2026-10-26"
+  },
+  {
+   "name": "ROOTKey MCP",
+   "url": "https://www.producthunt.com/products/rootkey-mcp",
+   "value": "Connect any AI assistant to ROOTKey, with your permissions Discussion | Link",
+   "date": "2026-11-04"
+  },
+  {
+   "name": "Clipjack",
+   "url": "https://www.producthunt.com/products/clipjack",
+   "value": "Turn GTA VI streams into clips people replay Discussion | Link",
+   "date": "2026-11-18"
+  },
+  {
+   "name": "Molmo 3",
+   "url": "https://www.producthunt.com/products/allen-institute-of-artificial-intelligence",
+   "value": "Open 4B/8B vision-language models with 3D grounding Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Wispr Flow Canto-2",
+   "url": "https://www.producthunt.com/products/wisprflow",
+   "value": "Wispr Flow's new speech model, 10x bigger than Canto-1 Discussion | Link",
+   "date": "2026-11-24"
+  },
+  {
+   "name": "Excalideo",
+   "url": "https://www.producthunt.com/products/excalideo",
+   "value": "The video editor for humans and AI agents Discussion | Link",
+   "date": "2026-11-30"
+  },
+  {
+   "name": "Toat",
+   "url": "https://www.producthunt.com/products/toat",
+   "value": "AI assistant with its own phone, so you can put yours down Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "Personae",
+   "url": "https://www.producthunt.com/products/personae-4",
+   "value": "Run multiple Claude accounts at once Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Notion Notetaker",
+   "url": "https://www.producthunt.com/products/notion",
+   "value": "Meeting memory for you, your team and your AI agents Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "arewepostquantum.com",
+   "url": "https://www.producthunt.com/products/polylane",
+   "value": "Check if your website uses post-quantum TLS Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Writer Mode",
+   "url": "https://www.producthunt.com/products/writer-mode",
+   "value": "A calm, accessible workspace for writing, research & AI Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Ripply Notes",
+   "url": "https://www.producthunt.com/products/ripply-notes",
+   "value": "Sticky notes for your ChatGPT, Claude and Gemini chats Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Notchy",
+   "url": "https://www.producthunt.com/products/notchy-2",
+   "value": "The notch Windows never had. Now it talks back. Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Daymoon",
+   "url": "https://www.producthunt.com/products/daymoon",
+   "value": "Can ChatGPT read your docs? Find out and fix what it can't Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Google Search Console AI Insights",
+   "url": "https://www.producthunt.com/products/google",
+   "value": "Track your website's visibility in Google AI Search Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Otari by Mozilla AI",
+   "url": "https://www.producthunt.com/products/mozilla-ai",
+   "value": "Every model and tool your agents need Discussion | Link",
+   "date": "2026-07-02"
+  },
+  {
+   "name": "SoduWork",
+   "url": "https://www.producthunt.com/products/soduwork",
+   "value": "AI that works for every role Discussion | Link",
+   "date": "2026-11-03"
+  },
+  {
+   "name": "Glen",
+   "url": "https://www.producthunt.com/products/glen",
+   "value": "A shared memory for all your companies agents. Discussion | Link",
+   "date": "2026-11-04"
+  },
+  {
+   "name": "Zeniscan",
+   "url": "https://www.producthunt.com/products/zeniscan",
+   "value": "Accessibility risk scan & AI agent readiness, in 5 minutes Discussion | Link",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "Pictory",
+   "url": "https://www.producthunt.com/products/pictory",
+   "value": "Make complete videos in Pictory, Claude, or ChatGPT Discussion | Link",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "AI Mobile Testing",
+   "url": "https://www.producthunt.com/products/qa-tech",
+   "value": "QA agents test and verify your app before every release Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "NotchOne",
+   "url": "https://www.producthunt.com/products/notchone",
+   "value": "Claude Code and Codex, living in your notch Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Deeta",
+   "url": "https://www.producthunt.com/products/deeta",
+   "value": "Remembers what you need to know about your contacts Discussion | Link",
+   "date": "2026-12-03"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "openui",
+  "name": "OpenUI",
+  "aliases": [],
+  "url": "https://www.openui.com",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "一个开放、与框架无关的生成式 UI 标准，核心是 OpenUI Lang——一种为模型生成界面设计的流式优先语言，比 JSON 最多省 67% 的 token。",
+  "oneLinerEn": "an open, framework-agnostic standard for generative UI built around OpenUI Lang, a streami",
+  "score": 3,
+  "firstSeen": "2026-12-07",
+  "updated": "2026-12-07",
+  "tags": [],
+  "rankings": [],
+  "maker": "Thesys"
+}

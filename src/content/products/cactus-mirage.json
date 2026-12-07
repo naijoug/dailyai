@@ -1,0 +1,18 @@
+{
+  "id": "cactus-mirage",
+  "name": "Mirage",
+  "aliases": [
+    "Cactus Mirage"
+  ],
+  "url": "https://cactuscompute.com/blog/mirage",
+  "category": "图像",
+  "region": "global",
+  "oneLiner": "一个 5130 万参数的视觉模型，2 bit 量化后约 22 MB，一次推理就能描述场景、检测物体、读拉丁文字、生成分割掩码、提取物体关系并填写结构化表单。",
+  "oneLinerEn": "a 51.3M-parameter vision model that fits in about 22 MB with 2-bit quantization and, in a ",
+  "score": 3,
+  "firstSeen": "2026-12-07",
+  "updated": "2026-12-07",
+  "tags": [],
+  "rankings": [],
+  "maker": "Cactus"
+}

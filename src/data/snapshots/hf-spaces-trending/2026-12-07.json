@@ -1,0 +1,223 @@
+{
+ "source": "hf",
+ "sourceName": "Hugging Face",
+ "kind": "feed",
+ "badge": "HF Spaces",
+ "list": "Trending Spaces",
+ "metric": "trendingScore 排序（API 顺序）",
+ "url": "https://huggingface.co/spaces?sort=trending",
+ "period": "2026-12-07",
+ "fetched": "2026-12-07T03:11:06.837Z",
+ "rows": [
+  {
+   "rank": 1,
+   "name": "kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+   "url": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+   "value": "♥ 306",
+   "extra": "gradio"
+  },
+  {
+   "rank": 2,
+   "name": "baidu/Unlimited-SVG",
+   "url": "https://huggingface.co/spaces/baidu/Unlimited-SVG",
+   "value": "♥ 147",
+   "extra": "gradio"
+  },
+  {
+   "rank": 3,
+   "name": "google/cellgemma",
+   "url": "https://huggingface.co/spaces/google/cellgemma",
+   "value": "♥ 141",
+   "extra": "gradio"
+  },
+  {
+   "rank": 4,
+   "name": "traderharikrishna/Wan_2.2_I2V_14B_Custom_Lora",
+   "url": "https://huggingface.co/spaces/traderharikrishna/Wan_2.2_I2V_14B_Custom_Lora",
+   "value": "♥ 191",
+   "extra": "gradio"
+  },
+  {
+   "rank": 5,
+   "name": "dlouapre/looped-transformers",
+   "url": "https://huggingface.co/spaces/dlouapre/looped-transformers",
+   "value": "♥ 176",
+   "extra": "docker"
+  },
+  {
+   "rank": 6,
+   "name": "MiniMaxAI/minimax-h3-image",
+   "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
+   "value": "♥ 483",
+   "extra": "gradio"
+  },
+  {
+   "rank": 7,
+   "name": "rdata92/LTX-2.3-10Eros",
+   "url": "https://huggingface.co/spaces/rdata92/LTX-2.3-10Eros",
+   "value": "♥ 373",
+   "extra": "gradio"
+  },
+  {
+   "rank": 8,
+   "name": "rdata92/qwen-image-21-uncensored",
+   "url": "https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored",
+   "value": "♥ 233",
+   "extra": "gradio"
+  },
+  {
+   "rank": 9,
+   "name": "hugging-apps/bfs-best-face-swap",
+   "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
+   "value": "♥ 1118",
+   "extra": "gradio"
+  },
+  {
+   "rank": 10,
+   "name": "harness-hub/harness-leaderboard",
+   "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+   "value": "♥ 629",
+   "extra": "docker"
+  },
+  {
+   "rank": 11,
+   "name": "ibm-granite/granite-docling-v2-playground",
+   "url": "https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground",
+   "value": "♥ 89",
+   "extra": "gradio"
+  },
+  {
+   "rank": 12,
+   "name": "Ridinthatjawn/wan2-2-fp8da-aoti-preview-2c-finishing",
+   "url": "https://huggingface.co/spaces/Ridinthatjawn/wan2-2-fp8da-aoti-preview-2c-finishing",
+   "value": "♥ 100",
+   "extra": "gradio"
+  },
+  {
+   "rank": 13,
+   "name": "waitinghere/Krea2T-Revamped",
+   "url": "https://huggingface.co/spaces/waitinghere/Krea2T-Revamped",
+   "value": "♥ 281",
+   "extra": "gradio"
+  },
+  {
+   "rank": 14,
+   "name": "amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+   "url": "https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+   "value": "♥ 229",
+   "extra": "gradio"
+  },
+  {
+   "rank": 15,
+   "name": "hugging-apps/inkling-2-mini-3d-coder",
+   "url": "https://huggingface.co/spaces/hugging-apps/inkling-2-mini-3d-coder",
+   "value": "♥ 52",
+   "extra": "gradio"
+  },
+  {
+   "rank": 16,
+   "name": "Lakonik/pi-H3",
+   "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
+   "value": "♥ 252",
+   "extra": "gradio"
+  },
+  {
+   "rank": 17,
+   "name": "HikariDawn/CodecOPSD-H3-Ref2VA",
+   "url": "https://huggingface.co/spaces/HikariDawn/CodecOPSD-H3-Ref2VA",
+   "value": "♥ 65",
+   "extra": "gradio"
+  },
+  {
+   "rank": 18,
+   "name": "akhaliq/Unlimited-SVG-ZeroGPU",
+   "url": "https://huggingface.co/spaces/akhaliq/Unlimited-SVG-ZeroGPU",
+   "value": "♥ 33",
+   "extra": "gradio"
+  },
+  {
+   "rank": 19,
+   "name": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+   "url": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+   "value": "♥ 3873",
+   "extra": "gradio"
+  },
+  {
+   "rank": 20,
+   "name": "r3gm/wan2-2-fp8da-aoti-preview",
+   "url": "https://huggingface.co/spaces/r3gm/wan2-2-fp8da-aoti-preview",
+   "value": "♥ 3290",
+   "extra": "gradio"
+  },
+  {
+   "rank": 21,
+   "name": "kazufusa/MiniMax-H3-Turbo-Lora-UNCENSORED-Workflow",
+   "url": "https://huggingface.co/spaces/kazufusa/MiniMax-H3-Turbo-Lora-UNCENSORED-Workflow",
+   "value": "♥ 163",
+   "extra": "gradio"
+  },
+  {
+   "rank": 22,
+   "name": "amisima/MiniMax-H3-Turbo-P-H3-Image-Studio",
+   "url": "https://huggingface.co/spaces/amisima/MiniMax-H3-Turbo-P-H3-Image-Studio",
+   "value": "♥ 64",
+   "extra": "gradio"
+  },
+  {
+   "rank": 23,
+   "name": "AST-1320/Qwen-2511-Plus-Flux.2-klein",
+   "url": "https://huggingface.co/spaces/AST-1320/Qwen-2511-Plus-Flux.2-klein",
+   "value": "♥ 467",
+   "extra": "gradio"
+  },
+  {
+   "rank": 24,
+   "name": "Ekam/Libra-TTS",
+   "url": "https://huggingface.co/spaces/Ekam/Libra-TTS",
+   "value": "♥ 43",
+   "extra": "gradio"
+  },
+  {
+   "rank": 25,
+   "name": "X-HighVoltage-X/qwen-image-2.1-uncensored-aio-loras",
+   "url": "https://huggingface.co/spaces/X-HighVoltage-X/qwen-image-2.1-uncensored-aio-loras",
+   "value": "♥ 118",
+   "extra": "gradio"
+  },
+  {
+   "rank": 26,
+   "name": "openbmb/MiniCPM5-15B-A2.5B-Demo",
+   "url": "https://huggingface.co/spaces/openbmb/MiniCPM5-15B-A2.5B-Demo",
+   "value": "♥ 28",
+   "extra": "gradio"
+  },
+  {
+   "rank": 27,
+   "name": "selfit-camera/Omni-Image-Editor",
+   "url": "https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor",
+   "value": "♥ 2948",
+   "extra": "gradio"
+  },
+  {
+   "rank": 28,
+   "name": "nvidia/simready-central",
+   "url": "https://huggingface.co/spaces/nvidia/simready-central",
+   "value": "♥ 478",
+   "extra": "docker"
+  },
+  {
+   "rank": 29,
+   "name": "Neurips-2026-MLIntern-Repro/papers",
+   "url": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/papers",
+   "value": "♥ 28",
+   "extra": "static"
+  },
+  {
+   "rank": 30,
+   "name": "cfahlgren1/imagine",
+   "url": "https://huggingface.co/spaces/cfahlgren1/imagine",
+   "value": "♥ 53",
+   "extra": "static"
+  }
+ ]
+}

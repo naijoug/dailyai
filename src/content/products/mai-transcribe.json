@@ -1,0 +1,18 @@
+{
+  "id": "mai-transcribe",
+  "name": "MAI Transcribe",
+  "aliases": [
+    "MAI Transcribe 2.5"
+  ],
+  "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+  "category": "音频",
+  "region": "global",
+  "oneLiner": "微软 AI 的新语音识别模型，支持 65 种语言，每小时音频 0.1 美元，可一次传入 1 万个关键词做偏置。",
+  "oneLinerEn": "Microsoft AI's new speech-recognition model, covering 65 languages at $0.10 per audio hour",
+  "score": 4,
+  "firstSeen": "2026-12-07",
+  "updated": "2026-12-07",
+  "tags": [],
+  "rankings": [],
+  "maker": "Microsoft AI"
+}
