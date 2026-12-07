@@ -1,0 +1,20 @@
+{
+  "id": "paseo",
+  "name": "Paseo",
+  "aliases": [],
+  "url": "https://paseo.sh",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "开源的编程 Agent 工作台，可在自己的机器上并行运行 Claude Code、Codex、OpenCode 等 30 多种 Agent，桌面和手机端都能用。",
+  "oneLinerEn": "Open-source app for running Claude Code, Codex, OpenCode and 30+ other coding agents in parallel on your own machines, on desktop and mobile.",
+  "score": 4,
+  "firstSeen": "2026-12-07",
+  "updated": "2026-12-07",
+  "tags": [
+    "Agents",
+    "Dev Tools",
+    "Open Source"
+  ],
+  "rankings": [],
+  "maker": "Paseo"
+}
