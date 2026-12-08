@@ -1,0 +1,21 @@
+{
+  "id": "today-ai",
+  "name": "Today AI",
+  "aliases": [
+    "Today AI"
+  ],
+  "url": "https://today.ai",
+  "category": "对话助手",
+  "region": "cn",
+  "maker": "Today AI（齐俊元）",
+  "oneLiner": "主动式 Personal AI：像一个人一样随时聊天，结合个人上下文 always-on 地帮用户发现并推进生活和工作中的事",
+  "oneLinerEn": "A proactive personal AI you chat with like a person; always on, it uses your personal context to spot and move forward things in your life and work.",
+  "score": 4,
+  "firstSeen": "2026-12-08",
+  "updated": "2026-12-08",
+  "tags": [
+    "Agents",
+    "Products"
+  ],
+  "rankings": []
+}

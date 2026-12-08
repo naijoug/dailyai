@@ -1,0 +1,18 @@
+{
+  "id": "magnitude",
+  "name": "Magnitude",
+  "aliases": [],
+  "url": "https://magnitude.dev",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "一个开源本地推理引擎，把模型的专家分摊到显存、内存和 SSD 上，让大型开源模型能在普通 Mac 和 PC 上运行（Apple 芯片、NVIDIA、AMD、Intel，甚至只用 C",
+  "oneLinerEn": "an open-source local inference engine that spreads a model's experts across GPU, RAM and S",
+  "score": 3,
+  "firstSeen": "2026-12-08",
+  "updated": "2026-12-08",
+  "tags": [
+    "Dev Tools",
+    "Open Source"
+  ],
+  "rankings": []
+}

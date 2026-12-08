@@ -1,0 +1,21 @@
+{
+  "id": "databricks",
+  "name": "Databricks",
+  "aliases": [
+    "Databricks"
+  ],
+  "url": "https://www.databricks.com",
+  "category": "开发者平台",
+  "region": "global",
+  "maker": "Databricks",
+  "oneLiner": "数据与 AI 平台：统一数据仓库、数据湖与模型/Agent 开发和部署",
+  "oneLinerEn": "A data and AI platform that unifies warehousing, lakehouse storage, and model and agent development and deployment.",
+  "score": 3,
+  "firstSeen": "2026-12-08",
+  "updated": "2026-12-08",
+  "tags": [
+    "Industry",
+    "Products"
+  ],
+  "rankings": []
+}

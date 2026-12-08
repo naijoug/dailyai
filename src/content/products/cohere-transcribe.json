@@ -1,0 +1,15 @@
+{
+  "id": "cohere-transcribe",
+  "name": "Cohere Transcribe 2",
+  "aliases": [],
+  "url": "https://cohere.com/blog/transcribe-2",
+  "category": "音频",
+  "region": "global",
+  "oneLiner": "Cohere 新推出的开源权重语音识别模型，Apache 2.0 许可。",
+  "oneLinerEn": "Cohere's new open-weight speech-recognition models under Apache 2.0, a 2B model that it sa",
+  "score": 4,
+  "firstSeen": "2026-12-08",
+  "updated": "2026-12-08",
+  "tags": [],
+  "rankings": []
+}

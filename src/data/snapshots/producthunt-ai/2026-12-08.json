@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2026-12-08",
+ "fetched": "2026-12-08T03:13:00.694Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "numen",
+   "url": "https://www.producthunt.com/products/numen-2",
+   "value": "A proactive AI assistant without an app Discussion | Link",
+   "date": "2026-12-04"
+  },
+  {
+   "name": "FirstRun",
+   "url": "https://www.producthunt.com/products/firstrun",
+   "value": "Free AI onboarding audits on your own Claude plan Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "HelpRange",
+   "url": "https://www.producthunt.com/products/helprange",
+   "value": "Let buyers ask their own AI about your data room Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "OpenBase by Afterfault",
+   "url": "https://www.producthunt.com/products/openbase-by-afterfault",
+   "value": "Browser infrastructure for AI agents Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Hook Demo",
+   "url": "https://www.producthunt.com/products/hook-demo",
+   "value": "Social content for your app, cut from your own footage Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Xtensio for Claude and ChatGPT",
+   "url": "https://www.producthunt.com/products/xtensio",
+   "value": "AI researches, writes, designs. Team edits. Client says yes. Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "SubQ Savant",
+   "url": "https://www.producthunt.com/products/subq-savant",
+   "value": "A 4M-token reasoning model for long documents and code Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Index for Mac",
+   "url": "https://www.producthunt.com/products/unite-for-macos",
+   "value": "A Finder that finds things for you Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Prestream",
+   "url": "https://www.producthunt.com/products/prestream",
+   "value": "Interview answers in your Mac's notch, 100% local Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Cruise",
+   "url": "https://www.producthunt.com/products/cruise-2",
+   "value": "Open-source software factory: from ticket to reviewed PR Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "Morrow - Company Brain / Company OS",
+   "url": "https://www.producthunt.com/products/morrow-5",
+   "value": "One brain for your company's people and AI agents Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "OpenPencil",
+   "url": "https://www.producthunt.com/products/openpencil-2",
+   "value": "Open-source, self-hostable Figma-compatible design workspace Discussion | Link",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Opaline",
+   "url": "https://www.producthunt.com/products/rudel",
+   "value": "Local analytics for Claude Code, Codex and Antigravity Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Motn 2.0",
+   "url": "https://www.producthunt.com/products/motn-ai",
+   "value": "Make video ads in Claude & ChatGPT, edit them on a canvas Discussion | Link",
+   "date": "2026-12-05"
+  },
+  {
+   "name": "Gemini 4 Live & Live Translate",
+   "url": "https://www.producthunt.com/products/gemini-6",
+   "value": "Faster live voice AI and speech translation in 70+ languages Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Alesia",
+   "url": "https://www.producthunt.com/products/alesia",
+   "value": "On-device AI Firewall for Agents, Data & Shadow AI Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Miga",
+   "url": "https://www.producthunt.com/products/miga",
+   "value": "Turn TikTok and Instagram recipes into real recipes Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Ante",
+   "url": "https://www.producthunt.com/products/ante-3",
+   "value": "The knowledge base for the AI era Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Mira",
+   "url": "https://www.producthunt.com/products/mirasim",
+   "value": "The agent workspace for builders who can't stop shipping Discussion | Link",
+   "date": "2026-11-18"
+  },
+  {
+   "name": "TixSight",
+   "url": "https://www.producthunt.com/products/tixsight",
+   "value": "Know what your tickets are worth and when to sell Discussion | Link",
+   "date": "2026-11-17"
+  },
+  {
+   "name": "dl.new",
+   "url": "https://www.producthunt.com/products/dl-new",
+   "value": "A router with a flat bill for your coding agent Discussion | Link",
+   "date": "2026-11-24"
+  },
+  {
+   "name": "SixWings",
+   "url": "https://www.producthunt.com/products/sixwings",
+   "value": "Turn GEO into a service your agency can sell and deliver Discussion | Link",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Human Required",
+   "url": "https://www.producthunt.com/products/human-required",
+   "value": "Human Required is a Mac focus app for AI coding Discussion | Link",
+   "date": "2026-11-24"
+  },
+  {
+   "name": "Qwen4-35B-A3B",
+   "url": "https://www.producthunt.com/products/qwen3",
+   "value": "The first open-weight Qwen4 model built for local setups Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "PandaProbe",
+   "url": "https://www.producthunt.com/products/pandaprobe",
+   "value": "Help your agents make fewer mistakes. Discussion | Link",
+   "date": "2026-12-04"
+  },
+  {
+   "name": "Toat",
+   "url": "https://www.producthunt.com/products/toat",
+   "value": "AI assistant with its own phone, so you can put yours down Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "Wispr Flow Canto-2",
+   "url": "https://www.producthunt.com/products/wisprflow",
+   "value": "Wispr Flow's new speech model, 10x bigger than Canto-1 Discussion | Link",
+   "date": "2026-11-24"
+  },
+  {
+   "name": "Excalideo",
+   "url": "https://www.producthunt.com/products/excalideo",
+   "value": "The video editor for humans and AI agents Discussion | Link",
+   "date": "2026-11-30"
+  },
+  {
+   "name": "ROOTKey MCP",
+   "url": "https://www.producthunt.com/products/rootkey-mcp",
+   "value": "Connect any AI assistant to ROOTKey, with your permissions Discussion | Link",
+   "date": "2026-11-04"
+  },
+  {
+   "name": "Notion Notetaker",
+   "url": "https://www.producthunt.com/products/notion",
+   "value": "Meeting memory for you, your team and your AI agents Discussion | Link",
+   "date": "2026-12-01"
+  }
+ ]
+}

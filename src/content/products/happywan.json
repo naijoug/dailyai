@@ -1,0 +1,20 @@
+{
+  "id": "happywan",
+  "name": "HappyWan",
+  "aliases": [
+    "Wan 4.0"
+  ],
+  "url": "https://www.happywan.cn/",
+  "category": "视频",
+  "region": "cn",
+  "oneLiner": "阿里新一代视频生成大模型，由 ATH 多模态生成实验室在 Wan 和 HappyHorse 基础上重新打造。",
+  "oneLinerEn": "Alibaba's next-generation video model, rebuilt by its ATH multimodal generation lab on top",
+  "score": 4,
+  "firstSeen": "2026-12-08",
+  "updated": "2026-12-08",
+  "tags": [
+    "Products"
+  ],
+  "rankings": [],
+  "maker": "阿里巴巴"
+}

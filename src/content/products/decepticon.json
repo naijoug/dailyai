@@ -1,0 +1,17 @@
+{
+  "id": "decepticon",
+  "name": "Decepticon",
+  "aliases": [],
+  "url": "https://decepticon.red",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "一个开源的自主红队 Agent，README 自称不止是「跑一遍 nmap 再写份报告」。",
+  "oneLinerEn": "an open-source autonomous red-team agent that, per its README, goes beyond \"runs nmap and ",
+  "score": 3,
+  "firstSeen": "2026-12-08",
+  "updated": "2026-12-08",
+  "tags": [
+    "Open Source"
+  ],
+  "rankings": []
+}

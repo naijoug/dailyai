@@ -1,0 +1,15 @@
+{
+  "id": "materia-ui",
+  "name": "Materia-UI",
+  "aliases": [],
+  "url": "https://www.materia-ui.com/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "一个仿照《最终幻想 VII》菜单风格的 React 组件库。",
+  "oneLinerEn": "a React component library styled after the menus of Final Fantasy VII.",
+  "score": 2,
+  "firstSeen": "2026-12-08",
+  "updated": "2026-12-08",
+  "tags": [],
+  "rankings": []
+}

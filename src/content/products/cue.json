@@ -1,0 +1,22 @@
+{
+  "id": "cue",
+  "name": "Cue",
+  "aliases": [
+    "Cue AI",
+    "Manus Cue"
+  ],
+  "url": "https://cue.im",
+  "category": "对话助手",
+  "region": "global",
+  "maker": "Manus",
+  "oneLiner": "Manus 推出的 Personal Agent 产品：专注个人生活场景，每个 Agent 有自己的身份，接入用户邮箱、日程等个人上下文后主动办事",
+  "oneLinerEn": "Manus's personal agent product for everyday life: each agent has its own identity and acts proactively once connected to your email, calendar and other personal context.",
+  "score": 4,
+  "firstSeen": "2026-12-08",
+  "updated": "2026-12-08",
+  "tags": [
+    "Agents",
+    "Products"
+  ],
+  "rankings": []
+}

@@ -524,5 +524,16 @@
   "vivix": [
     "Vivix",
     "vivix.ai"
+  ],
+  "cue": [
+    "Cue AI",
+    "Manus Cue"
+  ],
+  "today-ai": [
+    "Today AI",
+    "today.ai"
+  ],
+  "databricks": [
+    "Databricks"
   ]
 }

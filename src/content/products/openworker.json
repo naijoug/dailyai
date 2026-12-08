@@ -5,6 +5,7 @@
   "url": "https://openworker.com",
   "category": "编程/Agent",
   "region": "global",
+  "maker": "Andrew Ng",
   "oneLiner": "吴恩达开源的「AI 同事」桌面应用，外加一套 Harness SDK，用来搭建自己的 Agent 桌面和 Web 应用。",
   "oneLinerEn": "Andrew Ng's open-source \"AI coworker\" desktop app plus a Harness SDK for building your own",
   "score": 4,
@@ -15,6 +16,5 @@
     "Open Source",
     "Products"
   ],
-  "rankings": [],
-  "maker": "Andrew Ng"
+  "rankings": []
 }
