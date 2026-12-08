@@ -5,6 +5,14 @@
 
 ## 2026 年 12 月
 
+### 2026-12-08 · 星期二
+
+Anthropic 研究员 Alpöge 称借 Claude 证出 abc 等数论猜想；OpenAI 首席科学家呼吁设「停止点」，加州提两项前沿 AI 法案；四巨头组建 Agent 上下文互通工作组。
+
+AI Hot 9 · ⭐ 6 条高分
+
+[→ 查看当天详情](2026/12/2026-12-08.md)
+
 ### 2026-12-07 · 星期一
 
 Axios、路透社曝 NSA 要求三大实验室暂停 AI 密码学研究并拟设审查；OpenAI 自称否定光滑 4 维庞加莱猜想，Nature 跟进；吴恩达开源 OpenWorker 登上热榜。
@@ -841,6 +849,7 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 全文文章
 
+- [Concrete techniques instead of "software factory"](articles/poteto-software-factory-concrete-techniques.md) — poteto · 2026-12-08
 - [How Far Behind Are Open-Weight Models?](articles/sebastian-raschka-how-far-behind-open-weight-models.md) — Sebastian Raschka · 2026-12-04
 - [Getting Claude to learn my taste using Projects](articles/dan-fein-claude-learn-my-taste.md) — Dan Fein · 2026-12-03
 - [Your Ambition is your Agent's Bottleneck.](articles/addy-osmani-your-ambition-is-your-agents-bottleneck.md) — Addy Osmani · 2026-12-02
