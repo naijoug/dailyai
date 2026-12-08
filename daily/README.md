@@ -21,7 +21,9 @@ Axios、路透社曝 NSA 要求三大实验室暂停 AI 密码学研究并拟设
 
 🆕 今日新品：HyProver、MAI Transcribe、OpenWorker +3
 
-AI Hot 10 · Tech 13 · ⭐ 11 条高分
+🎙 访谈与播客：Founder Park、The a16z Show、Founder Park
+
+AI Hot 10 · Tech 13 · 访谈/播客 3 · ⭐ 11 条高分
 
 [→ 查看当天详情](2026/12/2026-12-07.md)
 
@@ -735,6 +737,9 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [Founder Park：对话齐俊元：大厂都在做的 Personal AI，创业公司还有「两线生机」](2026/12/2026-12-07.md#interviews) — 访谈 · 2026-12-07 · [原文](https://www.163.com/dy/article/LDJ6GVP805566TJ2.html)
+- [The a16z Show：Databricks CEO Ali Ghodsi：「AI 差不多在管理我」](2026/12/2026-12-07.md#interviews) — 播客 · 2026-12-07 · [原文](https://a16z.simplecast.com/episodes/databricks-ceo-ali-ghodsi-ai-kind-of-manages-me-o5W5mP0W)
+- [Founder Park：对话 Manus 张涛：做 AI 产品要学会放手，放手越多，智能越强](2026/12/2026-12-07.md#interviews) — 访谈 · 2026-12-07 · [原文](https://www.163.com/dy/article/LDI60CMU05566TJ2.html)
 - [Lenny's Podcast：科技行业增长最快的岗位：为什么人人都在招前线部署工程师｜Jack Gaul（Serval 创始部署工程师）](2026/12/2026-12-06.md#interviews) — 播客 · 2026-12-06 · [原文](https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role)
 - [The a16z Show：Sam Altman：「我们正处在奇点前夜」](2026/12/2026-12-06.md#interviews) — 播客 · 2026-12-06 · [原文](https://a16z.simplecast.com/episodes/sam-altman-were-on-the-eve-of-the-singularity-SWw0UeIm)
 - [Founder Park：对话 Vivix 刘宇：今天的视频模型，还在给上一个时代做工具](2026/12/2026-12-05.md#interviews) — 访谈 · 2026-12-05 · [原文](https://www.163.com/dy/article/LDDT6NO605566TJ2.html)
