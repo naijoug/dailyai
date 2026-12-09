@@ -1,0 +1,17 @@
+{
+  "id": "aside",
+  "name": "Aside",
+  "aliases": [],
+  "url": "https://aside.com",
+  "category": "办公",
+  "region": "global",
+  "oneLiner": "Aside 的浏览器 Agent 新增 Computer Use：可在 macOS 上跨多个桌面应用后台运行，Mac 和 Windows 已可用",
+  "oneLinerEn": "Aside's browser agent adds Computer Use, which runs in the background across desktop apps on macOS; available on Mac and Windows",
+  "score": 3,
+  "firstSeen": "2026-11-07",
+  "updated": "2026-11-07",
+  "tags": [
+    "Dev Tools"
+  ],
+  "rankings": []
+}

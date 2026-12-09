@@ -1,0 +1,17 @@
+{
+  "id": "hyperflow-h3-flash",
+  "name": "HyperFlow H3 Flash",
+  "aliases": [],
+  "url": "https://www.videorebirth.com/lp/hyperflow-flash",
+  "category": "视频",
+  "region": "global",
+  "oneLiner": "Video Rebirth 把 MiniMax-H3 压成 13.7B 参数、4–8 步采样的版本，一次生成视频和同步立体声",
+  "oneLinerEn": "Video Rebirth's 13.7B-parameter, 4–8 step version of MiniMax-H3 that generates video and synchronized stereo audio together",
+  "score": 4,
+  "firstSeen": "2026-11-07",
+  "updated": "2026-11-07",
+  "tags": [
+    "Dev Tools"
+  ],
+  "rankings": []
+}
