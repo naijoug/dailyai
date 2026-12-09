@@ -5,6 +5,16 @@
 
 ## 2026 年 12 月
 
+### 2026-12-09 · 星期三
+
+谷歌发布可拆图层、出透明背景的 Nano Banana 3；Anthropic 禁止用 Claude 研究破解主流密码，并借 Claude 找到矮行星候选；ChatGPT 的 dot 有了自己的邮箱。
+
+🆕 今日新品：Cora（Canva）、Cloudflare CLI (cf) 1.0、Vega（Niantic Spatial） +2
+
+AI Hot 10 · Tech 12 · ⭐ 14 条高分
+
+[→ 查看当天详情](2026/12/2026-12-09.md)
+
 ### 2026-12-08 · 星期二
 
 Anthropic 研究员 Alpöge 称借 Claude 证出 abc 等数论猜想；OpenAI 首席科学家呼吁设「停止点」，加州提两项前沿 AI 法案；四巨头组建 Agent 上下文互通工作组。
