@@ -1,0 +1,134 @@
+{
+ "source": "openrouter",
+ "sourceName": "OpenRouter",
+ "kind": "products",
+ "badge": "OpenRouter",
+ "list": "Apps · 本周 token 用量",
+ "metric": "经 OpenRouter 的 token 总量（本周）",
+ "url": "https://openrouter.ai/rankings#apps",
+ "period": "2026-12-09",
+ "fetched": "2026-12-09T03:07:18.064Z",
+ "note": "rank 取 OpenRouter 页面原值；页面只公开部分 App，排名可能不连续。",
+ "rows": [
+  {
+   "rank": 3,
+   "name": "Claude Code",
+   "url": "https://claude.ai/code",
+   "value": "15.97T tokens"
+  },
+  {
+   "rank": 4,
+   "name": "Hermes Agent",
+   "url": "https://hermes-agent.nousresearch.com/",
+   "value": "11.62T tokens"
+  },
+  {
+   "rank": 5,
+   "name": "pi",
+   "url": "https://pi.dev/",
+   "value": "8.27T tokens"
+  },
+  {
+   "rank": 6,
+   "name": "Kilo Code",
+   "url": "https://kilocode.ai/",
+   "value": "7.56T tokens"
+  },
+  {
+   "rank": 7,
+   "name": "Strix",
+   "url": "https://strix.ai/",
+   "value": "2.92T tokens"
+  },
+  {
+   "rank": 8,
+   "name": "Codex",
+   "url": "https://openai.com/codex/",
+   "value": "2.67T tokens"
+  },
+  {
+   "rank": 9,
+   "name": "omp",
+   "url": "https://omp.sh/",
+   "value": "2.58T tokens"
+  },
+  {
+   "rank": 10,
+   "name": "DeepSeek Harness",
+   "url": "https://github.com/deepseek-ai/deepseek-harness",
+   "value": "2.34T tokens"
+  },
+  {
+   "rank": 12,
+   "name": "OpenClaw",
+   "url": "https://openclaw.ai/",
+   "value": "1.73T tokens"
+  },
+  {
+   "rank": 14,
+   "name": "OpenHands",
+   "url": "https://docs.all-hands.dev/",
+   "value": "1.35T tokens"
+  },
+  {
+   "rank": 15,
+   "name": "Portkey AI",
+   "url": "https://portkey.ai/",
+   "value": "1.14T tokens"
+  },
+  {
+   "rank": 18,
+   "name": "ISEKAI ZERO",
+   "url": "https://www.isekai.world/",
+   "value": "865.8B tokens"
+  },
+  {
+   "rank": 22,
+   "name": "HighLevel",
+   "url": "https://www.gohighlevel.com/",
+   "value": "562.3B tokens"
+  },
+  {
+   "rank": 23,
+   "name": "Hello Minds, powered by Ethoswarm",
+   "url": "https://www.hellominds.ai/",
+   "value": "538.8B tokens"
+  },
+  {
+   "rank": 24,
+   "name": "Freebuff",
+   "url": "https://freebuff.com/",
+   "value": "521.1B tokens"
+  },
+  {
+   "rank": 26,
+   "name": "Descript",
+   "url": "https://descript.com/",
+   "value": "433.7B tokens"
+  },
+  {
+   "rank": 27,
+   "name": "LangChain",
+   "url": "https://docs.langchain.com/",
+   "value": "417.7B tokens"
+  },
+  {
+   "rank": 28,
+   "name": "Celestix",
+   "url": "https://celestix.ai/",
+   "value": "386.4B tokens"
+  },
+  {
+   "rank": 29,
+   "name": "Aura",
+   "url": "https://geniusplugin.vercel.app/",
+   "value": "367.0B tokens"
+  },
+  {
+   "rank": 30,
+   "name": "HackerAI",
+   "url": "https://hackerai.co/",
+   "value": "350.1B tokens"
+  }
+ ]
+}

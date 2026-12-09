@@ -1,0 +1,15 @@
+{
+  "id": "nocompiler",
+  "name": "NoCompiler",
+  "aliases": [],
+  "url": "https://nocompiler.dev/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "一个以 Show HN 发布的「带类型汇编」框架，让 AI Agent 直接写或优化机器码，由 Lean 4 检查器证明内存安全以及与原代码等价；",
+  "oneLinerEn": "a typed-assembly framework, posted as a Show HN, that lets AI agents write or optimize mac",
+  "score": 3,
+  "firstSeen": "2026-12-09",
+  "updated": "2026-12-09",
+  "tags": [],
+  "rankings": []
+}

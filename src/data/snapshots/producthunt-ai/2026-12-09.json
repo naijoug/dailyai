@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2026-12-09",
+ "fetched": "2026-12-09T03:07:18.064Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "MagicOS by Magic Patterns",
+   "url": "https://www.producthunt.com/products/magicpatterns",
+   "value": "Claude Design alternative Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Fish Audio Transcribe Stream 2",
+   "url": "https://www.producthunt.com/products/fish-speech",
+   "value": "Speech-to-text for voice agents, with early turn detection Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Cohere Transcribe 2",
+   "url": "https://www.producthunt.com/products/cohere-2",
+   "value": "Top open-weight ASR with word timestamps and a 450M Nano Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Makelead",
+   "url": "https://www.producthunt.com/products/makelead",
+   "value": "The AI sales rep that books meetings for you Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Weave Code Max",
+   "url": "https://www.producthunt.com/products/weave",
+   "value": "High-quality coding agent work for $10 / month Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Sayo",
+   "url": "https://www.producthunt.com/products/sayo",
+   "value": "Real-time AI translator for calls and videos Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Signal",
+   "url": "https://www.producthunt.com/products/vouch-4",
+   "value": "Turn one customer interview into a full case study campaign Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Reflex Workflows",
+   "url": "https://www.producthunt.com/products/reflex-5",
+   "value": "Build AI workflows into the software that runs your business Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Postatron",
+   "url": "https://www.producthunt.com/products/postatron",
+   "value": "Let your AI agent run your social media on 8 platforms Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Remix 2.0",
+   "url": "https://www.producthunt.com/products/remix-9",
+   "value": "Idea→researched→tested→shipped, by agents on your real app Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "ProhostAI",
+   "url": "https://www.producthunt.com/products/prohostai",
+   "value": "Chat with AI agents & people in group chats, channels + DMs Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Suncly for Agent Tool Assurance",
+   "url": "https://www.producthunt.com/products/suncly",
+   "value": "Verify how your MCP tools actually behave Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Gopu",
+   "url": "https://www.producthunt.com/products/gopu",
+   "value": "Tap one key, get a reply drafted from what's on screen Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "Loopback Inbox",
+   "url": "https://www.producthunt.com/products/loopback-inbox",
+   "value": "One inbox for every agent you run Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Aux Browser",
+   "url": "https://www.producthunt.com/products/aux-browser",
+   "value": "The browser built for you and your agents Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Zo Cloud",
+   "url": "https://www.producthunt.com/products/zo-computer",
+   "value": "Infrastructure for autonomous software Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Exaflop by Luminal",
+   "url": "https://www.producthunt.com/products/exaflop-by-luminal",
+   "value": "Launch a swarm of coding agents that check their work. Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Shotmaxxing",
+   "url": "https://www.producthunt.com/products/shotmaxxing",
+   "value": "The screen recorder for your AI agent to film demos Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Supermux Applets",
+   "url": "https://www.producthunt.com/products/supermux-the-mobile-first-ade",
+   "value": "Ask your agent for a little app for all your devices. Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Evals by Agnost AI",
+   "url": "https://www.producthunt.com/products/agnost-ai",
+   "value": "Self-maintaining evals for your AI agents Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "OpenBorg",
+   "url": "https://www.producthunt.com/products/openborg",
+   "value": "Give each AI agent its own Linux desktop you can take over. Discussion | Link",
+   "date": "2026-11-30"
+  },
+  {
+   "name": "Trigger.dev: Agent observability",
+   "url": "https://www.producthunt.com/products/trigger-dev",
+   "value": "See why your AI agent runs fail, then fix and replay them Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Triagic",
+   "url": "https://www.producthunt.com/products/triagic",
+   "value": "AI that investigates support tickets on your own systems. Discussion | Link",
+   "date": "2026-09-21"
+  },
+  {
+   "name": "Mo for Pull Requests",
+   "url": "https://www.producthunt.com/products/momentic-3",
+   "value": "Catch bugs before you merge with automated PR testing Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Shotik",
+   "url": "https://www.producthunt.com/products/shotik",
+   "value": "The AI growth engineer for your app Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Deckbell",
+   "url": "https://www.producthunt.com/products/deckbell",
+   "value": "The issue tracker with chat and coding agents built in Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Pen Buddy",
+   "url": "https://www.producthunt.com/products/pen-buddy",
+   "value": "Notes and study, rebuilt for the AI era Discussion | Link",
+   "date": "2026-10-28"
+  },
+  {
+   "name": "HappyWan",
+   "url": "https://www.producthunt.com/products/happywan-4",
+   "value": "Alibaba's next-generation video model Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "redu.cloud Sandboxes",
+   "url": "https://www.producthunt.com/products/redu-cloud",
+   "value": "Open-source performance sandboxes Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Buffy by Freebuff",
+   "url": "https://www.producthunt.com/products/freebuff-2",
+   "value": "Your 100% free, unlimited personal AI assistant Discussion | Link",
+   "date": "2026-12-04"
+  }
+ ]
+}

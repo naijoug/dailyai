@@ -1,0 +1,17 @@
+{
+  "id": "cloudflare-cf-cli",
+  "name": "Cloudflare CLI (cf) 1.0",
+  "aliases": [],
+  "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "正式发布，成为所有 Cloudflare 项目的推荐 CLI，2900 多条命令直接由 API schema 生成，「为人和编程 Agent 而做」：每条 API 命令都向标准输出",
+  "oneLinerEn": "now generally available and the recommended CLI for all Cloudflare projects, with more tha",
+  "score": 4,
+  "firstSeen": "2026-12-09",
+  "updated": "2026-12-09",
+  "tags": [
+    "Dev Tools"
+  ],
+  "rankings": []
+}
