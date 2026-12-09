@@ -71,7 +71,7 @@ summary_tr: "One-line summary in the other language"
 
 每次运行：
 
-1. 按 Collect.md 优先检查已验证入口，并对观察中的源做有限核验，挑出上次运行之后发布的 AI / Agent 相关单集或文章（每次 0–5 条，宁缺毋滥）。
+1. 按 Collect.md 优先检查已验证入口，并对观察中的源做有限核验，挑出上次运行之后发布的 AI / Agent 相关单集或文章（每次 0–5 条，宁缺毋滥）。读取范围按信息源分档（每日档每次读，每周档只在周一读，停读不读）；不再每次主动发现新播客，改为每周一次、最多 2 次读取的有上限的发现。
 2. 读 show notes / 文字稿 / 原文，写 `src/content/interviews/<id>.md`（只写摘要要点 + 短引用）。
 3. 处理产品关联（见上）。
 4. 更新运行记录的 last_hit / misses / status；新增好来源、改址或状态变化同步更新 Collect.md。

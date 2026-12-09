@@ -8,6 +8,8 @@
 //   node scripts/fetch-check.mjs --suggest-promote [--apply]             「观察中」里被 ≥2 期汇总引用的源；--apply 时把它移到「新增源」（有订阅则加入 feeds.txt）
 //   node scripts/fetch-check.mjs --cleanup [--keep N]                    删除 tech-digest 下的 run-* 原始抓取目录（保留各期 .md 汇总）
 // 其他：--no-degrade 不自动降级；--threshold N（默认 6）；--only a,b 只抓指定源。
+// 分档（省额度）：--tier daily|weekly|all。feeds.txt 里没有 tier= 标记的源算 daily，tier=weekly 的是每周档；
+//   --tier daily 只抓每日档，--tier weekly 只抓每周档，不加或 --tier all 抓全部（和以前一样）。停读的源在 feeds.txt 里是 `#stop` 注释，不会被抓。
 // 环境变量（测试用）：FC_SOURCES_DIR（默认 /workspace/sources）、FC_DIGEST_DIR（默认 /workspace/tech-digest）。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,7 +39,7 @@ function loadFeeds() {
     if (!name || !/^https?:\/\//.test(url || '')) { console.warn(`! 跳过无法解析的行：${l}`); continue; }
     if (banned(url)) { console.warn(`! ${name} 在禁止名单（36氪/机器之心），已忽略`); continue; }
     const f = flags.split(',').filter(Boolean);
-    out.push({ name, url, fixed: f.includes('fixed'), html: f.includes('html') });
+    out.push({ name, url, fixed: f.includes('fixed'), html: f.includes('html'), tier: (f.find((x) => x.startsWith('tier=')) || 'tier=daily').slice(5) });
   }
   return out;
 }
@@ -111,7 +113,9 @@ async function runFetch() {
   const dir = val('--dir', null);
   if (dir) fs.mkdirSync(dir, { recursive: true });
   const only = val('--only', null)?.split(',');
-  const feeds = loadFeeds().filter((f) => !only || only.includes(f.name));
+  const tier = val('--tier', 'all');
+  if (!['all', 'daily', 'weekly'].includes(tier)) { console.error(`! --tier 只能是 daily、weekly 或 all，收到：${tier}`); process.exit(2); }
+  const feeds = loadFeeds().filter((f) => (!only || only.includes(f.name)) && (tier === 'all' || f.tier === tier));
   const st = loadStatus(); st.threshold = N;
   const now = new Date().toISOString();
   const results = []; let next = 0;
@@ -138,7 +142,7 @@ async function runFetch() {
   for (const src of degraded) applyDegrade(src, st.sources[src.name]);
   saveStatus(st);
   const ok = results.length - failed.length;
-  console.log(`抓取 ${results.length} 个源：成功 ${ok}，失败 ${failed.length}${dir ? `，已保存到 ${dir}` : '（仅检查，未保存）'}`);
+  console.log(`${tier === 'all' ? '' : `[${tier} 档] `}抓取 ${results.length} 个源：成功 ${ok}，失败 ${failed.length}${dir ? `，已保存到 ${dir}` : '（仅检查，未保存）'}`);
   for (const [src, s] of failed) console.log(`  ✗ ${src.name}${src.fixed ? '（固定源）' : ''}  ${s.lastErrorKind}  连续失败 ${s.consecutiveFails}/${N}`);
   if (flagged.length) console.log(`  ⚑ 固定源达到阈值，只标记不移除：${flagged.join('、')}`);
   if (degraded.length) console.log(`  ↓ 已降级到「已移除」：${degraded.map((d) => d.name).join('、')}`);
@@ -205,7 +209,7 @@ async function runSuggest() {
       if (r.moved && looksLikeFeed(h.url)) {
         const probe = await fetchOne({ url: h.url, html: false });
         const id = h.host.replace(/\.[a-z]+$/, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
-        if (probe.kind === 'ok' && !fs.readFileSync(FEEDS, 'utf8').includes(h.url)) { fs.appendFileSync(FEEDS, `${id} ${h.url}\n`); console.log(`    订阅可用，已加入 feeds.txt：${id}`); }
+        if (probe.kind === 'ok' && !fs.readFileSync(FEEDS, 'utf8').includes(h.url)) { fs.appendFileSync(FEEDS, `${id} ${h.url} tier=weekly\n`); console.log(`    订阅可用，已加入 feeds.txt：${id}`); }
       }
     }
     fs.writeFileSync(SITES, md);
