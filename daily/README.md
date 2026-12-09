@@ -363,31 +363,31 @@ AI Hot 17 · Tech 25 · 访谈/播客 4 · ⭐ 23 条高分
 
 ### 2026-11-09 · 星期一
 
-从 AI 辅助实验到协作交付：保留测试证据、精选 PR 摘要，并补录 GitHub 聊天集成正式开放。
+补遗：阿里云 Token Plan 加量降价；姚期智与杨植麟合著 TCSExam；Berkeley 论文称自改 harness 的 Agent 会丢旧任务。
 
-🎙 访谈与播客：How I AI、Latent Space
+🎙 访谈与播客：How I AI、科技早知道、Latent Space
 
-Tech 3 · 访谈/播客 2 · ⭐ 2 条高分
+AI Hot 8 · Tech 8 · 访谈/播客 3 · ⭐ 7 条高分
 
 [→ 查看当天详情](2026/11/2026-11-09.md)
 
 ### 2026-11-08 · 星期日
 
-补充 Agent 记忆互通的工程讨论：数据导出不等于实时共享，来源追踪也不能消除记忆投毒。
+补遗：Codex 负责人澄清 Pro 各档没有 5 小时限额；dots 可自动取邮箱里的验证码登录；Addy Osmani 长文称用编程 Agent 就是在当管理者；Anthropic 估值据称较此前传闻腰斩，IPO 宣传周一开启。
 
-🎙 访谈与播客：Lenny's Podcast、Latent Space
+🎙 访谈与播客：Lenny's Podcast、Y Combinator Startup Podcast、Latent Space
 
-AI Hot 1 · Tech 3 · 访谈/播客 2 · ⭐ 2 条高分
+AI Hot 7 · Tech 7 · 访谈/播客 3 · ⭐ 5 条高分
 
 [→ 查看当天详情](2026/11/2026-11-08.md)
 
 ### 2026-11-07 · 星期六
 
-今天关注实验判断与 Agent 工作流；补查 agent-desktop 的 MCP 接口和边界，别把后台操作解读为所有应用都不抢焦点。
+补遗：DeepMind 的 AI 辅助密码分析瞄准旧版 RSA；OpenAI 首轮融资 110 亿美元到账，估值 1.25 万亿；Google 提出把记忆写进权重的 SLEEP；Aside 推出电脑操作 Agent。
 
-🆕 今日新品：Glasshand
+🆕 今日新品：Glasshand、HyperFlow H3 Flash、Aside
 
-AI Hot 5 · Tech 6 · ⭐ 9 条高分
+AI Hot 13 · Tech 10 · ⭐ 14 条高分
 
 [→ 查看当天详情](2026/11/2026-11-07.md)
 
@@ -820,8 +820,10 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 - [AI炼金术：啊？？？用 AI 替自己看小姐姐跳舞？？？｜对谈超线性学院鸭哥](2026/11/2026-11-10.md#interviews) — 播客 · 2026-11-10 · [原文](https://www.ximalaya.com/sound/1031626765)
 - [How I AI：Claude Fable 5.2 评测：快、有创意，终于不烦人了](2026/11/2026-11-10.md#interviews) — 播客 · 2026-11-10 · [原文](https://podcasts.apple.com/us/podcast/claude-fable-5-2-review-fast-creative-and-finally-not/id1809663079?i=1000800846879)
 - [How I AI：William Imoh：用 AI 开发语音学习应用，并搭建创始人 Agent 团队](2026/11/2026-11-09.md#interviews) — 播客 · 2026-11-09 · [原文](https://podcasts.apple.com/us/podcast/how-this-founder-built-a-better-duolingo-with/id1809663079?i=1000800758404)
+- [科技早知道：通用 AI 助手走向大众，垂直 Agent 的机遇藏在哪里？｜对话小影科技韩晟 S10E35](2026/11/2026-11-09.md#interviews) — 播客 · 2026-11-09 · [原文](https://guiguzaozhidao.fireside.fm/20240450)
 - [Latent Space：前沿实验室买什么：Handshake 的专业数据与 Agent 评测](2026/11/2026-11-09.md#interviews) — 播客 · 2026-11-09 · [原文](https://latent.space/p/handshake/)
 - [Lenny's Podcast：为什么产品经理突然又值钱了｜Gemini 产品负责人 Tulsee Doshi](2026/11/2026-11-08.md#interviews) — 播客 · 2026-11-08 · [原文](https://www.lennysnewsletter.com/p/what-it-actually-takes-to-build-frontier)
+- [Y Combinator Startup Podcast：如何构建未来：Paul Graham 对话 Replit CEO Amjad Masad](2026/11/2026-11-08.md#interviews) — 播客 · 2026-11-08 · [原文](https://www.youtube.com/watch?v=Q78dJ0vkWe8)
 - [Latent Space：Mihail Eric：斯坦福如何教授 AI 原生工程](2026/11/2026-11-08.md#interviews) — 播客 · 2026-11-08 · [原文](https://latent.space/p/one_million_ai_engineer_special_how_stanford_teaches_ai-native_engineering_mihail_eric_monaco/)
 - [Latent Space：对话 Fabian Theis：从描绘生物系统走向预测与干预](2026/11/2026-11-06.md#interviews) — 播客 · 2026-11-06 · [原文](https://latent.space/p/controlling-biology-fabian-theis-helmholtz-munich/)
 - [晚点聊 LateTalk：晚点聊 185：与 Amont 李肇宇聊 Anthropic 定价逻辑和潜在风险](2026/11/2026-11-06.md#interviews) — 播客 · 2026-11-06 · [原文](https://podcast.latepost.com/185)
