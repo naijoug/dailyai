@@ -535,5 +535,9 @@
   ],
   "databricks": [
     "Databricks"
+  ],
+  "apify": [
+    "Apify",
+    "apify.com"
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "id": "apify",
+  "name": "Apify",
+  "aliases": [
+    "Apify"
+  ],
+  "url": "https://apify.com",
+  "category": "开发者平台",
+  "region": "global",
+  "maker": "Apify",
+  "oneLiner": "网页抓取与自动化工具市场：开发者把爬虫等工具做成 Actor 出售，人和 AI Agent 都可以按结果付费调用",
+  "oneLinerEn": "A marketplace for web scraping and automation tools: developers sell scrapers and other tools as Actors that people and AI agents can call and pay for by result.",
+  "score": 3,
+  "firstSeen": "2026-12-09",
+  "updated": "2026-12-09",
+  "tags": [
+    "Agents",
+    "Dev Tools"
+  ],
+  "rankings": []
+}
