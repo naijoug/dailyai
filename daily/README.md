@@ -9,9 +9,11 @@
 
 谷歌发布可拆图层、出透明背景的 Nano Banana 3；Anthropic 禁止用 Claude 研究破解主流密码，并借 Claude 找到矮行星候选；ChatGPT 的 dot 有了自己的邮箱。
 
-🆕 今日新品：Cora（Canva）、Cloudflare CLI (cf) 1.0、Vega（Niantic Spatial） +2
+🆕 今日新品：Cora（Canva）、Cloudflare CLI (cf) 1.0、Vega（Niantic Spatial） +3
 
-AI Hot 10 · Tech 12 · ⭐ 14 条高分
+🎙 访谈与播客：Latent Space
+
+AI Hot 10 · Tech 12 · 访谈/播客 1 · ⭐ 14 条高分
 
 [→ 查看当天详情](2026/12/2026-12-09.md)
 
@@ -747,6 +749,7 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [Latent Space：Agent 电商现状：Apify CEO Jan Čurn](2026/12/2026-12-09.md#interviews) — 播客 · 2026-12-09 · [原文](https://latent.space/p/apify)
 - [Founder Park：对话齐俊元：大厂都在做的 Personal AI，创业公司还有「两线生机」](2026/12/2026-12-07.md#interviews) — 访谈 · 2026-12-07 · [原文](https://www.163.com/dy/article/LDJ6GVP805566TJ2.html)
 - [The a16z Show：Databricks CEO Ali Ghodsi：「AI 差不多在管理我」](2026/12/2026-12-07.md#interviews) — 播客 · 2026-12-07 · [原文](https://a16z.simplecast.com/episodes/databricks-ceo-ali-ghodsi-ai-kind-of-manages-me-o5W5mP0W)
 - [Founder Park：对话 Manus 张涛：做 AI 产品要学会放手，放手越多，智能越强](2026/12/2026-12-07.md#interviews) — 访谈 · 2026-12-07 · [原文](https://www.163.com/dy/article/LDI60CMU05566TJ2.html)
