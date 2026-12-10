@@ -9,7 +9,9 @@
 
 Google AI Ultra 订阅可在 OpenCode、Amp 等 7 款编程 Agent 里用 Gemini 4，Gemini 企业 Agent 全球开放并推出 minis；Claude API 支持异步工具，Claude Code 团队公开 PR 审批自动化方法。
 
-AI Hot 10 · ⭐ 5 条高分
+🆕 今日新品：Kite、Theta、LobsterAI +2
+
+AI Hot 10 · Tech 12 · ⭐ 9 条高分
 
 [→ 查看当天详情](2026/12/2026-12-10.md)
 
@@ -17,7 +19,7 @@ AI Hot 10 · ⭐ 5 条高分
 
 谷歌发布可拆图层、出透明背景的 Nano Banana 3；Anthropic 禁止用 Claude 研究破解主流密码，并借 Claude 找到矮行星候选；ChatGPT 的 dot 有了自己的邮箱。
 
-🆕 今日新品：Cora（Canva）、Cloudflare CLI (cf) 1.0、Vega（Niantic Spatial） +3
+🆕 今日新品：Cora（Canva）、Cloudflare CLI (cf) 1.0、Metaview +4
 
 🎙 访谈与播客：Latent Space
 
