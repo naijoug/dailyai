@@ -5,6 +5,14 @@
 
 ## 2026 年 12 月
 
+### 2026-12-10 · 星期四
+
+Google AI Ultra 订阅可在 OpenCode、Amp 等 7 款编程 Agent 里用 Gemini 4，Gemini 企业 Agent 全球开放并推出 minis；Claude API 支持异步工具，Claude Code 团队公开 PR 审批自动化方法。
+
+AI Hot 10 · ⭐ 5 条高分
+
+[→ 查看当天详情](2026/12/2026-12-10.md)
+
 ### 2026-12-09 · 星期三
 
 谷歌发布可拆图层、出透明背景的 Nano Banana 3；Anthropic 禁止用 Claude 研究破解主流密码，并借 Claude 找到矮行星候选；ChatGPT 的 dot 有了自己的邮箱。
