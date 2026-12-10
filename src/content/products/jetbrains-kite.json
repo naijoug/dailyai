@@ -1,0 +1,20 @@
+{
+  "id": "jetbrains-kite",
+  "name": "Kite",
+  "aliases": [
+    "Kite"
+  ],
+  "url": "https://blog.jetbrains.com/air/2026/12/air-kite-agent/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "JetBrains 开放 Kite 抢先体验，这是一个在 Slack 里为软件团队干活的 AI Agent，隶属 Air 平台。",
+  "oneLinerEn": "JetBrains opened early access for Kite, an AI agent that works in Slack for software teams",
+  "score": 4,
+  "firstSeen": "2026-12-10",
+  "updated": "2026-12-10",
+  "tags": [
+    "Agents"
+  ],
+  "rankings": [],
+  "maker": "JetBrains"
+}

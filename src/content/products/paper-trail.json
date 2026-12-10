@@ -1,0 +1,20 @@
+{
+  "id": "paper-trail",
+  "name": "Paper Trail",
+  "aliases": [
+    "Paper Trail"
+  ],
+  "url": "https://baliseresearch.com/paper-trail/",
+  "category": "研究",
+  "region": "global",
+  "oneLiner": "面向企业文档工作的开放基准，用 9832 份公开 NASA 原始文档出了 150 道题，每次运行都要写明上下文层、Agent 框架和模型，盲评且答错扣 1 分。",
+  "oneLinerEn": "an open benchmark for enterprise document work, with 150 questions over 9,832 raw public N",
+  "score": 3,
+  "firstSeen": "2026-12-10",
+  "updated": "2026-12-10",
+  "tags": [
+    "Models"
+  ],
+  "rankings": [],
+  "maker": "Balise Research"
+}

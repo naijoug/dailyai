@@ -1,0 +1,19 @@
+{
+  "id": "tutki",
+  "name": "Tutki",
+  "aliases": [
+    "Tutki"
+  ],
+  "url": "https://tutki.app/",
+  "category": "办公",
+  "region": "global",
+  "oneLiner": "处于测试阶段的 LaTeX 协作工作区，合著者和 AI Agent 编辑同一个实时项目，基于完整的 TeX Live 2026，支持 pdfLaTeX、XeLaTeX、LuaLaT",
+  "oneLinerEn": "a beta LaTeX workspace where co-authors and AI agents edit the same live project, with com",
+  "score": 3,
+  "firstSeen": "2026-12-10",
+  "updated": "2026-12-10",
+  "tags": [
+    "Dev Tools"
+  ],
+  "rankings": []
+}

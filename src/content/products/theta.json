@@ -1,0 +1,18 @@
+{
+  "id": "theta",
+  "name": "Theta",
+  "aliases": [
+    "Theta"
+  ],
+  "url": "https://weightspacelabs.ai/theta/",
+  "category": "研究",
+  "region": "global",
+  "oneLiner": "Weight Space Labs 和圣加仑大学推出的 30 亿参数「神经网络基础模型」，训练数据是从 320 多万个 Hugging Face 模型里精选的 5 万个开源权重模型",
+  "oneLinerEn": "a 3B-parameter \"foundation model of neural networks\" from Weight Space Labs and the Univer",
+  "score": 4,
+  "firstSeen": "2026-12-10",
+  "updated": "2026-12-10",
+  "tags": [],
+  "rankings": [],
+  "maker": "Weight Space Labs"
+}

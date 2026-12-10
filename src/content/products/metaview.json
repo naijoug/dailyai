@@ -1,0 +1,21 @@
+{
+  "id": "metaview",
+  "name": "Metaview",
+  "aliases": [
+    "Metaview"
+  ],
+  "url": "https://www.metaview.ai",
+  "category": "办公",
+  "region": "global",
+  "maker": "Metaview",
+  "oneLiner": "面向招聘团队的 AI 平台：用 AI Agent 寻访候选人、筛简历、做初筛电话、记录面试笔记和追踪招聘数据",
+  "oneLinerEn": "An AI recruiting platform whose agents source candidates, review applications, run screening calls, capture interview notes and track hiring data.",
+  "score": 4,
+  "firstSeen": "2026-12-09",
+  "updated": "2026-12-09",
+  "tags": [
+    "Agents",
+    "Products"
+  ],
+  "rankings": []
+}

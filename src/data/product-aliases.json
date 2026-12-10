@@ -539,5 +539,13 @@
   "apify": [
     "Apify",
     "apify.com"
+  ],
+  "metaview": [
+    "Metaview",
+    "metaview.ai"
+  ],
+  "lobsterai": [
+    "LobsterAI",
+    "网易 LobsterAI"
   ]
 }

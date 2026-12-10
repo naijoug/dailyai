@@ -1,0 +1,26 @@
+{
+  "id": "lobsterai",
+  "name": "LobsterAI",
+  "aliases": [
+    "LobsterAI",
+    "网易 LobsterAI"
+  ],
+  "url": "https://lobsterai.youdao.com/",
+  "domains": [
+    "github.com/netease-youdao/lobsterai"
+  ],
+  "category": "办公",
+  "region": "cn",
+  "maker": "网易有道",
+  "oneLiner": "网易有道的开源桌面办公 Agent，3.0 版底座换成 DeepSeek Harness，支持接入微信、企微、钉钉、飞书，并上线移动端",
+  "oneLinerEn": "NetEase Youdao's open-source desktop office agent; version 3.0 runs on DeepSeek Harness, connects to WeChat, WeCom, DingTalk and Feishu, and adds a mobile app.",
+  "score": 3,
+  "firstSeen": "2026-12-10",
+  "updated": "2026-12-10",
+  "tags": [
+    "Agents",
+    "Open Source",
+    "Products"
+  ],
+  "rankings": []
+}

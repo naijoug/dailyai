@@ -3,7 +3,8 @@
   "name": "Claude Code",
   "aliases": [
     "Claude Code",
-    "Claude Code’s October recap"
+    "Claude Code’s October recap",
+    "Claude Code team"
   ],
   "url": "https://claude.com/product/claude-code",
   "domains": [
@@ -16,7 +17,7 @@
   "oneLinerEn": "Anthropic's terminal / IDE coding agent that understands the whole codebase and makes changes.",
   "score": 5,
   "firstSeen": "2026-10-10",
-  "updated": "2026-12-07",
+  "updated": "2026-12-10",
   "tags": [
     "Dev Tools",
     "Agents"
@@ -527,6 +528,17 @@
       "date": "2026-12-09",
       "url": "https://openrouter.ai/rankings#apps",
       "snap": "openrouter-apps-week/2026-12-09"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 2,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "17.35T tokens",
+      "date": "2026-12-10",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-10"
     }
   ]
 }
