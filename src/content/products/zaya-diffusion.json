@@ -1,0 +1,19 @@
+{
+  "id": "zaya-diffusion",
+  "name": "ZAYA1.5-8B-Diffusion",
+  "aliases": [
+    "ZAYA1.5-8B-Diffusion",
+    "ZAYA Diffusion"
+  ],
+  "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+  "category": "编程/Agent",
+  "region": "global",
+  "maker": "Zyphra",
+  "oneLiner": "Zyphra 的开源自推测式扩散语言模型（8.8B 总参数、1.3B 激活），同一套权重起草并校验，解码最快提速 2.1 倍，SWE-bench Verified 61.1%",
+  "oneLinerEn": "Zyphra's open self-speculative diffusion language model (8.8B total, 1.3B active) that drafts and verifies with the same weights, decoding up to 2.1x faster; 61.1% on SWE-bench Verified.",
+  "score": 4,
+  "firstSeen": "2026-12-11",
+  "updated": "2026-12-11",
+  "tags": [],
+  "rankings": []
+}

@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2026-12-11",
+ "fetched": "2026-12-11T03:12:35.252Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "Tavus PAL Portal",
+   "url": "https://www.producthunt.com/products/tavus",
+   "value": "In-person AI kiosk that talks, listens and takes orders Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "camelRun by camelAI",
+   "url": "https://www.producthunt.com/products/camelai",
+   "value": "Spin up reliable AI agents fast. Any model. $0 when idle. Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Encore",
+   "url": "https://www.producthunt.com/products/encore-3",
+   "value": "Let your agent ship to production in your own cloud Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Ideogram 4.6 Dev",
+   "url": "https://www.producthunt.com/products/ideogram",
+   "value": "Open-weights image editing model you can run on 24 GB Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Bond",
+   "url": "https://www.producthunt.com/products/bond-12",
+   "value": "The AI manager for your work Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "MiniMax Code",
+   "url": "https://www.producthunt.com/products/minimax",
+   "value": "Coding harness and desktop agent built for token efficiency Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Crew Chief",
+   "url": "https://www.producthunt.com/products/crew-chief-2",
+   "value": "Claude Code as a manager that picks the best model per task Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "Sky by SKYLARK",
+   "url": "https://www.producthunt.com/products/sky-by-skylark",
+   "value": "Your AI travel concierge for luxury hotels Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Laminary",
+   "url": "https://www.producthunt.com/products/laminary",
+   "value": "Each team's AI sees pending, in progress, and complete code Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "AI Race 2026",
+   "url": "https://www.producthunt.com/products/arena-5",
+   "value": "Relive AI evolving in 2026 & call the winner for 2027 Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "Dotmail by OpenAI",
+   "url": "https://www.producthunt.com/products/openai",
+   "value": "Give your ChatGPT agent its own email address Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Ownfeed 2.0",
+   "url": "https://www.producthunt.com/products/ownfeed",
+   "value": "One feed of Reddit & X posts that need your product Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Smooth AI",
+   "url": "https://www.producthunt.com/products/smooth-ai-2",
+   "value": "Real-time AI for global professionals Discussion | Link",
+   "date": "2026-11-11"
+  },
+  {
+   "name": "Gemini Minis",
+   "url": "https://www.producthunt.com/products/g-suite-2",
+   "value": "An agent model built for privacy and teamwork Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "ForeverLink",
+   "url": "https://www.producthunt.com/products/foreverlink",
+   "value": "The MCP for your World of Warcraft character Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "Typist",
+   "url": "https://www.producthunt.com/products/typist-3",
+   "value": "Voice keyboard that types Hinglish the way you text Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Doan",
+   "url": "https://www.producthunt.com/products/doan",
+   "value": "Design screens with your coding agent before it writes code Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "kitvas",
+   "url": "https://www.producthunt.com/products/kitvas",
+   "value": "Prototype screens from your own design system in Claude Code Discussion | Link",
+   "date": "2026-11-29"
+  },
+  {
+   "name": "GrowDesk",
+   "url": "https://www.producthunt.com/products/growdesk",
+   "value": "See what ChatGPT says about your business, then fix it Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Switch AI",
+   "url": "https://www.producthunt.com/products/switch-11",
+   "value": "Your AI agents are now teammates in Slack or Teams Discussion | Link",
+   "date": "2026-11-09"
+  },
+  {
+   "name": "Nano Banana 3",
+   "url": "https://www.producthunt.com/products/nano-banana-3-6",
+   "value": "Google's image model with 8K output, transparency and layers Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "FluidCut",
+   "url": "https://www.producthunt.com/products/fluidcut",
+   "value": "Edit video from inside Claude with plain words Discussion | Link",
+   "date": "2026-10-30"
+  },
+  {
+   "name": "Viktor Jobs",
+   "url": "https://www.producthunt.com/products/viktor",
+   "value": "Delegate outcomes, not tasks Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Mistral Crashtral",
+   "url": "https://www.producthunt.com/products/mistral-7b",
+   "value": "Mistral's physics model for frontal crash simulation Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Cora by Canva",
+   "url": "https://www.producthunt.com/products/canva",
+   "value": "Canva's AI agent that builds whole projects, fully editable Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "Mina 2.0",
+   "url": "https://www.producthunt.com/products/mina-meeting-assistant",
+   "value": "AI sales teammate that works the whole call with your reps Discussion | Link",
+   "date": "2026-12-04"
+  },
+  {
+   "name": "Fencer Intel",
+   "url": "https://www.producthunt.com/products/fencer-intel",
+   "value": "Find exploited vulnerabilities in your dependencies, free Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Career Visibility Report by Trove",
+   "url": "https://www.producthunt.com/products/career-visibility-report-by-trove",
+   "value": "See what AI tells people about you for free Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "Amnify",
+   "url": "https://www.producthunt.com/products/amnify",
+   "value": "AI agents that find security issues and fix them via PRs Discussion | Link",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Context Link",
+   "url": "https://www.producthunt.com/products/context-link",
+   "value": "The AI company brain that works where you work Discussion | Link",
+   "date": "2026-12-03"
+  }
+ ]
+}

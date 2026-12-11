@@ -7,6 +7,7 @@
   "url": "https://baliseresearch.com/paper-trail/",
   "category": "研究",
   "region": "global",
+  "maker": "Balise Research",
   "oneLiner": "面向企业文档工作的开放基准，用 9832 份公开 NASA 原始文档出了 150 道题，每次运行都要写明上下文层、Agent 框架和模型，盲评且答错扣 1 分。",
   "oneLinerEn": "an open benchmark for enterprise document work, with 150 questions over 9,832 raw public N",
   "score": 3,
@@ -15,6 +16,5 @@
   "tags": [
     "Models"
   ],
-  "rankings": [],
-  "maker": "Balise Research"
+  "rankings": []
 }

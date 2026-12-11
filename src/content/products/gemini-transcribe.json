@@ -1,0 +1,22 @@
+{
+  "id": "gemini-transcribe",
+  "name": "Gemini Transcribe",
+  "aliases": [
+    "Gemini Transcribe 1",
+    "Gemini Transcribe Live 1"
+  ],
+  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+  "category": "音频",
+  "region": "global",
+  "maker": "Google",
+  "oneLiner": "Google 的语音转文字模型：Transcribe 1 做最长 8 小时的批量转写，Live 1 面向实时语音 Agent 和电话场景，均支持最多 1000 个自定义词",
+  "oneLinerEn": "Google's speech-to-text models: Transcribe 1 for batch audio up to 8 hours, Live 1 for real-time voice agents and phone calls, both with up to 1,000 custom terms.",
+  "score": 4,
+  "firstSeen": "2026-12-11",
+  "updated": "2026-12-11",
+  "tags": [
+    "Models",
+    "Products"
+  ],
+  "rankings": []
+}

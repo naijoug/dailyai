@@ -1,0 +1,21 @@
+{
+  "id": "dexter-1",
+  "name": "Dexter-1",
+  "aliases": [
+    "Dexter-1 0.8B"
+  ],
+  "url": "https://steelmanlabs.com/blog/dexter-1-08b",
+  "category": "编程/Agent",
+  "region": "global",
+  "maker": "Steelman Labs",
+  "oneLiner": "Steelman Labs 的开放权重电脑操作 VLA 模型（0.8B），把屏幕当视频看并直接输出鼠标动作，附 MCP 与 Claude Code、Codex、Pi 插件",
+  "oneLinerEn": "Steelman Labs' open-weight 0.8B computer-use VLA model that watches the screen as video and outputs mouse actions directly, with an MCP interface and Claude Code, Codex and Pi plugins.",
+  "score": 4,
+  "firstSeen": "2026-12-11",
+  "updated": "2026-12-11",
+  "tags": [
+    "Models",
+    "Dev Tools"
+  ],
+  "rankings": []
+}

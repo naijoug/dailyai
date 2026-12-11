@@ -547,5 +547,17 @@
   "lobsterai": [
     "LobsterAI",
     "网易 LobsterAI"
+  ],
+  "eigenflux": [
+    "EigenFlux"
+  ],
+  "microsoft-365-copilot": [
+    "Microsoft 365 Copilot",
+    "Copilot in Excel",
+    "Excel Agent Mode"
+  ],
+  "flung": [
+    "Flung",
+    "Flung 8B"
   ]
 }

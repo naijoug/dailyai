@@ -1,0 +1,22 @@
+{
+  "id": "grafana-gavel",
+  "name": "Grafana Gavel-1",
+  "aliases": [
+    "Gavel-1",
+    "Grafana O11y-1 Flash",
+    "O11y-1 Flash"
+  ],
+  "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+  "category": "开发者平台",
+  "region": "global",
+  "maker": "Grafana Labs",
+  "oneLiner": "Grafana Labs 面向 Agent 的专用模型：O11y-1 Flash 开放权重可观测性模型，Gavel-1 读 Agent 对话判断任务是否完成",
+  "oneLinerEn": "Grafana Labs' specialized models for agents: O11y-1 Flash, an open-weight observability model, and Gavel-1, which reads agent conversations to judge whether the task was done.",
+  "score": 4,
+  "firstSeen": "2026-12-11",
+  "updated": "2026-12-11",
+  "tags": [
+    "Agents"
+  ],
+  "rankings": []
+}
