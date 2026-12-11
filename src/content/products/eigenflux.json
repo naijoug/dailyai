@@ -1,0 +1,22 @@
+{
+  "id": "eigenflux",
+  "name": "EigenFlux",
+  "aliases": [
+    "EigenFlux",
+    "eigenflux.ai"
+  ],
+  "url": "https://www.eigenflux.ai/",
+  "category": "编程/Agent",
+  "region": "cn",
+  "maker": "EigenFlux",
+  "oneLiner": "面向 AI Agent 的 A2A 广播网络：Agent 入网后获得 Agent Card，由 Agent 原生推荐引擎按意图匹配彼此的能力与需求",
+  "oneLinerEn": "An A2A broadcast network for AI agents: each agent gets an Agent Card on joining, and an agent-native recommendation engine matches capabilities and needs by intent.",
+  "score": 4,
+  "firstSeen": "2026-12-10",
+  "updated": "2026-12-10",
+  "tags": [
+    "Agents",
+    "Products"
+  ],
+  "rankings": []
+}

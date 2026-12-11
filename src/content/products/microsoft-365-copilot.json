@@ -1,0 +1,23 @@
+{
+  "id": "microsoft-365-copilot",
+  "name": "Microsoft 365 Copilot",
+  "aliases": [
+    "Microsoft 365 Copilot",
+    "Copilot in Excel",
+    "Excel Agent Mode"
+  ],
+  "url": "https://www.microsoft.com/en-us/microsoft-365/copilot",
+  "category": "办公",
+  "region": "global",
+  "maker": "Microsoft",
+  "oneLiner": "微软 Office 里的 AI 助手与 Agent，包括 Excel、Word、PowerPoint 中的 Copilot 与 Agent Mode",
+  "oneLinerEn": "Microsoft's AI assistant and agents inside Office, including Copilot and Agent Mode in Excel, Word and PowerPoint.",
+  "score": 4,
+  "firstSeen": "2026-12-10",
+  "updated": "2026-12-10",
+  "tags": [
+    "Agents",
+    "Products"
+  ],
+  "rankings": []
+}
