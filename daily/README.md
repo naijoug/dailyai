@@ -5,6 +5,14 @@
 
 ## 2026 年 12 月
 
+### 2026-12-11 · 星期五
+
+Claude Duet 结束研究预览、在 150 多国免排队开放；Anthropic 披露内部 Model 7 并上调风险评估；Google 发布 Gemini Transcribe 1，OpenAI 用 GPT-6.2 Astra 做冷冻电镜结构解析。
+
+AI Hot 10 · ⭐ 6 条高分
+
+[→ 查看当天详情](2026/12/2026-12-11.md)
+
 ### 2026-12-10 · 星期四
 
 Google AI Ultra 订阅可在 OpenCode、Amp 等 7 款编程 Agent 里用 Gemini 4，Gemini 企业 Agent 全球开放并推出 minis；Claude API 支持异步工具，Claude Code 团队公开 PR 审批自动化方法。
