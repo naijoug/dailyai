@@ -9,7 +9,9 @@
 
 Claude Duet 结束研究预览、在 150 多国免排队开放；Anthropic 披露内部 Model 7 并上调风险评估；Google 发布 Gemini Transcribe 1，OpenAI 用 GPT-6.2 Astra 做冷冻电镜结构解析。
 
-AI Hot 10 · ⭐ 6 条高分
+🆕 今日新品：Dexter-1、Gemini Transcribe、Grafana Gavel-1 +2
+
+AI Hot 10 · Tech 12 · ⭐ 13 条高分
 
 [→ 查看当天详情](2026/12/2026-12-11.md)
 
@@ -17,9 +19,11 @@ AI Hot 10 · ⭐ 6 条高分
 
 Google AI Ultra 订阅可在 OpenCode、Amp 等 7 款编程 Agent 里用 Gemini 4，Gemini 企业 Agent 全球开放并推出 minis；Claude API 支持异步工具，Claude Code 团队公开 PR 审批自动化方法。
 
-🆕 今日新品：Kite、Theta、LobsterAI +2
+🆕 今日新品：EigenFlux、Kite、Microsoft 365 Copilot +4
 
-AI Hot 10 · Tech 12 · ⭐ 9 条高分
+🎙 访谈与播客：The Growth Podcast、Founder Park
+
+AI Hot 10 · Tech 12 · 访谈/播客 2 · ⭐ 9 条高分
 
 [→ 查看当天详情](2026/12/2026-12-10.md)
 
@@ -767,6 +771,8 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [The Growth Podcast：如何衡量你的 AI 功能：对话微软 Office 执行副总裁 Sumit Chauhan](2026/12/2026-12-10.md#interviews) — 播客 · 2026-12-10 · [原文](https://www.news.aakashg.com/p/excel-agent-ship-decision)
+- [Founder Park：对话 EigenFlux 凌安：一万家公司在造 Agent，需要一个新的「互联网」来做分发](2026/12/2026-12-10.md#interviews) — 访谈 · 2026-12-10 · [原文](https://www.163.com/dy/article/LDQ78QAI05566TJ2.html)
 - [How I AI：Metaview 如何让全公司 AI 使用率接近 90%｜Nick Mayhew（Metaview CTO）](2026/12/2026-12-09.md#interviews) — 播客 · 2026-12-09 · [原文](https://podcasters.spotify.com/pod/show/pen-name/episodes/How-Metaview-hit-90-AI-adoption-company-wide--Nick-Mayhew-CTO--Metaview-e3tpc92)
 - [Latent Space：Agent 电商现状：Apify CEO Jan Čurn](2026/12/2026-12-09.md#interviews) — 播客 · 2026-12-09 · [原文](https://latent.space/p/apify)
 - [Founder Park：对话齐俊元：大厂都在做的 Personal AI，创业公司还有「两线生机」](2026/12/2026-12-07.md#interviews) — 访谈 · 2026-12-07 · [原文](https://www.163.com/dy/article/LDJ6GVP805566TJ2.html)
