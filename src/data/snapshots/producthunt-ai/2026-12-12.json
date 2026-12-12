@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2026-12-12",
+ "fetched": "2026-12-12T03:05:59.619Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "Nico",
+   "url": "https://www.producthunt.com/products/nico-2",
+   "value": "AI desktop buddy. Share your screen, talk about anything. Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "frugl",
+   "url": "https://www.producthunt.com/products/frugl-3",
+   "value": "Fine-tune a 1B LLM on your machine. No cloud GPU. Discussion | Link",
+   "date": "2026-12-10"
+  },
+  {
+   "name": "Koyal TTS by Plivo",
+   "url": "https://www.producthunt.com/products/plivo",
+   "value": "TTS for voice agents native in 14+ languages all Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "Tacit Headphones",
+   "url": "https://www.producthunt.com/products/tacit-headphones",
+   "value": "Headphones that turn silently mouthed words into AI prompts Discussion | Link",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "Claude Explore",
+   "url": "https://www.producthunt.com/products/claude-explore",
+   "value": "Find, remix, and share what people make with Claude Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Clarify Signals",
+   "url": "https://www.producthunt.com/products/clarify-6",
+   "value": "Buying signals, right in your CRM. Discussion | Link",
+   "date": "2026-12-10"
+  },
+  {
+   "name": "Brandfetch for ChatGPT",
+   "url": "https://www.producthunt.com/products/brandfetch",
+   "value": "Real logos, colors, and fonts of 50M+ brands, in ChatGPT Discussion | Link",
+   "date": "2026-12-10"
+  },
+  {
+   "name": "Lumo Code",
+   "url": "https://www.producthunt.com/products/proton-2",
+   "value": "Private AI coding for your terminal Discussion | Link",
+   "date": "2026-12-10"
+  },
+  {
+   "name": "Exa 3.1",
+   "url": "https://www.producthunt.com/products/exa-ai",
+   "value": "Faster search for AI agents, with a bigger structured index Discussion | Link",
+   "date": "2026-12-10"
+  },
+  {
+   "name": "Behavly",
+   "url": "https://www.producthunt.com/products/behavly-2",
+   "value": "Agentic Analytics and Lifecycle Email for SaaS Discussion | Link",
+   "date": "2026-12-10"
+  },
+  {
+   "name": "Solar Mini 4.5 by Upstage",
+   "url": "https://www.producthunt.com/products/solar-mini-4-5-by-upstage",
+   "value": "A compact AI model for coding and document agents Discussion | Link",
+   "date": "2026-11-30"
+  },
+  {
+   "name": "Claude Duet",
+   "url": "https://www.producthunt.com/products/claude",
+   "value": "Proactive AI agent for work Discussion | Link",
+   "date": "2026-12-10"
+  },
+  {
+   "name": "Tavus PAL Portal",
+   "url": "https://www.producthunt.com/products/tavus",
+   "value": "In-person AI kiosk that talks, listens and takes orders Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Ownfeed 2.0",
+   "url": "https://www.producthunt.com/products/ownfeed",
+   "value": "One feed of Reddit & X posts that need your product Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Smooth AI",
+   "url": "https://www.producthunt.com/products/smooth-ai-2",
+   "value": "Real-time AI for global professionals Discussion | Link",
+   "date": "2026-11-11"
+  },
+  {
+   "name": "MiniMax Code",
+   "url": "https://www.producthunt.com/products/minimax",
+   "value": "Coding harness and desktop agent built for token efficiency Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Ideogram 4.6 Dev",
+   "url": "https://www.producthunt.com/products/ideogram",
+   "value": "Open-weights image editing model you can run on 24 GB Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Gemini Minis",
+   "url": "https://www.producthunt.com/products/g-suite-2",
+   "value": "An agent model built for privacy and teamwork Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Dotmail by OpenAI",
+   "url": "https://www.producthunt.com/products/openai",
+   "value": "Give your ChatGPT agent its own email address Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Bond",
+   "url": "https://www.producthunt.com/products/bond-12",
+   "value": "The AI manager for your work Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "camelRun by camelAI",
+   "url": "https://www.producthunt.com/products/camelai",
+   "value": "Spin up reliable AI agents fast. Any model. $0 when idle. Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Crew Chief",
+   "url": "https://www.producthunt.com/products/crew-chief-2",
+   "value": "Claude Code as a manager that picks the best model per task Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "Laminary",
+   "url": "https://www.producthunt.com/products/laminary",
+   "value": "Each team's AI sees pending, in progress, and complete code Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Sky by SKYLARK",
+   "url": "https://www.producthunt.com/products/sky-by-skylark",
+   "value": "Your AI travel concierge for luxury hotels Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Encore",
+   "url": "https://www.producthunt.com/products/encore-3",
+   "value": "Let your agent ship to production in your own cloud Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "AI Race 2026",
+   "url": "https://www.producthunt.com/products/arena-5",
+   "value": "Relive AI evolving in 2026 & call the winner for 2027 Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "hivemon",
+   "url": "https://www.producthunt.com/products/hivemon",
+   "value": "An agentic process monitor for your terminal Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Cora by Canva",
+   "url": "https://www.producthunt.com/products/canva",
+   "value": "Canva's AI agent that builds whole projects, fully editable Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "Mistral Crashtral",
+   "url": "https://www.producthunt.com/products/mistral-7b",
+   "value": "Mistral's physics model for frontal crash simulation Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "GrowDesk",
+   "url": "https://www.producthunt.com/products/growdesk",
+   "value": "See what ChatGPT says about your business, then fix it Discussion | Link",
+   "date": "2026-12-07"
+  }
+ ]
+}

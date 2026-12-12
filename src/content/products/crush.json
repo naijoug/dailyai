@@ -1,0 +1,16 @@
+{
+  "id": "crush",
+  "name": "Crush",
+  "aliases": [],
+  "url": "https://crush.charm.land",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "Charm 出品、可接几乎任何模型的终端编程 Agent，单个静态二进制，支持 TUI 和无头运行。",
+  "oneLinerEn": "Charm's model-agnostic terminal coding agent, shipped as a single static binary with TUI and headless modes.",
+  "score": 4,
+  "firstSeen": "2026-12-12",
+  "updated": "2026-12-12",
+  "tags": [],
+  "rankings": [],
+  "maker": "Charm"
+}

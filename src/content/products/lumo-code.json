@@ -1,0 +1,19 @@
+{
+  "id": "lumo-code",
+  "name": "Lumo Code",
+  "aliases": [],
+  "url": "https://proton.me/blog/lumo-code-api",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "Proton 开源的隐私优先终端编程 Agent，配套兼容 OpenAI 的 Lumo API。",
+  "oneLinerEn": "Proton's open-source, privacy-first terminal coding agent, with an OpenAI-compatible Lumo API.",
+  "score": 4,
+  "firstSeen": "2026-12-12",
+  "updated": "2026-12-12",
+  "tags": [
+    "Agents",
+    "Dev Tools"
+  ],
+  "rankings": [],
+  "maker": "Proton"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "openface",
+  "name": "OpenFace",
+  "aliases": [],
+  "url": "https://openface.co/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "用 BitTorrent、WebSeed 和 HF 镜像永久保存开源模型与数据集的档案网络。",
+  "oneLinerEn": "A permanent archive for open-source models and datasets over BitTorrent, web seeds and HF-compatible mirrors.",
+  "score": 3,
+  "firstSeen": "2026-12-12",
+  "updated": "2026-12-12",
+  "tags": [],
+  "rankings": []
+}

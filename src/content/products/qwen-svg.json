@@ -1,0 +1,18 @@
+{
+  "id": "qwen-svg",
+  "name": "Qwen-SVG",
+  "aliases": [],
+  "url": "https://qwen.ai/blog?id=qwen-svg",
+  "category": "图像",
+  "region": "cn",
+  "oneLiner": "阿里 Qwen 团队的模型，把图像、动画、字幕和声音都生成成一个 SVG 代码文件。",
+  "oneLinerEn": "Alibaba Qwen's model that generates images, animation, subtitles and sound as a single SVG code file.",
+  "score": 3,
+  "firstSeen": "2026-12-12",
+  "updated": "2026-12-12",
+  "tags": [
+    "Models"
+  ],
+  "rankings": [],
+  "maker": "阿里巴巴 Qwen"
+}

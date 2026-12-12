@@ -1,0 +1,16 @@
+{
+  "id": "mirelo",
+  "name": "Mirelo Audio-to-MIDI",
+  "aliases": [],
+  "url": "https://mirelo.ai/blog/audio-to-midi-2-velocity",
+  "category": "音频",
+  "region": "global",
+  "oneLiner": "把录音转成可编辑 MIDI 和乐谱的 AI 工具，2.0 版保留音符力度。",
+  "oneLinerEn": "AI tool that turns recordings into editable MIDI and sheet music; version 2.0 keeps note velocity.",
+  "score": 3,
+  "firstSeen": "2026-12-12",
+  "updated": "2026-12-12",
+  "tags": [],
+  "rankings": [],
+  "maker": "Mirelo"
+}
