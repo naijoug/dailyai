@@ -9,6 +9,8 @@ on:
       - 'src/content/products/**'
       - 'src/content/interviews/**'
       - 'scripts/export-md.mjs'
+      - 'scripts/lib/read-posts.mjs'
+      - 'src/lib/briefing.mjs'
   workflow_dispatch:
 permissions:
   contents: write
