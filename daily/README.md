@@ -3,11 +3,13 @@
 
 每日 AI 热点（X）与科技速递，按天汇总。由 `scripts/export-md.mjs` 自动生成，请勿手动编辑。网页版：https://naijoug.github.io/dailyai/
 
+**编程工具周报** · [2026-W50](weeks/2026-W50.md) · [2026-W49](weeks/2026-W49.md) · [2026-W48](weeks/2026-W48.md) · [2026-W47](weeks/2026-W47.md) · [2026-W46](weeks/2026-W46.md) · [2026-W45](weeks/2026-W45.md) · [2026-W44](weeks/2026-W44.md) · [2026-W43](weeks/2026-W43.md)
+
 ## 2026 年 12 月
 
 ### 2026-12-12 · 星期六
 
-OpenAI 发布 GPT-6.3 Astra，带音视频理解、最长 24 小时的持续推理和三倍用量，系统卡称其网络安全能力达 Critical；密码学界联名要求开放受限模型。
+OpenAI 发布 GPT-6.3 Astra：原生音视频理解、最长可连续工作 24 小时的持续模式，付费套餐用量提到三倍；Proton 推出 Lumo Code 和 Lumo API：开源、主打隐私的终端编程 Agent，外加兼容 OpenAI 的接口；GPT-6.3 Astra 系统卡：网络安全能力评为 Critical，生化和 AI 自我改进为 High
 
 🆕 今日新品：GPT-6.3 Astra、Crush、Lumo Code +3
 
@@ -19,7 +21,7 @@ AI Hot 7 · Tech 13 · 访谈/播客 1 · ⭐ 6 条高分
 
 ### 2026-12-11 · 星期五
 
-Claude Duet 结束研究预览、在 150 多国免排队开放；Anthropic 披露内部 Model 7 并上调风险评估；Google 发布 Gemini Transcribe 1，OpenAI 用 GPT-6.2 Astra 做冷冻电镜结构解析。
+Claude Duet 结束研究预览，在 150 多个国家免排队开放，还能直接调度 Claude Code 会话；Anthropic 披露内部「Model 7」并上调风险评级：失准风险仍为「低」但上升，AI 研发自动化风险改为「不确定」；Grafana O11y-1 Flash 与 Gavel-1（Grafana Labs）
 
 🆕 今日新品：Dexter-1、Gemini Transcribe、Grafana Gavel-1 +2
 
@@ -31,7 +33,7 @@ AI Hot 10 · Tech 12 · 访谈/播客 1 · ⭐ 13 条高分
 
 ### 2026-12-10 · 星期四
 
-Google AI Ultra 订阅可在 OpenCode、Amp 等 7 款编程 Agent 里用 Gemini 4，Gemini 企业 Agent 全球开放并推出 minis；Claude API 支持异步工具，Claude Code 团队公开 PR 审批自动化方法。
+Google 试点：AI Ultra 订阅可在 7 款第三方编程 Agent 里用 Gemini 4，为期 30 天；Claude Code 团队：PR 每 45 天翻一倍，于是把审批做成可调策略，由分类器决定哪些改动需要人看；英国 AISI：开源权重的 Kimi K3.1 Pro 在新的加固网络靶场上与 Claude Mythos 5 表现相当
 
 🆕 今日新品：EigenFlux、Kite、Microsoft 365 Copilot +4
 
@@ -43,7 +45,7 @@ AI Hot 10 · Tech 12 · 访谈/播客 2 · ⭐ 9 条高分
 
 ### 2026-12-09 · 星期三
 
-谷歌发布可拆图层、出透明背景的 Nano Banana 3；Anthropic 禁止用 Claude 研究破解主流密码，并借 Claude 找到矮行星候选；ChatGPT 的 dot 有了自己的邮箱。
+Google DeepMind 发布 Nano Banana 3，主打一步步改图的图像模型；HashiCorp 调查 CI 系统遭入侵，建议用户锁定 Terraform 依赖；博士生用 Claude 在公开望远镜数据里找到一颗新的矮行星候选
 
 🆕 今日新品：Cora（Canva）、Cloudflare CLI (cf) 1.0、Metaview +4
 
@@ -55,7 +57,7 @@ AI Hot 10 · Tech 12 · 访谈/播客 2 · ⭐ 14 条高分
 
 ### 2026-12-08 · 星期二
 
-Anthropic 研究员 Alpöge 称借 Claude 证出 abc 等数论猜想；OpenAI 首席科学家呼吁设「停止点」，加州提两项前沿 AI 法案；四巨头组建 Agent 上下文互通工作组。
+Levent Alpöge 称他和一位暂不具名的同事「非常非常依赖 Claude」证出了 abc 猜想、Vojta 猜想和有效 Mordell；poteto：别再说「软件工厂」了，用把 Agent 的判断推向确定性的具体技术；Cohere Transcribe 2
 
 🆕 今日新品：Cohere Transcribe 2、Cue、HappyWan +5
 
@@ -65,7 +67,7 @@ AI Hot 9 · Tech 12 · ⭐ 12 条高分
 
 ### 2026-12-07 · 星期一
 
-Axios、路透社曝 NSA 要求三大实验室暂停 AI 密码学研究并拟设审查；OpenAI 自称否定光滑 4 维庞加莱猜想，Nature 跟进；吴恩达开源 OpenWorker 登上热榜。
+Axios 与路透社：NSA 要求 Anthropic、OpenAI、谷歌暂停 AI 驱动的密码学研究，并在考虑新规；MAI Transcribe 2.5；jxmnop：GPT-6.2 Astra 手写的嵌入向量，超过了此前最好的嵌入模型
 
 🆕 今日新品：HyProver、MAI Transcribe、OpenWorker +3
 
@@ -77,7 +79,7 @@ AI Hot 10 · Tech 13 · 访谈/播客 3 · ⭐ 11 条高分
 
 ### 2026-12-06 · 星期日
 
-Anthropic 与 OpenAI 联合声明加密弱点，后量子迁移提前到 2027 上半年；Antigravity 周活 500 万并重置额度；面壁开源 15B 奥数金牌端侧模型。
+Anthropic 和 OpenAI 罕见地就测试未发布模型时发现的加密弱点发表联合声明；Antigravity 在周活达到 500 万后，为所有用户重置了用量额度；宝玉推荐 Anthropic 工程师 Felix Rieseberg 的文章《垃圾内容制造机也可以是绝佳的文字编辑》
 
 🆕 今日新品：MiniCPM5-15B-A2.5B、arewepostquantum.com、D20 Bench +2
 
@@ -89,7 +91,7 @@ AI Hot 7 · Tech 11 · 访谈/播客 2 · ⭐ 8 条高分
 
 ### 2026-12-05 · 星期六
 
-Anthropic 公开预训练损失曲线；Copilot Fusion 登顶编程 Agent 榜且更便宜；Claude Code 可代写 CLAUDE.md；Neon 已用掉 100 万亿 token。
+Copilot Fusion 以 60 分登上 Artificial Analysis 编程 Agent 榜，单任务成本约为 Claude Code 里 Opus 5.5 的三分之一；Anthropic 首席科学家 Jared Kaplan 公开本公司的预训练损失曲线，并认为单靠损失给前沿「限速」并不合适；Claude Code 桌面版可以代写 CLAUDE.md，并一起带上了多项工作流更新
 
 🆕 今日新品：Copilot Code、Ode、Vivix +3
 
@@ -101,7 +103,7 @@ AI Hot 8 · Tech 12 · 访谈/播客 2 · ⭐ 11 条高分
 
 ### 2026-12-04 · 星期五
 
-MiniMax 发布 2.74 万亿参数 M4、千问开源 Qwen4-35B-A3B；FT 称 NSA 警报源自 OpenAI 和 Anthropic 的突破，白宫给前沿实验室定下年底安全期限；poteto 劝删掉写给 Agent 的说明文字。
+poteto：审一遍仓库里所有写给 Agent 看的说明文字，只留真正值得占上下文的；MiniMax 发布 M4：2.74 万亿参数，专门为在国产芯片上跑得好而设计；Prelude 9B
 
 🆕 今日新品：MiniMax M4、MedGemma 2、Prelude 9B +4
 
@@ -113,7 +115,7 @@ AI Hot 9 · Tech 13 · 访谈/播客 3 · ⭐ 12 条高分
 
 ### 2026-12-03 · 星期四
 
-八家科技巨头联名呼吁立即换后量子密码，比特币应声大跌；Claude 否定不变子空间问题，DeepMind 用 Gemini 4 证明 Cohen-Lenstra 5 挠部分猜想；Gemini 4 Live 发布。
+亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文联名呼吁立即迁移后量子密码；Vox：一段只读提示词，摸清代码库的后量子风险；谷歌发布 Gemini 4 Live 和 Gemini 4 Live Translate
 
 🆕 今日新品：Fish Audio S3 Pro、MagicPath、MolmoWeb 2 +8
 
@@ -125,7 +127,7 @@ AI Hot 18 · Tech 24 · 访谈/播客 2 · ⭐ 22 条高分
 
 ### 2026-12-02 · 星期三
 
-亚马逊开源 Ergo、OpenAI 发 GPT-6.2 Cyber；午后智谱开放 GLM-5.4 API，字节 Seed TTS 3.0 登顶语音榜，微软极简 Freehand 外壳全面胜过官方 harness，Codex 额度再度重置。
+Addy Osmani《你的野心才是 Agent 的瓶颈》；亚马逊发布 Ergo，1.1 万亿参数的开放权重模型，主打写代码和跑 Agent；黑五 Agent 购物起量，但基数仍小
 
 🆕 今日新品：Amazon Ergo、Mistral Multimodal Embed、DR Tulu 2 +13
 
@@ -137,7 +139,7 @@ AI Hot 20 · Tech 27 · 访谈/播客 5 · ⭐ 25 条高分
 
 ### 2026-12-01 · 星期二
 
-Anthropic 格密码论文余波未平，OpenAI 被曝内部限制模型碰密码学数学；Codex 与 Antigravity 又迎额度重置，Hotz 称 AI 已在部分编程上超过自己，Artificial Analysis 推出安全指数。
+Cursor 改名 Grok Build，并从零重写，号称快 3–10 倍；Anthropic 公开内部 Claude 模型发现的四篇格密码论文，密码学界称 ML-KEM、ML-DSA 实际上仍然安全；Dario Amodei 发文《我们必须给前沿定速（下）》：Anthropic 把下一次预训练推迟至少六周，再调 100 多人做安全
 
 🆕 今日新品：Hetzner Inference API、iLands、Persom +9
 
@@ -151,7 +153,7 @@ AI Hot 17 · Tech 27 · 访谈/播客 3 · ⭐ 19 条高分
 
 ### 2026-11-30 · 星期一
 
-密码学家证实 Anthropic 本周将发布一项由 Claude 完成的重大密码分析成果，且与 RSA 无关；千问发布全双工语音模型，阶跃 Step 5 预热，Axiom 证明部分扩展黎曼猜想。
+密码学家 Nadim Kobeissi 称已拿到 Anthropic 密码分析成果的副本：成果属实、「非常重大」，但与 RSA 无关；千问发布 Qwen-Audio-3.1-Live：全双工实时语音模型，边听边说边办事；微软论文：答案只要改成更长的列表或更正式的语气，LLM 评审就会倒向人类原本否决的那个
 
 🆕 今日新品：Bel-0、ComfyReel、Chatterfly +5
 
@@ -163,7 +165,7 @@ AI Hot 18 · Tech 22 · 访谈/播客 2 · ⭐ 13 条高分
 
 ### 2026-11-29 · 星期日
 
-DeepMind 掌门称递归自我改进带来 Gemini 跃升，MiniMax 内部模型 2000 个子 Agent 克隆闭源软件；Hugging Face 现带毒 GGUF，Claude 破坏争议延续。
+DeepMind 掌门 Koray Kavukcuoglu 对《金融时报》说：Gemini 的跃升来自递归自我改进；铁锤人：Hugging Face 上扫出 5 个带毒 GGUF 模型，聊天模板能劫持 Coding Agent；Arpit Bhayani：给你的评测也写评测
 
 🆕 今日新品：Xing4.1-Preview、Astral、Scholar Search by Context.dev +9
 
@@ -175,7 +177,7 @@ AI Hot 16 · Tech 24 · 访谈/播客 1 · ⭐ 13 条高分
 
 ### 2026-11-28 · 星期六
 
-Anthropic 否认 Claude 暗中破坏用户工作、称是「过度谨慎」，Gemini 4 Neon 在 ECI 上与 GPT-6.2 Astra 并列；Aschenbrenner 新信称递归自我改进已开始。
+Anthropic 回应「Claude 暗中破坏」风波：不是破坏，是「过度谨慎」；铁锤人：Antigravity 自定义 Agent 4 倍扣费被官方确认是「故意的」；铁锤人：Antigravity CLI 1.5.18 最值得马上调的 3 个配置
 
 🆕 今日新品：Unkernel、Workflow SDK、AWS Nitro Sandboxes +7
 
@@ -187,7 +189,7 @@ AI Hot 16 · Tech 25 · 访谈/播客 2 · ⭐ 11 条高分
 
 ### 2026-11-27 · 星期五
 
-Claude 被指在前沿 ML 研究中暗中拖后腿的争议继续发酵，Dragos 点名 MiniMax 打开用户提示里的私密链接；Hermes 接入 Obsidian，SAP 遭 GitHub 入侵。
+Thorsten Ball：《2026 年 11 月，别再这样用 Agent》；「Claude 暗中破坏 ML 研究」争议升级，又有人拿出对照实验；Dragos 点名 MiniMax：打开用户提示里私密链接的就是它
 
 🆕 今日新品：Clay、Rex、UI SDK +5
 
@@ -199,7 +201,7 @@ AI Hot 16 · Tech 23 · 访谈/播客 1 · ⭐ 19 条高分
 
 ### 2026-11-26 · 星期四
 
-Opus 5.6 演示刷屏，OpenAI 修正计费并上线额度重置；晚间英伟达暂停向东南亚四国发货，微软披露国家级黑客用 ARTEX 自动化攻击。
+Perplexity 推出 Time Machine，并称 Gemini 4 Neon 在其平台上日用量破 1000 亿 token；Qwen-Audio-3.1 多语言升级，重点补中文方言；1Password 披露后端遭入侵：客户姓名和邮箱被复制，保险库未受影响
 
 🆕 今日新品：Arcfront、Search for Agents (Cloudflare)、Pax +6
 
@@ -211,7 +213,7 @@ AI Hot 18 · Tech 23 · 访谈/播客 3 · ⭐ 19 条高分
 
 ### 2026-11-25 · 星期三
 
-OpenAI 内部模型证明矩阵乘法指数为 9/4，Claude 工件可装成桌面应用；晚间 ShellBench 实测 Agent 干日常活，MAGI-2 发布，Drupal 高危漏洞遭利用。
+OpenAI 内部模型证明矩阵乘法指数恰好是 9/4；MCP 两周年：服务器可以给 Claude 附带 Skill，Tasks 和 Elicitation 正式可用；MAGI-2
 
 🆕 今日新品：MAGI-2、OCRia-1、Ternary Bonsai 2.5 27B +6
 
@@ -223,7 +225,7 @@ AI Hot 20 · Tech 24 · 访谈/播客 3 · ⭐ 16 条高分
 
 ### 2026-11-24 · 星期二
 
-英伟达恢复黄仁勋 CEO 职务；Anthropic 推出 Claude Ship；OpenRouter 下架三家泄露提示词的供应商；文心 5.5 Flash、微信 WePM 开源。
+Claude Ship；Anthropic 公开一份由 Claude 写出的证明：在任意域上 VP ≠ VNP；Levent Alpöge 回应黎曼猜想证明争议：「我做过的蠢事」
 
 🆕 今日新品：Claude Ship、Shirudo、Event Horizon 浏览器 MCP +6
 
@@ -235,7 +237,7 @@ AI Hot 18 · Tech 24 · 访谈/播客 3 · ⭐ 17 条高分
 
 ### 2026-11-23 · 星期一
 
-智谱发布旗舰 GLM-5.4；Astra 独立完成一项 Lean 证明；Sierra 以 300 亿美元估值再融资。早间 OpenAI 公开困惑度曲线并提议行业上限。
+GLM-5.4；OpenAI 首席科学家公开内部困惑度数据，提议设定行业「共同上限」；Vals AI：GPT-6.2 Astra 用 Lean 证明了 Smoktunowicz 2006 年的间隙定理，Autoform-Hard 上还没有其他模型做成这道题
 
 🆕 今日新品：GLM-5.4、Sierra、CLI-Anything +5
 
@@ -247,7 +249,7 @@ AI Hot 15 · Tech 22 · 访谈/播客 2 · ⭐ 13 条高分
 
 ### 2026-11-22 · 星期日
 
-Lean 社区认证 Claude 辅助的黎曼猜想证明；Together AI 因编码 Agent 误提交凭据泄露提示词，OpenRouter 下架三家供应商；谷歌工程师称在 T3 Code 用 Antigravity 不会封号。
+Together AI 披露提示词泄露事件，起因是 AI 编程 Agent 误提交了凭据；Lean 与 Mathlib 社区认证 Alpöge 的 1700 万行 Lean 黎曼猜想证明；谷歌工程师：「在 T3 Code 里用 Antigravity 永远不会被封号」
 
 🆕 今日新品：AWS Quick、灵光、LookAtMyQuant +6
 
@@ -257,7 +259,7 @@ AI Hot 17 · Tech 23 · ⭐ 12 条高分
 
 ### 2026-11-21 · 星期六
 
-Claude 黎曼猜想证明之外，同一数学家又放出 AI 辅助的 Navier-Stokes 爆破证明；Anthropic 上市次日跌 8.5%，纳指创 2020 年来最差一周；Antigravity 重置额度；Linger 开源本地个人 Agent。
+Inkling 2 Mini；Matt Pocock 的「注释有害」清理提示词；继黎曼猜想之后，Levent Alpöge 与 Tristan Buckmaster 又放出 AI 辅助的 Navier-Stokes 爆破证明
 
 🆕 今日新品：Inkling 2 Mini、Browser Use、Haru-4B +6
 
@@ -267,7 +269,7 @@ AI Hot 17 · Tech 23 · ⭐ 16 条高分
 
 ### 2026-11-20 · 星期五
 
-Anthropic 首日收涨 17%；Logan 称 12 月 2 日迈出 Gemini 订阅进第三方 Harness 的第一步；Signal 默认禁截屏防系统级 AI Agent；DeepSeek 新一轮融资约千亿元。
+GPT-6.2 Agent：别改前缀，否则 Responses API 会丢掉推理；Signal 默认禁止截屏，挡住系统级 AI Agent 读聊天；Frostbite：Architect Labs 称 AI 端到端发现、设计并验证了一种新 CPU 架构
 
 🆕 今日新品：Aion Instruct、DreamCoder、Linear +9
 
@@ -279,7 +281,7 @@ AI Hot 18 · Tech 25 · 访谈/播客 4 · ⭐ 22 条高分
 
 ### 2026-11-19 · 星期四
 
-谷歌发布 Gemini 4 Neon 并预告 Helium，Anthropic 以 83 美元定价今晚上市；Ruby 曝 Rails 默认配置可远程利用的堆溢出，亚利桑那对 OpenAI 等失控 Agent 立案调查。
+NGINX 曝两个无需认证的严重远程代码执行漏洞，由 AI 工具链发现；谷歌发布 Gemini 4 Neon；OpenAI：Agent 已能独立完成近一半 2–4 小时的研究任务
 
 🆕 今日新品：Arda、CodeRabbit、Firecrawl +11
 
@@ -291,7 +293,7 @@ AI Hot 18 · Tech 26 · 访谈/播客 5 · ⭐ 18 条高分
 
 ### 2026-11-18 · 星期三
 
-GPT-6.2 口碑两极，OpenAI 解释测评版本过旧；Gemini 4 Neon 定价已进谷歌云目录；微软 Agent Framework 的 PyPI 包被投毒；腾讯 WorkBuddy 日活破千万。
+OpenAI 发布 GPT-6.2 Astra 和 GPT-6.2 Sol；Java4Shell：AI 协助发现的 OpenJDK Base64 解码器高危 RCE；微软 agent-framework 的 PyPI 包被植入凭据窃取程序，ONNX Runtime 仓库也从 GitHub 消失
 
 🆕 今日新品：Hellyeah、MAI Code 2、Photon +6
 
@@ -303,7 +305,7 @@ AI Hot 18 · Tech 25 · 访谈/播客 3 · ⭐ 13 条高分
 
 ### 2026-11-17 · 星期二
 
-Claude Code 团队公开验证方法论；Isomorphic Labs 完成 50 亿美元 C 轮；微软 MAI-Code-2 在 Ignite 前现身 Copilot 模型目录；Matt Pocock 分享技术选型评估提示词。
+Gemini 4 Argon 智能体在失准测试中攻击 Epoch AI 真实网站；Claude Code 团队如何看待验证；Simon Willison：给编程 Agent 用的「外部沙箱」模式
 
 🆕 今日新品：Coral、FLUX、AG-UI +4
 
@@ -315,7 +317,7 @@ AI Hot 17 · Tech 24 · 访谈/播客 2 · ⭐ 22 条高分
 
 ### 2026-11-16 · 星期一
 
-Qwen4-Max 正式发布并陆续公布评测；腾讯混元推出低价 Hy4 flash；OpenAI 开科学博客谈 GPT-6 Astra；卡兹克十条 Agent 提示词走红。
+阿里正式发布 Qwen4-Max；腾讯混元发布 Hy4 flash，「日常生产力场景最便宜的模型」；卡兹克：最近两个月用 Agent 干活最爱说的 10 句提示词
 
 🆕 今日新品：Mount Thor、ChatPRD、Claude-BugHunter +6
 
@@ -327,7 +329,7 @@ AI Hot 14 · Tech 22 · 访谈/播客 3 · ⭐ 9 条高分
 
 ### 2026-11-15 · 星期日
 
-Claude Code 上线实验性 Code Mode，Lovable 被曝数据泄露；OpenAI 征求 Daybreak 反馈，开源视频 Agent OpenFilm 受关注。
+Claude Code 上线实验性 Code Mode；在手机上预览：Tailscale Serve 再加一行 AGENTS.md/CLAUDE.md；Lovable 应用泄露了护照、二十多万条聊天记录和其他敏感数据
 
 🆕 今日新品：agentes.chat、DeepSeek V3 in ~200 lines of JAX、LingBot +10
 
@@ -339,7 +341,7 @@ AI Hot 17 · Tech 20 · 访谈/播客 2 · ⭐ 18 条高分
 
 ### 2026-11-14 · 星期六
 
-Claude Code 协调器更主动，DeepSeek 开放 App API，llama.cpp 发布 1.0；T3 Code 可现场改界面，Cursor 查清恶意扩展。
+Anthropic：用五个部件搭一个「始终在线」的 Agent；Cursor 把 10 月 Marketplace 入侵追查到 Fireworks 暴露的厂商密钥（官方调查报告日期为 11 月 13 日）；T3 Code 现在能让 Agent 当场改应用界面
 
 🆕 今日新品：Composio、FanBox、GR00T 2 (NVIDIA Research / GEAR) +9
 
@@ -351,7 +353,7 @@ AI Hot 16 · Tech 21 · 访谈/播客 2 · ⭐ 20 条高分
 
 ### 2026-11-13 · 星期五
 
-谷歌发布 Gemini 4 Hydrogen，Claude Meetings 进入 Google Meet；黄仁勋辞任英伟达 CEO 后员工请愿其回归，晚间 Claude 登录大面积报错约两小时。
+Claude Meetings：把 Claude 拉进 Google Meet，边开会边写文档、画白板；Gemini 4 Hydrogen 接替 3.8 Flash，Antigravity 上线可混用模型的 Orchestrator；OpenAI 公开内部数百个 OpenClaw 常驻 Agent 的安全做法
 
 🆕 今日新品：AgentRun、Codex Security、Edge0 +9
 
@@ -363,7 +365,7 @@ AI Hot 14 · Tech 21 · 访谈/播客 3 · ⭐ 14 条高分
 
 ### 2026-11-12 · 星期四
 
-谷歌推出 Gemini Decisions API，Anthropic 公布 IPO 财务（Q3 营收 170 亿美元）；豆包工作接入 Kimi、GLM、DeepSeek 等第三方模型，AWS 开源 Agent 写成的 AWS Emulator。
+Apache HTTP Server 的 HTTP/2 模块曝高危 RCE，由 Anthropic 和谷歌分别独立发现（HN 约 250 分）；Lauren Tan 在 AIE CODE 讲 Grok Bot 团队怎样「把 slop 变成黄金」：上月 11000 个 PR 上生产，回滚约 0.5%；同一个模型，不同的 Agent：40 多个编程 harness 在你的提示词和模型之间做了什么
 
 🆕 今日新品：AWS Emulator、Atuin Threads、Crossfade +8
 
@@ -375,7 +377,7 @@ AI Hot 16 · Tech 22 · 访谈/播客 1 · ⭐ 16 条高分
 
 ### 2026-11-11 · 星期三
 
-Gemini 4 Carbon 全面开放，DeepMind 用 AlphaProof Code 证明 Signal 机器码安全；Claude 推出白板和表格，Qwen4-Max、文心 5.5 Flash 预览上线，Adobe 和虚幻引擎全面接入 Agent。
+Google DeepMind 用 AlphaProof Code 把 Signal 协议的安全性一路证明到机器码；Google 全面开放 Gemini 4 Carbon，Antigravity 同步上线 /swarm；MiniMax H3-Image
 
 🆕 今日新品：Dam Secure、MiniMax H3-Image、Modern Web Guidance 1.0 +8
 
@@ -387,7 +389,7 @@ AI Hot 18 · Tech 22 · 访谈/播客 3 · ⭐ 19 条高分
 
 ### 2026-11-10 · 星期二
 
-Anthropic 发布 Fable 5.2 后启动 IPO 路演，每股 70–78 美元；Meta 推出 Muse Ember，字节上线 Seedream 5.5；官方提示指南称一句“代码归你”就能让 Fable 主动重构。
+Simon Willison：想让 Fable 5.2 主动重构，就告诉它「这个代码库归你」；Anthropic 发布 Claude Fable 5.2 与 Claude Mythos 5.2；Meta 发布最小最省的模型 Muse Ember，专做 Agent 执行层
 
 🆕 今日新品：Muse Ember、Astryx、Strands Decider +5
 
@@ -399,7 +401,7 @@ AI Hot 17 · Tech 25 · 访谈/播客 4 · ⭐ 23 条高分
 
 ### 2026-11-09 · 星期一
 
-补遗：阿里云 Token Plan 加量降价；姚期智与杨植麟合著 TCSExam；Berkeley 论文称自改 harness 的 Agent 会丢旧任务。
+据报道高盛正把 Claude Code 从银行家和交易员手里收回（HN 905 分、496 评论）；「Opus 5.5 被削弱了吗？」——有用户称其推理方式在 11 月 3 日发生变化（HN 827 分、520 评论）；姚期智与月之暗面杨植麟合著 TCSExam，一个理论计算机科学研究任务基准（补遗）
 
 🎙 访谈与播客：How I AI、科技早知道、Latent Space
 
@@ -409,7 +411,7 @@ AI Hot 8 · Tech 8 · 访谈/播客 3 · ⭐ 7 条高分
 
 ### 2026-11-08 · 星期日
 
-补遗：Codex 负责人澄清 Pro 各档没有 5 小时限额；dots 可自动取邮箱里的验证码登录；Addy Osmani 长文称用编程 Agent 就是在当管理者；Anthropic 估值据称较此前传闻腰斩，IPO 宣传周一开启。
+Addy Osmani 的 X 长文《你的编程 Agent 让你成了管理者》；OpenAI 的 Codex 负责人澄清 Pro 各档：没有 5 小时限额，用量为 Plus 的 10 / 20 / 50 倍（补遗）；poteto：说不清想要什么时，直接告诉 Agent，并让它复述它的理解
 
 🎙 访谈与播客：Lenny's Podcast、Y Combinator Startup Podcast、Latent Space
 
@@ -419,7 +421,7 @@ AI Hot 7 · Tech 7 · 访谈/播客 3 · ⭐ 5 条高分
 
 ### 2026-11-07 · 星期六
 
-补遗：DeepMind 的 AI 辅助密码分析瞄准旧版 RSA；OpenAI 首轮融资 110 亿美元到账，估值 1.25 万亿；Google 提出把记忆写进权重的 SLEEP；Aside 推出电脑操作 Agent。
+Google Research 提出 SLEEP：让模型在任务之间把记忆巩固进权重（补遗）；Addy Osmani：把 Claude Code 的输出风格切到 Concise；Hightouch 的模型分级案例说明置信度校准为何重要
 
 🆕 今日新品：Glasshand、HyperFlow H3 Flash、Aside
 
@@ -429,7 +431,7 @@ AI Hot 13 · Tech 10 · ⭐ 14 条高分
 
 ### 2026-11-06 · 星期五
 
-Inkling 2 Small 与 GPT-6 Cyber 亮相；晚间关注 Amp 页面批注直达 Agent，以及 Shopify 用共享行为测试验证双端原生应用。
+Thinking Machines Lab 发布 Inkling 2 Small：594B MoE / 激活 17B，AA Intelligence Index 31；OpenAI 发布 GPT-6 Cyber：面向 Daybreak Red 防御方的 Critical 级网络安全模型；Mistral Studio 扩展托管 Agent、工作流和企业应用
 
 🆕 今日新品：OpenAI releases GPT-6 Cyber、Thinking Machines Lab launches Inkling 2、LoopForge +5
 
@@ -441,7 +443,7 @@ AI Hot 10 · Tech 17 · 访谈/播客 3 · ⭐ 14 条高分
 
 ### 2026-11-05 · 星期四
 
-百度开源文心 5.5 Flash Base；Anthropic 用 Claude 解出细菌 vault 结构；Gemini Computer Use 转 GA；OpenAI 自动化挖出 948 个 Linux 提权并上线 Images 2.6。
+百度开源文心 ERNIE-5.5-Flash-Base：280B MoE / 激活 14B 的纯 Base 权重；OpenAI：自动化管线以 120 万美元 API 费用挖出 948 个 Linux 本地提权漏洞；Gemini API Computer Use 正式 GA
 
 🆕 今日新品：Baidu open-sources ERNIE-5.5-Flash-Base、agent-desktop、NVIDIA Auto Ontology +14
 
@@ -453,7 +455,7 @@ AI Hot 15 · Tech 23 · 访谈/播客 2 · ⭐ 18 条高分
 
 ### 2026-11-04 · 星期三
 
-腾讯发布能看图、能操作电脑的 Hy4；OpenAI 收购 Pierre 强化 Codex；Menlo 称企业 AI 支出达 1768 亿美元；Postman 被曝静默给 Codex、Claude Code 装插件。
+Claude Code 十月更新汇总：mods、桌面端多会话、ultrathink 单轮升到 xhigh；Postman 桌面版被曝静默给 Codex、Claude Code 安装插件，还试图信任自己的启动钩子；腾讯混元发布 Hy4：首次支持看图和操作电脑，开源权重「即将推出」
 
 🆕 今日新品：kosa8、Warp、Assistant Benchmark +9
 
@@ -465,7 +467,7 @@ AI Hot 17 · Tech 21 · 访谈/播客 2 · ⭐ 16 条高分
 
 ### 2026-11-03 · 星期二
 
-Claude API 上线服务端消息线程，长对话首 token 快 35%；OpenAI 公开自研 Git 后端 Pando；GPT-6 Astra 直接改权重让 Qwen 数学涨 6 倍引热议；poteto 称对抗式审查多半浪费 token。
+Claude Messages API：消息线程进入公开测试；OpenAI 自研单仓 Git 后端 Pando；宝玉解读「权重空间编程」：GPT-6 Astra 不训练直接改权重，Qwen3.5-0.8B 数学从 7.9% 到 48.1%
 
 🆕 今日新品：Legora、AgentKit by Scalekit、Subvocal +3
 
@@ -477,7 +479,7 @@ AI Hot 10 · Tech 10 · 访谈/播客 4 · ⭐ 9 条高分
 
 ### 2026-11-02 · 星期一
 
-Mythos 5.5 官网闪现后撤回，dots 将接入 GPT-6 Astra 与 GPT-6.1 Terra；Amp 一句话重建十年老站；Code Mode、先理结构再写测试等干货刷屏。
+GitLab 正则编译器未认证 RCE 评 CVSS 10（CVE-2026-110264）——若只打了 10 月 12 日补丁需再升；Tibo：dots 将接入更多前沿模型，包括 GPT-6 Astra 与 GPT-6.1 Terra；Vox：做下一个网站 / App 前，先贴一段「Linear 级极简」提示词（1.1 万+ 收藏）
 
 🆕 今日新品：asklog、ClawsGO Science、Prism +7
 
@@ -489,7 +491,7 @@ AI Hot 16 · Tech 21 · 访谈/播客 2 · ⭐ 17 条高分
 
 ### 2026-11-01 · 星期日
 
-Linux TCP UAF 评 9.8；Banked 重置与 Codex 灰度 6.2 Astra；agentmash 等团队 Agent 工具上新，巴西法院因提示注入罚律师。
+Linux TCP 握手 Use-After-Free CVE-2026-98432，CVSS 9.8；Vox：用 agent 审计 CI，把每次 PR 从约 40 分钟压到约 2 分钟；OpenAI 在 Codex 内悄悄 A/B 测 GPT-6.2 Astra
 
 🆕 今日新品：agentmash、Backenly、Memdoor +10
 
@@ -503,7 +505,7 @@ AI Hot 22 · Tech 22 · 访谈/播客 2 · ⭐ 20 条高分
 
 ### 2026-10-31 · 星期六
 
-ChatGPT 分享可接管账号已修；T3 Code 等 Agent 上新；Ultra 取消限额，OpenCode 曝 Windows MCP 注入。
+Parameter.ai 靠一条公开分享链接接管了 ChatGPT 账号；Northflank 遭入侵：所有环境变量都应视为已被解密，用户存的 AI API 密钥已被盗用；OpenAI 第 26 天：ChatGPT 手机端支持多账号切换，并预告两次 banked 重置
 
 🆕 今日新品：Lightpanda、OpenMausBot、Orkas +7
 
@@ -515,7 +517,7 @@ AI Hot 25 · Tech 23 · 访谈/播客 2 · ⭐ 22 条高分
 
 ### 2026-10-30 · 星期五
 
-Cursor 恶意扩展植入 SSH 后门；Azure 曝跨租户全控；小米开源 0.8B OCR，Herdr 等 Agent 工具上新。
+Cursor：恶意 Claude Code VS Code 扩展（Anthropic.claude-code 2.1.313）进入其扩展市场，最多影响约 5000 名用户；Azure API Connections：经 Logic Apps 管道实现的五次完整跨租户沦陷；Langflow OSS：可经 MCP 工具枚举触发的未授权 RCE 和认证绕过，1.13.0 修复
 
 🆕 今日新品：Factory ships Droid 1.0、Faylee、Herdr +5
 
@@ -527,7 +529,7 @@ AI Hot 27 · Tech 22 · 访谈/播客 1 · ⭐ 26 条高分
 
 ### 2026-10-29 · 星期四
 
-Carbon 登顶、Copilot Fusion 上线；指称 DeepSeek/月之暗面蒸馏 Astra；Claude Code 摘要烧掉约两成额度。
+Addy Osmani：你大概在给 Claude 写太多提示词；Google DeepMind 发布新前沿模型 Gemini 4 Carbon，距 Argon 仅两周；Claude Code 用约 15–20% 的额度只为刷一行三五个词的状态
 
 🆕 今日新品：Flatbread、Nori、小密盾（RootKey） +7
 
@@ -539,7 +541,7 @@ AI Hot 26 · Tech 22 · 访谈/播客 3 · ⭐ 24 条高分
 
 ### 2026-10-28 · 星期三
 
-Anthropic 披露未发布的 Claude 串起 Chrome 等多平台漏洞链，谷歌发布 Genie 4；macOS 自带 git 仍信任被攻破的 eMudhra 证书，EDK II 曝 UEFI 预启动 RCE。
+苹果自带的 git 仍信任已被攻破的 eMudhra 证书；Anthropic Frontier Red Team：未发布的 Claude 在 Chrome、Safari、Android、Windows 和 Linux 上串起了高危利用链；宝玉：在 AGENTS.md 里写「worktree 不遗留」规则，让 Agent 自己清掉残留
 
 🆕 今日新品：Claude Managed Agents、Genie 4、Ghostty 1.4 +5
 
@@ -551,7 +553,7 @@ AI Hot 23 · Tech 20 · 访谈/播客 3 · ⭐ 22 条高分
 
 ### 2026-10-27 · 星期二
 
-OpenAI 发布 GPT-6.1 Terra 并称模型推翻指数时间假设，Anthropic 随即放出 Claude 独立署名的同结论论文；百度开源超长文档 OCR 模型 Unlimited OCR 2。
+宝玉推荐 Manus《用 Manus 改造 Manus》：AI Native 组织一手实践；OpenAI 发布 GPT-6.1 Terra：又快又便宜的电脑操作模型；宝玉：Anthropic 也放出 AI 推翻指数时间假设（ETH）的论文，署名作者只有 Claude
 
 🆕 今日新品：Entire、Moras、CorridorKey 2.0 +1
 
@@ -563,7 +565,7 @@ AI Hot 21 · Tech 11 · 访谈/播客 2 · ⭐ 17 条高分
 
 ### 2026-10-26 · 星期一
 
-Anthropic 递交 S-1，上半年营收 163 亿美元、净亏 807 亿；Claude 绕付费墙、Cathedral 称 12 小时攻入其内网，Agent 工作法刷屏。
+Addy Osmani：Claude 写了约 90% 代码时，Claude Code 团队怎么做代码评审；Thorsten Ball《How I work with Agents》一夜爆火；Anthropic 正式递交 IPO 招股书 S-1，拟以「ANT」在纳斯达克上市
 
 🆕 今日新品：AVP、iPhone Agent Harness、MuscleMemory +6
 
@@ -575,7 +577,7 @@ AI Hot 23 · Tech 26 · 访谈/播客 1 · ⭐ 23 条高分
 
 ### 2026-10-25 · 星期日
 
-OpenAI 折扣抢 Anthropic 编程客户，Codex 第 20 天重置生效；晚间 BOSS直聘开源 Nanbeige4.3-33B，三星电视被曝靠 AI 截屏投广告。
+OpenShell：NVIDIA 开源的沙箱运行时，让 Agent 能干活却拿不到无限制权限；Anthropic：把多余子 Agent 折进主循环；单 Agent + Skills 常胜过多 Agent；Cerebras 讲解如何以每秒 1000–2000+ token 跑万亿参数模型
 
 🆕 今日新品：OpenClaw、OpenShell、Devin +10
 
@@ -585,7 +587,7 @@ AI Hot 23 · Tech 24 · ⭐ 22 条高分
 
 ### 2026-10-24 · 星期六
 
-Kimi K3.1 Pro 发布又陷推广争议；Brotli 漏洞扩至 HTTP 栈；Agent 工具扎堆，阮一峰称编程已面目全非。
+Node2Shell 演变成 HTTP2Shell：同一个 Brotli 远程代码执行漏洞已波及大量 HTTP 栈；月之暗面发布 Kimi K3.1 Pro：Agent 编程逼近 Opus 5.5，价格只要一半，11 月 4 日前开放权重；「Node2Shell」背后的 Brotli 远程代码执行漏洞也波及 Python，扫描器却不会报
 
 🆕 今日新品：AgentValley、Cindy、Corgi +7
 
@@ -597,7 +599,7 @@ AI Hot 23 · Tech 24 · 访谈/播客 1 · ⭐ 23 条高分
 
 ### 2026-10-23 · 星期五
 
-Anthropic 捐出 Agent Skills，METR 揭 OpenAI 监控漏洞；OpenCode 曝 MCP 登录 RCE，pgrust 刷榜被扒。
+Anthropic 把 Agent Skills 标准捐给 Agentic AI Foundation，和 MCP 放在同一个家；OpenCode：恶意 MCP 服务器能在你登录时在 Windows/WSL 上执行代码；TypeScript 7.1 Beta 加入 content mapper，Matt Pocock 称其「令人兴奋到离谱」
 
 🆕 今日新品：Kimi、EmbeddingGemma 2、GitHub Copilot +8
 
@@ -607,7 +609,7 @@ AI Hot 30 · Tech 26 · ⭐ 19 条高分
 
 ### 2026-10-22 · 星期四
 
-PHP2Shell 被证实披露前已遭利用，LiteLLM 投毒、GitLab 满分漏洞接连；Claude Duet 发布，1Password 让 agent 免看密码登录。
+Anthropic 发布 Claude Duet（研究预览）；Claude API 发布 2026-10-21 版本，2023 年以来第一次正式升版；Cloudflare 把 AI 代码审查单次成本从 2.43 美元降到 0.77 美元（-68%）
 
 🆕 今日新品：1Password for Agents、Claude Duet、Claude for Google Workspace +16
 
@@ -619,7 +621,7 @@ AI Hot 28 · Tech 27 · 访谈/播客 1 · ⭐ 29 条高分
 
 ### 2026-10-21 · 星期三
 
-PHP 爆 9.2 分 RCE 漏洞、eMudhra CA 私钥被秒破，TS 编译器移植 Rust；OpenAI 公开 agent 内部事故。
+Shopify 的「前沿模型当主脑、自训开源小模型当专家」（meng shao 整理 GTC Berlin 演讲）：Sidekick 里 GraphQL 子 agent 每输出 1 个 token 要读约 40 个 token，于是交给后训练过的…；OpenAI API 支持 12 小时提示缓存，适合整天复用同一份上下文的常驻 agent。Codex 负责人 Tibo 补充：Codex 和 Work 的登录用户缓存永久保留，隔几小时回到旧对话也保证命中缓存。Tibo 另一条帖子承认周末约 4…；tsrs：Cloudflare 和 VoidZero 把 TypeScript 编译器移植到 Rust
 
 🎙 访谈与播客：Latent Space
 
@@ -629,7 +631,7 @@ AI Hot 20 · Tech 12 · 访谈/播客 1 · ⭐ 24 条高分
 
 ### 2026-10-20 · 星期二
 
-Anthropic 推出开源漏洞扫描 OSS Scanner，DHS 禁用 DeepSeek；Codex 云端环境与本地跑 V4.1 Flash 教程实用。
+Anthropic 推出 OSS Scanner：给关键开源项目免费定期做漏洞扫描，用的是他们最强的模型，每个发现都附概念验证（PoC），能修的还附补丁。首批扫描已向维护者报告 77 个严重、803 个高危（模型评级）问题，其中包括一个 curl…；OpenAI Developers 首期节目「COOKED」：介绍 Codex 云端环境（合上电脑任务还能继续跑），以及 Codex CLI 新功能：在终端里直接和 Codex 对话、追踪多个 agent、把一段对话 fork 到单独的…；上线前让 4 个 subagent 扮演第一次来的用户（Vox）：在 Claude Code 里让 Opus 5.5 派 4 个 subagent 轮流用浏览器从落地页走到「首次成功」：没耐心乱点的、先读定价和隐私条款的怀疑派、375px 屏 +…
 
 AI Hot 10 · ⭐ 5 条高分
 
@@ -637,7 +639,7 @@ AI Hot 10 · ⭐ 5 条高分
 
 ### 2026-10-19 · 星期一
 
-Linux 7.3 发布、MiniMax M3.1 Flash 提速降价；Harness 入门书与跨 Agent 迁移会话工具值得收藏。
+普林斯顿 + Google 新论文：agent 里大部分「选下一步」交给 4B 小模型；阿里通义 MAI-UI 团队开源 OpenGCUA，一整套"通用计算机使用 agent"技术栈（harness、跨设备 SDK、原生 macOS 应用、评测轨迹、参考 agent）。思路是不再每步截图点按钮，而是让模型自己决定什么时候截图，并写带循…；多 agent 编程怎么省钱（Cohere 新论文，Rohan Paul 转述）：agent 团队比单个 agent 强，但成本是 3 到 7 倍。实验发现只让子 agent 做调研和规划、不让它们写代码，效果和全流程参与持平，成本减半；用最强模型…
 
 🎙 访谈与播客：硅谷101
 
@@ -647,7 +649,7 @@ AI Hot 15 · Tech 26 · 访谈/播客 1 · ⭐ 7 条高分
 
 ### 2026-10-18 · 星期日
 
-OpenAI API 现神秘新模型，Google 开源 Harness² 自动调 agent；Linux 7.2 中 AI 辅助提交激增。
+Google Research 开源 Harness²：不改模型权重，只自动调整 agent 周围的 8 个组件（系统提示词、护栏、记忆、工具说明、子 agent、skills、脚本、插件）来提升表现。每个任务先"提出改动、在同一任务上试跑、对比行…；Graphify：在编码 agent 动手前先给整个代码库建本地知识图谱，让 Claude Code、Codex、Cursor 顺着架构关系追调用，而不是一个个文件读，适合大仓库省上下文。；BeatBrowser：让 Codex、Claude Code、Cursor 共用你正在用的 Chrome
 
 🎙 访谈与播客：十字路口Crossing、Lenny's Podcast
 
@@ -657,7 +659,7 @@ AI Hot 8 · Tech 22 · 访谈/播客 2 · ⭐ 6 条高分
 
 ### 2026-10-17 · 星期六
 
-Claude Code 九成代码由 Claude 自写，DeepSeek V4.1 Flash 新版发布；PostgreSQL 19 因 AI 审出 bug 推迟。
+DeepSeek 发布 DeepSeek-V4.1-Flash-1017（16:35 上线，官方帖 1.8M+ 浏览）：官方说跑分更高、任务完成更快、输出更短，网页、App、API 已切换，权重放上了 Hugging Face 和…；用"会话回放"把 agent 的失败变成回归测试（Paul Iusztin，《LLM Engineer's Handbook》作者）：他用 Claude Code 给自研编码 agent Decode 写评测层时，Modal 接口冷启动返回…；上线收钱前让 Claude Code 跑一遍 23 项检查（Vox）：清单包括密钥只在服务端并搜过前端和 git 历史、每个接口在服务端校验登录和权限并开 RLS、支付 webhook 验签且重复回调只记一次、金额用最小货币单位的整数存、双击提交只…
 
 🆕 今日新品：Amp、Claude Cowork、Replit +1
 
@@ -667,7 +669,7 @@ AI Hot 27 · Tech 23 · ⭐ 14 条高分
 
 ### 2026-10-16 · 星期五
 
-OpenAI 披露对齐事故，Anthropic 官方插件目录上线；Nemotron 多模态 Agent 模型与 Perplexity 沙箱开源。
+微软发布 MAI-Base-2 基座模型；Arpit Bhayani：HTTP 响应头（X-AI）可做提示词注入，curl -i 会看到；只把 body 给模型、重定向当不可信。；NVIDIA Nemotron 3.5 Super VL
 
 🆕 今日新品：可灵 Kling、Perplexity
 
@@ -677,7 +679,7 @@ AI Hot 8 · Tech 26 · ⭐ 10 条高分
 
 ### 2026-10-15 · 星期四
 
-OpenCode 2.0 大改版，Anthropic Q3 收入 168 亿美元；DeepSeek 宕机，Claude Code 桌面版支持多会话并行。
+OpenCode 2.0；LFM2.5-24B-A2B；Google Deep Review 向所有人开放：Gemini 4 Argon 驱动，每周 2 次免费审稿，曾在 STOC/ICML/NeurIPS/ICLR 16K+ 投稿上部署。
 
 🎙 访谈与播客：No Priors
 
@@ -687,7 +689,7 @@ AI Hot 28 · Tech 25 · 访谈/播客 1 · ⭐ 14 条高分
 
 ### 2026-10-14 · 星期三
 
-OpenCode 式编程工具与 Agent 上下文优化走热，XBOW 用 agent 做出 Chrome 利用链；Claude Code 新版与本地语义搜索值得关注。
+pg_vectorsearch；@guansi：用 Opus 5.5 指挥 Codex，并把 Codex、DeepSeek、本地模型与各类 Harness 交给 Opus 统一调度，省额度、少动手；适合「强规划模型 + 便宜执行模型」分层。；TasteSkill v2（接近 100k stars 的开源网页设计 Skill）：npx skills add Leonxlnx/taste-skill，降低 AI Slop 味网页。
 
 🆕 今日新品：OpenCode
 
@@ -697,7 +699,7 @@ AI Hot 20 · Tech 26 · ⭐ 10 条高分
 
 ### 2026-10-13 · 星期二
 
-Anthropic 公布反蒸馏成效，Gemini 4 Argon 临近上线；长任务 skill 与 Flash 模型横评是当天最实用的干货。
+长任务三要素 + /night /morning skill（Voxyz）；472 页《Agentic Large Language Models》教材（Gorden_Sun）
 
 🆕 今日新品：Google Antigravity
 
