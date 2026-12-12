@@ -8,7 +8,8 @@ export async function GET(context) {
   const dayItems = days.filter((d) => d.posts.length).map((d) => ({
     title: d.title,
     pubDate: d.last,
-    description: [d.aiHeads.length ? `AI Hot: ${d.aiHeads.join('; ')}` : '', d.techHeads.length ? `Tech: ${d.techHeads.join('; ')}` : '', d.ivCount ? `Interviews: ${d.ivs.map((iv) => iv.data.show).join('; ')}` : ''].filter(Boolean).join('\n'),
+    description: d.picks.length ? d.picks.map(x => x.zh + (x.zh === x.en ? '' : ' — ' + x.en) + '\n' +
+      new URL(base + '/day/' + d.date + '/#' + x.id, context.site).href).join('\n') : [d.aiHeads.length ? `AI Hot: ${d.aiHeads.join('; ')}` : '', d.techHeads.length ? `Tech: ${d.techHeads.join('; ')}` : '', d.ivCount ? `Interviews: ${d.ivs.map((iv) => iv.data.show).join('; ')}` : ''].filter(Boolean).join('\n'),
     categories: d.tags,
     link: `${base}/day/${d.date}/`,
   }));

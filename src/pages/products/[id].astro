@@ -1,28 +1,30 @@
 ---
 import BL from '../../components/BL.astro';
 import Base from '../../layouts/Base.astro';
-import { url } from '../../lib/posts';
+import { allPosts, url } from '../../lib/posts';
 import { favBtn, readBtn, starsHtml } from '../../lib/icons';
 import I from '../../components/I.astro';
 import L from '../../components/L.astro';
 import { t, iattr } from '../../lib/i18n';
 import { allProducts, badges, mentionsIndex } from '../../lib/products';
 import { allInterviews, ivText, ivDay } from '../../lib/interviews';
+import { itemsOf, kinds } from '../../lib/briefing.mjs';
 import { guessLang } from '../../lib/bilang';
 export async function getStaticPaths() {
   const ps = await allProducts();
   const idx = await mentionsIndex(ps);
+  const byItem = new Map((await allPosts()).flatMap(itemsOf).map(x => [x.id, x.kind]));
   const ivs = await allInterviews();
-  return ps.map((p) => ({ params: { id: p.id }, props: { p, mentions: idx.get(p.id) || [], ivs: ivs.filter((iv) => iv.data.products.includes(p.id)) } }));
+  return ps.map((p) => ({ params: { id: p.id }, props: { p, mentions: (idx.get(p.id) || []).map(m => ({ ...m, topic: m.explicit ? byItem.get(m.id) : undefined })), ivs: ivs.filter((iv) => iv.data.products.includes(p.id)) } }));
 }
 const { p, mentions, ivs } = Astro.props;
 // 时间线：digest 提及（新闻 / X 热点 / 产品介绍）+ 访谈/播客，倒序
-type Node = { t: number; day: string; type: 'interview' | 'podcast' | 'news' | 'x' | 'discovery'; en?: string; zh?: string; href: string; ext?: boolean; src?: string };
+type Node = { t: number; day: string; type: 'interview' | 'podcast' | 'news' | 'x' | 'discovery'; en?: string; zh?: string; href: string; ext?: boolean; src?: string; topic?: keyof typeof kinds };
 const nodes: Node[] = [
   ...mentions.map((m) => {
     const ol = guessLang(m.text); const pair: { en?: string; zh?: string } = { [ol]: m.text };
     if (m.tr && m.trLang && m.trLang !== ol) pair[m.trLang] = m.tr;
-    return { t: m.date.getTime(), day: m.day, type: m.kind, ...pair, href: url(`/day/${m.day}/#${m.id}`) } as Node;
+    return { t: m.date.getTime(), day: m.day, type: m.kind, topic: m.topic, ...pair, href: url(`/day/${m.day}/#${m.id}`) } as Node;
   }),
   ...ivs.map((iv) => { const ti = ivText(iv, 'summary'); return { t: iv.data.date.getTime(), day: ivDay(iv), type: iv.data.kind === 'podcast' ? 'podcast' : 'interview', en: ti.en, zh: ti.zh, href: url(`/interview/${iv.id}/`), src: iv.data.show } as Node; }),
 ].sort((a, b) => b.t - a.t);
@@ -76,7 +78,7 @@ const host = p.url.replace(/^https?:\/\/(www\.)?/, '');
       </div>}
       <ol class="tl">{nodes.map((n, i) => <li class="tln" data-type={n.type} hidden={i >= PAGE}>
         <span class="tldot" aria-hidden="true"></span>
-        <div class="tlhead"><time datetime={new Date(n.t).toISOString()}>{n.day}</time> <span class={`tlb tl-${n.type}`}><I k={`tl.${n.type}`} /></span>{n.src && <span class="muted tlsrc">{n.src}</span>}</div>
+        <div class="tlhead"><time datetime={new Date(n.t).toISOString()}>{n.day}</time> <span class={`tlb tl-${n.type}`}><I k={`tl.${n.type}`} /></span>{n.topic && n.topic !== 'report' && <span class="muted tlsrc"><L en={kinds[n.topic][0]} zh={kinds[n.topic][1]} /></span>}{n.src && <span class="muted tlsrc">{n.src}</span>}</div>
         <a class="tltext" href={n.href}><L en={n.en} zh={n.zh} /></a>
       </li>)}</ol>
       <div class="tlsent" data-sent aria-hidden="true"></div>

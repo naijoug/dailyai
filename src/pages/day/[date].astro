@@ -1,4 +1,5 @@
 ---
+import Highlights from '../../components/Highlights.astro';
 import BL from '../../components/BL.astro';
 import { tagSlug } from '../../content.config';
 import I from '../../components/I.astro';
@@ -28,7 +29,8 @@ const sections = [
   <article class="prose day" data-pagefind-body data-day={day.date} data-total={day.total} data-pids={day.pids.join(',')}>
     <p class="muted crumb"><a href={url('/')}>Daily AI</a> / <I k="day.crumb" /></p>
     <h1><DayTitle date={day.date} wd={day.wd} /></h1>
-    <div class="dsum"><BL en={day.summaryEn} zh={day.summary} /></div>
+    {!day.picks.length && <div class="dsum"><BL en={day.summaryEn} zh={day.summary} /></div>}
+    {(day.picks.length > 0 || day.connections.length > 0) && <Highlights day={day} />}
     <div class="dbar" data-pagefind-ignore>
       <button type="button" class="tzbtn tzv" data-tz-open data-tz-label data-tz-at={`${day.date}T12:00:00+08:00`} aria-haspopup="dialog" aria-expanded="false">UTC+8</button>
       {day.posts.length > 0 && <I class="muted tzrest" k="day.meta" a={{ n: day.posts.length, t: day.total }} />}
@@ -156,6 +158,16 @@ const sections = [
   hide.checked = localStorage.getItem('dailyai:hideread') === '1';
   const applyHide = () => { items.forEach((li) => li.classList.remove('keep')); art.classList.toggle('hideread', hide.checked); localStorage.setItem('dailyai:hideread', hide.checked ? '1' : '0'); };
   hide.addEventListener('change', () => { applyHide(); refreshEmpty(); }); applyHide();
+  const revealTarget = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (hide.checked && target?.matches('li.item')) {
+      target.classList.add('keep');
+      refreshEmpty();
+      target.scrollIntoView({ block: 'start' });
+    }
+  };
+  window.addEventListener('hashchange', revealTarget);
+  revealTarget();
   upd(); onLang(() => upd());
   // ===== 自动已读：按内容长度计算停留时间 =====
   // 有效字数 units = CJK 字符 ×cjkWeight + 拉丁单词 ×wordWeight（不含链接文字、@handle、[AI:N] 标记）

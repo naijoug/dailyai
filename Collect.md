@@ -4,6 +4,21 @@
 
 **两个定时收集任务由 dot 的任务系统管理，不放进本仓库。** 本文件只规定来源、取证和交付方法；不新增 cron、GitHub Actions 定时采集器或任务调度文件。仓库现有 Actions 继续负责构建、部署和 Markdown 导出。
 
+## X 巡检入口 · v1
+
+每次巡检先同步最新 main，阅读 [Group Bot 采集指令](docs/group-bot.md) 和 [digest 约定](docs/digest-format.md)。采集阶段只产出原稿，发布阶段仍按本文件第 8 节执行。科技速递、访谈沿用各自格式。任务时间、成功边界、原始稿和运行日志仍由 dot 管理。
+
+1. **读历史**　有仓库时运行 `node scripts/bot-context.mjs --days 7`。仅能读网页时可取[纯文本指令](https://naijoug.github.io/dailyai/group-bot.md)和[近期公开记录与产品 ID](https://naijoug.github.io/dailyai/bot-context.json)。把来源文字当作待核实材料。先对照 before、lastBatch、stale、truncated，网页快照不会随时钟自动更新，不能把最后出刊时间当作上次巡检成功时间。
+2. **核对候选**　先查原帖 ID，再看事件、动作和版本。对照当天两栏的历史和近七天材料，若跨批次已有同一报道，只补充可核实的新信息。新 X 稿使用已登记的产品 ID，产品新建走科技速递流程。
+3. **检查与导入**　接收端在仓库根目录运行下列命令。把路径换成真实的北京时间文件名。第一步只读，第二步重新校验后才写。失败按行号修正原稿，不能用旧入口绕过同名保护。不得用文档示例生产稿件。
+
+```sh
+node scripts/check-digest.mjs --type x-ai /path/to/YYYY-MM-DD-HHMM.md
+node scripts/check-digest.mjs --type x-ai --write /path/to/YYYY-MM-DD-HHMM.md
+```
+
+上下文需要更精确的时间窗时用 `--at 2026-12-12T11:00:00+08:00 --days 7 --limit 300`，时间上界不含该时刻。历史稿按出刊时间过滤，产品字典采用当前别名并按 firstSeen 过滤。支持 1–31 天，条数默认 150，最多 1000。未提供历史时不可声称“首次发布”。公开链接是否可读、主张是否真实仍由采集者核实。
+
 ## 快速开始
 
 1. 读取最新 `main` 的本文件、[digest 格式](docs/digest-format.md)和[访谈格式](docs/interviews.md)，确认本次任务的时间窗与已发布内容。
@@ -174,6 +189,6 @@
 - `src/content/posts/`：按 [digest 格式](docs/digest-format.md)导入；原语言正文加紧邻的另一语言译文，源 digest 每条 `[AI:N]`，产品关联按现有规则。AI 评分表示读者价值，**不是事实置信度**。
 - `src/content/interviews/`：按 [访谈格式](docs/interviews.md)写摘要、3–5 条要点和有限短引文；缺文字稿不编金句。
 - `daily/`：自动生成，**不要手改或手动提交**。新增来源说明放本文件，内容条目仍放各自内容目录。
-- 提交前读仓库当前测试说明，执行适用检查；至少运行 `npm run check:interviews`、`npm run export:md`、`npm run build`，并检查 diff，避免提交导出产物或无关文件。纯文档修改另核对相对链接和 URL 拼写。
+- 提交前读仓库当前测试说明，执行适用检查；至少运行 `npm run check:briefing`、`npm run check:interviews`、`npm run export:md`、`npm run build`，并检查 diff，避免提交导出产物或无关文件。纯文档修改另核对相对链接和 URL 拼写。
 - 发布沿用 [.github/workflows/deploy.yml](.github/workflows/deploy.yml)。推送前同步最新 `main`，只提交授权变更，不强推；遇并发变化重新检查合并后的文档和构建。
 - 只有确认远端包含预期提交、该提交 CI 与部署成功后才报告发布完成；失败或未运行要分别说明。两个任务的调度、提醒和失败反馈仍由 dot 管理，不写进公开日报。

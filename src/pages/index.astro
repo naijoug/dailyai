@@ -18,4 +18,7 @@ for (const p of prods.sort((a, b) => (b.score || 0) - (a.score || 0))) (newByDay
     <I tag="a" class="vsearch" href={url('/search/')} k="home.search" />
   </div>
   <Gallery days={days} newByDay={newByDay} />
+  <footer class="muted" style="margin-top:24px;font-size:13px">
+    <a href={url('/rss.xml')}>RSS</a> · <a href={url('/llms.txt')}>llms.txt</a> · <a href={url('/bot-context.json')}>Bot JSON</a>
+  </footer>
 </Base>

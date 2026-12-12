@@ -1,0 +1,43 @@
+---
+import L from './L.astro';
+import { url } from '../lib/posts';
+import type { Day } from '../lib/days';
+const { day } = Astro.props as { day: Day };
+const clock = (date: Date) => new Date(date.getTime() + 28800000).toISOString().slice(11, 16);
+---
+<section class="highlights" data-pagefind-ignore>
+  <header>
+    <h2><L en="Today’s picks" zh="今日精选" /></h2>
+    <span class="muted"><L en="Through" zh="截至" /> {clock(day.last)} UTC+8</span>
+  </header>
+  <ol>
+    {[...day.picks, ...day.connections].map((x, i) => <li>
+      <span class={`gbadge ${x.type}`}>{x.type === 'tech' ? 'Tech' : 'X'}</span>
+      <div>
+        {i >= day.picks.length && <span class="muted"><L en="Related" zh="关联报道" /> · </span>}
+        <a href={'#' + x.id}><L en={x.en} zh={x.zh} /></a>
+        {x.previousId && <a class="prior" href={url('/day/' + x.previousId.match(/\d{4}-\d{2}-\d{2}/)?.[0] + '/#' + x.previousId)}><L en="Previous report" zh="上次报道" /> ↗</a>}
+        {x.related.length > 0 && <details>
+          <summary><L en="Related coverage" zh="相关报道" /> · {x.related.length}</summary>
+          {x.related.map(r => <a href={'#' + r.id}><L en={r.en} zh={r.zh} /></a>)}
+        </details>}
+      </div>
+    </li>)}
+  </ol>
+</section>
+<style>
+  .highlights { border-block: 1px solid var(--line); margin: 14px 0 18px; padding: 14px 0; }
+  header, li { display:flex; gap:12px; align-items:baseline; }
+  header { justify-content:space-between; margin-bottom:10px; font-size:12px; }
+  .highlights header h2 { margin:0; padding:0; border:0; font-size:17px; }
+  ol { margin:0; padding:0; display:grid; gap:10px; }
+  li { font-size:15px; line-height:1.55; overflow-wrap:anywhere; }
+  li .gbadge { flex:0 0 44px; white-space:nowrap; text-align:center; font-size:12px; }
+  li > div { min-width:0; }
+  a { text-decoration:none; word-break:normal; }
+  a:hover { text-decoration:underline; }
+  .prior, details { font-size:13px; color:var(--muted); }
+  .prior { margin-inline-start:8px; }
+  summary { cursor:pointer; }
+  details a { display:block; }
+</style>

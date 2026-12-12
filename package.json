@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "import": "node scripts/import.mjs",
     "export:md": "node scripts/export-md.mjs",
+    "check:briefing": "node scripts/briefing.check.mjs",
     "check:interviews": "node scripts/interviews-check.mjs",
     "check:products": "node --experimental-strip-types scripts/product-mentions.check.ts"
   },

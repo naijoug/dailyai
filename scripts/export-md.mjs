@@ -2,6 +2,8 @@
 // 用法：npm run export:md
 import fs from 'node:fs';
 import path from 'node:path';
+import { parse } from './lib/read-posts.mjs';
+import { itemsOf, dailyBrief, comparisons, isoWeek, summaryOf } from '../src/lib/briefing.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const POSTS = path.join(ROOT, 'src/content/posts');
@@ -12,20 +14,6 @@ const SITE = 'https://naijoug.github.io/dailyai';
 const TYPE = { 'x-ai': 'AI 热点 · X', tech: '科技速递 · Tech' };
 // 站内维护说明（信息源增删等），不导出
 const PRIVATE = [/^(本次|新增|移除|删除)?信息源[:：]/, /list[_ ]?id/i, /lists\/\d+/i, /(api[_-]?key|secret|token)\s*[:=]/i, /^<!--/];
-
-function parse(file) {
-  const raw = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-  const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  const fm = {};
-  if (m) for (const line of m[1].split('\n')) {
-    const k = line.match(/^([A-Za-z_]+):\s*(.*)$/);
-    if (!k) continue;
-    let v = k[2].trim();
-    try { v = JSON.parse(v); } catch { v = v.replace(/^["']|["']$/g, ''); }
-    fm[k[1]] = v;
-  }
-  return { fm, body: m ? m[2] : raw };
-}
 
 function clean(body) {
   return body.split('\n')
@@ -49,8 +37,9 @@ const posts = fs.readdirSync(POSTS).filter((f) => /^(x-ai|tech)-\d{4}-\d\d-\d\d-
 
 const PRODS = path.join(ROOT, 'src/content/products');
 const newByDay = {};
-if (fs.existsSync(PRODS)) fs.readdirSync(PRODS).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(PRODS, f), 'utf8')))
-  .sort((a, b) => (b.score || 0) - (a.score || 0)).forEach((p) => (newByDay[p.firstSeen] ||= []).push(p.name));
+const catalog = fs.readdirSync(PRODS).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(PRODS, f), 'utf8')))
+  .sort((a, b) => (b.score || 0) - (a.score || 0));
+catalog.forEach((p) => (newByDay[p.firstSeen] ||= []).push(p.name));
 
 const WD = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 const wd = (d) => WD[new Date(`${d}T12:00:00+08:00`).getUTCDay()];
@@ -113,13 +102,24 @@ for (const d of Object.keys(ivByDay)) days[d] ||= [];
 const dayList = Object.keys(days).sort().reverse();
 const dpath = (d) => `${d.slice(0, 4)}/${d.slice(5, 7)}/${d}.md`;
 const info = {};
+const weeks = new Map();
+const story = x => '- ' + itemLink(x) + x.related.map(r => ' · ' + itemLink(r)).join('') +
+  (x.previousId ? ' · [上次报道](' + SITE + '/day/' + x.previousId.match(/\d{4}-\d{2}-\d{2}/)[0] + '/#' + x.previousId + ')' : '');
+const itemLink = x => '[' + x.zh.replace(/[<>\[\]]/g, '') + '](' + SITE + '/day/' + x.day + '/#' + x.id + ')';
 for (const d of dayList) {
   const ps = days[d];
+  const items = ps.flatMap(p => itemsOf({ id: p.slug, data: p.fm, body: p.body }));
+  const { picks, connections } = dailyBrief(items);
+  if (items.length) {
+    const week = isoWeek(d).id;
+    if (!weeks.has(week)) weeks.set(week, []);
+    weeks.get(week).push(...items);
+  }
   const withSum = [...ps].reverse().find((p) => p.fm.daySummary);
   const lastHead = (arr) => { const l = arr.at(-1)?.body.split('\n').find(isItem); return l ? l.replace(/^(\d+\.|[-*])\s+/, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, '').replace(/[*_`]/g, '').split(/[：:（(。]/)[0].trim().slice(0, 60) : null; };
   const xai = ps.filter((p) => p.type === 'x-ai'), tech = ps.filter((p) => p.type === 'tech');
   const iv0 = (ivByDay[d] || [])[0];
-  info[d] = { summary: withSum?.fm.daySummary || [lastHead(xai), lastHead(tech)].filter(Boolean).join('；') || (iv0 ? `${iv0.fm.show}：${iv0.fm.lang === 'zh' ? iv0.fm.summary : iv0.fm.summary_tr || iv0.fm.summary}` : ''), ai: nItems(xai), tech: nItems(tech), iv: (ivByDay[d] || []).length, top: ps.flatMap((p) => p.fm.scores || []).filter((x) => x >= 4).length };
+  info[d] = { picks, connections, summary: summaryOf(picks, "zh") || withSum?.fm.daySummary || [lastHead(xai), lastHead(tech)].filter(Boolean).join('；') || (iv0 ? `${iv0.fm.show}：${iv0.fm.lang === 'zh' ? iv0.fm.summary : iv0.fm.summary_tr || iv0.fm.summary}` : ''), ai: nItems(xai), tech: nItems(tech), iv: (ivByDay[d] || []).length, top: ps.flatMap((p) => p.fm.scores || []).filter((x) => x >= 4).length };
 }
 const counts = (d) => { const x = info[d]; return [x.ai && `AI Hot ${x.ai}`, x.tech && `Tech ${x.tech}`, x.iv && `访谈/播客 ${x.iv}`, x.top && `⭐ ${x.top} 条高分`].filter(Boolean).join(' · '); };
 
@@ -128,6 +128,11 @@ dayList.forEach((d, i) => {
   const rel = (o) => `../../${dpath(o)}`;
   const nav = [older && `← [${older}](${rel(older)})`, `[📅 索引](../../README.md)`, newer && `[${newer}](${rel(newer)}) →`].filter(Boolean).join(' · ');
   let s = `${note}# Daily AI · ${d} · ${wd(d)}\n\n${nav}\n\n${info[d].summary}\n\n${counts(d)} · [网页版](${SITE}/day/${d}/)\n\n**目录：** ${[...ps.map((p) => `[${p.type === 'tech' ? 'Tech' : 'X'} ${p.time}](#${anchor(p)})`), ...(ivByDay[d] ? ['[访谈与播客](#interviews)'] : [])].join(' · ')}\n`;
+  if (info[d].picks.length) {
+    const rows = info[d].picks.map(story);
+    s += '\n## 今日精选 · 截至 ' + ps.at(-1).time + ' UTC+8\n\n' + rows.join('\n') + '\n';
+  }
+  if (info[d].connections.length) s += '\n## 关联报道\n\n' + info[d].connections.map(story).join('\n') + '\n';
   for (const p of ps) s += `\n<a id="${anchor(p)}"></a>\n\n## ${p.type === 'tech' ? 'Tech' : 'X'} ${p.time} · ${TYPE[p.type]}\n\n${p.fm.coverage ? `_${p.fm.coverage}_\n\n` : ''}${compact(p)}\n`;
   if (ivByDay[d]) s += `\n<a id="interviews"></a>\n\n## 访谈与播客 · Interviews & Podcasts\n\n> 仅摘要与少量原话引用，版权归原发布方，完整内容请看原文。\n\n${ivByDay[d].map(ivZh).join('\n')}`;
   s += `\n---\n\n${nav}\n`;
@@ -144,6 +149,16 @@ for (const a of arts) {
 }
 
 let idx = `${note}# 📰 Daily AI · Markdown 每日索引\n\n每日 AI 热点（X）与科技速递，按天汇总。由 \`scripts/export-md.mjs\` 自动生成，请勿手动编辑。网页版：${SITE}/\n`;
+const weeklyLinks = [];
+for (const [week, items] of weeks) {
+  const tools = comparisons(items, catalog);
+  if (!tools.length) continue;
+  const sections = tools.map(p => '## ' + p.name + '\n\n' +
+    p.items.map(x => '- ' + x.day + ' · ' + itemLink(x)).join('\n'));
+  write('weeks/' + week + '.md', note + '# ' + week + ' · 编程工具对照\n\n' + sections.join('\n\n'));
+  weeklyLinks.push('[' + week + '](weeks/' + week + '.md)');
+}
+if (weeklyLinks.length) idx += '\n**编程工具周报** · ' + weeklyLinks.join(' · ') + '\n';
 let curM = '';
 for (const d of dayList) {
   if (d.slice(0, 7) !== curM) { curM = d.slice(0, 7); idx += `\n## ${curM.slice(0, 4)} 年 ${+curM.slice(5)} 月\n`; }

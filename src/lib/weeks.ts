@@ -3,18 +3,8 @@ import { dayKey } from './days';
 import { allProducts, mentionsIndex } from './products';
 import { guessLang } from './bilang';
 
-// ISO 周（按北京时间的日期）。周一开始，id 形如 2026-W49。
-export function isoWeek(day: string) {
-  const d = new Date(`${day}T00:00:00Z`);
-  const dow = (d.getUTCDay() + 6) % 7; // 周一=0
-  const thu = new Date(d.getTime() + (3 - dow) * 864e5);
-  const year = thu.getUTCFullYear();
-  const jan1 = new Date(Date.UTC(year, 0, 1));
-  const w = Math.floor((thu.getTime() - jan1.getTime()) / 864e5 / 7) + 1;
-  const mon = new Date(d.getTime() - dow * 864e5);
-  const fmt = (x: Date) => x.toISOString().slice(0, 10);
-  return { id: `${year}-W${String(w).padStart(2, '0')}`, start: fmt(mon), end: fmt(new Date(mon.getTime() + 6 * 864e5)) };
-}
+import { itemsOf, eventsOf, comparisons, isoWeek } from './briefing.mjs';
+export { isoWeek };
 
 export type WItem = { id: string; day: string; sec: string; score: number; en?: string; zh?: string; orig: 'en' | 'zh'; host?: string; type: 'x-ai' | 'tech'; t: number; tokens: Set<string> };
 const strip = (l: string) => l.replace(/^(\d+\.|[-*])\s+/, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\[(?:AI|P|A):[^\]]*\]/g, '').replace(/https?:\/\/\S+/g, '').replace(/[|｜]\s*$/g, '').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
@@ -53,13 +43,14 @@ export async function weekItems() {
 
 export type WProduct = { id: string; name: string; category: string; score?: number; days: number; total: number; heat: number; line: { day: string; id: string; en?: string; zh?: string; orig: 'en' | 'zh'; sc: number }[] };
 export type WCluster = { label: string; days: number; items: WItem[] };
-export type Week = { id: string; start: string; end: string; days: string[]; partial: boolean; runs: number; items: number; top: number; products: WProduct[]; clusters: WCluster[]; must: WItem[]; byDay: { day: string; items: WItem[] }[]; fresh: { id: string; name: string; firstSeen: string }[] };
+export type Week = { comparison: ReturnType<typeof comparisons>; id: string; start: string; end: string; days: string[]; partial: boolean; runs: number; items: number; top: number; products: WProduct[]; clusters: WCluster[]; must: WItem[]; byDay: { day: string; items: WItem[] }[]; fresh: { id: string; name: string; firstSeen: string }[] };
 
 let memo: Promise<Week[]> | undefined;
 export const allWeeks = () => (memo ||= build());
 
 async function build(): Promise<Week[]> {
   const posts = await allPosts(); const products = await allProducts(); const idx = await mentionsIndex(products); const items = await weekItems();
+  const allItems = posts.flatMap(itemsOf);
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const byWeek = new Map<string, { w: ReturnType<typeof isoWeek>; days: Set<string>; runs: number }>();
   for (const p of posts) { const d = dayKey(p.data.date); const w = isoWeek(d); const e = byWeek.get(w.id) || { w, days: new Set<string>(), runs: 0 }; e.days.add(d); e.runs++; byWeek.set(w.id, e); }
@@ -67,8 +58,11 @@ async function build(): Promise<Week[]> {
   const weeks: Week[] = [];
   for (const [id, e] of byWeek) {
     const days = [...e.days].sort(); const set = new Set(days);
-    const its = items.filter((x) => set.has(x.day));
-    // (a) 一周内至少两天被提到的产品；只靠名称/域名命中（没有显式 [P:] 标记）的，要求至少三天，减少误配
+    const current = allItems.filter(x => set.has(x.day));
+    const comparison = comparisons(current, products);
+    const primary = new Set(eventsOf(current).map(x => x.id));
+    const its = items.filter((x) => primary.has(x.id));
+    // 一周内至少两天有焦点提及的产品
     const wp: WProduct[] = [];
     const scoreOf = new Map(its.map((x) => [x.id, x.score]));
     for (const [pid, ms] of idx) {
@@ -76,7 +70,7 @@ async function build(): Promise<Week[]> {
       // 只算「焦点提及」：显式 [P:] 标记，或产品名出现在条目标题段（冒号前、前 80 字）。正文里顺带提到的不算，避免 Claude、Gemini 这类每天都出现的名字霸榜
       const names = (p.matchNames || [p.name, ...p.aliases]).filter((n) => n.length >= 3 || /[^\x00-\x7f]/.test(n));
       const res = names.map((n) => new RegExp(/^[\x00-\x7f]+$/.test(n) ? `(?<![A-Za-z0-9])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z0-9])` : n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), /^[\x00-\x7f]+$/.test(n) ? '' : 'i'));
-      const inW = ms.filter((m) => set.has(m.day) && (m.explicit || res.some((r) => r.test(m.text.split(/[：:]/)[0].slice(0, 80)))));
+      const inW = ms.filter((m) => primary.has(m.id) && (m.explicit || res.some((r) => r.test(m.text.split(/[：:]/)[0].slice(0, 80)))));
       const dset = new Set(inW.map((m) => m.day));
       if (dset.size < 2) continue;
       const perDay = new Map<string, (typeof inW)[number]>();
@@ -112,7 +106,7 @@ async function build(): Promise<Week[]> {
     const must = its.filter((x) => x.score >= 5).sort((a, b) => b.t - a.t).slice(0, 12);
     const byDay = days.map((d) => ({ day: d, items: its.filter((x) => x.day === d && x.score >= 4).sort((a, b) => b.score - a.score || b.t - a.t).slice(0, 6) })).filter((x) => x.items.length);
     const fresh = products.filter((p) => set.has(p.firstSeen)).sort((a, b) => (b.score || 0) - (a.score || 0)).map((p) => ({ id: p.id, name: p.name, firstSeen: p.firstSeen }));
-    weeks.push({ id, start: e.w.start, end: e.w.end, days, partial: e.w.end >= today, runs: e.runs, items: its.length, top: its.filter((x) => x.score >= 4).length, products: wp.slice(0, 12), clusters: clusters.slice(0, 8), must, byDay, fresh });
+    weeks.push({ comparison, id, start: e.w.start, end: e.w.end, days, partial: e.w.end >= today, runs: e.runs, items: current.length, top: current.filter((x) => x.score >= 4).length, products: wp.slice(0, 12), clusters: clusters.slice(0, 8), must, byDay, fresh });
   }
   return weeks.sort((a, b) => (a.id < b.id ? 1 : -1));
 }

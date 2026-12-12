@@ -3,16 +3,28 @@ import BL from './BL.astro';
 import I from './I.astro';
 import DayTitle from './DayTitle.astro';
 import { url } from '../lib/posts';
-import { catLabel } from '../lib/products';
+import L from './L.astro';
+import { kinds } from '../lib/briefing.mjs';
 import type { Week, WItem } from '../lib/weeks';
 const { week } = Astro.props as { week: Week };
 const wd = (d: string) => new Date(`${d}T12:00:00+08:00`).getUTCDay();
-const link = (x: { day: string; id: string }) => url(`/day/${x.day}/#${x.id.replace(/-\d+$/, '')}`);
+const link = (x: { day: string; id: string }) => url(`/day/${x.day}/#${x.id}`);
 ---
 <section class="wk">
   <p class="muted wkmeta"><I k="week.range" a={{ s: week.start, e: week.end }} /> · <I k="week.stats" a={{ d: week.days.length, r: week.runs, n: week.items, t: week.top }} />{week.partial && <> · <I k="week.live" /></>}</p>
   <div class="wkdays">{week.days.map((d) => <a class="chip" href={url(`/day/${d}/`)}>{d.slice(5)}</a>)}</div>
 
+  {week.comparison.length > 0 && <>
+    <h2 class="wkh"><L en="Developer tools this week" zh="本周编程工具对照" /></h2>
+    <p class="muted wknote"><L en="Explicitly linked reports, grouped by tool. Labels describe coverage, not verified availability." zh="按明确标记的产品归纳。标签描述报道类型，不代表已核实上线。" /></p>
+    <div class="wkgrid">{week.comparison.map(p => <article class="gcard wkcard">
+      <div class="gtitle"><a class="pname" href={url('/products/' + p.id + '/')}>{p.name}</a></div>
+      <ol class="wkline">{p.items.map(x => <li>
+        <span class="wkd">{x.day.slice(5)} · <L en={kinds[x.kind][0]} zh={kinds[x.kind][1]} /></span>
+        <a href={link(x)}><L en={x.en} zh={x.zh} /></a>
+      </li>)}</ol>
+    </article>)}</div>
+  </>}
   {week.products.length > 0 && <>
     <I tag="h2" class="wkh" k="week.products" />
     <I tag="p" class="muted wknote" k="week.products.note" />
@@ -62,7 +74,7 @@ const link = (x: { day: string; id: string }) => url(`/day/${x.day}/#${x.id.repl
   .wkcard .gtitle { padding:0; font-size:15.5px; }
   .wkkw { font-weight:700; }
   .wkline { list-style:none; margin:4px 0 0; padding:0; display:grid; gap:6px; font-size:13.5px; line-height:1.5; }
-  .wkline li { display:block; }
+  .wkline li { display:block; overflow-wrap:anywhere; word-break:normal; }
   .wkd { color:var(--muted); font-variant-numeric:tabular-nums; font-size:12.5px; margin-right:4px; text-decoration:none; }
   .wkd:hover { text-decoration:underline; }
   .wkday { margin:0 0 14px; }
