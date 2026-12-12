@@ -11,7 +11,9 @@ OpenAI 发布 GPT-6.3 Astra，带音视频理解、最长 24 小时的持续推�
 
 🆕 今日新品：GPT-6.3 Astra、Crush、Lumo Code +3
 
-AI Hot 7 · Tech 13 · ⭐ 6 条高分
+🎙 访谈与播客：How I AI
+
+AI Hot 7 · Tech 13 · 访谈/播客 1 · ⭐ 6 条高分
 
 [→ 查看当天详情](2026/12/2026-12-12.md)
 
@@ -21,7 +23,9 @@ Claude Duet 结束研究预览、在 150 多国免排队开放；Anthropic 披�
 
 🆕 今日新品：Dexter-1、Gemini Transcribe、Grafana Gavel-1 +2
 
-AI Hot 10 · Tech 12 · ⭐ 13 条高分
+🎙 访谈与播客：The a16z Show
+
+AI Hot 10 · Tech 12 · 访谈/播客 1 · ⭐ 13 条高分
 
 [→ 查看当天详情](2026/12/2026-12-11.md)
 
@@ -781,6 +785,8 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [How I AI：我讨厌 GPT-6.2，GPT-6.3 Astra 让我改观了](2026/12/2026-12-12.md#interviews) — 播客 · 2026-12-12 · [原文](https://podcasters.spotify.com/pod/show/pen-name/episodes/I-Hated-GPT-6-2--GPT-6-3-Astra-Changed-My-Mind-e3u20bk)
+- [The a16z Show：AI 模型与真实工作之间缺失的那一层：Benedict Evans 与 Steven Sinofsky](2026/12/2026-12-11.md#interviews) — 播客 · 2026-12-11 · [原文](https://a16z.simplecast.com/episodes/the-missing-layer-between-ai-models-and-real-work-benedict-evans-steven-sinofsky-2DRjhvSQ)
 - [The Growth Podcast：如何衡量你的 AI 功能：对话微软 Office 执行副总裁 Sumit Chauhan](2026/12/2026-12-10.md#interviews) — 播客 · 2026-12-10 · [原文](https://www.news.aakashg.com/p/excel-agent-ship-decision)
 - [Founder Park：对话 EigenFlux 凌安：一万家公司在造 Agent，需要一个新的「互联网」来做分发](2026/12/2026-12-10.md#interviews) — 访谈 · 2026-12-10 · [原文](https://www.163.com/dy/article/LDQ78QAI05566TJ2.html)
 - [How I AI：Metaview 如何让全公司 AI 使用率接近 90%｜Nick Mayhew（Metaview CTO）](2026/12/2026-12-09.md#interviews) — 播客 · 2026-12-09 · [原文](https://podcasters.spotify.com/pod/show/pen-name/episodes/How-Metaview-hit-90-AI-adoption-company-wide--Nick-Mayhew-CTO--Metaview-e3tpc92)
