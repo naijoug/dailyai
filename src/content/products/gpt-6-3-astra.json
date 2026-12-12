@@ -1,0 +1,18 @@
+{
+  "id": "gpt-6-3-astra",
+  "name": "OpenAI launches GPT-6.3 Astra",
+  "aliases": [],
+  "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+  "category": "对话助手",
+  "region": "global",
+  "oneLiner": "OpenAI 称它是新旗舰、也是最快的前沿模型，今天起在 ChatGPT 和 Codex 向 Plus、Pro、Business、Edu、Enterprise 用户推送，API 名",
+  "oneLinerEn": "OpenAI calls it its new flagship and fastest frontier model, rolling out in ChatGPT and Co",
+  "score": 5,
+  "firstSeen": "2026-12-12",
+  "updated": "2026-12-12",
+  "tags": [
+    "Models",
+    "Dev Tools"
+  ],
+  "rankings": []
+}
