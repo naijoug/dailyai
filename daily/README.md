@@ -9,9 +9,9 @@
 
 OpenAI 发布 GPT-6.3 Astra，带音视频理解、最长 24 小时的持续推理和三倍用量，系统卡称其网络安全能力达 Critical；密码学界联名要求开放受限模型。
 
-🆕 今日新品：OpenAI launches GPT-6.3 Astra
+🆕 今日新品：GPT-6.3 Astra、Crush、Lumo Code +3
 
-AI Hot 7 · ⭐ 4 条高分
+AI Hot 7 · Tech 13 · ⭐ 6 条高分
 
 [→ 查看当天详情](2026/12/2026-12-12.md)
 
