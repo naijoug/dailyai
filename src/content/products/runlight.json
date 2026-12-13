@@ -1,0 +1,15 @@
+{
+  "id": "runlight",
+  "name": "Runlight",
+  "aliases": [],
+  "url": "https://runlight.sh",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "嵌在自己应用里的开源网站统计，数据存在自己的数据库，脚本不到 2 KB、不设 Cookie。",
+  "oneLinerEn": "Open-source web analytics that runs inside your own app and keeps data in your own database, with a sub-2 KB script and no cookies.",
+  "score": 3,
+  "firstSeen": "2026-12-13",
+  "updated": "2026-12-13",
+  "tags": [],
+  "rankings": []
+}

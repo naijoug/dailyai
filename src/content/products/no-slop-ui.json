@@ -1,0 +1,18 @@
+{
+  "id": "no-slop-ui",
+  "name": "No Slop UI",
+  "aliases": [],
+  "url": "https://no-slop-ui.dev",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "给 Claude Code、Codex 等 Agent 用的免费前端设计 Skill，把常见的 UI 修改意见写成 Agent 可读的规则和审查清单。",
+  "oneLinerEn": "A free frontend design skill for Claude Code, Codex and other agents that turns recurring UI feedback into rules and a review checklist agents can read.",
+  "score": 3,
+  "firstSeen": "2026-12-13",
+  "updated": "2026-12-13",
+  "tags": [
+    "Dev Tools"
+  ],
+  "rankings": [],
+  "maker": "Leo Stehlik"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "unshut",
+  "name": "Unshut",
+  "aliases": [],
+  "url": "https://unshut.org",
+  "category": "搜索",
+  "region": "global",
+  "oneLiner": "离线语音问答应用：在手机上无网检索维基百科等资料库，返回带来源和日期的原文段落，不生成答案。",
+  "oneLinerEn": "An offline voice Q&A app that searches libraries like Wikipedia on your phone with no connection and returns the source passage with its date instead of a generated answer.",
+  "score": 3,
+  "firstSeen": "2026-12-13",
+  "updated": "2026-12-13",
+  "tags": [],
+  "rankings": []
+}

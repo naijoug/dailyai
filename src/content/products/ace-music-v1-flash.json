@@ -1,0 +1,16 @@
+{
+  "id": "ace-music-v1-flash",
+  "name": "ACE Music v1 Flash",
+  "aliases": [],
+  "url": "https://acemusic.ai",
+  "category": "音频",
+  "region": "global",
+  "oneLiner": "ACE Music v1 的本地推理版开放权重整曲生成模型，按描述和歌词生成最长 10 分钟、30 种语言的歌曲，最低 8 GB 显卡可跑。",
+  "oneLinerEn": "The local-inference, open-weight edition of ACE Music v1 that generates songs up to 10 minutes in 30 languages from a description and lyrics, down to an 8 GB GPU.",
+  "score": 4,
+  "firstSeen": "2026-12-13",
+  "updated": "2026-12-13",
+  "tags": [],
+  "rankings": [],
+  "maker": "ACE Music"
+}
