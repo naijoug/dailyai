@@ -7,6 +7,16 @@
 
 ## 2026 年 12 月
 
+### 2026-12-13 · 星期日
+
+OpenAI 在 openai/math 新增 12 篇论文稿，称证明了扩展黎曼猜想、abc 猜想和 Schanuel 猜想；Arpit Bhayani：用 AI 迁移代码库，难点是验证而不是翻译；Voxyz：用 GPT-6.3 Astra 原生的视频和音频输入，省掉 ffmpeg 抽帧和 Whisper 这层胶水
+
+🆕 今日新品：ACE Music v1 Flash、Azure HorizonDB、No Slop UI +2
+
+AI Hot 9 · Tech 12 · ⭐ 6 条高分
+
+[→ 查看当天详情](2026/12/2026-12-13.md)
+
 ### 2026-12-12 · 星期六
 
 OpenAI 发布 GPT-6.3 Astra：原生音视频理解、最长可连续工作 24 小时的持续模式，付费套餐用量提到三倍；Proton 推出 Lumo Code 和 Lumo API：开源、主打隐私的终端编程 Agent，外加兼容 OpenAI 的接口；GPT-6.3 Astra 系统卡：网络安全能力评为 Critical，生化和 AI 自我改进为 High
