@@ -1,0 +1,15 @@
+{
+  "id": "superglass",
+  "name": "Superglass",
+  "aliases": [],
+  "url": "https://superglass.dev/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "开源、本地运行的软件架构图编辑器：在浏览器里画图，可在 2D 和 3D 间切换并模拟负载找瓶颈；",
+  "oneLinerEn": "an open-source architecture diagram editor that runs locally;",
+  "score": 3,
+  "firstSeen": "2026-12-14",
+  "updated": "2026-12-14",
+  "tags": [],
+  "rankings": []
+}

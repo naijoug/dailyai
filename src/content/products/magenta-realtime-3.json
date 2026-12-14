@@ -1,0 +1,17 @@
+{
+  "id": "magenta-realtime-3",
+  "name": "Magenta RealTime 3 (Google DeepMind)",
+  "aliases": [],
+  "url": "https://magenta.withgoogle.com/magenta-realtime-3",
+  "category": "音频",
+  "region": "global",
+  "oneLiner": "开放权重、本地运行的实时伴奏音乐模型，持续接收输入音频（乐器、哼唱或 DAW 输出）并跟着演奏，能跟随和声、节奏，也可以调风格和角色。",
+  "oneLinerEn": "an open-weights local music model for live accompaniment;",
+  "score": 3,
+  "firstSeen": "2026-12-14",
+  "updated": "2026-12-14",
+  "tags": [
+    "Agents"
+  ],
+  "rankings": []
+}

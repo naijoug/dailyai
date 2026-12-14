@@ -1,0 +1,17 @@
+{
+  "id": "cloudflare-infire",
+  "name": "Infire (Cloudflare)",
+  "aliases": [],
+  "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "Cloudflare 把自研的 Rust 推理引擎作为参考实现开源，负责批处理、KV 缓存和 CUDA 内核，已支持在多卡上跑 Llama 4 Scout，以及 Kimi K2.5",
+  "oneLinerEn": "Cloudflare open-sourced its Rust inference engine as a reference implementation;",
+  "score": 4,
+  "firstSeen": "2026-12-14",
+  "updated": "2026-12-14",
+  "tags": [
+    "Open Source"
+  ],
+  "rankings": []
+}

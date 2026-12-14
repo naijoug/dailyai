@@ -1,0 +1,17 @@
+{
+  "id": "ponter",
+  "name": "Ponter",
+  "aliases": [],
+  "url": "https://tryponter.com",
+  "category": "办公",
+  "region": "global",
+  "oneLiner": "Mac 原生的悬浮式 AI 助手（⌘⌥Space 呼出），通过 macOS 辅助功能 API 读取屏幕，把上下文交给你已经在用的 AI，比如 Claude Code、Codex，或",
+  "oneLinerEn": "a native Mac overlay assistant (⌘⌥Space) that reads your screen through macOS Accessibilit",
+  "score": 3,
+  "firstSeen": "2026-12-14",
+  "updated": "2026-12-14",
+  "tags": [
+    "Dev Tools"
+  ],
+  "rankings": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "skill-reader",
+  "name": "Skill Reader",
+  "aliases": [],
+  "url": "https://readskill.app",
+  "category": "编程/Agent",
+  "region": "cn",
+  "oneLiner": "V2EX 开发者开源的 Agent Skill 解析工具，把 GitHub 仓库地址里的 github.com 换成 readskill.app，就能把 SKILL.md 解析成带",
+  "oneLinerEn": "an open-source tool from a V2EX developer for inspecting Agent Skills;",
+  "score": 3,
+  "firstSeen": "2026-12-14",
+  "updated": "2026-12-14",
+  "tags": [
+    "Dev Tools",
+    "Open Source",
+    "Chinese Community"
+  ],
+  "rankings": []
+}

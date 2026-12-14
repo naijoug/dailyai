@@ -1,0 +1,223 @@
+{
+ "source": "hf",
+ "sourceName": "Hugging Face",
+ "kind": "feed",
+ "badge": "HF Spaces",
+ "list": "Trending Spaces",
+ "metric": "trendingScore 排序（API 顺序）",
+ "url": "https://huggingface.co/spaces?sort=trending",
+ "period": "2026-12-14",
+ "fetched": "2026-12-14T03:13:14.283Z",
+ "rows": [
+  {
+   "rank": 1,
+   "name": "hf-Asdqqq/wan2-2-i2v-v3",
+   "url": "https://huggingface.co/spaces/hf-Asdqqq/wan2-2-i2v-v3",
+   "value": "♥ 463",
+   "extra": "gradio"
+  },
+  {
+   "rank": 2,
+   "name": "harness-hub/harness-leaderboard",
+   "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+   "value": "♥ 804",
+   "extra": "docker"
+  },
+  {
+   "rank": 3,
+   "name": "baidu/Unlimited-SVG",
+   "url": "https://huggingface.co/spaces/baidu/Unlimited-SVG",
+   "value": "♥ 315",
+   "extra": "gradio"
+  },
+  {
+   "rank": 4,
+   "name": "CohereLabs/cohere-transcribe-2.0",
+   "url": "https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0",
+   "value": "♥ 148",
+   "extra": "gradio"
+  },
+  {
+   "rank": 5,
+   "name": "hugging-apps/bfs-best-face-swap",
+   "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
+   "value": "♥ 1339",
+   "extra": "gradio"
+  },
+  {
+   "rank": 6,
+   "name": "kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+   "url": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+   "value": "♥ 442",
+   "extra": "gradio"
+  },
+  {
+   "rank": 7,
+   "name": "MiniMaxAI/minimax-h3-image",
+   "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
+   "value": "♥ 624",
+   "extra": "gradio"
+  },
+  {
+   "rank": 8,
+   "name": "ideogram-ai/ideogram-4.6",
+   "url": "https://huggingface.co/spaces/ideogram-ai/ideogram-4.6",
+   "value": "♥ 63",
+   "extra": "gradio"
+  },
+  {
+   "rank": 9,
+   "name": "webml-community/Qwen4-WebGPU",
+   "url": "https://huggingface.co/spaces/webml-community/Qwen4-WebGPU",
+   "value": "♥ 130",
+   "extra": "static"
+  },
+  {
+   "rank": 10,
+   "name": "alesha-pro/moe-blogpost-ru",
+   "url": "https://huggingface.co/spaces/alesha-pro/moe-blogpost-ru",
+   "value": "♥ 101",
+   "extra": "static"
+  },
+  {
+   "rank": 11,
+   "name": "ukisai/swift-qwen4-35b-countdown",
+   "url": "https://huggingface.co/spaces/ukisai/swift-qwen4-35b-countdown",
+   "value": "♥ 53",
+   "extra": "static"
+  },
+  {
+   "rank": 12,
+   "name": "waitinghere/Krea2T-Revamped",
+   "url": "https://huggingface.co/spaces/waitinghere/Krea2T-Revamped",
+   "value": "♥ 380",
+   "extra": "gradio"
+  },
+  {
+   "rank": 13,
+   "name": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+   "url": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+   "value": "♥ 3990",
+   "extra": "gradio"
+  },
+  {
+   "rank": 14,
+   "name": "Lakonik/pi-H3",
+   "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
+   "value": "♥ 457",
+   "extra": "gradio"
+  },
+  {
+   "rank": 15,
+   "name": "ACE-Music/ACE-Music-V1-Flash",
+   "url": "https://huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash",
+   "value": "♥ 39",
+   "extra": "gradio"
+  },
+  {
+   "rank": 16,
+   "name": "rjwittams/earshot",
+   "url": "https://huggingface.co/spaces/rjwittams/earshot",
+   "value": "♥ 71",
+   "extra": "static"
+  },
+  {
+   "rank": 17,
+   "name": "selfit-camera/Omni-Image-Editor",
+   "url": "https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor",
+   "value": "♥ 3043",
+   "extra": "gradio"
+  },
+  {
+   "rank": 18,
+   "name": "FrameAI4687/Omni-Video-Factory",
+   "url": "https://huggingface.co/spaces/FrameAI4687/Omni-Video-Factory",
+   "value": "♥ 1759",
+   "extra": "gradio"
+  },
+  {
+   "rank": 19,
+   "name": "aet256/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
+   "url": "https://huggingface.co/spaces/aet256/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
+   "value": "♥ 679",
+   "extra": "gradio"
+  },
+  {
+   "rank": 20,
+   "name": "amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+   "url": "https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+   "value": "♥ 311",
+   "extra": "gradio"
+  },
+  {
+   "rank": 21,
+   "name": "Daankular/qwen-image-2.1-uncensored-aio-loras",
+   "url": "https://huggingface.co/spaces/Daankular/qwen-image-2.1-uncensored-aio-loras",
+   "value": "♥ 285",
+   "extra": "gradio"
+  },
+  {
+   "rank": 22,
+   "name": "google/cellgemma",
+   "url": "https://huggingface.co/spaces/google/cellgemma",
+   "value": "♥ 225",
+   "extra": "gradio"
+  },
+  {
+   "rank": 23,
+   "name": "HikariDawn/CodecOPSD-H3-Ref2VA",
+   "url": "https://huggingface.co/spaces/HikariDawn/CodecOPSD-H3-Ref2VA",
+   "value": "♥ 155",
+   "extra": "gradio"
+  },
+  {
+   "rank": 24,
+   "name": "Fappity/Krea-2-Turbo_v2",
+   "url": "https://huggingface.co/spaces/Fappity/Krea-2-Turbo_v2",
+   "value": "♥ 39",
+   "extra": "gradio"
+  },
+  {
+   "rank": 25,
+   "name": "AST-1320/Wan-2.2-14B-Image-to-Video-Lightning",
+   "url": "https://huggingface.co/spaces/AST-1320/Wan-2.2-14B-Image-to-Video-Lightning",
+   "value": "♥ 74",
+   "extra": "gradio"
+  },
+  {
+   "rank": 26,
+   "name": "cereeenn120/MiniMax-H3-Turbo-Lora-Unrestricted-REF2VA",
+   "url": "https://huggingface.co/spaces/cereeenn120/MiniMax-H3-Turbo-Lora-Unrestricted-REF2VA",
+   "value": "♥ 124",
+   "extra": "gradio"
+  },
+  {
+   "rank": 27,
+   "name": "hugging-apps/minimax-h3-turbo-fusion",
+   "url": "https://huggingface.co/spaces/hugging-apps/minimax-h3-turbo-fusion",
+   "value": "♥ 49",
+   "extra": "gradio"
+  },
+  {
+   "rank": 28,
+   "name": "pingolito8/wan2-2-fp8da-aoti-preview-2c-finishingdoggystyle",
+   "url": "https://huggingface.co/spaces/pingolito8/wan2-2-fp8da-aoti-preview-2c-finishingdoggystyle",
+   "value": "♥ 31",
+   "extra": "gradio"
+  },
+  {
+   "rank": 29,
+   "name": "AST-1320/Qwen-2511-Plus-Flux.2-klein",
+   "url": "https://huggingface.co/spaces/AST-1320/Qwen-2511-Plus-Flux.2-klein",
+   "value": "♥ 501",
+   "extra": "gradio"
+  },
+  {
+   "rank": 30,
+   "name": "devSuman/sumanonline-qwen-image-2.1-uncensored",
+   "url": "https://huggingface.co/spaces/devSuman/sumanonline-qwen-image-2.1-uncensored",
+   "value": "♥ 49",
+   "extra": "gradio"
+  }
+ ]
+}
