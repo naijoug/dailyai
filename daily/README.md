@@ -3,9 +3,19 @@
 
 每日 AI 热点（X）与科技速递，按天汇总。由 `scripts/export-md.mjs` 自动生成，请勿手动编辑。网页版：https://naijoug.github.io/dailyai/
 
-**编程工具周报** · [2026-W50](weeks/2026-W50.md) · [2026-W49](weeks/2026-W49.md) · [2026-W48](weeks/2026-W48.md) · [2026-W47](weeks/2026-W47.md) · [2026-W46](weeks/2026-W46.md) · [2026-W45](weeks/2026-W45.md) · [2026-W44](weeks/2026-W44.md) · [2026-W43](weeks/2026-W43.md)
+**编程工具周报** · [2026-W51](weeks/2026-W51.md) · [2026-W50](weeks/2026-W50.md) · [2026-W49](weeks/2026-W49.md) · [2026-W48](weeks/2026-W48.md) · [2026-W47](weeks/2026-W47.md) · [2026-W46](weeks/2026-W46.md) · [2026-W45](weeks/2026-W45.md) · [2026-W44](weeks/2026-W44.md) · [2026-W43](weeks/2026-W43.md)
 
 ## 2026 年 12 月
+
+### 2026-12-14 · 星期一
+
+OpenAI：GPT-6.3 Astra 的三倍用量是永久的，持续模式将显示「睡眠」标记；MIT CSAIL 的 Activation Contexts：给 Agent harness 加一条文本之外的通道；Thariq 做复杂项目的 Agent 流程：写规格、被采访、做 HTML 原型、分块实现
+
+🆕 今日新品：Infire (Cloudflare)、Magenta RealTime 3 (Google DeepMind)、Ponter +2
+
+AI Hot 10 · Tech 13 · ⭐ 6 条高分
+
+[→ 查看当天详情](2026/12/2026-12-14.md)
 
 ### 2026-12-13 · 星期日
 
