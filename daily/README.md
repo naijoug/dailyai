@@ -7,6 +7,16 @@
 
 ## 2026 年 12 月
 
+### 2026-12-15 · 星期二
+
+OpenAI 推出 Skydive：用语音或文字让 ChatGPT 实时操作你的 Mac；DeepSeek-V4.1-Flash-1214：面向长程 Agent 的后训练升级，MIT 协议开放权重；ChatGPT 把 Chat 和 Work 合成一个模式，ChatGPT 与 Codex 改用同一个额度池
+
+🆕 今日新品：AgentJam、LLM Memory Calculator、Peach +1
+
+AI Hot 10 · Tech 11 · ⭐ 10 条高分
+
+[→ 查看当天详情](2026/12/2026-12-15.md)
+
 ### 2026-12-14 · 星期一
 
 OpenAI：GPT-6.3 Astra 的三倍用量是永久的，持续模式将显示「睡眠」标记；MIT CSAIL 的 Activation Contexts：给 Agent harness 加一条文本之外的通道；Thariq 做复杂项目的 Agent 流程：写规格、被采访、做 HTML 原型、分块实现
