@@ -1,0 +1,19 @@
+{
+  "id": "llm-memory-calculator",
+  "name": "LLM Memory Calculator",
+  "aliases": [],
+  "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "按上下文长度、批大小和精度估算推理显存（权重 + KV 缓存），或按 GPU 预算列出能装下的高分模型",
+  "oneLinerEn": "Estimates inference memory (weights plus KV cache) by context length, batch size and precision, or lists top models that fit your GPU budget.",
+  "score": 3,
+  "firstSeen": "2026-12-15",
+  "updated": "2026-12-15",
+  "tags": [
+    "Models",
+    "Dev Tools"
+  ],
+  "rankings": [],
+  "maker": "Sebastian Raschka"
+}

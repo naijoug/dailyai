@@ -1,0 +1,19 @@
+{
+  "id": "tokendot",
+  "name": "TokenDot",
+  "aliases": [],
+  "url": "https://tokendot.app",
+  "category": "编程/Agent",
+  "region": "cn",
+  "oneLiner": "开源桌面应用，只读本机 Coding Agent 会话文件，统计每次请求的耗时、报错和 Token 用量",
+  "oneLinerEn": "An open-source desktop app that reads local coding-agent session files to track per-request latency, errors and token usage.",
+  "score": 3,
+  "firstSeen": "2026-12-15",
+  "updated": "2026-12-15",
+  "tags": [
+    "Agents",
+    "Dev Tools",
+    "Open Source"
+  ],
+  "rankings": []
+}

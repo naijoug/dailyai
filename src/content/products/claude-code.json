@@ -17,7 +17,7 @@
   "oneLinerEn": "Anthropic's terminal / IDE coding agent that understands the whole codebase and makes changes.",
   "score": 5,
   "firstSeen": "2026-10-10",
-  "updated": "2026-12-11",
+  "updated": "2026-12-15",
   "tags": [
     "Dev Tools",
     "Agents"
@@ -583,6 +583,17 @@
       "date": "2026-12-14",
       "url": "https://openrouter.ai/rankings#apps",
       "snap": "openrouter-apps-week/2026-12-14"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 2,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "21.26T tokens",
+      "date": "2026-12-15",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-15"
     }
   ]
 }
