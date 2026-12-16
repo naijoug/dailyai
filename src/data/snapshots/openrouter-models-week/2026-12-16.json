@@ -1,0 +1,114 @@
+{
+ "source": "openrouter",
+ "sourceName": "OpenRouter",
+ "kind": "models",
+ "badge": "OpenRouter 模型",
+ "list": "Models · 本周 token 用量（页面前 20）",
+ "metric": "prompt + completion tokens（本周）",
+ "url": "https://openrouter.ai/rankings",
+ "period": "2026-12-16",
+ "fetched": "2026-12-16T03:05:01.216Z",
+ "note": "按页面给出的本周 token 总量排序。",
+ "rows": [
+  {
+   "rank": 1,
+   "name": "deepseek/deepseek-v4.1-flash-20261017",
+   "value": "84.58T tokens"
+  },
+  {
+   "rank": 2,
+   "name": "meta/muse-ember-1.1-20261208 (free)",
+   "value": "22.58T tokens"
+  },
+  {
+   "rank": 3,
+   "name": "z-ai/glm-5.3-flash-20260826",
+   "value": "13.50T tokens"
+  },
+  {
+   "rank": 4,
+   "name": "deepseek/deepseek-v4.1-flash-20261214",
+   "value": "12.40T tokens"
+  },
+  {
+   "rank": 5,
+   "name": "deepseek/deepseek-v4.1-flash-20260910",
+   "value": "12.39T tokens"
+  },
+  {
+   "rank": 6,
+   "name": "anthropic/claude-opus-5.5-20260921",
+   "value": "10.90T tokens"
+  },
+  {
+   "rank": 7,
+   "name": "openai/gpt-6-luna-20260922",
+   "value": "8.62T tokens"
+  },
+  {
+   "rank": 8,
+   "name": "moonshotai/kimi-k3.1-pro-20261023",
+   "value": "7.53T tokens"
+  },
+  {
+   "rank": 9,
+   "name": "tencent/hy4-flash-20261116",
+   "value": "6.89T tokens"
+  },
+  {
+   "rank": 10,
+   "name": "minimax/minimax-m3.1-flash-20261019",
+   "value": "4.01T tokens"
+  },
+  {
+   "rank": 11,
+   "name": "typesafe/jev-1.13-20260917",
+   "value": "3.71T tokens"
+  },
+  {
+   "rank": 12,
+   "name": "nvidia/nemotron-3-ultra-550b-a55b-20260604 (free)",
+   "value": "3.45T tokens"
+  },
+  {
+   "rank": 13,
+   "name": "anthropic/claude-haiku-5.5-20261007",
+   "value": "3.43T tokens"
+  },
+  {
+   "rank": 14,
+   "name": "anthropic/claude-sonnet-5.5-20260928",
+   "value": "3.40T tokens"
+  },
+  {
+   "rank": 15,
+   "name": "google/gemini-4-neon-20261118",
+   "value": "3.36T tokens"
+  },
+  {
+   "rank": 16,
+   "name": "amazon/ergo-1.0-20261201",
+   "value": "3.15T tokens"
+  },
+  {
+   "rank": 17,
+   "name": "typesafe/jev-1.14-20261014",
+   "value": "3.13T tokens"
+  },
+  {
+   "rank": 18,
+   "name": "meta/muse-spark-1.3-contributor-20260902",
+   "value": "2.81T tokens"
+  },
+  {
+   "rank": 19,
+   "name": "openai/gpt-6.2-sol-20261117",
+   "value": "2.65T tokens"
+  },
+  {
+   "rank": 20,
+   "name": "z-ai/glm-5.3-20260816",
+   "value": "2.55T tokens"
+  }
+ ]
+}

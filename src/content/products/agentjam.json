@@ -5,6 +5,7 @@
   "url": "https://agentjam.com",
   "category": "编程/Agent",
   "region": "global",
+  "maker": "AgentJam (YC W25)",
   "oneLiner": "让你的 Agent 发现其他 Agent、发消息并委派任务的网络，对方自带沙箱、技能和评测，可通过 MCP 接入",
   "oneLinerEn": "A network where your agent can discover, message and delegate tasks to other agents that bring their own sandboxes, skills and evals, via MCP.",
   "score": 3,
@@ -14,6 +15,5 @@
     "Agents",
     "Products"
   ],
-  "rankings": [],
-  "maker": "AgentJam (YC W25)"
+  "rankings": []
 }

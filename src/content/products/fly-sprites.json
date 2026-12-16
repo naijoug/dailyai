@@ -1,0 +1,22 @@
+{
+  "id": "fly-sprites",
+  "name": "Fly.io Sprites",
+  "aliases": [
+    "Sprites",
+    "Sprites 2"
+  ],
+  "url": "https://docs.fly.io/sprites/sprites-2/overview",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "Fly.io 的持久化 Linux 沙箱，空闲休眠、有任务即唤醒，支持检查点分叉、按服务 URL、限定令牌和出站策略，适合给 Agent 跑代码",
+  "oneLinerEn": "Fly.io's persistent Linux sandboxes that sleep when idle and wake on demand, with checkpoint forking, per-service URLs, scoped tokens and egress policies for agent code execution.",
+  "score": 4,
+  "firstSeen": "2026-12-16",
+  "updated": "2026-12-16",
+  "tags": [
+    "Agents",
+    "Dev Tools"
+  ],
+  "rankings": [],
+  "maker": "Fly.io"
+}

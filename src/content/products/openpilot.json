@@ -1,0 +1,21 @@
+{
+  "id": "openpilot",
+  "name": "openpilot",
+  "aliases": [
+    "openpilot 1.0"
+  ],
+  "url": "https://comma.ai/openpilot",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "comma.ai 的开源驾驶辅助系统，端到端模型同时控制转向与加减速，支持 26 个品牌 335 款车型",
+  "oneLinerEn": "comma.ai's open-source driver assistance with an end-to-end policy for steering and acceleration, supporting 335 cars from 26 brands.",
+  "score": 3,
+  "firstSeen": "2026-12-16",
+  "updated": "2026-12-16",
+  "tags": [
+    "Open Source",
+    "Products"
+  ],
+  "rankings": [],
+  "maker": "comma.ai"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "nemotron-3-5-decision",
+  "name": "NVIDIA Nemotron 3.5 Decision",
+  "aliases": [
+    "Nemotron 3.5 Decision"
+  ],
+  "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "NVIDIA 开放权重的 8B 决策模型，直接返回每个选项的概率，用于 Agent 的工具选择、安全检查、重排序和路由，可自行后训练",
+  "oneLinerEn": "NVIDIA's open-weight 8B decision model that returns a probability per option for agent tool choice, safety checks, reranking and routing, and can be post-trained.",
+  "score": 4,
+  "firstSeen": "2026-12-16",
+  "updated": "2026-12-16",
+  "tags": [
+    "Models",
+    "Agents",
+    "Open Source"
+  ],
+  "rankings": [],
+  "maker": "NVIDIA"
+}

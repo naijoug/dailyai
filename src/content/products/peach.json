@@ -7,6 +7,7 @@
   "url": "https://peachsim.com",
   "category": "开发者平台",
   "region": "global",
+  "maker": "Tamagui",
   "oneLiner": "净室实现的 iOS 和 Android 模拟器，从源码编译未修改的应用，跑在自己重写的 UIKit、SwiftUI 等 130 多个框架上",
   "oneLinerEn": "A clean-room iOS and Android simulator that compiles unmodified apps from source against its own reimplementations of UIKit, SwiftUI and 130+ frameworks.",
   "score": 3,
@@ -16,6 +17,5 @@
     "Dev Tools",
     "Products"
   ],
-  "rankings": [],
-  "maker": "Tamagui"
+  "rankings": []
 }

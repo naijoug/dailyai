@@ -1,0 +1,23 @@
+{
+  "id": "harbor",
+  "name": "Harbor",
+  "aliases": [
+    "Harbor Hub",
+    "Harbor Framework"
+  ],
+  "url": "https://harborframework.com/",
+  "category": "开发者平台",
+  "region": "global",
+  "maker": "Manifest",
+  "oneLiner": "Terminal-Bench 团队做的开源 Agent 评测框架，在云沙箱里并行跑大量试验并用验证器判分，配套共享任务和对比结果的 Harbor Hub",
+  "oneLinerEn": "An open-source agent eval framework from the Terminal-Bench team that runs many parallel trials in cloud sandboxes with verifiers, plus Harbor Hub for sharing tasks and comparing runs.",
+  "score": 4,
+  "firstSeen": "2026-12-16",
+  "updated": "2026-12-16",
+  "tags": [
+    "Agents",
+    "Dev Tools",
+    "Open Source"
+  ],
+  "rankings": []
+}
