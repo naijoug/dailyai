@@ -7,6 +7,7 @@
   "url": "https://docs.github.com/en/github-noodles/about-github-noodles",
   "category": "编程/Agent",
   "region": "global",
+  "maker": "GitHub",
   "oneLiner": "GitHub 的人机协作工作区，人和编程 Agent 在仓库旁共享笔记、原型、白板、清单和决策记录，可通过 MCP 插件接入本地 Agent",
   "oneLinerEn": "GitHub's workspace where humans and coding agents share notes, prototypes, whiteboards, checklists and decisions next to the repo, with an MCP plugin for local agents.",
   "score": 4,
@@ -17,6 +18,5 @@
     "Dev Tools",
     "Products"
   ],
-  "rankings": [],
-  "maker": "GitHub"
+  "rankings": []
 }

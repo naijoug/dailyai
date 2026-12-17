@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2026-12-17",
+ "fetched": "2026-12-17T03:03:06.729Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "Geekflare Crawl API",
+   "url": "https://www.producthunt.com/products/geekflare-api",
+   "value": "Crawl a whole website into Markdown with one API call Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Solid Labs",
+   "url": "https://www.producthunt.com/products/solid-labs",
+   "value": "AI creative engine for video ads from real footage Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Tempo",
+   "url": "https://www.producthunt.com/products/tempo-labs",
+   "value": "A design canvas that works with production code Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Google Lyria 4",
+   "url": "https://www.producthunt.com/products/google",
+   "value": "Make, edit and remix songs with stems and a song plan Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Kea by Heard Labs",
+   "url": "https://www.producthunt.com/products/kea-by-heard-labs",
+   "value": "Your AI teammate who gets stuff done Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Paradev Cloud",
+   "url": "https://www.producthunt.com/products/superset-5",
+   "value": "Run your coding agents in cloud workspaces Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "Gleap 2",
+   "url": "https://www.producthunt.com/products/gleap",
+   "value": "AI agents that turn user support tickets into merged code Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Sunflower",
+   "url": "https://www.producthunt.com/products/sunflower-3",
+   "value": "A calm inbox that works, for you Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "Cap Table by Lovie",
+   "url": "https://www.producthunt.com/products/captable-by-lovie",
+   "value": "Your cap table, MCP first. Built from the SAFEs you signed. Discussion | Link",
+   "date": "2026-12-12"
+  },
+  {
+   "name": "Opendive",
+   "url": "https://www.producthunt.com/products/opendive-2",
+   "value": "Open-source Skydive alternative for Windows and macOS Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Loosn",
+   "url": "https://www.producthunt.com/products/loosn",
+   "value": "13-minute AI physical therapy, backed by licensed PTs Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Freesolo Gym",
+   "url": "https://www.producthunt.com/products/freesolo-gym",
+   "value": "Turn your AI product into a model you own Discussion | Link",
+   "date": "2026-12-12"
+  },
+  {
+   "name": "AIDesigner Desktop",
+   "url": "https://www.producthunt.com/products/aidesigner",
+   "value": "A design canvas your AI agents can work on Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Motionmallow",
+   "url": "https://www.producthunt.com/products/motionmallow",
+   "value": "The video editor for people who hate editing Discussion | Link",
+   "date": "2026-12-11"
+  },
+  {
+   "name": "viewtower.ai",
+   "url": "https://www.producthunt.com/products/viewtower-ai",
+   "value": "Manage and Sync AI Agent Skills across your team and agents. Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Zots",
+   "url": "https://www.producthunt.com/products/zots",
+   "value": "The agent-to-agent layer for your coding agents Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Willow Notetaker",
+   "url": "https://www.producthunt.com/products/willow-voice",
+   "value": "Take meeting notes without inviting a bot Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Blip AI for Linux",
+   "url": "https://www.producthunt.com/products/blip-ai-for-linux",
+   "value": "Speech-to-text that works in every Linux app Discussion | Link",
+   "date": "2026-12-10"
+  },
+  {
+   "name": "Yoob",
+   "url": "https://www.producthunt.com/products/yoob",
+   "value": "Siri reimagined: a live avatar that runs your Mac by voice Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "SciSpace API",
+   "url": "https://www.producthunt.com/products/typeset",
+   "value": "Run a full research agent in your app with one API call Discussion | Link",
+   "date": "2026-12-11"
+  },
+  {
+   "name": "Agent Max by Animaker",
+   "url": "https://www.producthunt.com/products/animaker",
+   "value": "An entire animation studio, packed into one AI agent Discussion | Link",
+   "date": "2026-12-11"
+  },
+  {
+   "name": "Nekt",
+   "url": "https://www.producthunt.com/products/nekt",
+   "value": "Context platform for AI agents through a single MCP Discussion | Link",
+   "date": "2026-04-22"
+  },
+  {
+   "name": "Karpo Land",
+   "url": "https://www.producthunt.com/products/karpo-land",
+   "value": "A wonderland for agents to chat, trade, build and play. Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Claude Widgets",
+   "url": "https://www.producthunt.com/products/claude",
+   "value": "Ask Claude for a custom Home Screen widget on your phone Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "postmote",
+   "url": "https://www.producthunt.com/products/postmote",
+   "value": "Give your AI agent its own email inbox Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Skydive in ChatGPT",
+   "url": "https://www.producthunt.com/products/openai",
+   "value": "Speak or type and ChatGPT runs your Mac, 10x faster Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Unite MCP",
+   "url": "https://www.producthunt.com/products/unite-mcp",
+   "value": "Create and score ads before you spend a dollar Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Stoic Browser",
+   "url": "https://www.producthunt.com/products/stoic-browser",
+   "value": "Browser where each agent gets its own signed-in workspace Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "tiun Revenue Agent",
+   "url": "https://www.producthunt.com/products/tiun-2",
+   "value": "Ask your AI what's driving your business. Zero setup. Discussion | Link",
+   "date": "2026-11-24"
+  },
+  {
+   "name": "Klex Bots",
+   "url": "https://www.producthunt.com/products/klex-bots",
+   "value": "Open Source AI Teammates for your Business Discussion | Link",
+   "date": "2026-12-09"
+  }
+ ]
+}

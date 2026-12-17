@@ -1,0 +1,22 @@
+{
+  "id": "extruct",
+  "name": "Extruct",
+  "aliases": [
+    "Extruct small",
+    "Extruct large"
+  ],
+  "url": "https://expand.ai/blog/fast-accurate-structured-data-from-documents",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "Expand 开源的文档字段抽取模型家族（基于 Gemma 4，Apache-2.0），抽取头先一次出草稿再并行校验，算力约为同类三分之一",
+  "oneLinerEn": "Expand's open-weight document-extraction model family (built on Gemma 4, Apache-2.0) that drafts all fields in one pass and verifies them in parallel, using about a third of the compute of comparable models.",
+  "score": 3,
+  "firstSeen": "2026-12-17",
+  "updated": "2026-12-17",
+  "tags": [
+    "Models",
+    "Open Source"
+  ],
+  "rankings": [],
+  "maker": "Expand"
+}

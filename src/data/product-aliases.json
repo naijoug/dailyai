@@ -563,5 +563,18 @@
   "harbor": [
     "Harbor",
     "Harbor Hub"
+  ],
+  "zoowork": [
+    "ZooWork"
+  ],
+  "opensky": [
+    "Opensky"
+  ],
+  "moss-live": [
+    "MOSS-Live",
+    "模思 MOSS-Live"
+  ],
+  "extruct": [
+    "Extruct"
   ]
 }

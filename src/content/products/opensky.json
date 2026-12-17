@@ -1,0 +1,19 @@
+{
+  "id": "opensky",
+  "name": "Opensky",
+  "aliases": [],
+  "url": "https://github.com/saadkamal/opensky",
+  "category": "编程/Agent",
+  "region": "global",
+  "maker": "saadkamal",
+  "oneLiner": "对标 OpenAI Skydive 的开源桌面操控 Agent，支持 macOS、Windows、Linux，可用语音或文字经 ChatGPT、Gemini Live 操控电脑，也能用 Ollama 加 Whisper 离线运行",
+  "oneLinerEn": "An open-source alternative to OpenAI Skydive for macOS, Windows and Linux that controls your desktop by voice or text via ChatGPT or Gemini Live, or offline with Ollama and Whisper.",
+  "score": 3,
+  "firstSeen": "2026-12-17",
+  "updated": "2026-12-17",
+  "tags": [
+    "Agents",
+    "Open Source"
+  ],
+  "rankings": []
+}

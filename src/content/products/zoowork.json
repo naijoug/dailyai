@@ -1,0 +1,20 @@
+{
+  "id": "zoowork",
+  "name": "ZooWork",
+  "aliases": [
+    "ZooWork AI"
+  ],
+  "url": "https://zoowork.ai",
+  "category": "编程/Agent",
+  "region": "global",
+  "maker": "ZooWork",
+  "oneLiner": "企业 AI Agent 平台：用企业自己的知识、工具和流程搭建、部署和运行 Agent，带审批、安全与权限控制",
+  "oneLinerEn": "An enterprise AI agent platform for building, deploying and running agents on a company's own knowledge, tools and workflows, with approvals, security and access control.",
+  "score": 3,
+  "firstSeen": "2026-12-17",
+  "updated": "2026-12-17",
+  "tags": [
+    "Agents"
+  ],
+  "rankings": []
+}
