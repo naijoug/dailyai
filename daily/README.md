@@ -7,15 +7,25 @@
 
 ## 2026 年 12 月
 
+### 2026-12-17 · 星期四
+
+Google 发布实时语音到语音模型 Gemini Live 1 和 Gemini Live Duplex 1；Google DeepMind 推出前沿网络安全模型 Gemini Titanium，只开放给审核过的合作方；Anthropic 的 Rust SDK 开始公测
+
+🆕 今日新品：Extruct、MOSS-Live、Opensky +1
+
+AI Hot 9 · Tech 11 · ⭐ 7 条高分
+
+[→ 查看当天详情](2026/12/2026-12-17.md)
+
 ### 2026-12-16 · 星期三
 
 NVIDIA Nemotron 3.5 Decision；Go 项目给 LLM 辅助贡献立规矩；Claude Code 支持语音对话
 
 🆕 今日新品：Fly.io Sprites、GitHub Noodles、Harbor +2
 
-🎙 访谈与播客：Latent Space
+🎙 访谈与播客：AI炼金术、Latent Space
 
-AI Hot 8 · Tech 10 · 访谈/播客 1 · ⭐ 11 条高分
+AI Hot 8 · Tech 10 · 访谈/播客 2 · ⭐ 11 条高分
 
 [→ 查看当天详情](2026/12/2026-12-16.md)
 
@@ -829,6 +839,7 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [AI炼金术：ZooWork胡宁：让企业的AI越跑越懂它](2026/12/2026-12-16.md#interviews) — 播客 · 2026-12-16 · [原文](https://www.ximalaya.com/sound/1041524564)
 - [Latent Space：Harbor 如何成为 AI Agent 评测的事实标准——Manifest 联合创始人 Alex Shaw](2026/12/2026-12-16.md#interviews) — 播客 · 2026-12-16 · [原文](https://latent.space/p/harbor/)
 - [How I AI：我讨厌 GPT-6.2，GPT-6.3 Astra 让我改观了](2026/12/2026-12-12.md#interviews) — 播客 · 2026-12-12 · [原文](https://podcasters.spotify.com/pod/show/pen-name/episodes/I-Hated-GPT-6-2--GPT-6-3-Astra-Changed-My-Mind-e3u20bk)
 - [The a16z Show：AI 模型与真实工作之间缺失的那一层：Benedict Evans 与 Steven Sinofsky](2026/12/2026-12-11.md#interviews) — 播客 · 2026-12-11 · [原文](https://a16z.simplecast.com/episodes/the-missing-layer-between-ai-models-and-real-work-benedict-evans-steven-sinofsky-2DRjhvSQ)
