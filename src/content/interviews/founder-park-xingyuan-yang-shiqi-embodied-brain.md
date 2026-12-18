@@ -9,7 +9,7 @@ date: "2026-12-17T00:00:00+08:00"
 url: "https://www.163.com/dy/article/LE751GKR05566TJ2.html"
 lang: "zh"
 products: []
-tags: ["Robotics", "Embodied AI"]
+tags: ["Models", "Industry"]
 score: 4
 summary: "行元智能 CEO 杨世琦谈为何专注跨本体具身「大脑」而非软硬一体造本体，以及 System 1 动作基础模型与可插拔 System 2 大模型在 Harness 中的分工。"
 summary_tr: "Xingyuan Intelligence CEO Yang Shiqi explains why the startup focuses purely on cross-embodiment robot brains instead of building hardware, and how System 1 action foundation models pair with pluggable System 2 LLMs inside an embodied harness."

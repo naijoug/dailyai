@@ -10,7 +10,7 @@ url: "https://latent.space/p/langchain-agents"
 duration: "80:00"
 lang: "en"
 products: ["langchain"]
-tags: ["Agents", "Engineering"]
+tags: ["Agents", "Dev Tools"]
 score: 4
 summary: "LangChain's Harrison Chase and Julia Schottenstein share lessons from running their own internal agents—from Open SWE evolving into generalist Robin, to when to use one generalist vs. specialized agents, memory vs. skills, and finding recurring failures with LangSmith Engine."
 summary_tr: "LangChain 联合创始人 Harrison Chase 与 Julia Schottenstein 分享内部落地 Agent 的经验：Open SWE 演进为通用 Agent Robin、人机在场与离线时的通用/专职分工、记忆与 Skill 的边界，以及用 LangSmith Engine 发现高频失败请求。"
