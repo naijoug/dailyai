@@ -9,7 +9,7 @@
 
 ### 2026-12-18 · 星期五
 
-Thinking Machines Lab 开放 Inkling Interaction 美国免费预览；Anthropic 升级 Claude 语音模式，支持语音触发任务并上线桌面端 Quick Write；Mistral 5 Nano 与 Mistral 5 Flash
+Mistral 5 Nano 与 Mistral 5 Flash；Thinking Machines Lab 开放 Inkling Interaction 美国免费预览；Anthropic 升级 Claude 语音模式，支持语音触发任务并上线桌面端 Quick Write
 
 🆕 今日新品：LangChain、Mistral 5 Nano & Mistral 5 Flash、Google Finance iOS App
 
