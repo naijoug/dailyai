@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2026-12-18",
+ "fetched": "2026-12-18T03:02:42.838Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "Search Everything by Context.dev",
+   "url": "https://www.producthunt.com/products/context-dev",
+   "value": "One API for web, papers, news, people, and companies Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Gemini Decision 2",
+   "url": "https://www.producthunt.com/products/gemini-6",
+   "value": "Faster multimodal decisions, tied #1 on AA Decision Index Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Clueso AI",
+   "url": "https://www.producthunt.com/products/clueso",
+   "value": "Edit any video by chatting Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "LayerPx",
+   "url": "https://www.producthunt.com/products/layer-4",
+   "value": "From messy ideas to a plan tree for solo or team work Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Metergraph Fine Tuned Models",
+   "url": "https://www.producthunt.com/products/metergraph",
+   "value": "Fine-tune open-weight models on your production traces Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Caramel-2",
+   "url": "https://www.producthunt.com/products/caramel-2-3",
+   "value": "A free, open source voice model that sounds very human Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Mailspring 2.0",
+   "url": "https://www.producthunt.com/products/mailspring",
+   "value": "An email client you can reshape with a sentence Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Ateve",
+   "url": "https://www.producthunt.com/products/ateve",
+   "value": "Search built for AI Agents for a fraction of the cost of Exa Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Gemini Live 1 & Gemini Live Duplex 1",
+   "url": "https://www.producthunt.com/products/google",
+   "value": "Real-time AI that sees, listens and speaks simultaneously Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Bug Scouts",
+   "url": "https://www.producthunt.com/products/qa-tech",
+   "value": "Agents map every user journey and hunt for hidden bugs Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Vocci",
+   "url": "https://www.producthunt.com/products/vocci",
+   "value": "Turn conversations into tasks for Claude or Codex Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Madiroom Studio",
+   "url": "https://www.producthunt.com/products/madiroom-studio",
+   "value": "AI multitrack MIDI studio for DAWs, Synth V & Suno Cover Discussion | Link",
+   "date": "2026-12-10"
+  },
+  {
+   "name": "InferCloud",
+   "url": "https://www.producthunt.com/products/infercloud",
+   "value": "Provisioning and connecting local AI inference Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "EvalRouter by Kimpton",
+   "url": "https://www.producthunt.com/products/evalrouter-by-kimpton-2",
+   "value": "One platform to run, compare and automate AI evals Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "SideChime",
+   "url": "https://www.producthunt.com/products/sidechime",
+   "value": "Find your next customers in social conversations Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Hermes Mobile",
+   "url": "https://www.producthunt.com/products/hermes-4",
+   "value": "The official Hermes Agent app for iOS and Android Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Zots",
+   "url": "https://www.producthunt.com/products/zots",
+   "value": "The agent-to-agent layer for your coding agents Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Blip AI for Linux",
+   "url": "https://www.producthunt.com/products/blip-ai-for-linux",
+   "value": "Speech-to-text that works in every Linux app Discussion | Link",
+   "date": "2026-12-10"
+  },
+  {
+   "name": "Cap Table by Lovie",
+   "url": "https://www.producthunt.com/products/captable-by-lovie",
+   "value": "Your cap table, MCP first. Built from the SAFEs you signed. Discussion | Link",
+   "date": "2026-12-12"
+  },
+  {
+   "name": "AIDesigner Desktop",
+   "url": "https://www.producthunt.com/products/aidesigner",
+   "value": "A design canvas your AI agents can work on Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Loosn",
+   "url": "https://www.producthunt.com/products/loosn",
+   "value": "13-minute AI physical therapy, backed by licensed PTs Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Motionmallow",
+   "url": "https://www.producthunt.com/products/motionmallow",
+   "value": "The video editor for people who hate editing Discussion | Link",
+   "date": "2026-12-11"
+  },
+  {
+   "name": "Geekflare Crawl API",
+   "url": "https://www.producthunt.com/products/geekflare-api",
+   "value": "Crawl a whole website into Markdown with one API call Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Opendive",
+   "url": "https://www.producthunt.com/products/opendive-2",
+   "value": "Open-source Skydive alternative for Windows and macOS Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Gleap 2",
+   "url": "https://www.producthunt.com/products/gleap",
+   "value": "AI agents that turn user support tickets into merged code Discussion | Link",
+   "date": "2026-12-09"
+  },
+  {
+   "name": "Paradev Cloud",
+   "url": "https://www.producthunt.com/products/superset-5",
+   "value": "Run your coding agents in cloud workspaces Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "Freesolo Gym",
+   "url": "https://www.producthunt.com/products/freesolo-gym",
+   "value": "Turn your AI product into a model you own Discussion | Link",
+   "date": "2026-12-12"
+  },
+  {
+   "name": "Solid Labs",
+   "url": "https://www.producthunt.com/products/solid-labs",
+   "value": "AI creative engine for video ads from real footage Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Google Lyria 4",
+   "url": "https://www.producthunt.com/products/google",
+   "value": "Make, edit and remix songs with stems and a song plan Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Sunflower",
+   "url": "https://www.producthunt.com/products/sunflower-3",
+   "value": "A calm inbox that works, for you Discussion | Link",
+   "date": "2026-12-08"
+  }
+ ]
+}

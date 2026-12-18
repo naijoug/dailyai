@@ -1,0 +1,223 @@
+{
+ "source": "hf",
+ "sourceName": "Hugging Face",
+ "kind": "feed",
+ "badge": "HF Spaces",
+ "list": "Trending Spaces",
+ "metric": "trendingScore 排序（API 顺序）",
+ "url": "https://huggingface.co/spaces?sort=trending",
+ "period": "2026-12-18",
+ "fetched": "2026-12-18T03:02:42.838Z",
+ "rows": [
+  {
+   "rank": 1,
+   "name": "harness-hub/harness-leaderboard",
+   "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+   "value": "♥ 896",
+   "extra": "docker"
+  },
+  {
+   "rank": 2,
+   "name": "hugging-apps/bfs-best-face-swap",
+   "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
+   "value": "♥ 1410",
+   "extra": "gradio"
+  },
+  {
+   "rank": 3,
+   "name": "ACE-Music/ACE-Music-V1-Flash",
+   "url": "https://huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash",
+   "value": "♥ 94",
+   "extra": "gradio"
+  },
+  {
+   "rank": 4,
+   "name": "MiniMaxAI/minimax-h3-image",
+   "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
+   "value": "♥ 676",
+   "extra": "gradio"
+  },
+  {
+   "rank": 5,
+   "name": "Lakonik/pi-H3",
+   "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
+   "value": "♥ 547",
+   "extra": "gradio"
+  },
+  {
+   "rank": 6,
+   "name": "ideogram-ai/ideogram-4.6",
+   "url": "https://huggingface.co/spaces/ideogram-ai/ideogram-4.6",
+   "value": "♥ 108",
+   "extra": "gradio"
+  },
+  {
+   "rank": 7,
+   "name": "CohereLabs/cohere-transcribe-2.0",
+   "url": "https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0",
+   "value": "♥ 185",
+   "extra": "gradio"
+  },
+  {
+   "rank": 8,
+   "name": "Daankular/qwen-image-2.1-uncensored-aio-loras",
+   "url": "https://huggingface.co/spaces/Daankular/qwen-image-2.1-uncensored-aio-loras",
+   "value": "♥ 372",
+   "extra": "gradio"
+  },
+  {
+   "rank": 9,
+   "name": "kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+   "url": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+   "value": "♥ 475",
+   "extra": "gradio"
+  },
+  {
+   "rank": 10,
+   "name": "baidu/Unlimited-SVG",
+   "url": "https://huggingface.co/spaces/baidu/Unlimited-SVG",
+   "value": "♥ 343",
+   "extra": "gradio"
+  },
+  {
+   "rank": 11,
+   "name": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+   "url": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+   "value": "♥ 4033",
+   "extra": "gradio"
+  },
+  {
+   "rank": 12,
+   "name": "Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
+   "url": "https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
+   "value": "♥ 74",
+   "extra": "gradio"
+  },
+  {
+   "rank": 13,
+   "name": "ukisai/swift-qwen4-35b-countdown",
+   "url": "https://huggingface.co/spaces/ukisai/swift-qwen4-35b-countdown",
+   "value": "♥ 54",
+   "extra": "static"
+  },
+  {
+   "rank": 14,
+   "name": "Amazon-FAR/Ora",
+   "url": "https://huggingface.co/spaces/Amazon-FAR/Ora",
+   "value": "♥ 35",
+   "extra": "docker"
+  },
+  {
+   "rank": 15,
+   "name": "FrameAI4687/Omni-Video-Factory",
+   "url": "https://huggingface.co/spaces/FrameAI4687/Omni-Video-Factory",
+   "value": "♥ 1795",
+   "extra": "gradio"
+  },
+  {
+   "rank": 16,
+   "name": "HuggingFaceTB/smol-training-playbook",
+   "url": "https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook",
+   "value": "♥ 3467",
+   "extra": "docker"
+  },
+  {
+   "rank": 17,
+   "name": "facebook/grog3d",
+   "url": "https://huggingface.co/spaces/facebook/grog3d",
+   "value": "♥ 50",
+   "extra": "gradio"
+  },
+  {
+   "rank": 18,
+   "name": "CodeGiant01/Krea2T-Revamped",
+   "url": "https://huggingface.co/spaces/CodeGiant01/Krea2T-Revamped",
+   "value": "♥ 45",
+   "extra": "gradio"
+  },
+  {
+   "rank": 19,
+   "name": "KSYJA/Minimax-H3-4STEP-DMAD",
+   "url": "https://huggingface.co/spaces/KSYJA/Minimax-H3-4STEP-DMAD",
+   "value": "♥ 122",
+   "extra": "gradio"
+  },
+  {
+   "rank": 20,
+   "name": "Poij3012/Myspace",
+   "url": "https://huggingface.co/spaces/Poij3012/Myspace",
+   "value": "♥ 46",
+   "extra": "gradio"
+  },
+  {
+   "rank": 21,
+   "name": "selfit-camera/Omni-Image-Editor",
+   "url": "https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor",
+   "value": "♥ 3066",
+   "extra": "gradio"
+  },
+  {
+   "rank": 22,
+   "name": "webgpu-kernels/diffusers.js",
+   "url": "https://huggingface.co/spaces/webgpu-kernels/diffusers.js",
+   "value": "♥ 31",
+   "extra": "static"
+  },
+  {
+   "rank": 23,
+   "name": "AST-1320/Qwen-2511-Plus-Flux.2-klein",
+   "url": "https://huggingface.co/spaces/AST-1320/Qwen-2511-Plus-Flux.2-klein",
+   "value": "♥ 521",
+   "extra": "gradio"
+  },
+  {
+   "rank": 24,
+   "name": "Bambangd3/Qwen-Image-Edit-2509-Custom",
+   "url": "https://huggingface.co/spaces/Bambangd3/Qwen-Image-Edit-2509-Custom",
+   "value": "♥ 37",
+   "extra": "gradio"
+  },
+  {
+   "rank": 25,
+   "name": "KingNish/Chotu-TTS",
+   "url": "https://huggingface.co/spaces/KingNish/Chotu-TTS",
+   "value": "♥ 30",
+   "extra": "static"
+  },
+  {
+   "rank": 26,
+   "name": "AST-1320/Wan-2.2-14B-Image-to-Video-Lightning",
+   "url": "https://huggingface.co/spaces/AST-1320/Wan-2.2-14B-Image-to-Video-Lightning",
+   "value": "♥ 99",
+   "extra": "gradio"
+  },
+  {
+   "rank": 27,
+   "name": "webml-community/Qwen4-WebGPU",
+   "url": "https://huggingface.co/spaces/webml-community/Qwen4-WebGPU",
+   "value": "♥ 140",
+   "extra": "static"
+  },
+  {
+   "rank": 28,
+   "name": "JEYASEKHAR/QWEN_EDIT_IMAGE",
+   "url": "https://huggingface.co/spaces/JEYASEKHAR/QWEN_EDIT_IMAGE",
+   "value": "♥ 46",
+   "extra": "gradio"
+  },
+  {
+   "rank": 29,
+   "name": "prashant-AI-ML/Wan-2.2-pro-Superb",
+   "url": "https://huggingface.co/spaces/prashant-AI-ML/Wan-2.2-pro-Superb",
+   "value": "♥ 168",
+   "extra": "gradio"
+  },
+  {
+   "rank": 30,
+   "name": "Karaikalv/LTX-2.3-10Eros_I2V",
+   "url": "https://huggingface.co/spaces/Karaikalv/LTX-2.3-10Eros_I2V",
+   "value": "♥ 84",
+   "extra": "gradio"
+  }
+ ]
+}

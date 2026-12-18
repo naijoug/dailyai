@@ -1,0 +1,353 @@
+{
+  "id": "langchain",
+  "name": "LangChain",
+  "aliases": [
+    "LangSmith",
+    "LangGraph"
+  ],
+  "url": "https://www.langchain.com",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "面向 AI Agent 工程的开发与观测平台，旗下包含 LangChain、LangGraph 与 LangSmith，支持 Agent 编排、评测、记忆与托管运行。",
+  "oneLinerEn": "AI agent engineering and observability platform behind LangChain, LangGraph, and LangSmith for building, evaluating, and running production agents.",
+  "score": 4,
+  "firstSeen": "2026-12-18",
+  "updated": "2026-12-18",
+  "tags": [
+    "Agents",
+    "Dev Tools",
+    "Open Source"
+  ],
+  "rankings": [
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 25,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "439.9B tokens",
+      "date": "2026-10-28",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-10-28"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 25,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "448.6B tokens",
+      "date": "2026-10-29",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-10-29"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 24,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "445.7B tokens",
+      "date": "2026-10-30",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-10-30"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 20,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "488.9B tokens",
+      "date": "2026-10-31",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-10-31"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 20,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "550.7B tokens",
+      "date": "2026-11-01",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-11-01"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 20,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "531.2B tokens",
+      "date": "2026-11-02",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-11-02"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 22,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "525.6B tokens",
+      "date": "2026-11-04",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-11-04"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 23,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "501.2B tokens",
+      "date": "2026-11-05",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-11-05"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 23,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "493.5B tokens",
+      "date": "2026-11-06",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-11-06"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 27,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "440.2B tokens",
+      "date": "2026-11-07",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-11-07"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 28,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "410.6B tokens",
+      "date": "2026-11-14",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-11-14"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 28,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "453.8B tokens",
+      "date": "2026-11-15",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-11-15"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 27,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "462.6B tokens",
+      "date": "2026-11-16",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-11-16"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 27,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "455.7B tokens",
+      "date": "2026-11-17",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-11-17"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 27,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "443.6B tokens",
+      "date": "2026-11-18",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-11-18"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 29,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "411.0B tokens",
+      "date": "2026-11-19",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-11-19"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 29,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "292.1B tokens",
+      "date": "2026-12-05",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-05"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 27,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "368.9B tokens",
+      "date": "2026-12-06",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-06"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 27,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "391.8B tokens",
+      "date": "2026-12-07",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-07"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 27,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "405.5B tokens",
+      "date": "2026-12-08",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-08"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 27,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "417.7B tokens",
+      "date": "2026-12-09",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-09"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 25,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "432.9B tokens",
+      "date": "2026-12-10",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-10"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 25,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "405.9B tokens",
+      "date": "2026-12-11",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-11"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 24,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "432.0B tokens",
+      "date": "2026-12-12",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-12"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 28,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "386.5B tokens",
+      "date": "2026-12-13",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-13"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 27,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "403.3B tokens",
+      "date": "2026-12-14",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-14"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 26,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "440.1B tokens",
+      "date": "2026-12-15",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-15"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 26,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "480.6B tokens",
+      "date": "2026-12-16",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-16"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 26,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "516.9B tokens",
+      "date": "2026-12-17",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-17"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 25,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "545.5B tokens",
+      "date": "2026-12-18",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-18"
+    }
+  ]
+}

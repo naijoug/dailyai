@@ -8,6 +8,7 @@
   "url": "https://www.moss.cn/en/products/moss-live",
   "category": "音频",
   "region": "cn",
+  "maker": "模思智能",
   "oneLiner": "模思智能的全双工实时交互系统：前台模型实时视听对话、后台模型做推理和工具调用，支持待机唤醒，可接入机器人和智能眼镜",
   "oneLinerEn": "MOSI's full-duplex realtime interaction system: a front model handles live audio-visual conversation while a back model reasons and calls tools, with standby and wake for always-on devices.",
   "score": 3,
@@ -17,6 +18,5 @@
     "Models",
     "Agents"
   ],
-  "rankings": [],
-  "maker": "模思智能"
+  "rankings": []
 }
