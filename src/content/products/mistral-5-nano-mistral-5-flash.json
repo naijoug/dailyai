@@ -2,16 +2,17 @@
   "id": "mistral-5-nano-mistral-5-flash",
   "name": "Mistral 5 Nano & Mistral 5 Flash",
   "aliases": [],
-  "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+  "url": "https://mistral.ai/news/mistral-5/",
   "category": "其他",
   "region": "global",
-  "oneLiner": "法国 AI 实验室 Mistral 发布两款全新开放权重模型——Mistral Nano 体积仅约为标准前沿模型的十分之一，以六分之一的参数量超越 Thinking Machine",
-  "oneLinerEn": "French AI lab Mistral released two new open-weight models—Mistral Nano (roughly a tenth th",
+  "oneLiner": "Mistral 的两款开放权重预览模型，可下载并通过官方 API 试用；采用修改版 MIT 许可证。",
+  "oneLinerEn": "Two Mistral model previews: hosted API access and downloadable weights under a modified MIT license.",
   "score": 4,
   "firstSeen": "2026-12-18",
   "updated": "2026-12-18",
   "tags": [
     "Models"
   ],
-  "rankings": []
+  "rankings": [],
+  "maker": "Mistral AI"
 }

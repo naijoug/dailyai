@@ -67,6 +67,7 @@ node scripts/check-digest.mjs --type x-ai --write /path/to/YYYY-MM-DD-HHMM.md
 | [Anthropic News](https://www.anthropic.com/news)、[Research](https://www.anthropic.com/research) | Claude 发布与研究；区分新闻、研究结论和产品可用性 | 既有 `anthropic.com` 引用 |
 | [Google DeepMind](https://deepmind.google/blog/) | Gemini、世界模型、研究发布；追论文和官方产品说明 | 既有 `deepmind.google` 引用 |
 | [Mistral News](https://mistral.ai/news/) / [模型文档](https://docs.mistral.ai/models) | 模型、语音、开放权重与企业产品；结合公告、模型卡的文件清单和平台文档区分三者 | 2026-12-04 核对 [Clipstral 模型文档](https://docs.mistral.ai/models/mistral-multimodal-embed)、[官方权重文件](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B/tree/main) 与 [Crashtral 预览公告](https://mistral.ai/news/mistral-crash-dynamics/)；可下载权重、网页演示、未来计划和公开 API 分开记录 |
+| [OpenCode Changelog](https://opencode.ai/changelog/v2.6.0) | 区分桌面、内嵌 Web、TUI 与服务端变更；以官方版本说明核对插件迁移、兼容性与性能说法 | 2026-12-18 核对 v2.6.0 版本说明：嵌入式 Web 需要 JSPI，WebGPU 可选；GUI 插件迁移不等于 TUI / 服务端插件入口停止支持。厂商性能数字不是独立测评 |
 | [Cloudflare Blog](https://blog.cloudflare.com/) | Agent 基础设施、开发者平台、安全与技术复盘 | 既有引用 |
 | [GitHub Changelog](https://github.blog/changelog/) | Copilot、GitHub 开发工作流、弃用与正式发布 | 新增入口；页面提供官方 RSS 链接 |
 | [Hugging Face Blog](https://huggingface.co/blog) | 开放模型、库、训练与部署实践 | 新增博客入口；仓库已有 HF 模型 / Spaces 引用。站内含社区作者文章，逐篇核对作者，不能全部称为平台官方结论 |
