@@ -7,13 +7,25 @@
 
 ## 2026 年 12 月
 
+### 2026-12-18 · 星期五
+
+Thinking Machines Lab 开放 Inkling Interaction 美国免费预览；Anthropic 升级 Claude 语音模式，支持语音触发任务并上线桌面端 Quick Write；Mistral 5 Nano 与 Mistral 5 Flash
+
+🆕 今日新品：LangChain、Mistral 5 Nano & Mistral 5 Flash、Google Finance iOS App
+
+AI Hot 8 · Tech 11 · ⭐ 7 条高分
+
+[→ 查看当天详情](2026/12/2026-12-18.md)
+
 ### 2026-12-17 · 星期四
 
 Google 发布实时语音到语音模型 Gemini Live 1 和 Gemini Live Duplex 1；Google DeepMind 推出前沿网络安全模型 Gemini Titanium，只开放给审核过的合作方；Anthropic 的 Rust SDK 开始公测
 
 🆕 今日新品：Extruct、MOSS-Live、Opensky +1
 
-AI Hot 9 · Tech 11 · ⭐ 7 条高分
+🎙 访谈与播客：Founder Park、Latent Space
+
+AI Hot 9 · Tech 11 · 访谈/播客 2 · ⭐ 7 条高分
 
 [→ 查看当天详情](2026/12/2026-12-17.md)
 
@@ -839,6 +851,8 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [Founder Park：对话行元智能杨世琦：做具身「大脑」、押注 Human Data，「我们只比硅谷慢 3-6 个月」](2026/12/2026-12-17.md#interviews) — 访谈 · 2026-12-17 · [原文](https://www.163.com/dy/article/LE751GKR05566TJ2.html)
+- [Latent Space：Agent 工程现状：LangChain 团队内部运行真实 Agent 的一线经验](2026/12/2026-12-17.md#interviews) — 播客 · 2026-12-17 · [原文](https://latent.space/p/langchain-agents)
 - [AI炼金术：ZooWork胡宁：让企业的AI越跑越懂它](2026/12/2026-12-16.md#interviews) — 播客 · 2026-12-16 · [原文](https://www.ximalaya.com/sound/1041524564)
 - [Latent Space：Harbor 如何成为 AI Agent 评测的事实标准——Manifest 联合创始人 Alex Shaw](2026/12/2026-12-16.md#interviews) — 播客 · 2026-12-16 · [原文](https://latent.space/p/harbor/)
 - [How I AI：我讨厌 GPT-6.2，GPT-6.3 Astra 让我改观了](2026/12/2026-12-12.md#interviews) — 播客 · 2026-12-12 · [原文](https://podcasters.spotify.com/pod/show/pen-name/episodes/I-Hated-GPT-6-2--GPT-6-3-Astra-Changed-My-Mind-e3u20bk)
