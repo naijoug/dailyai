@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2026-12-19",
+ "fetched": "2026-12-19T03:01:49.899Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "Radiq",
+   "url": "https://www.producthunt.com/products/radiq",
+   "value": "Radiq spots the work you repeat and builds the automation Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Revolte 2.0",
+   "url": "https://www.producthunt.com/products/revolte",
+   "value": "Your always-on software factory. You approve what ships. Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "OpenQodex",
+   "url": "https://www.producthunt.com/products/openqodex",
+   "value": "Open source AI code review with your own AI subscription Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Agentcall",
+   "url": "https://www.producthunt.com/products/agentcall-3",
+   "value": "Your AI agents join meetings and speak 90+ languages Discussion | Link",
+   "date": "2026-12-11"
+  },
+  {
+   "name": "Heedeo",
+   "url": "https://www.producthunt.com/products/heedeo",
+   "value": "Stop free trial abuse without asking users for a card Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Ichi Go",
+   "url": "https://www.producthunt.com/products/ichi-go",
+   "value": "From a prompt to a 3D house and permit plans Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Habit Spatial",
+   "url": "https://www.producthunt.com/products/rtrvr-ai",
+   "value": "RL environments that train AI on 3D CAD and real physics Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "B8Grid",
+   "url": "https://www.producthunt.com/products/b8grid",
+   "value": "Source control for parallel AI coding agents Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "FindMeProfit",
+   "url": "https://www.producthunt.com/products/findmeprofit",
+   "value": "Your second set of eyes at every garage sale. Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Cubicles",
+   "url": "https://www.producthunt.com/products/cubicles-lol",
+   "value": "A world for builders to showcase, explore, and connect Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Bombastra",
+   "url": "https://www.producthunt.com/products/bombastra",
+   "value": "Build shared worlds with ChatGPT and Astra 6.3 Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Hebbian RUA",
+   "url": "https://www.producthunt.com/products/hebbian-rua",
+   "value": "The fastest, simplest way to control robots with AI Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Infinomni",
+   "url": "https://www.producthunt.com/products/infinomni",
+   "value": "Easily create and edit realistic 3D simulation environments Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Spitball",
+   "url": "https://www.producthunt.com/products/spitball",
+   "value": "Turn team brainstorms into working prototypes Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Proto-Mind",
+   "url": "https://www.producthunt.com/products/proto-mind",
+   "value": "Turn a screen recording into a prototype you can try in chat Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Murshid Browser",
+   "url": "https://www.producthunt.com/products/murshid-browser",
+   "value": "An open-source Arc alternative with WebBrain AI in ⌘T Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "NanoCorp",
+   "url": "https://www.producthunt.com/products/nanocorp",
+   "value": "AI agents that build, launch and run your online business Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Neural Canvas",
+   "url": "https://www.producthunt.com/products/neural-canvas-3",
+   "value": "AI draws as it talks. You change what happens next. Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Aura",
+   "url": "https://www.producthunt.com/products/aura-50",
+   "value": "Pendant that remembers your deliverables and gets them done Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Gesit",
+   "url": "https://www.producthunt.com/products/gesit",
+   "value": "Hands, eyes and ears for any AI app, and for accessibility Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Nabbra",
+   "url": "https://www.producthunt.com/products/nabbra",
+   "value": "Clearer speech for people with hearing loss, on your phone Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Wandeo",
+   "url": "https://www.producthunt.com/products/wandeo",
+   "value": "Your end-to-end AI director for product videos Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "ulpaso",
+   "url": "https://www.producthunt.com/products/ulpaso-2",
+   "value": "Make a song with AI and edit it track by track Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Snap by Brila",
+   "url": "https://www.producthunt.com/products/snap-by-brila",
+   "value": "Build a website from a single video of your business Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Suzu Transcribe",
+   "url": "https://www.producthunt.com/products/suzu-transcribe",
+   "value": "Turn a song into sheet music for every instrument Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Copostr",
+   "url": "https://www.producthunt.com/products/copostr",
+   "value": "Get a ton of content scheduled, from one AI interview Discussion | Link",
+   "date": "2026-11-16"
+  },
+  {
+   "name": "KADS",
+   "url": "https://www.producthunt.com/products/kads",
+   "value": "Turn your AI into a top 1% performance marketer Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Inflow AI",
+   "url": "https://www.producthunt.com/products/meridian-16",
+   "value": "Bring AI to every text field for context aware output Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Sprocket",
+   "url": "https://www.producthunt.com/products/sprocket-2",
+   "value": "AI agent for building hardware products Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "FeatureTape",
+   "url": "https://www.producthunt.com/products/featuretape",
+   "value": "Automate your products videos with prompts E2E! Discussion | Link",
+   "date": "2026-12-16"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "muse-glimmer-1-5",
+  "name": "Meta Muse Glimmer 1.5",
+  "aliases": [],
+  "url": "https://dev.meta.ai/models/muse-glimmer",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "Meta 发布 300 亿参数稠密开源权重模型，在 Terminal-Bench 上小幅领先 Claude Haiku 5.5，并可在 32GB 内存 Mac 或单张 RTX 40",
+  "oneLinerEn": "Meta released a dense 30B open-weight coding model that edges out Claude Haiku 5.5 on Term",
+  "score": 5,
+  "firstSeen": "2026-12-19",
+  "updated": "2026-12-19",
+  "tags": [],
+  "rankings": []
+}

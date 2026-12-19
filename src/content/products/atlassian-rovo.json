@@ -1,0 +1,23 @@
+{
+  "id": "atlassian-rovo",
+  "name": "Atlassian Rovo",
+  "aliases": [
+    "Rovo",
+    "Atlassian"
+  ],
+  "url": "https://www.atlassian.com/software/rovo",
+  "category": "AI 助手",
+  "region": "global",
+  "maker": "Atlassian",
+  "oneLiner": "Atlassian 基于 Teamwork Graph 打造的跨应用企业知识搜索与 Agent 协作平台，打通 Jira 需求文档与 Claude Code、Codex、Cursor 等编码 Agent。",
+  "oneLinerEn": "Atlassian's enterprise search and agent collaboration platform built on Teamwork Graph, connecting Jira specs and team decisions to coding agents like Claude Code, Codex, and Cursor.",
+  "score": 4,
+  "firstSeen": "2026-12-19",
+  "updated": "2026-12-19",
+  "tags": [
+    "Agents",
+    "Dev Tools",
+    "Products"
+  ],
+  "rankings": []
+}

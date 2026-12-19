@@ -1,0 +1,15 @@
+{
+  "id": "litert",
+  "name": "Google LiteRT",
+  "aliases": [],
+  "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "Google AI Edge 更新跨平台端侧推理框架 LiteRT，为 Windows、macOS 与 Linux 桌面设备提供新加速后端，进一步提升 Gemma 4 本地运行速度",
+  "oneLinerEn": "Google AI Edge updated its cross-platform on-device runtime LiteRT with new desktop accele",
+  "score": 4,
+  "firstSeen": "2026-12-19",
+  "updated": "2026-12-19",
+  "tags": [],
+  "rankings": []
+}

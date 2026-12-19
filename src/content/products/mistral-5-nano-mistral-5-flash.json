@@ -1,18 +1,20 @@
 {
   "id": "mistral-5-nano-mistral-5-flash",
   "name": "Mistral 5 Nano & Mistral 5 Flash",
-  "aliases": [],
+  "aliases": [
+    "chonk.cpp"
+  ],
   "url": "https://mistral.ai/news/mistral-5/",
   "category": "其他",
   "region": "global",
+  "maker": "Mistral AI",
   "oneLiner": "Mistral 的两款开放权重预览模型，可下载并通过官方 API 试用；采用修改版 MIT 许可证。",
   "oneLinerEn": "Two Mistral model previews: hosted API access and downloadable weights under a modified MIT license.",
   "score": 4,
   "firstSeen": "2026-12-18",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "tags": [
     "Models"
   ],
-  "rankings": [],
-  "maker": "Mistral AI"
+  "rankings": []
 }
