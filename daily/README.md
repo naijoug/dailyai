@@ -7,13 +7,25 @@
 
 ## 2026 年 12 月
 
+### 2026-12-19 · 星期六
+
+OpenAI 发布支持全双工实时视频的语音模型 GPT-Live-1.2；Meta 开源 30B 编程模型 Muse Glimmer 1.5；OpenAI 模型 28 小时为 Etched 芯片写出逼近性能上限的 Kimi K3 推理内核
+
+🆕 今日新品：Meta Muse Glimmer 1.5、Atlassian Rovo、Google LiteRT +1
+
+AI Hot 9 · Tech 13 · ⭐ 19 条高分
+
+[→ 查看当天详情](2026/12/2026-12-19.md)
+
 ### 2026-12-18 · 星期五
 
 Mistral 5 Nano 与 Mistral 5 Flash；Thinking Machines Lab 开放 Inkling Interaction 美国免费预览；Anthropic 升级 Claude 语音模式，支持语音触发任务并上线桌面端 Quick Write
 
 🆕 今日新品：LangChain、Mistral 5 Nano & Mistral 5 Flash、Google Finance iOS App
 
-AI Hot 8 · Tech 11 · ⭐ 7 条高分
+🎙 访谈与播客：Latent Space
+
+AI Hot 8 · Tech 11 · 访谈/播客 1 · ⭐ 7 条高分
 
 [→ 查看当天详情](2026/12/2026-12-18.md)
 
@@ -851,6 +863,7 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [Latent Space：「黑灯软件工厂纯属扯淡」——对话 Atlassian CEO Mike Cannon-Brookes](2026/12/2026-12-18.md#interviews) — 播客 · 2026-12-18 · [原文](https://latent.space/p/atlassian)
 - [Founder Park：对话行元智能杨世琦：做具身「大脑」、押注 Human Data，「我们只比硅谷慢 3-6 个月」](2026/12/2026-12-17.md#interviews) — 访谈 · 2026-12-17 · [原文](https://www.163.com/dy/article/LE751GKR05566TJ2.html)
 - [Latent Space：Agent 工程现状：LangChain 团队内部运行真实 Agent 的一线经验](2026/12/2026-12-17.md#interviews) — 播客 · 2026-12-17 · [原文](https://latent.space/p/langchain-agents)
 - [AI炼金术：ZooWork胡宁：让企业的AI越跑越懂它](2026/12/2026-12-16.md#interviews) — 播客 · 2026-12-16 · [原文](https://www.ximalaya.com/sound/1041524564)
