@@ -1,0 +1,114 @@
+{
+ "source": "openrouter",
+ "sourceName": "OpenRouter",
+ "kind": "models",
+ "badge": "OpenRouter 模型",
+ "list": "Models · 本周 token 用量（页面前 20）",
+ "metric": "prompt + completion tokens（本周）",
+ "url": "https://openrouter.ai/rankings",
+ "period": "2026-12-20",
+ "fetched": "2026-12-20T03:10:19.391Z",
+ "note": "按页面给出的本周 token 总量排序。",
+ "rows": [
+  {
+   "rank": 1,
+   "name": "deepseek/deepseek-v4.1-flash-20261214",
+   "value": "98.28T tokens"
+  },
+  {
+   "rank": 2,
+   "name": "deepseek/deepseek-v4.1-flash-20261017",
+   "value": "58.09T tokens"
+  },
+  {
+   "rank": 3,
+   "name": "meta/muse-ember-1.1-20261208 (free)",
+   "value": "13.01T tokens"
+  },
+  {
+   "rank": 4,
+   "name": "deepseek/deepseek-v4.1-flash-20260910",
+   "value": "11.65T tokens"
+  },
+  {
+   "rank": 5,
+   "name": "z-ai/glm-5.3-flash-20260826",
+   "value": "9.99T tokens"
+  },
+  {
+   "rank": 6,
+   "name": "anthropic/claude-opus-5.5-20260921",
+   "value": "9.14T tokens"
+  },
+  {
+   "rank": 7,
+   "name": "openai/gpt-6-luna-20260922",
+   "value": "8.61T tokens"
+  },
+  {
+   "rank": 8,
+   "name": "tencent/hy4-flash-20261116",
+   "value": "6.37T tokens"
+  },
+  {
+   "rank": 9,
+   "name": "moonshotai/kimi-k3.1-pro-20261023",
+   "value": "4.61T tokens"
+  },
+  {
+   "rank": 10,
+   "name": "typesafe/jev-1.13-20260917",
+   "value": "4.26T tokens"
+  },
+  {
+   "rank": 11,
+   "name": "z-ai/glm-5.4-20261202",
+   "value": "3.71T tokens"
+  },
+  {
+   "rank": 12,
+   "name": "minimax/minimax-m3.1-flash-20261019",
+   "value": "3.37T tokens"
+  },
+  {
+   "rank": 13,
+   "name": "nvidia/nemotron-3-ultra-550b-a55b-20260604 (free)",
+   "value": "3.35T tokens"
+  },
+  {
+   "rank": 14,
+   "name": "anthropic/claude-sonnet-5.5-20260928",
+   "value": "3.34T tokens"
+  },
+  {
+   "rank": 15,
+   "name": "typesafe/jev-1.14-20261014",
+   "value": "3.33T tokens"
+  },
+  {
+   "rank": 16,
+   "name": "anthropic/claude-haiku-5.5-20261007",
+   "value": "3.33T tokens"
+  },
+  {
+   "rank": 17,
+   "name": "google/gemini-4-neon-20261118",
+   "value": "3.30T tokens"
+  },
+  {
+   "rank": 18,
+   "name": "nvidia/nemotron-3.5-super-vl-20261015 (free)",
+   "value": "3.26T tokens"
+  },
+  {
+   "rank": 19,
+   "name": "meta/muse-ember-1.1-20261208",
+   "value": "2.84T tokens"
+  },
+  {
+   "rank": 20,
+   "name": "openai/gpt-6.2-sol-20261117",
+   "value": "2.63T tokens"
+  }
+ ]
+}

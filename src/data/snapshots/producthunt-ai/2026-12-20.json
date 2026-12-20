@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2026-12-20",
+ "fetched": "2026-12-20T03:10:19.391Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "polystatus.dev",
+   "url": "https://www.producthunt.com/products/polylane",
+   "value": "A free status page for your site in seconds Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Muse Realtime Voice",
+   "url": "https://www.producthunt.com/products/meta-ai",
+   "value": "Meta's real-time voice model with 200+ preset voices Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Once UI 3.x",
+   "url": "https://www.producthunt.com/products/once-ui-for-figma",
+   "value": "The design system your AI agent writes, checks and runs Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "ABBYY FineParser",
+   "url": "https://www.producthunt.com/products/abbyy-fineparser",
+   "value": "Self-hosted document parsing that cuts LLM tokens by 40% Discussion | Link",
+   "date": "2026-12-08"
+  },
+  {
+   "name": "HeyGen Identity Vault",
+   "url": "https://www.producthunt.com/products/heygen",
+   "value": "Protect your likeness from unauthorized AI avatar creation Discussion | Link",
+   "date": "2026-12-18"
+  },
+  {
+   "name": "DeepSeek-V4.1-Flash-1214",
+   "url": "https://www.producthunt.com/products/deepseek",
+   "value": "Open-weight 1M-context model with parallel tool execution Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Perplexity for Engineering",
+   "url": "https://www.producthunt.com/products/perplexity-ai",
+   "value": "The coding agent that switches models mid-task Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Helix GTM",
+   "url": "https://www.producthunt.com/products/helix-gtm",
+   "value": "Each GTM task as an AI tool Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Botato",
+   "url": "https://www.producthunt.com/products/botato-2",
+   "value": "Bring your AI agent (Instinct, Hermes etc) to the meeting Discussion | Link",
+   "date": "2026-11-03"
+  },
+  {
+   "name": "ElevenLabs Voice Changer v2",
+   "url": "https://www.producthunt.com/products/elevenlabs",
+   "value": "Swap your voice but keep your emotion and timing Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Agentrail",
+   "url": "https://www.producthunt.com/products/agentrail-2",
+   "value": "Analytics, Evals & Gateway for AI Agent Users Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Radiq",
+   "url": "https://www.producthunt.com/products/radiq",
+   "value": "Radiq spots the work you repeat and builds the automation Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Proto-Mind",
+   "url": "https://www.producthunt.com/products/proto-mind",
+   "value": "Turn a screen recording into a prototype you can try in chat Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Aura",
+   "url": "https://www.producthunt.com/products/aura-50",
+   "value": "Pendant that remembers your deliverables and gets them done Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "NanoCorp",
+   "url": "https://www.producthunt.com/products/nanocorp",
+   "value": "AI agents that build, launch and run your online business Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "TinySearch",
+   "url": "https://www.producthunt.com/products/tinysearch",
+   "value": "Web search API built for agents Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "KADS",
+   "url": "https://www.producthunt.com/products/kads",
+   "value": "Turn your AI into a top 1% performance marketer Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Dex Orchestration",
+   "url": "https://www.producthunt.com/products/dex-by-exmergo",
+   "value": "Ship analytics to production, at the speed of agents Discussion | Link",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "Copostr",
+   "url": "https://www.producthunt.com/products/copostr",
+   "value": "Get a ton of content scheduled, from one AI interview Discussion | Link",
+   "date": "2026-11-16"
+  },
+  {
+   "name": "Spitball",
+   "url": "https://www.producthunt.com/products/spitball",
+   "value": "Turn team brainstorms into working prototypes Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Suzu Transcribe",
+   "url": "https://www.producthunt.com/products/suzu-transcribe",
+   "value": "Turn a song into sheet music for every instrument Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "OpenQodex",
+   "url": "https://www.producthunt.com/products/openqodex",
+   "value": "Open source AI code review with your own AI subscription Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Gesit",
+   "url": "https://www.producthunt.com/products/gesit",
+   "value": "Hands, eyes and ears for any AI app, and for accessibility Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "B8Grid",
+   "url": "https://www.producthunt.com/products/b8grid",
+   "value": "Source control for parallel AI coding agents Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Heedeo",
+   "url": "https://www.producthunt.com/products/heedeo",
+   "value": "Stop free trial abuse without asking users for a card Discussion | Link",
+   "date": "2026-12-02"
+  },
+  {
+   "name": "Infinomni",
+   "url": "https://www.producthunt.com/products/infinomni",
+   "value": "Easily create and edit realistic 3D simulation environments Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Inflow AI",
+   "url": "https://www.producthunt.com/products/meridian-16",
+   "value": "Bring AI to every text field for context aware output Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Snap by Brila",
+   "url": "https://www.producthunt.com/products/snap-by-brila",
+   "value": "Build a website from a single video of your business Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "ulpaso",
+   "url": "https://www.producthunt.com/products/ulpaso-2",
+   "value": "Make a song with AI and edit it track by track Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "FeatureTape",
+   "url": "https://www.producthunt.com/products/featuretape",
+   "value": "Automate your products videos with prompts E2E! Discussion | Link",
+   "date": "2026-12-16"
+  }
+ ]
+}
