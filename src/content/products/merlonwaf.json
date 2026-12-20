@@ -1,0 +1,15 @@
+{
+  "id": "merlonwaf",
+  "name": "MerlonWAF",
+  "aliases": [],
+  "url": "https://merlonwaf.com/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "可自托管、可审计的开源 Web 应用防火墙，结合 AI 辅助进行规则分析与威胁检测。",
+  "oneLinerEn": "Self-hosted, auditable open-source web application firewall with AI-assisted rule analysis",
+  "score": 3,
+  "firstSeen": "2026-12-20",
+  "updated": "2026-12-20",
+  "tags": [],
+  "rankings": []
+}

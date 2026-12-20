@@ -1,0 +1,15 @@
+{
+  "id": "ml-news",
+  "name": "ML News",
+  "aliases": [],
+  "url": "https://mlnews.fyi/",
+  "category": "研究",
+  "region": "global",
+  "oneLiner": "仿 Hacker News 风格的机器学习垂直社区聚合站，聚焦 ML 论文、开源工具与工程实践讨论。",
+  "oneLinerEn": "Dedicated Hacker News-style community aggregator focused on machine learning research, too",
+  "score": 3,
+  "firstSeen": "2026-12-20",
+  "updated": "2026-12-20",
+  "tags": [],
+  "rankings": []
+}

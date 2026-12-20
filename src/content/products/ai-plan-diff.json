@@ -1,0 +1,17 @@
+{
+  "id": "ai-plan-diff",
+  "name": "AI Plan Diff",
+  "aliases": [],
+  "url": "https://aiplandiff.com/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "面向开发者的 AI 订阅套餐对比工具，集中展示 ChatGPT、Claude 与 Gemini 各档位的定价及用量配额差异。",
+  "oneLinerEn": "Interactive comparison tool tracking subscription tiers, pricing, and usage limits across ",
+  "score": 3,
+  "firstSeen": "2026-12-20",
+  "updated": "2026-12-20",
+  "tags": [
+    "Models"
+  ],
+  "rankings": []
+}
