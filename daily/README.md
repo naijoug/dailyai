@@ -7,6 +7,16 @@
 
 ## 2026 年 12 月
 
+### 2026-12-20 · 星期日
+
+Anthropic 预训练限制在 HN 引发大规模开发者反弹；Mistral AI 正为 Mistral Vibe 打造主动式 AI Agent「Bytes」；X 社区持续批评 Anthropic 基于分类器的预训练限制
+
+🆕 今日新品：AI Plan Diff、MerlonWAF、ML News
+
+AI Hot 9 · Tech 14 · ⭐ 13 条高分
+
+[→ 查看当天详情](2026/12/2026-12-20.md)
+
 ### 2026-12-19 · 星期六
 
 OpenAI 发布支持全双工实时视频的语音模型 GPT-Live-1.2；Meta 开源 30B 编程模型 Muse Glimmer 1.5；OpenAI 模型 28 小时为 Etched 芯片写出逼近性能上限的 Kimi K3 推理内核
