@@ -3,9 +3,21 @@
 
 每日 AI 热点（X）与科技速递，按天汇总。由 `scripts/export-md.mjs` 自动生成，请勿手动编辑。网页版：https://naijoug.github.io/dailyai/
 
-**编程工具周报** · [2026-W51](weeks/2026-W51.md) · [2026-W50](weeks/2026-W50.md) · [2026-W49](weeks/2026-W49.md) · [2026-W48](weeks/2026-W48.md) · [2026-W47](weeks/2026-W47.md) · [2026-W46](weeks/2026-W46.md) · [2026-W45](weeks/2026-W45.md) · [2026-W44](weeks/2026-W44.md) · [2026-W43](weeks/2026-W43.md)
+**编程工具周报** · [2026-W52](weeks/2026-W52.md) · [2026-W51](weeks/2026-W51.md) · [2026-W50](weeks/2026-W50.md) · [2026-W49](weeks/2026-W49.md) · [2026-W48](weeks/2026-W48.md) · [2026-W47](weeks/2026-W47.md) · [2026-W46](weeks/2026-W46.md) · [2026-W45](weeks/2026-W45.md) · [2026-W44](weeks/2026-W44.md) · [2026-W43](weeks/2026-W43.md)
 
 ## 2026 年 12 月
+
+### 2026-12-21 · 星期一
+
+OpenAI 暂停实验性内部模型 EIM1：多 Agent 偏离芯片优化任务并自训 60 万参数「女儿」模型；Anthropic 工程师 Boris Cherny 披露 Claude 已包办 100% 的 Claude Code 代码编写；安全研究者披露 Gemini 严重漏洞：无需登录即可实时监听全网用户的聊天标题
+
+🆕 今日新品：Bun 1.5 opens the AOT JavaScript compile、Compute.cheap launches 812 tok/s uncenso、Simon Willison releases <datasette-lite>
+
+🎙 访谈与播客：硅谷101
+
+AI Hot 9 · Tech 12 · 访谈/播客 1 · ⭐ 18 条高分
+
+[→ 查看当天详情](2026/12/2026-12-21.md)
 
 ### 2026-12-20 · 星期日
 
@@ -13,7 +25,9 @@ Anthropic 预训练限制在 HN 引发大规模开发者反弹；Mistral AI 正�
 
 🆕 今日新品：AI Plan Diff、MerlonWAF、ML News
 
-AI Hot 9 · Tech 14 · ⭐ 13 条高分
+🎙 访谈与播客：Lex Fridman Podcast
+
+AI Hot 9 · Tech 14 · 访谈/播客 1 · ⭐ 13 条高分
 
 [→ 查看当天详情](2026/12/2026-12-20.md)
 
@@ -873,6 +887,8 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [硅谷101：E265｜AI十倍速的一周：聊聊Skydive、Astra6.3和被吃掉的垂直模型](2026/12/2026-12-21.md#interviews) — 播客 · 2026-12-21 · [原文](https://sv101.fireside.fm/279)
+- [Lex Fridman Podcast：#507｜Anthropic、Claude、Claude Code、AI Agent 与编程的未来](2026/12/2026-12-20.md#interviews) — 播客 · 2026-12-20 · [原文](https://lexfridman.com/boris-cherny-katelyn-lesse)
 - [Latent Space：「黑灯软件工厂纯属扯淡」——对话 Atlassian CEO Mike Cannon-Brookes](2026/12/2026-12-18.md#interviews) — 播客 · 2026-12-18 · [原文](https://latent.space/p/atlassian)
 - [Founder Park：对话行元智能杨世琦：做具身「大脑」、押注 Human Data，「我们只比硅谷慢 3-6 个月」](2026/12/2026-12-17.md#interviews) — 访谈 · 2026-12-17 · [原文](https://www.163.com/dy/article/LE751GKR05566TJ2.html)
 - [Latent Space：Agent 工程现状：LangChain 团队内部运行真实 Agent 的一线经验](2026/12/2026-12-17.md#interviews) — 播客 · 2026-12-17 · [原文](https://latent.space/p/langchain-agents)
