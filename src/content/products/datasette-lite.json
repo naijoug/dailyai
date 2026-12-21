@@ -1,0 +1,15 @@
+{
+  "id": "datasette-lite",
+  "name": "Simon Willison releases <datasette-lite>",
+  "aliases": [],
+  "url": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "作为 Datasette 降临节日历第 20 天更新，该组件基于 WebAssembly 直接在浏览器中运行 Datasette，只需一行 HTML 标签即可为任意页面嵌入交互式数",
+  "oneLinerEn": "As part of Datasette Advent Day 20, Simon Willison shipped a reusable <datasette-lite> Web",
+  "score": 3,
+  "firstSeen": "2026-12-21",
+  "updated": "2026-12-21",
+  "tags": [],
+  "rankings": []
+}

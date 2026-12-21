@@ -1,0 +1,17 @@
+{
+  "id": "compute-cheap",
+  "name": "Compute.cheap launches 812 tok/s uncenso",
+  "aliases": [],
+  "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "Compute.cheap debuted a low-cost hosted endpoint for DeepSeek v4.1 1214 Flash clocking 812",
+  "oneLinerEn": "Compute.cheap debuted a low-cost hosted endpoint for DeepSeek v4.1 1214 Flash clocking 812",
+  "score": 4,
+  "firstSeen": "2026-12-21",
+  "updated": "2026-12-21",
+  "tags": [
+    "Models"
+  ],
+  "rankings": []
+}

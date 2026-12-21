@@ -1,0 +1,15 @@
+{
+  "id": "bun",
+  "name": "Bun 1.5 opens the AOT JavaScript compile",
+  "aliases": [],
+  "url": "https://bun.sh/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "Bun 1.5 makes its ahead-of-time JavaScript compiler generally available, bringing the runt",
+  "oneLinerEn": "Bun 1.5 makes its ahead-of-time JavaScript compiler generally available, bringing the runt",
+  "score": 4,
+  "firstSeen": "2026-12-21",
+  "updated": "2026-12-21",
+  "tags": [],
+  "rankings": []
+}
