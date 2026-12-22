@@ -2,7 +2,7 @@
 
 非官方追踪页面：按平台汇总主流 Coding Agent 与 AI 平台的公开**额度重置**、**预存重置卡**、**限额调整**与**限时优惠 / 错峰政策**（Codex、Claude Code、Gemini、Grok、DeepSeek、GLM、Kimi、MiniMax、Qwen 及其他编程工具）。不读取、也不预测个人账号的 5 小时或每周滚动窗口；个人剩余额度请在各工具内查看（如 `/status`、`/usage`）。
 
-- 网页入口：`/reset/`（旧地址 `/codex-reset/` 保留静态跳转，避免外链失效）。
+- 网页入口：`/reset/`。
 - 公开 JSON：`/resets.json`（供每日收集任务或只读客户端按 `id` 去重）。
 - 导航在「本周」后面，文案键是 `nav.reset`。界面其余文字在 `src/lib/i18n.ts`（`cr.*`），英文为默认，中文在顶栏设置里切换。时间按浏览器时区（可在设置修改）显示，并标出 `UTC±N`。
 
