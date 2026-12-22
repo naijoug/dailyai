@@ -77,6 +77,8 @@ Google 发布实时语音到语音模型 Gemini Live 1 和 Gemini Live Duplex 1�
 
 🎙 访谈与播客：Founder Park、Latent Space
 
+📄 长文：谎言、该死的谎言与 AI 基准测试
+
 AI Hot 9 · Tech 11 · 访谈/播客 2 · ⭐ 7 条高分
 
 [→ 查看当天详情](2026/12/2026-12-17.md)
@@ -110,6 +112,8 @@ AI Hot 10 · Tech 11 · ⭐ 10 条高分
 OpenAI：GPT-6.3 Astra 的三倍用量是永久的，持续模式将显示「睡眠」标记；MIT CSAIL 的 Activation Contexts：给 Agent harness 加一条文本之外的通道；Thariq 做复杂项目的 Agent 流程：写规格、被采访、做 HTML 原型、分块实现
 
 🆕 今日新品：Infire (Cloudflare)、Magenta RealTime 3 (Google DeepMind)、Ponter +2
+
+📄 长文：通过「痛苦循环」自动验证软件
 
 AI Hot 10 · Tech 13 · ⭐ 6 条高分
 
@@ -675,7 +679,7 @@ Addy Osmani：你大概在给 Claude 写太多提示词；Google DeepMind 发布
 
 🎙 访谈与播客：The MAD Podcast、Cheeky Pint (Stripe)、No Priors
 
-📄 长文：你大概在给 Claude 写太多提示词
+📄 长文：你大概在给 Claude 写太多提示词、如何在“不能出错”的系统里使用 AI Coding？分布式存储实践与边界
 
 AI Hot 26 · Tech 22 · 访谈/播客 3 · ⭐ 24 条高分
 
@@ -851,7 +855,7 @@ AI Hot 20 · Tech 26 · ⭐ 10 条高分
 
 🎙 访谈与播客：Training Data
 
-📄 长文：Harness 值得这个成本吗？
+📄 长文：Anthropic 重新设计源代码管理、Harness 值得这个成本吗？
 
 AI Hot 10 · 访谈/播客 1 · ⭐ 2 条高分
 
@@ -896,6 +900,16 @@ AI炼金术：ColaOS 橘子谈个人 Agent：token 成本降到获客成本以�
 访谈/播客 2
 
 [→ 查看当天详情](2026/10/2026-10-09.md)
+
+### 2026-10-08 · 星期四
+
+Agent 越多，我越忙：我如何走出 AI 编程的监工困境
+
+📄 长文：Agent 越多，我越忙：我如何走出 AI 编程的监工困境
+
+
+
+[→ 查看当天详情](2026/10/2026-10-08.md)
 
 ### 2026-10-06 · 星期二
 
@@ -962,6 +976,70 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 
 [→ 查看当天详情](2026/09/2026-09-28.md)
+
+### 2026-09-22 · 星期二
+
+给 Coding Agent 建一座试验场
+
+📄 长文：给 Coding Agent 建一座试验场
+
+
+
+[→ 查看当天详情](2026/09/2026-09-22.md)
+
+### 2026-09-19 · 星期六
+
+MiniMax Code 正式开源：拆解 Coding Agent 背后的 Harness 架构
+
+📄 长文：MiniMax Code 正式开源：拆解 Coding Agent 背后的 Harness 架构
+
+
+
+[→ 查看当天详情](2026/09/2026-09-19.md)
+
+## 2026 年 8 月
+
+### 2026-08-24 · 星期一
+
+我的 AI 原生开发流程：一个真实案例的完整复盘
+
+📄 长文：我的 AI 原生开发流程：一个真实案例的完整复盘
+
+
+
+[→ 查看当天详情](2026/08/2026-08-24.md)
+
+### 2026-08-12 · 星期三
+
+为 AI SDK 构建软件工厂
+
+📄 长文：为 AI SDK 构建软件工厂
+
+
+
+[→ 查看当天详情](2026/08/2026-08-12.md)
+
+## 2026 年 7 月
+
+### 2026-07-05 · 星期日
+
+sqlite-utils 4.0rc2：大部分由 Claude Fable 写成（约 149.25 美元）
+
+📄 长文：sqlite-utils 4.0rc2：大部分由 Claude Fable 写成（约 149.25 美元）
+
+
+
+[→ 查看当天详情](2026/07/2026-07-05.md)
+
+### 2026-07-03 · 星期五
+
+sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
+
+📄 长文：sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
+
+
+
+[→ 查看当天详情](2026/07/2026-07-03.md)
 
 ## 访谈与播客
 
@@ -1102,7 +1180,9 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 - [We are entering the software singularity](articles/boris-cherny-software-singularity.md) — Boris Cherny · 2026-12-22 · AI Engineering, Agents, Dev Tools
 - [Testing for coding agents](articles/addy-osmani-testing-for-coding-agents.md) — Addy Osmani · 2026-12-20 · AI Engineering, Agents, Dev Tools
+- [Lies, Damned Lies, and AI Benchmarks](articles/hamel-husain-lies-damned-lies-ai-benchmarks.md) — Hamel Husain · 2026-12-17 · AI Engineering, Research, Industry
 - [Rethinking Claude Code best practices](articles/lydia-hallie-rethinking-claude-code-best-practices.md) — Lydia Hallie (Claude Code 团队) · 2026-12-16 · AI Engineering, Agents, Dev Tools
+- [automatically verifying software via loops of agony](articles/ghuntley-loops-of-agony.md) — Geoffrey Huntley · 2026-12-14 · AI Engineering, Agents, Dev Tools
 - [Unhobbling agent harnesses](articles/lance-martin-unhobbling-agent-harnesses.md) — Lance Martin · 2026-12-08 · AI Engineering, Agents
 - [Our PRs doubled every 45 days. Here's how code review kept up.](articles/mohamed-hegazy-prs-doubled-code-review.md) — Mohamed Hegazy (Claude Code 团队) · 2026-12-08 · AI Engineering, Agents, Dev Tools
 - [Concrete techniques instead of "software factory"](articles/poteto-software-factory-concrete-techniques.md) — poteto · 2026-12-08
@@ -1118,10 +1198,19 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 - [Long-horizon agents and durable execution](articles/kiran-prakash-long-horizon-agents-durable-execution.md) — Kiran Prakash (martinfowler.com) · 2026-11-10 · AI Engineering, Agents
 - [How I Built the Most AI-Pilled Company in the World](articles/jacob-sansbury-most-ai-pilled-company.md) — jacob (Jacob Sansbury) · 2026-10-30
 - [You're probably overprompting Claude](articles/addy-osmani-overprompting-claude.md) — Addy Osmani · 2026-10-29
+- [如何在“不能出错”的系统里使用 AI Coding？分布式存储实践与边界](articles/meituan-ai-coding-distributed-storage.md) — 美团技术团队 · 2026-10-29 · AI Engineering, Agents, Dev Tools
 - [How the Claude Code team does code review](articles/addy-osmani-claude-code-code-review.md) — Addy Osmani · 2026-10-26
 - [How I work with Agents](articles/thorsten-ball-how-i-work-with-agents.md) — Thorsten Ball · 2026-10-26
 - [Agentic Verification](articles/addy-osmani-agentic-verification.md) — Addy Osmani · 2026-10-14 · AI Engineering, Agents, Dev Tools
+- [Redesigning source control at Anthropic](articles/anthropic-redesigning-source-control.md) — Anthropic Engineering · 2026-10-13 · AI Engineering, Dev Tools, Industry
 - [Are Harnesses Worth the Cost?](articles/naresh-jain-are-harnesses-worth-the-cost.md) — Naresh Jain (martinfowler.com) · 2026-10-13 · AI Engineering, Agents, Dev Tools
+- [Agent 越多，我越忙：我如何走出 AI 编程的监工困境](articles/minimax-agent-supervisor-workflow.md) — MiniMax Code 团队（MCode 后端工程师） · 2026-10-08 · AI Engineering, Agents, Dev Tools
 - [What is Codemode](articles/armin-ronacher-what-is-codemode.md) — Armin Ronacher · 2026-10-06 · AI Engineering, Agents, Dev Tools
 - [一些关于开发的杂谈话题 - 代码审核](articles/onevcat-agent-review.md) — 王巍 (onevcat) · 2026-10-05 · AI Engineering, Agents, Dev Tools
 - [The Code Nobody Reads](articles/addy-osmani-the-code-nobody-reads.md) — Addy Osmani · 2026-09-28 · AI Engineering, Agents, Dev Tools
+- [给 Coding Agent 建一座试验场](articles/minimax-coding-agent-eval-playground.md) — MiniMax Code 团队 · 2026-09-22 · AI Engineering, Agents, Dev Tools
+- [MiniMax Code 正式开源：拆解 Coding Agent 背后的 Harness 架构](articles/minimax-code-harness-architecture.md) — MiniMax Code 团队 · 2026-09-19 · AI Engineering, Agents, Dev Tools, Open Source
+- [我的 AI 原生开发流程：一个真实案例的完整复盘](articles/baoyu-ai-native-dev-workflow.md) — 宝玉 · 2026-08-24 · AI Engineering, Agents, Dev Tools
+- [Building a software factory for AI SDK](articles/vercel-ai-sdk-software-factory.md) — Vercel · 2026-08-12 · AI Engineering, Agents, Dev Tools, Open Source
+- [sqlite-utils 4.0rc2, mostly written by Claude Fable (for about $149.25)](articles/simon-willison-sqlite-utils-fable.md) — Simon Willison · 2026-07-05 · AI Engineering, Agents, Dev Tools, Open Source
+- [sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代](articles/onevcat-sim-use.md) — 王巍 (onevcat) · 2026-07-03 · AI Engineering, Agents, Dev Tools, Open Source
