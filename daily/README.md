@@ -1022,6 +1022,7 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 ## 全文文章
 
 - [Concrete techniques instead of "software factory"](articles/poteto-software-factory-concrete-techniques.md) — poteto · 2026-12-08
+- [一些关于开发的杂谈话题 - 中大型 AI 项目工程治理（上）](articles/onevcat-surviving-large-codebases-1.md) — 王巍 (onevcat) · 2026-12-05 · AI Engineering, Agents, Dev Tools
 - [How Far Behind Are Open-Weight Models?](articles/sebastian-raschka-how-far-behind-open-weight-models.md) — Sebastian Raschka · 2026-12-04
 - [Getting Claude to learn my taste using Projects](articles/dan-fein-claude-learn-my-taste.md) — Dan Fein · 2026-12-03
 - [Your Ambition is your Agent's Bottleneck.](articles/addy-osmani-your-ambition-is-your-agents-bottleneck.md) — Addy Osmani · 2026-12-02
@@ -1032,3 +1033,4 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 - [You're probably overprompting Claude](articles/addy-osmani-overprompting-claude.md) — Addy Osmani · 2026-10-29
 - [How the Claude Code team does code review](articles/addy-osmani-claude-code-code-review.md) — Addy Osmani · 2026-10-26
 - [How I work with Agents](articles/thorsten-ball-how-i-work-with-agents.md) — Thorsten Ball · 2026-10-26
+- [一些关于开发的杂谈话题 - 代码审核](articles/onevcat-agent-review.md) — 王巍 (onevcat) · 2026-10-05 · AI Engineering, Agents, Dev Tools
