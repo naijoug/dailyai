@@ -1,19 +1,145 @@
 {
-  "source": {
-    "name": "Tibo",
-    "handle": "thsottiaux",
-    "url": "https://x.com/thsottiaux"
-  },
-  "challenge": {
-    "start": "2026-10-05T00:00:00.000Z",
-    "days": 28
-  },
+  "platforms": [
+    {
+      "id": "codex",
+      "name": {
+        "en": "Codex",
+        "zh": "Codex"
+      },
+      "vendor": "OpenAI",
+      "url": "https://openai.com/codex/",
+      "product": "codex",
+      "handles": [
+        "thsottiaux",
+        "OpenAI",
+        "OpenAIDevs"
+      ],
+      "predictable": true,
+      "challenge": {
+        "start": "2026-10-05T00:00:00.000Z",
+        "days": 28
+      }
+    },
+    {
+      "id": "claude-code",
+      "name": {
+        "en": "Claude Code",
+        "zh": "Claude Code"
+      },
+      "vendor": "Anthropic",
+      "url": "https://claude.com/product/claude-code",
+      "product": "claude-code",
+      "handles": [
+        "ClaudeDevs",
+        "AnthropicAI",
+        "claudeai"
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": {
+        "en": "Gemini",
+        "zh": "Gemini"
+      },
+      "vendor": "Google",
+      "url": "https://gemini.google.com",
+      "product": "gemini",
+      "handles": [
+        "GoogleDeepMind",
+        "OfficialLoganK",
+        "antigravity",
+        "_mohansolo"
+      ]
+    },
+    {
+      "id": "grok",
+      "name": {
+        "en": "Grok",
+        "zh": "Grok"
+      },
+      "vendor": "xAI",
+      "url": "https://grok.com",
+      "product": "grok",
+      "handles": [
+        "build"
+      ]
+    },
+    {
+      "id": "deepseek",
+      "name": {
+        "en": "DeepSeek",
+        "zh": "DeepSeek"
+      },
+      "vendor": "DeepSeek",
+      "url": "https://chat.deepseek.com",
+      "product": "deepseek",
+      "handles": [
+        "deepseek_ai"
+      ]
+    },
+    {
+      "id": "glm",
+      "name": {
+        "en": "GLM",
+        "zh": "GLM 智谱"
+      },
+      "vendor": "Z.ai / Zhipu",
+      "url": "https://z.ai/",
+      "product": "glm-5-4",
+      "handles": [
+        "Zai_org"
+      ]
+    },
+    {
+      "id": "kimi",
+      "name": {
+        "en": "Kimi",
+        "zh": "Kimi"
+      },
+      "vendor": "Moonshot AI",
+      "url": "https://www.kimi.com/code",
+      "product": "kimi-code",
+      "handles": [
+        "Kimi_Moonshot"
+      ]
+    },
+    {
+      "id": "minimax",
+      "name": {
+        "en": "MiniMax",
+        "zh": "MiniMax"
+      },
+      "vendor": "MiniMax",
+      "url": "https://www.minimax.io/",
+      "product": "minimax-m4",
+      "handles": [
+        "MiniMax_AI"
+      ]
+    },
+    {
+      "id": "qwen",
+      "name": {
+        "en": "Qwen",
+        "zh": "Qwen 通义"
+      },
+      "vendor": "Alibaba Cloud",
+      "url": "https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview",
+      "handles": [
+        "Alibaba_Qwen"
+      ]
+    }
+  ],
   "events": [
     {
       "id": "2102254445082116335",
+      "platform": "codex",
       "at": "2026-09-22T04:31:32.000Z",
       "kind": "announce",
       "url": "https://x.com/thsottiaux/status/2102254445082116335",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
       "quote": {
         "en": "Ladies and gentlemen... start... your... ENGINES. We are almost Tuesday and I promised a reset for Tuesday. Among some other things. See you soon.",
         "zh": "女士们、先生们……发动……你们的……引擎。快到周二了，我答应过周二会重置。另外还有些别的。回头见。"
@@ -21,9 +147,18 @@
     },
     {
       "id": "2103637477760311522",
+      "platform": "codex",
       "at": "2026-09-26T00:07:13.000Z",
       "kind": "global",
       "url": "https://x.com/thsottiaux/status/2103637477760311522",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
+      "scope": {
+        "en": "All paid Codex & ChatGPT Work users",
+        "zh": "所有付费 Codex 与 ChatGPT Work 用户"
+      },
       "quote": {
         "en": "o yes… we’re back in action and we’ll reset usage limits for all paid users across codex and ChatGPT work\n\nsorry about the brief disruption!\n\n(and yes we have a special spare codex when things are down to help us out)",
         "zh": "哦对……我们恢复了，会给 Codex 和 ChatGPT Work 的所有付费用户重置用量上限。\n\n抱歉这次短暂中断。\n\n（是的，出故障时我们还有一台备用的 Codex 帮我们干活）"
@@ -31,9 +166,14 @@
     },
     {
       "id": "2105672058269212820",
+      "platform": "codex",
       "at": "2026-10-01T14:51:54.000Z",
       "kind": "denied",
       "url": "https://x.com/thsottiaux/status/2105672058269212820",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
       "quote": {
         "en": "Because usage on your primary dot is virtually unlimited at the moment, I can’t really give a reset. I need to come up with something new fast.",
         "zh": "因为你们主站点上的用量这会儿几乎没有上限，我没法真正给一次重置。我得快点想出点新的。"
@@ -41,9 +181,18 @@
     },
     {
       "id": "2105843926221660585",
+      "platform": "codex",
       "at": "2026-10-02T02:14:51.000Z",
       "kind": "announce",
       "url": "https://x.com/thsottiaux/status/2105843926221660585",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
+      "scope": {
+        "en": "All paid ChatGPT accounts",
+        "zh": "所有付费 ChatGPT 账号"
+      },
       "statedAt": "2026-10-02T17:00:00.000Z",
       "quote": {
         "en": "Global reset landing tomorrow 10am PST for all paid ChatGPT accounts. Apologies for the slow start with GPT-6.1 Sol, it's now back to running at expected speeds after the massive load spike in the first two days.",
@@ -52,9 +201,14 @@
     },
     {
       "id": "2106131810921136451",
+      "platform": "codex",
       "at": "2026-10-02T21:18:48.000Z",
       "kind": "global",
       "url": "https://x.com/thsottiaux/status/2106131810921136451",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
       "quote": {
         "en": "Reset all propagated. Enjoy.",
         "zh": "重置已全部推送。请享用。"
@@ -62,9 +216,18 @@
     },
     {
       "id": "2106233145163141249",
+      "platform": "codex",
       "at": "2026-10-03T04:01:28.000Z",
       "kind": "fix",
       "url": "https://x.com/thsottiaux/status/2106233145163141249",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
+      "scope": {
+        "en": "Pro 500",
+        "zh": "Pro 500"
+      },
       "quote": {
         "en": "Seeing some reports that the Pro 500 didn’t get the reset as expected earlier. Investigating and will make up for it",
         "zh": "有反馈说 Pro 500 先前没有按预期拿到这次重置。正在查，会补上。"
@@ -72,9 +235,14 @@
     },
     {
       "id": "2106845241357824205",
+      "platform": "codex",
       "at": "2026-10-04T20:33:43.000Z",
       "kind": "announce",
       "url": "https://x.com/thsottiaux/status/2106845241357824205",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
       "quote": {
         "en": "Over the next 28 days, each day we’ll either ship one thing that is a clear improvement and relevant for most codex/work users or ship a full reset. Let the improvements begin.",
         "zh": "接下来 28 天，我们每天要么送出一项对大多数 Codex / Work 用户明显有用的改进，要么做一次完整重置。改进现在开始。"
@@ -82,9 +250,18 @@
     },
     {
       "id": "2107913674593644711",
+      "platform": "codex",
       "at": "2026-10-07T19:19:17.000Z",
       "kind": "banked",
       "url": "https://x.com/thsottiaux/status/2107913674593644711",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
+      "scope": {
+        "en": "All paid accounts",
+        "zh": "所有付费账号"
+      },
       "day": 3,
       "quote": {
         "en": "Day 3/\n\nThe big one is GPT-6 in Chat, but today is also a little celebration day with a new high of 40M active users across Codex and ChatGPT Work.\n\nLoading a banked reset in everyone's paid accounts. See you again tomorrow!",
@@ -93,9 +270,14 @@
     },
     {
       "id": "2109045220411351517",
+      "platform": "codex",
       "at": "2026-10-10T22:15:39.000Z",
       "kind": "global",
       "url": "https://x.com/thsottiaux/status/2109045220411351517",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
       "day": 6,
       "quote": {
         "en": "Day 6/ Reset",
@@ -104,9 +286,14 @@
     },
     {
       "id": "2109812216212099456",
+      "platform": "codex",
       "at": "2026-10-13T01:03:25.000Z",
       "kind": "global",
       "url": "https://x.com/thsottiaux/status/2109812216212099456",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
       "day": 8,
       "quote": {
         "en": "Day 8/ Reset",
@@ -115,9 +302,14 @@
     },
     {
       "id": "2110595484180214059",
+      "platform": "codex",
       "at": "2026-10-15T04:55:51.000Z",
       "kind": "global",
       "url": "https://x.com/thsottiaux/status/2110595484180214059",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
       "day": 10,
       "quote": {
         "en": "The reports of my reset button being lost are greatly exaggerated\n\nDay 10/ Reset",
@@ -126,9 +318,14 @@
     },
     {
       "id": "2111492673890824348",
+      "platform": "codex",
       "at": "2026-10-17T16:20:57.000Z",
       "kind": "global",
       "url": "https://x.com/thsottiaux/status/2111492673890824348",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
       "day": 13,
       "quote": {
         "en": "Day 13/ Le limit reset",
@@ -137,9 +334,14 @@
     },
     {
       "id": "2112432076767289678",
+      "platform": "codex",
       "at": "2026-10-20T06:33:48.000Z",
       "kind": "global",
       "url": "https://x.com/thsottiaux/status/2112432076767289678",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
       "day": 15,
       "quote": {
         "en": "Day 15/ Nevermind, we're still cooking... and reset. Enjoy.",
@@ -148,9 +350,18 @@
     },
     {
       "id": "2112592264686149749",
+      "platform": "codex",
       "at": "2026-10-20T17:10:20.000Z",
       "kind": "fix",
       "url": "https://x.com/thsottiaux/status/2112592264686149749",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
+      "scope": {
+        "en": "~40,000 affected accounts",
+        "zh": "约 4 万个受影响账号"
+      },
       "quote": {
         "en": "There were reports of usage draining faster than anticipated for some users over the weekend. We've identified approximately 40,000 accounts that had an inconsistency on which usage limits where the actual usage that was applied did not correspond to their actual selected plan. We are reaching out individually to all these users and have corrected the issue. If this affected you, we'll add credits to your account. Sorry we got this wrong.",
         "zh": "有用户反馈，周末用量掉得比预期快。我们发现大约 4 万个账号的用量上限不一致：实际扣掉的用量和他们所选的方案对不上。我们正在逐一联系这些用户，问题已经修正。如果影响到你，我们会把额度加回你的账号。抱歉，这次是我们搞错了。"
@@ -158,9 +369,14 @@
     },
     {
       "id": "2113162277688070445",
+      "platform": "codex",
       "at": "2026-10-22T06:55:22.000Z",
       "kind": "global",
       "url": "https://x.com/thsottiaux/status/2113162277688070445",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
       "day": 17,
       "quote": {
         "en": "Day 17/ Bet you thought we forgot, but no, it’s reset day today.\n\nAlso good time to remind you to get Daybreak Blue access, it only takes 15 mins and you don’t want to have to do it in the middle of an incident.",
@@ -169,9 +385,14 @@
     },
     {
       "id": "2113492187770175603",
+      "platform": "codex",
       "at": "2026-10-23T04:46:19.000Z",
       "kind": "global",
       "url": "https://x.com/thsottiaux/status/2113492187770175603",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
       "day": 18,
       "quote": {
         "en": "Day 18/ Decisions API is GA, OpenResponses joined the Linux Foundation, we shipped some performance improvements and Uber is going all-in on codex & work. But yes… that’s a reset!",
@@ -180,9 +401,14 @@
     },
     {
       "id": "2114200152701575656",
+      "platform": "codex",
       "at": "2026-10-25T03:39:31.000Z",
       "kind": "global",
       "url": "https://x.com/thsottiaux/status/2114200152701575656",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
       "day": 20,
       "quote": {
         "en": "Day 20/ Rest and reset",
@@ -200,26 +426,36 @@
     },
     {
       "id": "2114588174249071102",
+      "platform": "codex",
       "at": "2026-10-26T05:21:22.000Z",
       "kind": "global",
       "url": "https://x.com/thsottiaux/status/2114588174249071102",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
+      "day": 21,
       "quote": {
         "en": "Day 21/ Wonder what happens the remaining seven days. But today is a reset.",
         "zh": "第 21 天 / 好奇剩下七天会发生什么。不过今天是重置日。"
-      },
-      "day": 21
+      }
     },
     {
       "id": "2115273064481218829",
+      "platform": "codex",
       "at": "2026-10-28T02:42:53.000Z",
       "kind": "global",
       "url": "https://x.com/thsottiaux/status/2115273064481218829",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
+      "statedAt": "2026-10-28T07:00:00.000Z",
+      "day": 23,
       "quote": {
         "en": "Day 23/ Much requested iCloud Mail & Calendar plugins. Just kidding, today is a reset. Still much requested though!",
         "zh": "第 23 天 / 很多人要的 iCloud 邮件和日历插件。开玩笑的，今天是重置。不过这些确实很多人想要！"
       },
-      "statedAt": "2026-10-28T07:00:00.000Z",
-      "day": 23,
       "confirm": {
         "id": "2115330127886463244",
         "at": "2026-10-28T06:29:38.000Z",
@@ -228,6 +464,185 @@
           "en": "And it's done. See you tomorrow for some good news.",
           "zh": "搞定了。明天见，有好消息。"
         }
+      }
+    },
+    {
+      "id": "2116692529970311254",
+      "platform": "codex",
+      "at": "2026-11-01T00:43:20.000Z",
+      "kind": "banked",
+      "url": "https://x.com/thsottiaux/status/2116692529970311254",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
+      "scope": {
+        "en": "Paid ChatGPT & Codex plans (Settings → Usage / CLI /usage)",
+        "zh": "付费 ChatGPT 与 Codex 套餐（Settings → Usage / CLI /usage）"
+      },
+      "day": 27,
+      "quote": {
+        "en": "Day 27 / Banked 1/2 — first of two redeemable usage resets landing in paid accounts.",
+        "zh": "第 27 天 / Banked 1/2 —— 两次可稍后兑换的预存额度重置中的第一次到账。"
+      }
+    },
+    {
+      "id": "2120219371473617099",
+      "platform": "gemini",
+      "at": "2026-11-10T18:17:44.000Z",
+      "kind": "promo",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+      "source": {
+        "name": "Google DeepMind",
+        "handle": "GoogleDeepMind"
+      },
+      "title": {
+        "en": "Gemini 4 Carbon introductory API pricing ($2/$10 per 1M tokens)",
+        "zh": "Gemini 4 Carbon 首发优惠价（每百万输入/输出 2/10 美元）"
+      },
+      "scope": {
+        "en": "Gemini API paying developers",
+        "zh": "Gemini API 付费开发者"
+      },
+      "startsAt": "2026-11-10T18:17:44.000Z",
+      "endsAt": "2026-11-30T23:59:59.000Z",
+      "quote": {
+        "en": "Gemini 4 Carbon opened to all paying developers in the Gemini API at introductory pricing of $2/$10 per million input/output tokens through Nov 30, rising to $4/$20 afterward.",
+        "zh": "Gemini 4 Carbon 向所有付费开发者开放 Gemini API，11 月 30 日前按首发优惠价每百万输入/输出 token 2/10 美元计费，之后恢复为 4/20 美元。"
+      }
+    },
+    {
+      "id": "2120275296637321476",
+      "platform": "claude-code",
+      "at": "2026-11-10T21:59:58.000Z",
+      "kind": "banked",
+      "url": "https://x.com/ClaudeDevs/status/2120275296637321476",
+      "source": {
+        "name": "Claude Devs",
+        "handle": "ClaudeDevs"
+      },
+      "title": {
+        "en": "One free full limit reset for Pro, Max, Ultra and Team",
+        "zh": "Pro / Max / Ultra / Team 用户获赠一次完整额度重置"
+      },
+      "scope": {
+        "en": "Pro, Max, Ultra & Team · Settings → Usage",
+        "zh": "Pro、Max、Ultra 与 Team · 设置 → 用量"
+      },
+      "endsAt": "2026-12-10T22:00:00.000Z",
+      "quote": {
+        "en": "Anthropic granted Pro, Max, Ultra and Team users one free full limit reset covering all models and limits, redeemable any time before Dec 10, 2:00 PM PT, after fixing issues that over-counted usage.",
+        "zh": "Anthropic 向 Pro、Max、Ultra 和 Team 用户赠送一次覆盖所有模型与所有限额的免费完整重置，可在 12 月 10 日太平洋时间 14:00 前任意时间兑换，以补偿此前多扣额度的问题。"
+      }
+    },
+    {
+      "id": "2120335993643684315",
+      "platform": "qwen",
+      "at": "2026-11-11T02:01:09.000Z",
+      "kind": "promo",
+      "url": "https://x.com/Alibaba_Qwen/status/2120335993643684315",
+      "source": {
+        "name": "Qwen",
+        "handle": "Alibaba_Qwen"
+      },
+      "title": {
+        "en": "Qwen4-Max preview on Token Plan: 20% credit rate (4% off-peak)",
+        "zh": "Qwen4-Max 预览版上线 Token Plan：20% 扣点（夜间错峰低至 4%）"
+      },
+      "scope": {
+        "en": "Alibaba Cloud Token Plan (qwen4-max-preview)",
+        "zh": "阿里云 Token Plan（qwen4-max-preview）"
+      },
+      "startsAt": "2026-11-11T02:01:09.000Z",
+      "endsAt": "2026-11-25T15:59:59.000Z",
+      "quote": {
+        "en": "qwen4-max-preview launched on Alibaba Cloud's Token Plan from Nov 11 to Nov 25 with credits deducted at 20% of standard rates, dropping to 4% during off-peak hours (22:00–08:00 UTC+8).",
+        "zh": "qwen4-max-preview 于 11 月 11 日至 25 日上线阿里云 Token Plan，限时按标准价 20% 扣点，北京时间 22:00–08:00 错峰低至 4%。"
+      }
+    },
+    {
+      "id": "2124070033534161407",
+      "platform": "gemini",
+      "at": "2026-11-21T09:18:53.000Z",
+      "kind": "global",
+      "url": "https://x.com/_mohansolo/status/2124070033534161407",
+      "source": {
+        "name": "Varun Mohan",
+        "handle": "_mohansolo"
+      },
+      "title": {
+        "en": "Antigravity Gemini quota reset after 22% cache efficiency gain",
+        "zh": "Antigravity 缓存优化提效 22% 并全局重置 Gemini 额度"
+      },
+      "scope": {
+        "en": "All Antigravity Gemini users",
+        "zh": "所有 Antigravity Gemini 用户"
+      },
+      "quote": {
+        "en": "Google reset everyone's Gemini quota in Antigravity after enlarging the cache pool, raising effective work per quota by 22% for Gemini 4 Neon.",
+        "zh": "谷歌大幅扩容 Antigravity 缓存池后，为所有用户重置了 Gemini 额度，并称缓存优化让 Gemini 4 Neon 同等额度可完成的工作量提升 22%。"
+      }
+    },
+    {
+      "id": "2125784147889393806",
+      "platform": "codex",
+      "at": "2026-11-26T02:50:10.000Z",
+      "kind": "banked",
+      "url": "https://x.com/thsottiaux/status/2125784147889393806",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
+      "title": {
+        "en": "One banked reset after GPT-6.2 Astra/Sol metering fix",
+        "zh": "GPT-6.2 Astra / Sol 计费修正，补偿一次预存重置"
+      },
+      "scope": {
+        "en": "Go, Plus, Pro & Business users",
+        "zh": "Go、Plus、Pro 与 Business 用户"
+      },
+      "quote": {
+        "en": "After fixing a billing mistake that under-counted GPT-6.2 Astra and Sol usage at launch, OpenAI did not back-charge past usage and granted Go, Plus, Pro and Business users one banked reset as an apology.",
+        "zh": "OpenAI 修复 GPT-6.2 Astra 和 Sol 发布时少算用量的计费错误，不补收过去用量，并向 Go、Plus、Pro 和 Business 用户每人赠送一次预存重置作为道歉。"
+      }
+    },
+    {
+      "id": "2127647342405054646",
+      "platform": "codex",
+      "at": "2026-12-01T06:13:50.000Z",
+      "kind": "announce",
+      "url": "https://x.com/thsottiaux/status/2127647342405054646",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
+      "scope": {
+        "en": "Codex & ChatGPT Work",
+        "zh": "Codex 与 ChatGPT Work"
+      },
+      "statedAt": "2026-12-02T00:00:00.000Z",
+      "quote": {
+        "en": "Global reset tomorrow around 4pm PST. We're so back.",
+        "zh": "明天太平洋时间下午 4 点左右全局重置。我们回来了。"
+      }
+    },
+    {
+      "id": "2127987172976529572",
+      "platform": "codex",
+      "at": "2026-12-02T04:44:12.000Z",
+      "kind": "global",
+      "url": "https://x.com/thsottiaux/status/2127987172976529572",
+      "source": {
+        "name": "Tibo",
+        "handle": "thsottiaux"
+      },
+      "scope": {
+        "en": "Codex & ChatGPT Work",
+        "zh": "Codex 与 ChatGPT Work"
+      },
+      "quote": {
+        "en": "Global reset took a while longer to propagate, but all done. Tomorrow, we reset again (by EOD).",
+        "zh": "全球重置生效得慢了一点，但已经全部完成。明天我们再重置一次（当天结束前）。"
       }
     }
   ],

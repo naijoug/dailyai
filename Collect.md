@@ -1,6 +1,6 @@
 # Daily AI 信息收集指南
 
-本文件是 Daily AI 后续收集工作的共同入口：先利用项目已有来源，再把实际发现且核验过的好来源补进来。目标是服务 **X AI 热点**和**科技速递**，并将适合的产品、访谈与播客关联到现有内容库，而不是机械堆满链接。
+本文件是 Daily AI 后续收集工作的共同入口：先利用项目已有来源，再把实际发现且核验过的好来源补进来。目标是服务 **X AI 热点**、**科技速递**和**每日 Reset 与优惠政策（`/reset/`）**，并将适合的产品、访谈与播客关联到现有内容库，而不是机械堆满链接。
 
 **两个定时收集任务由 dot 的任务系统管理，不放进本仓库。** 本文件只规定来源、取证和交付方法；不新增 cron、GitHub Actions 定时采集器或任务调度文件。仓库现有 Actions 继续负责构建、部署和 Markdown 导出。
 
@@ -21,9 +21,9 @@ node scripts/check-digest.mjs --type x-ai --write /path/to/YYYY-MM-DD-HHMM.md
 
 ## 快速开始
 
-1. 读取最新 `main` 的本文件、[digest 格式](docs/digest-format.md)和[访谈格式](docs/interviews.md)，确认本次任务的时间窗与已发布内容。
+1. 读取最新 `main` 的本文件、[digest 格式](docs/digest-format.md)、[Reset 与优惠规范](docs/reset.md)和[访谈格式](docs/interviews.md)，确认本次任务的时间窗与已发布内容。
 2. 用下方来源发现候选，打开原帖、原文、官方公告或单集页核实。**发现入口不是最终证据，历史引用不是本次已读。**
-3. 按事件去重，再按内容归类：X 帖与实践进 `x-ai`；产品、开源、科技新闻和中文社区进 `tech`；深度访谈按 `interviews` 格式单独收录。
+3. 按事件去重，再按内容归类：X 帖与实践进 `x-ai`；产品、开源、科技新闻和中文社区进 `tech`；深度访谈按 `interviews` 格式单独收录；各 Coding Agent 与 AI 平台的公开额度重置、预存重置卡、限额调整与优惠/错峰政策同步整理进 `src/data/resets.json`。
 4. 只提交有新信息且有证据的内容；没有合格新内容可以不发。不要把访问失败写成“没有更新”。
 5. 校验、构建并检查 diff；推送前重新同步 `main`，避免覆盖另一个收集任务或 `daily/` 自动提交。推送后核对该提交的 CI 与部署结果。
 
@@ -44,7 +44,7 @@ node scripts/check-digest.mjs --type x-ai --write /path/to/YYYY-MM-DD-HHMM.md
 | --- | --- | --- |
 | [@OpenAI](https://x.com/OpenAI)、[@OpenAIDevs](https://x.com/OpenAIDevs) | 模型、ChatGPT、开发者工具的公告线索；回到官方文档确认范围 | [11/05 X 早报](src/content/posts/x-ai-2026-11-05-1120.md) |
 | [@AnthropicAI](https://x.com/AnthropicAI)、[@ClaudeDevs](https://x.com/ClaudeDevs) | Claude、编程工具和研究发布线索；用官网交叉确认 | [11/05 晚报](src/content/posts/x-ai-2026-11-05-2015.md)、[11/05 早报](src/content/posts/x-ai-2026-11-05-1120.md) |
-| [@thsottiaux](https://x.com/thsottiaux) | Codex / ChatGPT 更新线索；额度重置仅按明确原帖分类 | [11/05 早报](src/content/posts/x-ai-2026-11-05-1120.md)、[重置数据规则](docs/codex-reset.md) |
+| [@thsottiaux](https://x.com/thsottiaux) | Codex / ChatGPT 更新线索；额度重置仅按明确原帖分类 | [11/05 早报](src/content/posts/x-ai-2026-11-05-1120.md)、[重置与优惠数据规则](docs/reset.md) |
 | [@dotey](https://x.com/dotey)、[@shao__meng](https://x.com/shao__meng) | 中文 AI 使用经验、解释与教程线索 | [11/05 晚报](src/content/posts/x-ai-2026-11-05-2015.md)、[11/04 晚报](src/content/posts/x-ai-2026-11-04-2015.md) |
 | [@op7418](https://x.com/op7418)、[@vista8](https://x.com/vista8) | 中文产品发现与实践线索；区分亲测、转述和推广 | [11/03 汇总](src/content/posts/x-ai-2026-11-03-2355.md)、[11/06 汇总](src/content/posts/x-ai-2026-11-06-1105.md) |
 | [@simonw](https://x.com/simonw)、[@addyosmani](https://x.com/addyosmani)、[@thorstenball](https://x.com/thorstenball) | LLM、Agent、AI 编程工作流；优先原作者长文与可复现示例 | [11/04 早报](src/content/posts/x-ai-2026-11-04-1150.md)、[11/04 晚报](src/content/posts/x-ai-2026-11-04-2015.md)、[11/02 汇总](src/content/posts/x-ai-2026-11-02-2355.md) |
@@ -147,6 +147,44 @@ node scripts/check-digest.mjs --type x-ai --write /path/to/YYYY-MM-DD-HHMM.md
 
 **AI 工程实践长文**：刷 X、科技站、博客订阅和中文独立工程师博客（如 [onevcat](https://onevcat.com/)，Atom `https://onevcat.com/feed.xml`）时，多留意一线工程方法论、架构 / Spec / 代码审查 / 评测 / 工程治理等高密度实战长文。这类长文不以互动量为门槛，按 [长文格式](docs/articles.md) 第二节收录：有 CC 或明确授权时收「顶部 AI 干货总结 + 完整全文 + 作者 / 原文链接 / 协议说明」，没有全文授权时收「顶部 AI 干货总结 + 分节细读要点与关键引述 + 原文链接」，不搬运全文。长文直接写入 `src/content/articles/`，走独立入库流程，不经过 `check-digest.mjs`。
 
+## 5.5 每日 Reset 与优惠政策收集（`/reset/`）
+
+每天巡检一次主流 Coding Agent 与 AI 平台的公开**额度重置**与**优惠 / 限额政策**（可随每日 `x-ai` / `tech` 收集一并执行，或由 dot 的每日任务单独执行），合并写入 `src/data/resets.json`。数据字段、事件分类和复制即用的采集提示词见 [docs/reset.md](docs/reset.md)。
+
+### 收集范围与边界
+
+- **收录**：全量 / 全球额度重置（`global`）、预存/可兑换重置卡（`banked`）、限时优惠/错峰折扣/首发价/免费额度/套餐加量（`promo`）、明确重置预告（`announce`）、计费/扣点异常修复及补偿（`fix`）、官方明确否认重置（`denied`）。
+- **不收录**：个人账号的 5 小时或每周滚动窗口刷新；无第一方出处的传闻或截图；不含明确优惠、限额或重置政策的常规模型发版。
+
+### 核心平台与一手来源
+
+下列平台优先核验官方 X 账号、官方博客与定价/公告页；标「既有引用」表示仓库已有核验记录，标「按官网核验」表示每轮从已核验官网入口查看当前公告，不猜域名或 RSS：
+
+| 平台 slug | 覆盖对象 | 优先核验入口 | 状态 / 备注 |
+| --- | --- | --- | --- |
+| `codex` | OpenAI Codex / ChatGPT Work | [@thsottiaux](https://x.com/thsottiaux)、[@OpenAI](https://x.com/OpenAI)、[@OpenAIDevs](https://x.com/OpenAIDevs)、[OpenAI News](https://openai.com/news/) | 既有引用；`global` / `announce` 参与 `/reset/` 倒计时预测 |
+| `claude-code` | Anthropic Claude / Claude Code | [@ClaudeDevs](https://x.com/ClaudeDevs)、[@AnthropicAI](https://x.com/AnthropicAI)、[@claudeai](https://x.com/claudeai)、[Anthropic News](https://www.anthropic.com/news) | 既有引用；重点关注重置卡有效期与套餐限额补偿 |
+| `gemini` | Google Gemini / Gemini CLI / Antigravity | [@GoogleDeepMind](https://x.com/GoogleDeepMind)、[@OfficialLoganK](https://x.com/OfficialLoganK)、[@antigravity](https://x.com/antigravity)、[@_mohansolo](https://x.com/_mohansolo)、[DeepMind Blog](https://deepmind.google/blog/) | 既有引用；涵盖 Antigravity 额度重置、API 首发价与订阅促销 |
+| `grok` | xAI Grok / Grok Build | [@build](https://x.com/build)、[grok.com](https://grok.com) | 既有引用；按官网及官方账号核验配额、重置与促销政策 |
+| `deepseek` | DeepSeek | [@deepseek_ai](https://x.com/deepseek_ai)、[chat.deepseek.com](https://chat.deepseek.com) | 既有引用；重点关注错峰折扣、API 调价与限时优惠 |
+| `glm` | 智谱 GLM / Z.ai | [@Zai_org](https://x.com/Zai_org)、[z.ai](https://z.ai/) | 既有引用；关注 GLM Coding Plan、API 优惠与额度政策 |
+| `kimi` | 月之暗面 Kimi / Kimi Code | [@Kimi_Moonshot](https://x.com/Kimi_Moonshot)、[kimi.com/code](https://www.kimi.com/code) | 既有引用；关注 Kimi Code 额度重置、会员加量与促销 |
+| `minimax` | MiniMax | [@MiniMax_AI](https://x.com/MiniMax_AI)、[minimax.io](https://www.minimax.io/) | 既有引用；关注编程套餐、API 折扣与免费额度政策 |
+| `qwen` | 阿里云 Qwen / Token Plan | [@Alibaba_Qwen](https://x.com/Alibaba_Qwen)、[Token Plan 文档](https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview) | 既有引用；关注扣点折扣、夜间错峰与限免活动 |
+| 其他 Coding Agent / 平台 | Cursor、GitHub Copilot、Windsurf、Trae、OpenCode、豆包等 | 对应项目已核验官网、Changelog 或官方账号 | 开放扩展：发现明确公开重置或优惠时按规范 slug 自动登记并补充平台信息 |
+
+### 每日采集与入库流程
+
+1. **查重**：有仓库时先读 `src/data/resets.json`；仅能读网页时读 [公开重置 JSON](https://naijoug.github.io/dailyai/resets.json)，核对已有事件 `id` 与最新 `at`。
+2. **核实与结构化**：每条只留第一方永久链接，写清中英文 `quote`（建议为 `promo` / 跨平台事件加 `title` 与 `scope`）；仅有明确钟点时填 `statedAt`，有明确有效期时填 `startsAt` / `endsAt`，未说明的钟点或时区不要补造。
+3. **预览与合并**：
+   ```sh
+   node scripts/reset-refresh.mjs /path/to/incoming-resets.json --dry
+   node scripts/reset-refresh.mjs /path/to/incoming-resets.json
+   npm run check:reset
+   ```
+   没有新事件时跳过，不改文件。若某条重置或重磅优惠同时具备工程头条价值，也可正常收录进当天 `x-ai` / `tech` 日报，两者互补。
+
 ## 6. 证据、可信度与去重规则
 
 ### 事实验证
@@ -191,7 +229,8 @@ node scripts/check-digest.mjs --type x-ai --write /path/to/YYYY-MM-DD-HHMM.md
 
 - `src/content/posts/`：按 [digest 格式](docs/digest-format.md)导入；原语言正文加紧邻的另一语言译文，源 digest 每条 `[AI:N]`，产品关联按现有规则。AI 评分表示读者价值，**不是事实置信度**。
 - `src/content/interviews/`：按 [访谈格式](docs/interviews.md)写摘要、3–5 条要点和有限短引文；缺文字稿不编金句。
+- `src/data/resets.json`：按 [docs/reset.md](docs/reset.md) 用 `node scripts/reset-refresh.mjs <file> --dry` 预检并合并；不手工删除历史事件。
 - `daily/`：自动生成，**不要手改或手动提交**。新增来源说明放本文件，内容条目仍放各自内容目录。
-- 提交前读仓库当前测试说明，执行适用检查；至少运行 `npm run check:briefing`、`npm run check:interviews`、`npm run export:md`、`npm run build`，并检查 diff，避免提交导出产物或无关文件。纯文档修改另核对相对链接和 URL 拼写。
+- 提交前读仓库当前测试说明，执行适用检查；至少运行 `npm run check:briefing`、`npm run check:interviews`、`npm run check:reset`、`npm run export:md`、`npm run build`，并检查 diff，避免提交导出产物或无关文件。纯文档修改另核对相对链接和 URL 拼写。
 - 发布沿用 [.github/workflows/deploy.yml](.github/workflows/deploy.yml)。推送前同步最新 `main`，只提交授权变更，不强推；遇并发变化重新检查合并后的文档和构建。
 - 只有确认远端包含预期提交、该提交 CI 与部署成功后才报告发布完成；失败或未运行要分别说明。两个任务的调度、提醒和失败反馈仍由 dot 管理，不写进公开日报。

@@ -9,7 +9,7 @@
 - **X AI 热点**（`type: x-ai`）：「AI 热点」与「有趣用法和干货」
 - **科技速递**（`type: tech`）：新产品 / 开源、科技新闻、中文社区
 
-功能：首页按日期倒序、日页分栏与全天精选、编程工具周报、收藏后的相关产品动态、`/tags/<标签>`、文章页、`/rss.xml`、Pagefind 全文搜索（`/search`），浅色 / 深色模式，以及 `/codex-reset`（Codex 全球用量重置的非官方估计，见 `docs/codex-reset.md`）。设置里可以选「使用 GitHub 登录」，把已读和收藏同步到私密 Gist（见 `docs/github-sync-setup.md`）；没配 OAuth 时不显示登录按钮。
+功能：首页按日期倒序、日页分栏与全天精选、编程工具周报、收藏后的相关产品动态、`/tags/<标签>`、文章页、`/rss.xml`、Pagefind 全文搜索（`/search`），浅色 / 深色模式，以及 `/reset`（主流 Coding Agent 与 AI 平台的公开额度重置与优惠政策追踪，含 Codex 预测倒计时，见 `docs/reset.md`；旧地址 `/codex-reset` 自动跳转）。设置里可以选「使用 GitHub 登录」，把已读和收藏同步到私密 Gist（见 `docs/github-sync-setup.md`）；没配 OAuth 时不显示登录按钮。
 
 ## 自动收集和发布
 
@@ -54,6 +54,7 @@ git pull --rebase -q && git push   # main 上可能有 daily/ 的自动提交
 ```bash
 npm ci
 npm run check:briefing   # 历史回放、精选、收藏后续和隔离导入测试
+npm run check:reset      # 多平台重置/优惠数据完整性、Codex 预测规则与合并脚本测试
 npm run dev      # 开发
 npm run build    # 构建 + 生成 Pagefind 索引到 dist/
 ```
