@@ -1,0 +1,15 @@
+{
+  "id": "pi-roam",
+  "name": "Pi Roam",
+  "aliases": [],
+  "url": "https://pi.dev/roam",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "多人共享的 AI Agent 协作工作空间（Alpha），支持在笔记本与手机间无缝切换，与伙伴共同定制运行编程 Agent、邮件日历工作站或互动小游戏。",
+  "oneLinerEn": "A shared alpha workspace for crafting and running collaborative AI agents across laptop an",
+  "score": 4,
+  "firstSeen": "2026-12-22",
+  "updated": "2026-12-22",
+  "tags": [],
+  "rankings": []
+}

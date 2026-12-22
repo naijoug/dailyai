@@ -1,0 +1,15 @@
+{
+  "id": "commontraces",
+  "name": "CommonTraces",
+  "aliases": [],
+  "url": "https://commontraces.org/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "众包开源编程 Agent 轨迹数据集平台，开发者以 CC0 公共领域协议上传真实 Agent 会话日志，供开源模型与社区免费下载训练，以缩小与闭源实验室的数据鸿沟。",
+  "oneLinerEn": "A crowdsourced CC0 public-domain repository where developers upload real coding-agent sess",
+  "score": 5,
+  "firstSeen": "2026-12-22",
+  "updated": "2026-12-22",
+  "tags": [],
+  "rankings": []
+}

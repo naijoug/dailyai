@@ -1,0 +1,15 @@
+{
+  "id": "mesmer-kokorotts",
+  "name": "Distilled KokoroTTS",
+  "aliases": [],
+  "url": "https://mesmer.tools/free-tools/tts-generator",
+  "category": "音频",
+  "region": "global",
+  "oneLiner": "由 Mesmer 推出的仅 0.7 MB 蒸馏版实时文本转语音工具，推理速度达到 600–1200 倍实时，支持在浏览器端免费本地运行。",
+  "oneLinerEn": "A 0.7 MB distilled text-to-speech model from Mesmer running at 600–1200x realtime directly",
+  "score": 3,
+  "firstSeen": "2026-12-22",
+  "updated": "2026-12-22",
+  "tags": [],
+  "rankings": []
+}
