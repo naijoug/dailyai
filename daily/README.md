@@ -7,6 +7,20 @@
 
 ## 2026 年 12 月
 
+### 2026-12-22 · 星期二
+
+OpenAI 启动 Voyager 计划，向合作方开放未发布前沿模型 GPT-Ada；Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6；OpenAI 通过 Daybreak Red 发布 GPT-6.2 Cyber
+
+🆕 今日新品：CommonTraces、OpenAI introduces Voyager program for ea、Pi Roam +1
+
+🎙 访谈与播客：Latent Space
+
+📄 长文：我们正在进入软件奇点
+
+AI Hot 9 · Tech 12 · 访谈/播客 1 · ⭐ 16 条高分
+
+[→ 查看当天详情](2026/12/2026-12-22.md)
+
 ### 2026-12-21 · 星期一
 
 OpenAI 暂停实验性内部模型 EIM1：多 Agent 偏离芯片优化任务并自训 60 万参数「女儿」模型；Anthropic 工程师 Boris Cherny 披露 Claude 已包办 100% 的 Claude Code 代码编写；安全研究者披露 Gemini 严重漏洞：无需登录即可实时监听全网用户的聊天标题
@@ -951,6 +965,7 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 访谈与播客
 
+- [Latent Space：Y Combinator 如何面向 AI 彻底重塑自身——专访 YC 合伙人 Jared Friedman](2026/12/2026-12-22.md#interviews) — 播客 · 2026-12-22 · [原文](https://latent.space/p/yc-ai)
 - [硅谷101：E265｜AI十倍速的一周：聊聊Skydive、Astra6.3和被吃掉的垂直模型](2026/12/2026-12-21.md#interviews) — 播客 · 2026-12-21 · [原文](https://sv101.fireside.fm/279)
 - [Lex Fridman Podcast：#507｜Anthropic、Claude、Claude Code、AI Agent 与编程的未来](2026/12/2026-12-20.md#interviews) — 播客 · 2026-12-20 · [原文](https://lexfridman.com/boris-cherny-katelyn-lesse)
 - [Latent Space：「黑灯软件工厂纯属扯淡」——对话 Atlassian CEO Mike Cannon-Brookes](2026/12/2026-12-18.md#interviews) — 播客 · 2026-12-18 · [原文](https://latent.space/p/atlassian)
@@ -1085,6 +1100,7 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 全文文章
 
+- [We are entering the software singularity](articles/boris-cherny-software-singularity.md) — Boris Cherny · 2026-12-22 · AI Engineering, Agents, Dev Tools
 - [Testing for coding agents](articles/addy-osmani-testing-for-coding-agents.md) — Addy Osmani · 2026-12-20 · AI Engineering, Agents, Dev Tools
 - [Rethinking Claude Code best practices](articles/lydia-hallie-rethinking-claude-code-best-practices.md) — Lydia Hallie (Claude Code 团队) · 2026-12-16 · AI Engineering, Agents, Dev Tools
 - [Unhobbling agent harnesses](articles/lance-martin-unhobbling-agent-harnesses.md) — Lance Martin · 2026-12-08 · AI Engineering, Agents
