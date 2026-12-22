@@ -1,11 +1,13 @@
 ---
 import BL from '../../components/BL.astro';
-// 爆款长文详情页：原文逐段 + 默认折叠的译文（docs/articles.md）
+// 长文详情页：原文逐段 + 默认折叠的译文；AI 工程实践长文另有顶部 AI 干货总结、标签与版权协议（docs/articles.md）
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import I from '../../components/I.astro';
 import L from '../../components/L.astro';
 import { url } from '../../lib/posts';
+import { tagSlug } from '../../content.config';
+import { hasTranslation } from '../../lib/articles';
 import { t, iattr } from '../../lib/i18n';
 import { GLOBE } from '../../lib/icons';
 export async function getStaticPaths() {
@@ -16,28 +18,45 @@ const { Content } = await render(a);
 const d = a.data;
 const trLang = d.lang === 'en' ? 'zh' : 'en';
 const pub = d.published.toISOString().slice(0, 10);
-const itemHref = d.item ? url(`/day/${d.day}/#${d.item}`) : url(`/day/${d.day}/`);
+const itemHref = d.day ? (d.item ? url(`/day/${d.day}/#${d.item}`) : url(`/day/${d.day}/`)) : url('/articles/');
 const who = d.handle ? `${d.author} (@${d.handle})` : d.author;
+const translated = hasTranslation(a);
+const mode = d.mode || 'full';
+const tk = d.takeaways;
+const tags = d.tags || [];
+const licUrl = d.license_url || (d.license && /CC BY 4\.0/i.test(d.license) ? 'https://creativecommons.org/licenses/by/4.0/' : undefined);
+const zhOnly = d.lang === 'zh' && !translated;
 ---
 <Base title={d.title} description={`${d.title} — ${d.author}`}>
   <meta slot="head" name="robots" content="noindex" />
   <article class="artp" data-tlang={trLang}>
-    <nav class="crumb muted"><a href={url(`/day/${d.day}/`)}><I k="art.day" a={{ d: d.day }} /></a> / <I k="art.crumb" /></nav>
+    <nav class="crumb muted">{d.day ? <a href={url(`/day/${d.day}/`)}><I k="art.day" a={{ d: d.day }} /></a> : <a href={url('/articles/')}><I k="art.list" /></a>} / <I k="art.crumb" /></nav>
     <h1><BL orig={d.lang === 'zh' ? 'zh' : 'en'} en={d.lang === 'zh' ? d.title_tr : d.title} zh={d.lang === 'zh' ? d.title : d.title_tr} /></h1>
     <div class="ameta muted">
       <I k="art.by" a={{ a: who }} />
       <span>· <I k="art.published" /> <time datetime={d.published.toISOString()}>{pub}</time></span>
       <span>· <a href={d.source_url} target="_blank" rel="noopener"><I k="art.source" /> ↗</a></span>
       <span>· <a href={`https://github.com/naijoug/dailyai/blob/main/daily/articles/${a.id}.md`} target="_blank" rel="noopener" {...iattr({ title: 'md.title' })}><I k="md.link" /> ↗</a></span>
-      <button type="button" class="ibtn icob alay" data-tlay aria-pressed="false" {...iattr({ title: 'art.lay.sbs', 'aria-label': 'art.lay.sbs' })} set:html={'<svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M12 4.5v15M6 9h3.5M6 12h3.5M14.5 9H18M14.5 12H18"/></svg>'} />
-      <button type="button" class="ibtn icob atoggle" data-tall aria-pressed="false" {...iattr({ title: 'art.toggle', 'aria-label': 'art.toggle' })} set:html={GLOBE} />
+      {translated && <button type="button" class="ibtn icob alay" data-tlay aria-pressed="false" {...iattr({ title: 'art.lay.sbs', 'aria-label': 'art.lay.sbs' })} set:html={'<svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M12 4.5v15M6 9h3.5M6 12h3.5M14.5 9H18M14.5 12H18"/></svg>'} />}
+      {translated && <button type="button" class="ibtn icob atoggle" data-tall aria-pressed="false" {...iattr({ title: 'art.toggle', 'aria-label': 'art.toggle' })} set:html={GLOBE} />}
     </div>
+    {(tags.length > 0 || d.license) && <div class="atags muted">
+      {tags.map((tg) => <a class="chip" href={url(`/tags/${tagSlug(tg)}/`)}><I k={`tag.${tg}`} /></a>)}
+      {d.license && <span class="alic">© {d.author} · <I k="art.license" />: {licUrl ? <a href={licUrl} target="_blank" rel="noopener license">{d.license}</a> : d.license}</span>}
+    </div>}
     <aside class="abanner">
       <strong><I k="art.banner.label" /></strong>
-      <p><I k="art.banner" a={{ a: who }} /> <a href={d.source_url} target="_blank" rel="noopener">{d.source_url}</a></p>
+      <p><I k={mode === 'summary' ? 'art.banner.summary' : zhOnly ? 'art.banner.orig' : 'art.banner'} a={{ a: who }} /> <a href={d.source_url} target="_blank" rel="noopener">{d.source_url}</a>{d.license && mode !== 'summary' && <> · {licUrl ? <a href={licUrl} target="_blank" rel="noopener license">{d.license}</a> : d.license}</>}</p>
     </aside>
-    <div class="abody" lang={d.lang === 'zh' ? 'zh-CN' : 'en'}><Content /></div>
-    <p class="aback muted"><a href={itemHref}>← <I k="art.day" a={{ d: d.day }} /></a></p>
+    {tk && <section class="atk" aria-labelledby="atk-h">
+      <div class="atk-head"><strong id="atk-h">✨ <I k="art.tk.title" /></strong><span class="muted atk-note"><I k="art.tk.note" /></span></div>
+      <div class="atk-sec"><h2><I k="art.tk.problem" /></h2><p>{tk.problem}</p></div>
+      {tk.viewpoints.length > 0 && <div class="atk-sec"><h2><I k="art.tk.viewpoints" /></h2><ul>{tk.viewpoints.map((v) => <li>{v}</li>)}</ul></div>}
+      {tk.solutions.length > 0 && <div class="atk-sec"><h2><I k="art.tk.solutions" /></h2><ol>{tk.solutions.map((v) => <li>{v}</li>)}</ol></div>}
+      {tk.scope && <div class="atk-sec"><h2><I k="art.tk.scope" /></h2><p>{tk.scope}</p></div>}
+    </section>}
+    <div class:list={['abody', { zhonly: zhOnly }]} lang={d.lang === 'zh' ? 'zh-CN' : 'en'}><Content /></div>
+    <p class="aback muted"><a href={itemHref}>← {d.day ? <I k="art.day" a={{ d: d.day }} /> : <I k="art.list" />}</a></p>
   </article>
 </Base>
 <style is:global>
@@ -73,33 +92,60 @@ const who = d.handle ? `${d.author} (@${d.handle})` : d.author;
   .abody details.atr::details-content { flex:0 0 100%; }
   .abody details.atr > .itr-body { margin-top:2px; }
   .aback { margin-top:2em; font-size:13px; }
+  /* 标签与版权协议 */
+  .atags { display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; margin:10px 0 0; font-size:13px; }
+  .atags .chip { text-decoration:none; }
+  .atags .alic a, .abanner .alic a { text-decoration:underline; }
+  /* AI 干货总结卡片 */
+  .atk { margin:0 0 26px; padding:14px 18px 6px; border:1px solid var(--line); border-radius:10px; background:var(--card, transparent); }
+  .atk-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin-bottom:6px; font-size:16px; }
+  .atk-note { font-size:12.5px; }
+  .atk-sec { padding:8px 0; border-top:1px dashed var(--line); }
+  .atk-sec h2 { margin:0 0 4px; font-size:13.5px; font-weight:600; color:var(--accent); letter-spacing:.02em; }
+  .atk-sec p { margin:0; }
+  .atk-sec ul, .atk-sec ol { margin:.1em 0 0; padding-left:1.4em; }
+  .atk-sec li { margin:.25em 0; }
+  .atk, .abody { line-height:1.8; }
+  /* 原文自带的引用与图片 */
+  .abody blockquote.oquote { margin:16px 0; padding:4px 14px; border-left:3px solid var(--line); color:var(--muted); }
+  .abody blockquote.oquote p { margin:.4em 0; }
+  .abody img.oimg { display:block; margin:0 auto; }
+  .abody img.oimg-dark { display:none; }
+  [data-theme=dark] .abody img.oimg-light { display:none; }
+  [data-theme=dark] .abody img.oimg-dark { display:block; }
+  /* 中文原文直出：隐藏原文/译文小图标 */
+  .abody.zhonly .lic { display:none; }
 </style>
 <script>
   import { tt, onLang } from '../../lib/i18n';
   import { syncTr } from '../../lib/icons';
-  const btn = document.querySelector<HTMLElement>('[data-tall]')!;
-  const all = () => [...document.querySelectorAll<HTMLDetailsElement>('.artp details.itr')];
-  const paint = () => {
-    const on = all().length > 0 && all().every((d) => d.open);
-    btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on));
-    const l = tt(on ? 'art.toggle.hide' : 'art.toggle'); btn.title = l; btn.setAttribute('aria-label', l);
-  };
-  // 版式：inline（逐段）/ sbs（左右对照），记在 localStorage；窄屏 CSS 回退为 inline
-  const art = document.querySelector<HTMLElement>('.artp')!; const lay = document.querySelector<HTMLElement>('[data-tlay]')!; const LK = 'dailyai:artlayout';
-  let saved: boolean[] | null = null;
-  const sbsOn = () => art.classList.contains('sbs') && matchMedia('(min-width:768px)').matches;
-  const paintLay = () => { const on = art.classList.contains('sbs'); lay.classList.toggle('on', on); lay.setAttribute('aria-pressed', String(on)); const l = tt(on ? 'art.lay.inline' : 'art.lay.sbs'); lay.title = l; lay.setAttribute('aria-label', l); };
-  const applyLay = () => {
-    if (sbsOn()) { if (!saved) saved = all().map((d) => d.open); all().forEach((d) => { d.open = true; }); }
-    else if (saved) { const s = saved; saved = null; all().forEach((d, i) => { d.open = s[i] ?? false; }); }
-    syncTr(); paint(); paintLay();
-  };
-  const setLay = (sbs: boolean) => { art.classList.toggle('sbs', sbs); try { localStorage.setItem(LK, sbs ? 'sbs' : 'inline'); } catch {} applyLay(); };
-  lay.addEventListener('click', () => setLay(!art.classList.contains('sbs')));
-  try { art.classList.toggle('sbs', localStorage.getItem(LK) === 'sbs'); } catch {}
-  matchMedia('(min-width:768px)').addEventListener('change', applyLay);
-  onLang(paintLay); applyLay();
-  btn.addEventListener('click', () => { const open = !all().every((d) => d.open); all().forEach((d) => { d.open = open; }); syncTr(); paint(); });
-  document.addEventListener('toggle', () => paint(), true);
-  onLang(paint); paint();
+  // 中文原文直出（没有译文块）时没有这两个按钮，脚本直接跳过
+  const btn = document.querySelector<HTMLElement>('[data-tall]');
+  const lay = document.querySelector<HTMLElement>('[data-tlay]');
+  if (btn && lay) {
+    const all = () => [...document.querySelectorAll<HTMLDetailsElement>('.artp details.itr')];
+    const paint = () => {
+      const on = all().length > 0 && all().every((d) => d.open);
+      btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on));
+      const l = tt(on ? 'art.toggle.hide' : 'art.toggle'); btn.title = l; btn.setAttribute('aria-label', l);
+    };
+    // 版式：inline（逐段）/ sbs（左右对照），记在 localStorage；窄屏 CSS 回退为 inline
+    const art = document.querySelector<HTMLElement>('.artp')!; const LK = 'dailyai:artlayout';
+    let saved: boolean[] | null = null;
+    const sbsOn = () => art.classList.contains('sbs') && matchMedia('(min-width:768px)').matches;
+    const paintLay = () => { const on = art.classList.contains('sbs'); lay.classList.toggle('on', on); lay.setAttribute('aria-pressed', String(on)); const l = tt(on ? 'art.lay.inline' : 'art.lay.sbs'); lay.title = l; lay.setAttribute('aria-label', l); };
+    const applyLay = () => {
+      if (sbsOn()) { if (!saved) saved = all().map((d) => d.open); all().forEach((d) => { d.open = true; }); }
+      else if (saved) { const s = saved; saved = null; all().forEach((d, i) => { d.open = s[i] ?? false; }); }
+      syncTr(); paint(); paintLay();
+    };
+    const setLay = (sbs: boolean) => { art.classList.toggle('sbs', sbs); try { localStorage.setItem(LK, sbs ? 'sbs' : 'inline'); } catch {} applyLay(); };
+    lay.addEventListener('click', () => setLay(!art.classList.contains('sbs')));
+    try { art.classList.toggle('sbs', localStorage.getItem(LK) === 'sbs'); } catch {}
+    matchMedia('(min-width:768px)').addEventListener('change', applyLay);
+    onLang(paintLay); applyLay();
+    btn.addEventListener('click', () => { const open = !all().every((d) => d.open); all().forEach((d) => { d.open = open; }); syncTr(); paint(); });
+    document.addEventListener('toggle', () => paint(), true);
+    onLang(paint); paint();
+  }
 </script>

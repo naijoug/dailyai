@@ -141,11 +141,18 @@ dayList.forEach((d, i) => {
 
 const arts = fs.existsSync(ARTS) ? fs.readdirSync(ARTS).filter((f) => f.endsWith('.md')).map((f) => {
   const id = f.replace(/\.md$/, ''); const { fm, body } = parse(path.join(ARTS, f)); return { id, fm, body };
-}).sort((a, b) => String(b.fm.day).localeCompare(String(a.fm.day))) : [];
+}).sort((a, b) => String(b.fm.day || String(b.fm.published).slice(0, 10)).localeCompare(String(a.fm.day || String(a.fm.published).slice(0, 10)))) : [];
 for (const a of arts) {
-  const [y, mo] = String(a.fm.day).split('-');
+  const day = a.fm.day ? String(a.fm.day) : String(a.fm.published).slice(0, 10);
+  const [y, mo] = day.split('-');
   const by = a.fm.author + (a.fm.handle ? ` (@${a.fm.handle})` : '');
-  write(`articles/${a.id}.md`, `${note}# ${a.fm.title}\n\n${a.fm.title_tr ? `> ${a.fm.title_tr}\n\n` : ''}- 作者 Author: ${by}\n- 原文 Source: ${a.fm.source_url}\n- 发布 Published: ${String(a.fm.published).slice(0, 10)}\n- 来自 From: [${a.fm.day} digest](../${y}/${mo}/${a.fm.day}.md) · 网页 Web: [${SITE}/article/${a.id}/](${SITE}/article/${a.id}/)\n\n> 版权归原作者所有，译文仅为阅读方便。All rights belong to the original author.\n\n${shift(clean(a.body), 1)}\n`);
+  const from = a.fm.day ? `- 来自 From: [${a.fm.day} digest](../${y}/${mo}/${a.fm.day}.md) · ` : '- ';
+  const tags = Array.isArray(a.fm.tags) && a.fm.tags.length ? `- 标签 Tags: ${a.fm.tags.join(', ')}\n` : '';
+  const lic = a.fm.license ? `- 版权协议 License: ${a.fm.license}\n` : '';
+  const rights = a.fm.license ? `> © ${a.fm.author}，以 ${a.fm.license} 许可发布，署名转载。Licensed under ${a.fm.license}.`
+    : a.fm.mode === 'summary' ? '> 版权归原作者所有，本页为 AI 总结与细读要点。All rights belong to the original author.'
+    : '> 版权归原作者所有，译文仅为阅读方便。All rights belong to the original author.';
+  write(`articles/${a.id}.md`, `${note}# ${a.fm.title}\n\n${a.fm.title_tr ? `> ${a.fm.title_tr}\n\n` : ''}- 作者 Author: ${by}\n- 原文 Source: ${a.fm.source_url}\n- 发布 Published: ${String(a.fm.published).slice(0, 10)}\n${tags}${lic}${from}网页 Web: [${SITE}/article/${a.id}/](${SITE}/article/${a.id}/)\n\n${rights}\n\n${shift(clean(a.body), 1)}\n`);
 }
 
 let idx = `${note}# 📰 Daily AI · Markdown 每日索引\n\n每日 AI 热点（X）与科技速递，按天汇总。由 \`scripts/export-md.mjs\` 自动生成，请勿手动编辑。网页版：${SITE}/\n`;
@@ -169,6 +176,6 @@ for (const d of dayList) {
   idx += `${counts(d)}\n\n[→ 查看当天详情](${dpath(d)})\n`;
 }
 idx += `\n## 访谈与播客\n\n` + (ivs.map((iv) => `- [${iv.fm.show}：${iv.fm.lang === 'zh' ? iv.fm.title : iv.fm.title_tr || iv.fm.title}](${dpath(iv.day)}#interviews) — ${KIND[iv.fm.kind] || '访谈'} · ${iv.day} · [原文](${iv.fm.url})`).join('\n') || '_暂无_') + '\n';
-idx += `\n## 全文文章\n\n` + (arts.map((a) => `- [${a.fm.title}](articles/${a.id}.md) — ${a.fm.author} · ${a.fm.day}`).join('\n') || '_暂无_') + '\n';
+idx += `\n## 全文文章\n\n` + (arts.map((a) => `- [${a.fm.title}](articles/${a.id}.md) — ${a.fm.author} · ${a.fm.day || String(a.fm.published).slice(0, 10)}${Array.isArray(a.fm.tags) && a.fm.tags.length ? ` · ${a.fm.tags.join(', ')}` : ''}`).join('\n') || '_暂无_') + '\n';
 write('README.md', idx);
 console.log(`export-md: ${posts.length} posts, ${ivs.length} interviews, ${dayList.length} days, ${arts.length} articles → daily/`);

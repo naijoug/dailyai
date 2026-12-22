@@ -4,10 +4,12 @@ import { url } from '../../lib/posts';
 import { allDays } from '../../lib/days';
 import { TAGS, tagSlug } from '../../content.config';
 import I from '../../components/I.astro';
+import { allArticles } from '../../lib/articles';
 const days = await allDays();
-const counts = TAGS.map((t) => [t, days.filter((d) => d.tags.includes(t)).length] as const).filter(([, n]) => n > 0);
+const arts = await allArticles();
+const counts = TAGS.map((t) => [t, days.filter((d) => d.tags.includes(t)).length, arts.filter((a) => (a.data.tags || []).includes(t)).length] as const).filter(([, n, m]) => n > 0 || m > 0);
 ---
 <Base tkey="tags.title">
   <I tag="h1" k="tags.title" />
-  <p>{counts.map(([tg, n]) => <a class="chip" href={url(`/tags/${tagSlug(tg)}/`)}><I k={`tag.${tg}`} /> · <I k="days" a={{ n }} /></a>)}</p>
+  <p>{counts.map(([tg, n, m]) => <a class="chip" href={url(`/tags/${tagSlug(tg)}/`)}><I k={`tag.${tg}`} />{n > 0 && <> · <I k="days" a={{ n }} /></>}{m > 0 && <> · <I k={m === 1 ? 'arts.one' : 'arts'} a={{ n: m }} /></>}</a>)} <a class="chip" href={url('/articles/')}>📄 <I k="art.list" /> · <I k={arts.length === 1 ? 'arts.one' : 'arts'} a={{ n: arts.length }} /></a></p>
 </Base>

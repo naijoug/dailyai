@@ -1,0 +1,41 @@
+---
+// 长文列表（/articles/ 与标签页共用）
+import { url } from '../lib/posts';
+import { tagSlug } from '../content.config';
+import { isEngineering, type Article } from '../lib/articles';
+import I from './I.astro';
+const { articles, showTags = true } = Astro.props as { articles: Article[]; showTags?: boolean };
+---
+<ul class="alist">
+  {articles.map((a) => {
+    const d = a.data;
+    const zh = d.lang === 'zh' ? d.title : d.title_tr;
+    const en = d.lang === 'zh' ? d.title_tr : d.title;
+    return (
+      <li class="acard">
+        <a class="atitle" href={url(`/article/${a.id}/`)}>{zh || en}{zh && en && zh !== en && <span class="muted asub" lang="en">{en}</span>}</a>
+        <div class="ameta2 muted">
+          <span>{d.author}{d.handle ? ` (@${d.handle})` : ''}</span>
+          <span>· <time datetime={d.published.toISOString()}>{d.published.toISOString().slice(0, 10)}</time></span>
+          <span class="abadge">{isEngineering(a) ? <I k="art.kind.eng" /> : <I k="art.kind.viral" />}</span>
+          {d.mode === 'summary' && <span class="abadge"><I k="art.mode.summary" /></span>}
+          {d.license && <span>· {d.license}</span>}
+        </div>
+        {d.takeaways && <p class="aprob">{d.takeaways.problem}</p>}
+        {showTags && (d.tags || []).length > 0 && <div class="atags2">{(d.tags || []).map((tg) => <a class="chip" href={url(`/tags/${tagSlug(tg)}/`)}><I k={`tag.${tg}`} /></a>)}</div>}
+      </li>
+    );
+  })}
+</ul>
+<style is:global>
+  .alist { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  .acard { border:1px solid var(--line); border-radius:10px; padding:12px 16px; }
+  .acard .atitle { font-weight:600; font-size:16px; text-decoration:none; color:var(--fg); display:block; line-height:1.45; }
+  .acard .atitle:hover { color:var(--accent); }
+  .acard .asub { display:block; font-weight:400; font-size:13px; margin-top:2px; }
+  .acard .ameta2 { display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; font-size:12.5px; margin-top:4px; }
+  .acard .abadge { border:1px solid var(--line); border-radius:999px; padding:0 8px; line-height:20px; }
+  .acard .aprob { margin:.5em 0 0; font-size:14px; line-height:1.7; }
+  .acard .atags2 { margin-top:8px; }
+  .acard .atags2 .chip { text-decoration:none; }
+</style>

@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-export const TAGS = ['Models', 'Agents', 'Dev Tools', 'Open Source', 'Products', 'Research', 'Industry', 'Security', 'Chinese Community'] as const;
+export const TAGS = ['Models', 'Agents', 'Dev Tools', 'Open Source', 'Products', 'Research', 'Industry', 'Security', 'Chinese Community', 'AI Engineering'] as const;
 export const tagSlug = (t: string) => t.toLowerCase().replace(/\s+/g, '-');
 
 const posts = defineCollection({
@@ -43,8 +43,21 @@ const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
   schema: z.object({
     title: z.string(), author: z.string(), handle: z.string().optional(), source_url: z.string().url(),
-    published: z.coerce.date(), lang: z.enum(['en', 'zh']), day: z.string(), item: z.string().optional(),
+    published: z.coerce.date(), lang: z.enum(['en', 'zh']),
+    // 所在日报日期（北京时间）；独立收录、不属于任何日报的长文（如 AI 工程实践）可省略
+    day: z.string().optional(), item: z.string().optional(),
     title_tr: z.string().optional(),
+    // AI 工程实践长文（docs/articles.md）：以下字段全部可选，旧的爆款长文不受影响
+    tags: z.array(z.enum(TAGS)).optional(),
+    license: z.string().optional(),          // 如 "CC BY 4.0"；省略表示未取得全文授权
+    license_url: z.string().url().optional(),
+    mode: z.enum(['full', 'summary']).optional(), // full（默认）= 全文；summary = 无全文授权，只放分节细读要点与关键引述
+    takeaways: z.object({
+      problem: z.string(),
+      viewpoints: z.array(z.string()).default([]),
+      solutions: z.array(z.string()).default([]),
+      scope: z.string().optional(),
+    }).optional(),
   }),
 });
 // 访谈与播客（docs/interviews.md）：只存摘要要点 + 少量原话引用 + 原文链接，绝不转载全文

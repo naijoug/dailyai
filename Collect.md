@@ -145,6 +145,8 @@ node scripts/check-digest.mjs --type x-ai --write /path/to/YYYY-MM-DD-HHMM.md
 
 其他已收录节目包括十字路口 Crossing、The MAD Podcast、Cheeky Pint、The Room 和 YC Lightcone，具体原始 URL 保留在 [访谈内容库](src/content/interviews/)。本轮没有逐一复核其入口，不默认标为活跃。
 
+**AI 工程实践长文**：刷 X、科技站、博客订阅和中文独立工程师博客（如 [onevcat](https://onevcat.com/)，Atom `https://onevcat.com/feed.xml`）时，多留意一线工程方法论、架构 / Spec / 代码审查 / 评测 / 工程治理等高密度实战长文。这类长文不以互动量为门槛，按 [长文格式](docs/articles.md) 第二节收录：有 CC 或明确授权时收「顶部 AI 干货总结 + 完整全文 + 作者 / 原文链接 / 协议说明」，没有全文授权时收「顶部 AI 干货总结 + 分节细读要点与关键引述 + 原文链接」，不搬运全文。长文直接写入 `src/content/articles/`，走独立入库流程，不经过 `check-digest.mjs`。
+
 ## 6. 证据、可信度与去重规则
 
 ### 事实验证

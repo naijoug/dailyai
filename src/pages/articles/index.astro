@@ -1,0 +1,13 @@
+---
+// 长文列表页：爆款长文 + AI 工程实践长文（docs/articles.md）
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import I from '../../components/I.astro';
+import { allArticles } from '../../lib/articles';
+const arts = await allArticles();
+---
+<Base tkey="art.list.title">
+  <I tag="h1" k="art.list.title" />
+  <p class="muted"><I k="art.list.intro" /> · <I k={arts.length === 1 ? 'arts.one' : 'arts'} a={{ n: arts.length }} /></p>
+  <ArticleList articles={arts} />
+</Base>
