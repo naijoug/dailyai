@@ -24,7 +24,7 @@ const en: Dict = {
   'gallery.newTitle': 'Products added to this catalog on this day', 'gallery.new': 'Added to catalog', 'gallery.topTitle': 'Items with AI score ≥ 4', 'gallery.top': '★ {n} top-rated',
   'prog': '{r}/{t} read',
   // day
-  'day.crumb': 'Daily', 'day.title': '{date} · {wd}', 'day.meta': '· {n} runs · {t} items', 'day.meta.one': '· 1 run · {t} items',
+  'day.crumb': 'Daily', 'day.articles': 'Articles', 'day.title': '{date} · {wd}', 'day.meta': '· {n} runs · {t} items', 'day.meta.one': '· 1 run · {t} items',
   'day.hide': 'Hide read', 'day.pager': 'Pagination', 'day.cov': 'Covers', 'day.allread': '✓ All read · uncheck “Hide read” to show them again',
   'tz.label': 'Time zone', 'tz.btn': 'Time zone: {z}. Click to change', 'tz.auto': 'Auto (browser)', 'tz.auto.cur': 'Auto (browser) · {z}', 'tz.common': 'Common time zones', 'tz.offsets': 'UTC offsets', 'tz.note': 'Digest times are recorded in UTC+8 and converted for display. Days stay grouped by the UTC+8 date.', 'tz.close': 'Close',
   'tz.Asia/Shanghai': 'China · Asia/Shanghai', 'tz.Asia/Tokyo': 'Japan · Asia/Tokyo', 'tz.Asia/Kolkata': 'India · Asia/Kolkata', 'tz.Europe/London': 'UK · Europe/London', 'tz.Europe/Berlin': 'Germany · Europe/Berlin', 'tz.America/New_York': 'US Eastern · America/New_York', 'tz.America/Los_Angeles': 'US Pacific · America/Los_Angeles', 'tz.Australia/Sydney': 'Australia · Australia/Sydney',
@@ -109,7 +109,7 @@ const zh: Dict = {
   'home.intro': '每天一页：X 上的 AI Hot 与 Tech 速递。共 {n} 天。', 'home.daily': '▦ 每日', 'home.search': '⌕ 搜索',
   'gallery.newTitle': '本站于这一天收录的产品', 'gallery.new': '本站当日收录', 'gallery.topTitle': 'AI 评分 ≥4 的条目', 'gallery.top': '★ {n} 条高分',
   'prog': '{r}/{t} 已读',
-  'day.crumb': '每日', 'day.title': '{date} · {wd}', 'day.meta': '· {n} 期 · {t} 条', 'day.meta.one': '· 1 期 · {t} 条',
+  'day.crumb': '每日', 'day.articles': '长文', 'day.title': '{date} · {wd}', 'day.meta': '· {n} 期 · {t} 条', 'day.meta.one': '· 1 期 · {t} 条',
   'day.hide': '隐藏已读', 'day.pager': '翻页', 'day.cov': '覆盖', 'day.allread': '✓ 已全部读完 · 取消勾选「隐藏已读」可重新显示',
   'tz.label': '时区', 'tz.btn': '时区：{z}，点击切换', 'tz.auto': '自动（浏览器）', 'tz.auto.cur': '自动（浏览器）· {z}', 'tz.common': '常用时区', 'tz.offsets': 'UTC 偏移', 'tz.note': '汇总时间按 UTC+8 记录，显示时换算为所选时区；每日页仍按 UTC+8 日期分组。', 'tz.close': '关闭',
   'tz.Asia/Shanghai': '中国 · Asia/Shanghai', 'tz.Asia/Tokyo': '日本 · Asia/Tokyo', 'tz.Asia/Kolkata': '印度 · Asia/Kolkata', 'tz.Europe/London': '英国 · Europe/London', 'tz.Europe/Berlin': '德国 · Europe/Berlin', 'tz.America/New_York': '美东 · America/New_York', 'tz.America/Los_Angeles': '美西 · America/Los_Angeles', 'tz.Australia/Sydney': '澳大利亚 · Australia/Sydney',

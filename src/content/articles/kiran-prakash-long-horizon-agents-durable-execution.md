@@ -1,0 +1,61 @@
+---
+title: "Long-horizon agents and durable execution"
+title_tr: "长周期 Agent 与持久化执行"
+author: "Kiran Prakash (martinfowler.com)"
+source_url: "https://martinfowler.com/articles/durable-execution-agents.html"
+published: "2026-11-10"
+lang: "en"
+tags: ["AI Engineering", "Agents"]
+mode: "summary"
+takeaways:
+  problem: "企业里的长周期 Agent（例如自动补货）一次任务可能持续数天或数周，大部分时间在等待人的审批、供应商回复和货物到达，期间进程可能崩溃、情况可能变化。普通的 Agent 循环无法在故障后可靠地从中断处继续。"
+  viewpoints:
+    - "大多数 Agent 都围绕同一个循环构建：目标、工具、状态，以及每轮选择下一步工具的模型；循环外的代码常被称为 harness。"
+    - "持久化执行是一种编程模型：运行时记录每个与外部世界交互的步骤的结果，故障后程序重新运行，已完成的步骤被跳过，状态从记录中重建。"
+    - "这个定义建立在三个概念上：步骤（step）、日志（log）和重放（replay），分别对应分布式系统中的既有模式。"
+    - "这类 Agent 本质上是分布式系统，要面对分布式系统的许多同类问题，以及由不确定性带来的新问题；领域专业知识和软件架构比以往更重要。"
+  solutions:
+    - "把所有与外部世界的交互（LLM 调用、ERP 调用、给供应商的消息）都放进步骤，步骤之间的代码只读写本地状态。"
+    - "运行时在进入下一步之前，把步骤的输入和输出写入持久日志（借鉴预写日志）；崩溃后从头重放，已有记录的步骤直接返回日志中的结果。"
+    - "用 Temporal 实现时，整个 Agent 循环作为 workflow（@workflow.run），模型和工具调用作为 activity（workflow.execute_activity），等待用 workflow.wait_condition。"
+    - "等待期间不占用进程和内存：等待的计时器和结束等待的消息都会被记录，因此等待和步骤一样能在崩溃后存活。"
+  scope: "示例是 Stock Replenisher 补货 Agent，作者在 Temporal 和 Cloudflare Workflows 上各实现了一版，文章代码来自 Temporal 版本。作者强调，实践中大量工作花在梳理常常互相矛盾、并非为 Agent 访问设计的记录系统上，需要集成模式和数据产品思维。"
+---
+本文为细读要点，按原文主要小节顺序用中文整理，版权归原作者所有。完整内容请阅读原文：[Long-horizon agents and durable execution](https://martinfowler.com/articles/durable-execution-agents.html)（Kiran Prakash，martinfowler.com，2026-11-10）。
+
+## Work that takes weeks（持续数周的工作）
+
+- 运行示例 Stock Replenisher 是一个为制造商维护零件库存的补货 Agent。零件低于安全库存时，它获取报价、选择供应商、请采购经理批准价格、下单，并跟进直到货物到达。
+- 整个过程可能持续数天或数周，大部分时间在等待；期间供应商可能在下单后涨价、提出问题或完全不回复。
+- Agent 循环的四个部分：目标、工具、状态和模型。每一轮模型选择工具，外围代码运行工具并用结果更新状态，这部分代码常被称为 harness。
+- 两类模型：分类模型（文中为 TypeSafe 的 Jev）更快、更便宜，适合选择下一步工具；生成模型（文中为 Claude）负责阅读供应商邮件和起草回复。
+
+## Durable execution（持久化执行）
+
+- Temporal、Restate、Inngest、DBOS 和 Cloudflare Workflows 都实现了持久化执行。作者用其中两个构建了 Stock Replenisher。
+- 步骤：代表程序与外部世界交互的调用，包括 LLM 调用、ERP 调用、给供应商发消息。示例中 decider.decide 和每个工具的 execute 是步骤，allowed 和 apply 不是。
+
+### Prior Art: Write-Ahead Log（前身：预写日志）
+
+- 数据库在应用变更前先把变更写入日志，崩溃后通过读日志恢复。持久化执行对程序的步骤做同样的事。
+- 崩溃后程序从头重放：已记录输出的步骤直接从日志返回结果，步骤之间的代码重新运行以重建状态，第一个没有记录的步骤才会真正执行。
+
+### Making the loop durable（让循环持久化）
+
+- 在 Temporal 中，整个循环的 run 方法用 @workflow.run 标注，成为一个 workflow；故障后 Temporal 重新运行它，并从日志重建状态。
+- 每个与外部交互的步骤通过 workflow.execute_activity 执行，Temporal 以 activity_id 为名记录输入和输出。循环中有两类 activity：模型选择下一个工具，以及工具本身。
+- workflow.wait_condition 会挂起 workflow，直到条件成立（例如收件箱里出现消息）或超时。等待也会被记录，所以等待期间进程不必一直运行。
+- 重放重建状态的方式类似事件溯源：保存导致状态变化的事件，按顺序应用即可重建。
+- 示例记录了一次补货：Agent 获取报价、起草采购订单、请求经理批准；等待期间进程崩溃并停了一天。恢复后，崩溃前的步骤都没有重新执行，没有重新询价、没有重复下单、没有再次请求经理；批准到达后 Agent 下了单。
+
+### Waiting for people and systems（等待人和系统）
+
+- 在实体-workflow 模式下，每个 SKU 有自己的 workflow，并在该 SKU 仍有库存期间一直存在。拥有数千种零件的制造商会有数千个 Agent，其中绝大多数在任何时刻都处于空闲或等待。如果等待占用进程或内存，成本会随 SKU 数量和等待时长增长，而不是随实际完成的工作增长。
+- 这种等待类似 Erlang 的 receive ... after Timeout，区别在于 Erlang 的邮箱和等待不是持久的。
+- 唤醒也有成本：重建 workflow 需要重放日志，成本随日志长度增长。作者测量到，唤醒一个 workflow 不到三秒，CPU 消耗为几十毫秒；仍在内存中的 workflow 唤醒只需毫秒级。
+
+## Conclusion（结论）
+
+- 在企业中构建有用的长周期 Agent 涉及艰难取舍，例如 Agent 决定取消已确认订单时，应优先考虑成本还是供应商关系，这需要领域专业知识和判断。
+- 实践中大部分精力花在梳理记录系统上，例如不允许 Agent 写入的 ERP。作者认为，只要企业依赖多样的软件运转，这些集成约束就会长期存在，需要用架构思维和集成模式来应对。
+- Agent 的决策质量取决于给它的上下文。把关键领域信息表示为可发现、可安全访问的数据产品，有助于 Agent 承担更有野心的任务，这需要面向人和 Agent 的自动化治理与成熟的数据管理。

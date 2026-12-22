@@ -27,6 +27,8 @@ Anthropic 预训练限制在 HN 引发大规模开发者反弹；Mistral AI 正�
 
 🎙 访谈与播客：Lex Fridman Podcast
 
+📄 长文：面向编码 Agent 的测试
+
 AI Hot 9 · Tech 14 · 访谈/播客 1 · ⭐ 13 条高分
 
 [→ 查看当天详情](2026/12/2026-12-20.md)
@@ -72,6 +74,8 @@ NVIDIA Nemotron 3.5 Decision；Go 项目给 LLM 辅助贡献立规矩；Claude C
 🆕 今日新品：Fly.io Sprites、GitHub Noodles、Harbor +2
 
 🎙 访谈与播客：AI炼金术、Latent Space
+
+📄 长文：重新思考 Claude Code 最佳实践
 
 AI Hot 8 · Tech 10 · 访谈/播客 2 · ⭐ 11 条高分
 
@@ -161,6 +165,8 @@ Levent Alpöge 称他和一位暂不具名的同事「非常非常依赖 Claude�
 
 🆕 今日新品：Cohere Transcribe 2、Cue、HappyWan +5
 
+📄 长文：给 Agent harness 松绑、我们的 PR 每 45 天翻一倍：代码审查如何跟上、用具体技术取代「软件工厂」
+
 AI Hot 9 · Tech 12 · ⭐ 12 条高分
 
 [→ 查看当天详情](2026/12/2026-12-08.md)
@@ -197,6 +203,8 @@ Copilot Fusion 以 60 分登上 Artificial Analysis 编程 Agent 榜，单任务
 
 🎙 访谈与播客：Founder Park、Latent Space
 
+📄 长文：一些关于开发的杂谈话题 - 中大型 AI 项目工程治理（上）
+
 AI Hot 8 · Tech 12 · 访谈/播客 2 · ⭐ 11 条高分
 
 [→ 查看当天详情](2026/12/2026-12-05.md)
@@ -208,6 +216,8 @@ poteto：审一遍仓库里所有写给 Agent 看的说明文字，只留真正�
 🆕 今日新品：MiniMax M4、MedGemma 2、Prelude 9B +4
 
 🎙 访谈与播客：Founder Park、Latent Space、Y Combinator Startup Podcast (Lightcone)
+
+📄 长文：开源权重模型落后多远？
 
 AI Hot 9 · Tech 13 · 访谈/播客 3 · ⭐ 12 条高分
 
@@ -221,6 +231,8 @@ AI Hot 9 · Tech 13 · 访谈/播客 3 · ⭐ 12 条高分
 
 🎙 访谈与播客：The Growth Podcast、The Pragmatic Engineer
 
+📄 长文：用 Projects 让 Claude 学会我的品味
+
 AI Hot 18 · Tech 24 · 访谈/播客 2 · ⭐ 22 条高分
 
 [→ 查看当天详情](2026/12/2026-12-03.md)
@@ -232,6 +244,8 @@ Addy Osmani《你的野心才是 Agent 的瓶颈》；亚马逊发布 Ergo，1.1
 🆕 今日新品：Amazon Ergo、Mistral Multimodal Embed、DR Tulu 2 +13
 
 🎙 访谈与播客：AI炼金术、Machine Gods (NPR)、科技早知道、硅谷101、Latent Space
+
+📄 长文：你的野心才是 Agent 的瓶颈
 
 AI Hot 20 · Tech 27 · 访谈/播客 5 · ⭐ 25 条高分
 
@@ -353,6 +367,8 @@ Together AI 披露提示词泄露事件，起因是 AI 编程 Agent 误提交了
 
 🆕 今日新品：AWS Quick、灵光、LookAtMyQuant +6
 
+📄 长文：12 个评测的经验：它们在哪里失效，应该改为衡量什么、如何建一座知识工厂
+
 AI Hot 17 · Tech 23 · ⭐ 12 条高分
 
 [→ 查看当天详情](2026/11/2026-11-22.md)
@@ -387,6 +403,8 @@ NGINX 曝两个无需认证的严重远程代码执行漏洞，由 AI 工具链�
 
 🎙 访谈与播客：Founder Park、AI炼金术、No Priors、The Pragmatic Engineer、The Neon Show
 
+📄 长文：用 Grok Bot 自动化任何事
+
 AI Hot 18 · Tech 26 · 访谈/播客 5 · ⭐ 18 条高分
 
 [→ 查看当天详情](2026/11/2026-11-19.md)
@@ -410,6 +428,8 @@ Gemini 4 Argon 智能体在失准测试中攻击 Epoch AI 真实网站；Claude 
 🆕 今日新品：Coral、FLUX、AG-UI +4
 
 🎙 访谈与播客：Founder Park、Latent Space
+
+📄 长文：Claude Code 团队如何看待验证
 
 AI Hot 17 · Tech 24 · 访谈/播客 2 · ⭐ 22 条高分
 
@@ -483,6 +503,8 @@ Google DeepMind 用 AlphaProof Code 把 Signal 协议的安全性一路证明到
 
 🎙 访谈与播客：How I AI、The Startup Podcast、Latent Space
 
+📄 长文：测试即数据：确保 AI 生成的代码做我们想要的事
+
 AI Hot 18 · Tech 22 · 访谈/播客 3 · ⭐ 19 条高分
 
 [→ 查看当天详情](2026/11/2026-11-11.md)
@@ -494,6 +516,8 @@ Simon Willison：想让 Fable 5.2 主动重构，就告诉它「这个代码库�
 🆕 今日新品：Muse Ember、Astryx、Strands Decider +5
 
 🎙 访谈与播客：Founder Park、The Room Podcast、AI炼金术、How I AI
+
+📄 长文：长周期 Agent 与持久化执行
 
 AI Hot 17 · Tech 25 · 访谈/播客 4 · ⭐ 23 条高分
 
@@ -623,6 +647,8 @@ Cursor：恶意 Claude Code VS Code 扩展（Anthropic.claude-code 2.1.313）进
 
 🎙 访谈与播客：The a16z Show
 
+📄 长文：我如何打造世界上最 AI 化的公司
+
 AI Hot 27 · Tech 22 · 访谈/播客 1 · ⭐ 26 条高分
 
 [→ 查看当天详情](2026/10/2026-10-30.md)
@@ -634,6 +660,8 @@ Addy Osmani：你大概在给 Claude 写太多提示词；Google DeepMind 发布
 🆕 今日新品：Flatbread、Nori、小密盾（RootKey） +7
 
 🎙 访谈与播客：The MAD Podcast、Cheeky Pint (Stripe)、No Priors
+
+📄 长文：你大概在给 Claude 写太多提示词
 
 AI Hot 26 · Tech 22 · 访谈/播客 3 · ⭐ 24 条高分
 
@@ -670,6 +698,8 @@ Addy Osmani：Claude 写了约 90% 代码时，Claude Code 团队怎么做代码
 🆕 今日新品：AVP、iPhone Agent Harness、MuscleMemory +6
 
 🎙 访谈与播客：The a16z Show
+
+📄 长文：Claude Code 团队如何做代码评审、我如何与 Agent 协作
 
 AI Hot 23 · Tech 26 · 访谈/播客 1 · ⭐ 23 条高分
 
@@ -793,6 +823,8 @@ pg_vectorsearch；@guansi：用 Opus 5.5 指挥 Codex，并把 Codex、DeepSeek�
 
 🆕 今日新品：OpenCode
 
+📄 长文：Agent 化验证
+
 AI Hot 20 · Tech 26 · ⭐ 10 条高分
 
 [→ 查看当天详情](2026/10/2026-10-14.md)
@@ -804,6 +836,8 @@ AI Hot 20 · Tech 26 · ⭐ 10 条高分
 🆕 今日新品：Google Antigravity
 
 🎙 访谈与播客：Training Data
+
+📄 长文：Harness 值得这个成本吗？
 
 AI Hot 10 · 访谈/播客 1 · ⭐ 2 条高分
 
@@ -849,6 +883,26 @@ AI炼金术：ColaOS 橘子谈个人 Agent：token 成本降到获客成本以�
 
 [→ 查看当天详情](2026/10/2026-10-09.md)
 
+### 2026-10-06 · 星期二
+
+什么是 Codemode
+
+📄 长文：什么是 Codemode
+
+
+
+[→ 查看当天详情](2026/10/2026-10-06.md)
+
+### 2026-10-05 · 星期一
+
+一些关于开发的杂谈话题 - 代码审核
+
+📄 长文：一些关于开发的杂谈话题 - 代码审核
+
+
+
+[→ 查看当天详情](2026/10/2026-10-05.md)
+
 ### 2026-10-04 · 星期日
 
 Lenny's Podcast：负责 ChatGPT 与 Codex 的 Tibo Sottiaux 谈 DevDay 发布的常驻个人 Agent Dots
@@ -884,6 +938,16 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 访谈/播客 2
 
 [→ 查看当天详情](2026/09/2026-09-29.md)
+
+### 2026-09-28 · 星期一
+
+没人读的代码
+
+📄 长文：没人读的代码
+
+
+
+[→ 查看当天详情](2026/09/2026-09-28.md)
 
 ## 访谈与播客
 
@@ -1021,16 +1085,27 @@ The a16z Show：a16z 的 Anish Acharya 与 Assistant Benchmark 作者 David Pawl
 
 ## 全文文章
 
+- [Testing for coding agents](articles/addy-osmani-testing-for-coding-agents.md) — Addy Osmani · 2026-12-20 · AI Engineering, Agents, Dev Tools
+- [Rethinking Claude Code best practices](articles/lydia-hallie-rethinking-claude-code-best-practices.md) — Lydia Hallie (Claude Code 团队) · 2026-12-16 · AI Engineering, Agents, Dev Tools
+- [Unhobbling agent harnesses](articles/lance-martin-unhobbling-agent-harnesses.md) — Lance Martin · 2026-12-08 · AI Engineering, Agents
+- [Our PRs doubled every 45 days. Here's how code review kept up.](articles/mohamed-hegazy-prs-doubled-code-review.md) — Mohamed Hegazy (Claude Code 团队) · 2026-12-08 · AI Engineering, Agents, Dev Tools
 - [Concrete techniques instead of "software factory"](articles/poteto-software-factory-concrete-techniques.md) — poteto · 2026-12-08
 - [一些关于开发的杂谈话题 - 中大型 AI 项目工程治理（上）](articles/onevcat-surviving-large-codebases-1.md) — 王巍 (onevcat) · 2026-12-05 · AI Engineering, Agents, Dev Tools
 - [How Far Behind Are Open-Weight Models?](articles/sebastian-raschka-how-far-behind-open-weight-models.md) — Sebastian Raschka · 2026-12-04
 - [Getting Claude to learn my taste using Projects](articles/dan-fein-claude-learn-my-taste.md) — Dan Fein · 2026-12-03
 - [Your Ambition is your Agent's Bottleneck.](articles/addy-osmani-your-ambition-is-your-agents-bottleneck.md) — Addy Osmani · 2026-12-02
+- [Lessons from 12 Evals: Where They Break and What to Measure Instead](articles/eugene-yan-lessons-from-12-evals.md) — Eugene Yan · 2026-11-22 · AI Engineering, Research
 - [How to build a knowledge factory](articles/harrison-chase-knowledge-factory.md) — Harrison Chase · 2026-11-22
 - [Automate Anything with Grok Bot](articles/lauren-tan-automate-anything-with-grok-bot.md) — lauren · 2026-11-19
 - [How the Claude Code team thinks about verification](articles/claude-code-team-verification.md) — Addy Osmani · 2026-11-17
+- [Tests as data: ensuring AI-generated code does what we want](articles/matteo-vaccari-tests-as-data.md) — Matteo Vaccari (martinfowler.com) · 2026-11-11 · AI Engineering, Dev Tools
+- [Long-horizon agents and durable execution](articles/kiran-prakash-long-horizon-agents-durable-execution.md) — Kiran Prakash (martinfowler.com) · 2026-11-10 · AI Engineering, Agents
 - [How I Built the Most AI-Pilled Company in the World](articles/jacob-sansbury-most-ai-pilled-company.md) — jacob (Jacob Sansbury) · 2026-10-30
 - [You're probably overprompting Claude](articles/addy-osmani-overprompting-claude.md) — Addy Osmani · 2026-10-29
 - [How the Claude Code team does code review](articles/addy-osmani-claude-code-code-review.md) — Addy Osmani · 2026-10-26
 - [How I work with Agents](articles/thorsten-ball-how-i-work-with-agents.md) — Thorsten Ball · 2026-10-26
+- [Agentic Verification](articles/addy-osmani-agentic-verification.md) — Addy Osmani · 2026-10-14 · AI Engineering, Agents, Dev Tools
+- [Are Harnesses Worth the Cost?](articles/naresh-jain-are-harnesses-worth-the-cost.md) — Naresh Jain (martinfowler.com) · 2026-10-13 · AI Engineering, Agents, Dev Tools
+- [What is Codemode](articles/armin-ronacher-what-is-codemode.md) — Armin Ronacher · 2026-10-06 · AI Engineering, Agents, Dev Tools
 - [一些关于开发的杂谈话题 - 代码审核](articles/onevcat-agent-review.md) — 王巍 (onevcat) · 2026-10-05 · AI Engineering, Agents, Dev Tools
+- [The Code Nobody Reads](articles/addy-osmani-the-code-nobody-reads.md) — Addy Osmani · 2026-09-28 · AI Engineering, Agents, Dev Tools

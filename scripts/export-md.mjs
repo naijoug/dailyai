@@ -99,6 +99,18 @@ function ivZh(iv) {
 const days = {};
 for (const p of posts) (days[p.day] ||= []).push(p);
 for (const d of Object.keys(ivByDay)) days[d] ||= [];
+const arts = fs.existsSync(ARTS) ? fs.readdirSync(ARTS).filter((f) => f.endsWith('.md')).map((f) => {
+  const id = f.replace(/\.md$/, ''); const { fm, body } = parse(path.join(ARTS, f)); return { id, fm, body };
+}).sort((a, b) => String(b.fm.day || String(b.fm.published).slice(0, 10)).localeCompare(String(a.fm.day || String(a.fm.published).slice(0, 10)))) : [];
+// 长文挂到日期页（与 src/lib/days.ts 一致）：有 day 的用 day；独立收录的 AI 工程实践长文用原文发布日期（北京时间）
+const artByDay = {};
+for (const a of arts) {
+  const eng = (Array.isArray(a.fm.tags) && a.fm.tags.includes('AI Engineering')) || !!a.fm.takeaways;
+  if (!a.fm.day && !eng) continue;
+  const k = a.fm.day ? String(a.fm.day) : bjDay(String(a.fm.published).slice(0, 10));
+  (artByDay[k] ||= []).push(a);
+}
+for (const d of Object.keys(artByDay)) days[d] ||= [];
 const dayList = Object.keys(days).sort().reverse();
 const dpath = (d) => `${d.slice(0, 4)}/${d.slice(5, 7)}/${d}.md`;
 const info = {};
@@ -119,7 +131,7 @@ for (const d of dayList) {
   const lastHead = (arr) => { const l = arr.at(-1)?.body.split('\n').find(isItem); return l ? l.replace(/^(\d+\.|[-*])\s+/, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, '').replace(/[*_`]/g, '').split(/[：:（(。]/)[0].trim().slice(0, 60) : null; };
   const xai = ps.filter((p) => p.type === 'x-ai'), tech = ps.filter((p) => p.type === 'tech');
   const iv0 = (ivByDay[d] || [])[0];
-  info[d] = { picks, connections, summary: summaryOf(picks, "zh") || withSum?.fm.daySummary || [lastHead(xai), lastHead(tech)].filter(Boolean).join('；') || (iv0 ? `${iv0.fm.show}：${iv0.fm.lang === 'zh' ? iv0.fm.summary : iv0.fm.summary_tr || iv0.fm.summary}` : ''), ai: nItems(xai), tech: nItems(tech), iv: (ivByDay[d] || []).length, top: ps.flatMap((p) => p.fm.scores || []).filter((x) => x >= 4).length };
+  info[d] = { picks, connections, summary: summaryOf(picks, "zh") || withSum?.fm.daySummary || [lastHead(xai), lastHead(tech)].filter(Boolean).join('；') || (iv0 ? `${iv0.fm.show}：${iv0.fm.lang === 'zh' ? iv0.fm.summary : iv0.fm.summary_tr || iv0.fm.summary}` : '') || ((artByDay[d] || [])[0] ? ((artByDay[d][0].fm.lang === 'zh' ? artByDay[d][0].fm.title : artByDay[d][0].fm.title_tr || artByDay[d][0].fm.title)) : ''), ai: nItems(xai), tech: nItems(tech), iv: (ivByDay[d] || []).length, top: ps.flatMap((p) => p.fm.scores || []).filter((x) => x >= 4).length };
 }
 const counts = (d) => { const x = info[d]; return [x.ai && `AI Hot ${x.ai}`, x.tech && `Tech ${x.tech}`, x.iv && `访谈/播客 ${x.iv}`, x.top && `⭐ ${x.top} 条高分`].filter(Boolean).join(' · '); };
 
@@ -127,7 +139,7 @@ dayList.forEach((d, i) => {
   const ps = days[d]; const newer = dayList[i - 1], older = dayList[i + 1];
   const rel = (o) => `../../${dpath(o)}`;
   const nav = [older && `← [${older}](${rel(older)})`, `[📅 索引](../../README.md)`, newer && `[${newer}](${rel(newer)}) →`].filter(Boolean).join(' · ');
-  let s = `${note}# Daily AI · ${d} · ${wd(d)}\n\n${nav}\n\n${info[d].summary}\n\n${counts(d)} · [网页版](${SITE}/day/${d}/)\n\n**目录：** ${[...ps.map((p) => `[${p.type === 'tech' ? 'Tech' : 'X'} ${p.time}](#${anchor(p)})`), ...(ivByDay[d] ? ['[访谈与播客](#interviews)'] : [])].join(' · ')}\n`;
+  let s = `${note}# Daily AI · ${d} · ${wd(d)}\n\n${nav}\n\n${info[d].summary}\n\n${counts(d)} · [网页版](${SITE}/day/${d}/)\n\n**目录：** ${[...ps.map((p) => `[${p.type === 'tech' ? 'Tech' : 'X'} ${p.time}](#${anchor(p)})`), ...(ivByDay[d] ? ['[访谈与播客](#interviews)'] : []), ...(artByDay[d] ? ['[长文](#articles)'] : [])].join(' · ')}\n`;
   if (info[d].picks.length) {
     const rows = info[d].picks.map(story);
     s += '\n## 今日精选 · 截至 ' + ps.at(-1).time + ' UTC+8\n\n' + rows.join('\n') + '\n';
@@ -135,13 +147,11 @@ dayList.forEach((d, i) => {
   if (info[d].connections.length) s += '\n## 关联报道\n\n' + info[d].connections.map(story).join('\n') + '\n';
   for (const p of ps) s += `\n<a id="${anchor(p)}"></a>\n\n## ${p.type === 'tech' ? 'Tech' : 'X'} ${p.time} · ${TYPE[p.type]}\n\n${p.fm.coverage ? `_${p.fm.coverage}_\n\n` : ''}${compact(p)}\n`;
   if (ivByDay[d]) s += `\n<a id="interviews"></a>\n\n## 访谈与播客 · Interviews & Podcasts\n\n> 仅摘要与少量原话引用，版权归原发布方，完整内容请看原文。\n\n${ivByDay[d].map(ivZh).join('\n')}`;
+  if (artByDay[d]) s += `\n<a id="articles"></a>\n\n## 长文 · Articles\n\n${artByDay[d].map((a) => `- [${a.fm.lang === 'zh' ? a.fm.title : a.fm.title_tr || a.fm.title}](../../articles/${a.id}.md) — ${a.fm.author} · ${String(a.fm.published).slice(0, 10)}${a.fm.mode === 'summary' ? ' · 细读要点' : ''}${a.fm.license ? ` · ${a.fm.license}` : ''} · [网页](${SITE}/article/${a.id}/) · [原文](${a.fm.source_url})`).join('\n')}\n`;
   s += `\n---\n\n${nav}\n`;
   write(dpath(d), s);
 });
 
-const arts = fs.existsSync(ARTS) ? fs.readdirSync(ARTS).filter((f) => f.endsWith('.md')).map((f) => {
-  const id = f.replace(/\.md$/, ''); const { fm, body } = parse(path.join(ARTS, f)); return { id, fm, body };
-}).sort((a, b) => String(b.fm.day || String(b.fm.published).slice(0, 10)).localeCompare(String(a.fm.day || String(a.fm.published).slice(0, 10)))) : [];
 for (const a of arts) {
   const day = a.fm.day ? String(a.fm.day) : String(a.fm.published).slice(0, 10);
   const [y, mo] = day.split('-');
@@ -173,6 +183,7 @@ for (const d of dayList) {
   idx += `\n### ${d} · ${wd(d)}\n\n${info[d].summary}\n\n`;
   if (np.length) idx += `🆕 今日新品：${np.slice(0, 3).join('、')}${np.length > 3 ? ` +${np.length - 3}` : ''}\n\n`;
   if (ivByDay[d]) idx += `🎙 访谈与播客：${ivByDay[d].map((iv) => iv.fm.show).join('、')}\n\n`;
+  if (artByDay[d]) idx += `📄 长文：${artByDay[d].map((a) => a.fm.lang === 'zh' ? a.fm.title : a.fm.title_tr || a.fm.title).join('、')}\n\n`;
   idx += `${counts(d)}\n\n[→ 查看当天详情](${dpath(d)})\n`;
 }
 idx += `\n## 访谈与播客\n\n` + (ivs.map((iv) => `- [${iv.fm.show}：${iv.fm.lang === 'zh' ? iv.fm.title : iv.fm.title_tr || iv.fm.title}](${dpath(iv.day)}#interviews) — ${KIND[iv.fm.kind] || '访谈'} · ${iv.day} · [原文](${iv.fm.url})`).join('\n') || '_暂无_') + '\n';
