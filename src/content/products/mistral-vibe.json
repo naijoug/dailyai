@@ -1,7 +1,9 @@
 {
   "id": "mistral-vibe",
   "name": "Mistral Vibe Desktop",
-  "aliases": [],
+  "aliases": [
+    "Mistral Max-Tier"
+  ],
   "url": "https://mistral.ai/products/vibe/",
   "category": "编程/Agent",
   "region": "global",
@@ -9,7 +11,7 @@
   "oneLinerEn": "Mistral’s agent Vibe (formerly Le Chat) gets a desktop app for macOS and Windows (Linux pl",
   "score": 3,
   "firstSeen": "2026-11-19",
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "tags": [
     "Models"
   ],

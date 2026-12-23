@@ -1,0 +1,17 @@
+{
+  "id": "mistral-discovery",
+  "name": "Mistral Discovery",
+  "aliases": [],
+  "url": "https://mistral.ai/news/mistral-discovery/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "Mistral 推出面向前沿科学研究的 Mistral Discovery 团队，联合领域科学家与 AI 研究者打造开源科学工具，HN 讨论获 1330 赞与 267 条评论。",
+  "oneLinerEn": "Mistral launched Mistral Discovery, a frontier AI-for-science research team combining doma",
+  "score": 5,
+  "firstSeen": "2026-12-23",
+  "updated": "2026-12-23",
+  "tags": [
+    "Models"
+  ],
+  "rankings": []
+}

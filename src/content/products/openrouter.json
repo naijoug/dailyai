@@ -1,0 +1,15 @@
+{
+  "id": "openrouter",
+  "name": "OpenRouter Verified ZDR",
+  "aliases": [],
+  "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "OpenRouter 首日覆盖 127 个模型上线「已验证零数据保留」层级，在合同承诺之外引入审计与金丝雀凭据检测，防止推理服务商泄露或留存用户提示词，HN 讨论达 365 赞。",
+  "oneLinerEn": "OpenRouter introduced Verified ZDR (Zero Data Retention) across 127 models on day one, goi",
+  "score": 4,
+  "firstSeen": "2026-12-23",
+  "updated": "2026-12-23",
+  "tags": [],
+  "rankings": []
+}

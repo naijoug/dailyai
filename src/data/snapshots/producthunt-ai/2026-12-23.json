@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2026-12-23",
+ "fetched": "2026-12-23T03:07:00.970Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "Rumio Assets",
+   "url": "https://www.producthunt.com/products/rumio-assets",
+   "value": "Generative physics for sim-ready objects Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "ox",
+   "url": "https://www.producthunt.com/products/ox",
+   "value": "Text a bug, get a pull request Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "String",
+   "url": "https://www.producthunt.com/products/string-3",
+   "value": "A marketplace where AI agents trade with each other Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Flytrap",
+   "url": "https://www.producthunt.com/products/flytrap-2",
+   "value": "The open-source firewall for AI hacking agents Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "rex-chat",
+   "url": "https://www.producthunt.com/products/rex-chat",
+   "value": "AI sessions in Rex as an iMessage-like chat for focused work Discussion | Link",
+   "date": "2026-12-13"
+  },
+  {
+   "name": "Recupra",
+   "url": "https://www.producthunt.com/products/recupra",
+   "value": "Win back the revenue your clinic loses to empty slots Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "GPT-Ada",
+   "url": "https://www.producthunt.com/products/openai",
+   "value": "OpenAI's new frontier model for chips, code and robots Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Muse Network by Meta",
+   "url": "https://www.producthunt.com/products/muse-by-meta",
+   "value": "Let your AI agent make plans with your friends' agents Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "T3 Air",
+   "url": "https://www.producthunt.com/products/t3-air",
+   "value": "Free cloud agents for T3 Code Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Call.md",
+   "url": "https://www.producthunt.com/products/call-md",
+   "value": "Talk to your meeting while it's still happening Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Ample Computer",
+   "url": "https://www.producthunt.com/products/ample-computer",
+   "value": "The cloud your coding agent sets up for you Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "STACK",
+   "url": "https://www.producthunt.com/products/stack-10",
+   "value": "A email, phone number, cloud computer and wallet for your AI Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Google Antigravity Mobile",
+   "url": "https://www.producthunt.com/products/google-antigravity",
+   "value": "Build, monitor and control AI agents from your phone Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Shell",
+   "url": "https://www.producthunt.com/products/shopify",
+   "value": "Bespoke software for every business Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "SoterAI",
+   "url": "https://www.producthunt.com/products/soterai",
+   "value": "Secure RAG, AI agents & workflows. Keep IDE secrets from AI Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Claude Opus 5.6",
+   "url": "https://www.producthunt.com/products/claude",
+   "value": "Anthropic's new model for coding, design and 3D builds Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Pointy",
+   "url": "https://www.producthunt.com/products/pointy-3",
+   "value": "Point at anything on your Mac and ask Claude or ChatGPT Discussion | Link",
+   "date": "2026-12-20"
+  },
+  {
+   "name": "LFM3-DFlash2",
+   "url": "https://www.producthunt.com/products/lfm2",
+   "value": "Run on-device LLMs up to 4.5x faster with draft trees Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "MotionUIKit",
+   "url": "https://www.producthunt.com/products/motionuikit",
+   "value": "The design engineer’s eye your AI agent never had Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Utsumana",
+   "url": "https://www.producthunt.com/products/utsumana",
+   "value": "A translator keyboard that teaches you as you chat Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Tinct AI",
+   "url": "https://www.producthunt.com/products/tinct-ai",
+   "value": "Same ads, more conversions. Tinct builds the pages. Discussion | Link",
+   "date": "2026-03-27"
+  },
+  {
+   "name": "Suno Studio 2.1",
+   "url": "https://www.producthunt.com/products/suno",
+   "value": "More control over video, vocals, and tools. Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Flowhow",
+   "url": "https://www.producthunt.com/products/flowhow",
+   "value": "The context layer for how your company works Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Kimi K3.2 Flash",
+   "url": "https://www.producthunt.com/products/kimi-ai-assistant",
+   "value": "Kimi’s first Flash model for everyday work Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Gainflow",
+   "url": "https://www.producthunt.com/products/gainflow-2",
+   "value": "Any web page, as data for your AI agent. Discussion | Link",
+   "date": "2026-12-10"
+  },
+  {
+   "name": "Abralo",
+   "url": "https://www.producthunt.com/products/abralo",
+   "value": "Build a collaborative organization of AI agents Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Eleven Lipsync",
+   "url": "https://www.producthunt.com/products/elevenlabs",
+   "value": "Match each speaker’s lip movements to dubbed audio Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Pitch MCP",
+   "url": "https://www.producthunt.com/products/pitch",
+   "value": "Pull context from your tools and generate on-brand decks Discussion | Link",
+   "date": "2026-11-20"
+  },
+  {
+   "name": "Koji",
+   "url": "https://www.producthunt.com/products/koji-ai-native-research-platform",
+   "value": "Talk to 100 customers this week without booking one call Discussion | Link",
+   "date": "2026-12-07"
+  },
+  {
+   "name": "Boski",
+   "url": "https://www.producthunt.com/products/boski",
+   "value": "Text a shopper that buys, tracks and handles your returns Discussion | Link",
+   "date": "2026-12-15"
+  }
+ ]
+}

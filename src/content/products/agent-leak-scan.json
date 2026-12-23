@@ -1,0 +1,17 @@
+{
+  "id": "agent-leak-scan",
+  "name": "Agent Leak Scan",
+  "aliases": [],
+  "url": "https://tools.imuxuan.com/agent-leak-scan/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "Show HN 开发者发布离线 10 秒扫描工具，用于排查本地 Cursor 与 Claude Code 会话日志中意外泄露的 API 密钥与敏感凭据。",
+  "oneLinerEn": "A Show HN developer released an offline 10-second scanner that audits local Cursor and Cla",
+  "score": 4,
+  "firstSeen": "2026-12-23",
+  "updated": "2026-12-23",
+  "tags": [
+    "Dev Tools"
+  ],
+  "rankings": []
+}
