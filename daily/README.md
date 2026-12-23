@@ -7,17 +7,29 @@
 
 ## 2026 年 12 月
 
+### 2026-12-23 · 星期三
+
+Mistral Discovery；METR 发布针对 Anthropic 内部模型的控制与对齐评估报告；宝玉精编斯坦福 CS146S 讲稿：Lee Robinson 拆解常驻型 AI 智能体架构
+
+🆕 今日新品：Mistral Discovery、Agent Leak Scan、OpenRouter Verified ZDR
+
+📄 长文：常驻型 AI 智能体如何运转：斯坦福 CS146S 完整讲稿实录
+
+AI Hot 10 · Tech 12 · ⭐ 18 条高分
+
+[→ 查看当天详情](2026/12/2026-12-23.md)
+
 ### 2026-12-22 · 星期二
 
 OpenAI 启动 Voyager 计划，向合作方开放未发布前沿模型 GPT-Ada；Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6；OpenAI 通过 Daybreak Red 发布 GPT-6.2 Cyber
 
 🆕 今日新品：CommonTraces、OpenAI introduces Voyager program for ea、Pi Roam +1
 
-🎙 访谈与播客：Latent Space
+🎙 访谈与播客：Latent Space、Latent Space
 
 📄 长文：我们正在进入软件奇点
 
-AI Hot 9 · Tech 12 · 访谈/播客 1 · ⭐ 16 条高分
+AI Hot 9 · Tech 12 · 访谈/播客 2 · ⭐ 16 条高分
 
 [→ 查看当天详情](2026/12/2026-12-22.md)
 
@@ -1043,6 +1055,7 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 
 ## 访谈与播客
 
+- [Latent Space：Y Combinator 如何面向 AI 自我重塑——对话 YC 合伙人 Jared Friedman](2026/12/2026-12-22.md#interviews) — 播客 · 2026-12-22 · [原文](https://latent.space/p/yc-ai)
 - [Latent Space：Y Combinator 如何面向 AI 彻底重塑自身——专访 YC 合伙人 Jared Friedman](2026/12/2026-12-22.md#interviews) — 播客 · 2026-12-22 · [原文](https://latent.space/p/yc-ai)
 - [硅谷101：E265｜AI十倍速的一周：聊聊Skydive、Astra6.3和被吃掉的垂直模型](2026/12/2026-12-21.md#interviews) — 播客 · 2026-12-21 · [原文](https://sv101.fireside.fm/279)
 - [Lex Fridman Podcast：#507｜Anthropic、Claude、Claude Code、AI Agent 与编程的未来](2026/12/2026-12-20.md#interviews) — 播客 · 2026-12-20 · [原文](https://lexfridman.com/boris-cherny-katelyn-lesse)
@@ -1178,6 +1191,7 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 
 ## 全文文章
 
+- [常驻型 AI 智能体如何运转：斯坦福 CS146S 完整讲稿实录](articles/lee-robinson-cs146s-always-on-agents.md) — Lee Robinson（宝玉整理） · 2026-12-23 · AI Engineering, Agents, Dev Tools
 - [We are entering the software singularity](articles/boris-cherny-software-singularity.md) — Boris Cherny · 2026-12-22 · AI Engineering, Agents, Dev Tools
 - [Testing for coding agents](articles/addy-osmani-testing-for-coding-agents.md) — Addy Osmani · 2026-12-20 · AI Engineering, Agents, Dev Tools
 - [Lies, Damned Lies, and AI Benchmarks](articles/hamel-husain-lies-damned-lies-ai-benchmarks.md) — Hamel Husain · 2026-12-17 · AI Engineering, Research, Industry
