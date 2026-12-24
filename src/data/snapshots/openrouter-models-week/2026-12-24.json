@@ -1,0 +1,114 @@
+{
+ "source": "openrouter",
+ "sourceName": "OpenRouter",
+ "kind": "models",
+ "badge": "OpenRouter 模型",
+ "list": "Models · 本周 token 用量（页面前 20）",
+ "metric": "prompt + completion tokens（本周）",
+ "url": "https://openrouter.ai/rankings",
+ "period": "2026-12-24",
+ "fetched": "2026-12-24T03:10:17.741Z",
+ "note": "按页面给出的本周 token 总量排序。",
+ "rows": [
+  {
+   "rank": 1,
+   "name": "deepseek/deepseek-v4.1-flash-20261214",
+   "value": "124.25T tokens"
+  },
+  {
+   "rank": 2,
+   "name": "deepseek/deepseek-v4.1-flash-20261017",
+   "value": "37.06T tokens"
+  },
+  {
+   "rank": 3,
+   "name": "deepseek/deepseek-v4.1-flash-20260910",
+   "value": "11.39T tokens"
+  },
+  {
+   "rank": 4,
+   "name": "openai/gpt-6-luna-20260922",
+   "value": "7.87T tokens"
+  },
+  {
+   "rank": 5,
+   "name": "anthropic/claude-opus-5.5-20260921",
+   "value": "7.51T tokens"
+  },
+  {
+   "rank": 6,
+   "name": "z-ai/glm-5.3-flash-20260826",
+   "value": "7.37T tokens"
+  },
+  {
+   "rank": 7,
+   "name": "tencent/hy4-flash-20261116",
+   "value": "6.52T tokens"
+  },
+  {
+   "rank": 8,
+   "name": "meta/muse-ember-1.1-20261208",
+   "value": "6.14T tokens"
+  },
+  {
+   "rank": 9,
+   "name": "moonshotai/kimi-k3.1-pro-20261023",
+   "value": "4.84T tokens"
+  },
+  {
+   "rank": 10,
+   "name": "nvidia/nemotron-3.5-super-vl-20261015 (free)",
+   "value": "4.10T tokens"
+  },
+  {
+   "rank": 11,
+   "name": "anthropic/claude-haiku-5.5-20261007",
+   "value": "3.24T tokens"
+  },
+  {
+   "rank": 12,
+   "name": "typesafe/jev-1.14-20261014",
+   "value": "3.19T tokens"
+  },
+  {
+   "rank": 13,
+   "name": "google/gemini-4-neon-20261118",
+   "value": "3.13T tokens"
+  },
+  {
+   "rank": 14,
+   "name": "typesafe/jev-1.13-20260917",
+   "value": "3.02T tokens"
+  },
+  {
+   "rank": 15,
+   "name": "minimax/minimax-m3.1-flash-20261019",
+   "value": "2.90T tokens"
+  },
+  {
+   "rank": 16,
+   "name": "anthropic/claude-sonnet-5.5-20260928",
+   "value": "2.83T tokens"
+  },
+  {
+   "rank": 17,
+   "name": "z-ai/glm-5.4-20261202",
+   "value": "2.57T tokens"
+  },
+  {
+   "rank": 18,
+   "name": "z-ai/glm-5.3-20260816",
+   "value": "2.49T tokens"
+  },
+  {
+   "rank": 19,
+   "name": "openai/gpt-6.2-sol-20261117",
+   "value": "2.47T tokens"
+  },
+  {
+   "rank": 20,
+   "name": "mistralai/mistral-5-flash-20261217",
+   "value": "2.27T tokens"
+  }
+ ]
+}

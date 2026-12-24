@@ -53,6 +53,17 @@
       "date": "2026-11-26",
       "url": "https://openrouter.ai/rankings#apps",
       "snap": "openrouter-apps-week/2026-11-26"
+    },
+    {
+      "source": "openrouter",
+      "list": "Apps · 本周 token 用量",
+      "badge": "OpenRouter",
+      "rank": 29,
+      "metric": "经 OpenRouter 的 token 总量（本周）",
+      "value": "330.3B tokens",
+      "date": "2026-12-24",
+      "url": "https://openrouter.ai/rankings#apps",
+      "snap": "openrouter-apps-week/2026-12-24"
     }
   ],
   "growthDate": "2026-06"

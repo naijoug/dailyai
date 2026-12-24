@@ -1,0 +1,18 @@
+{
+  "id": "gemjam",
+  "name": "GemJam",
+  "aliases": [],
+  "url": "https://the-decoder.com/google-creative-lab-open-sources-eight-skills-that-teach-ai-agents-music-theory-and-browser-audio/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "Google Creative Lab 发布开源技能包 GemJam，包含 8 个可组合的技能，教 AI Agent 乐理与记谱、用 Web Audio 播放音频、分析和声以及用 ",
+  "oneLinerEn": "Google Creative Lab released GemJam, an open-source package of eight combinable skills tha",
+  "score": 3,
+  "firstSeen": "2026-12-24",
+  "updated": "2026-12-24",
+  "tags": [
+    "Agents",
+    "Open Source"
+  ],
+  "rankings": []
+}
