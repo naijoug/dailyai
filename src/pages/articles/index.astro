@@ -1,13 +1,651 @@
 ---
-// 长文列表页：爆款长文 + AI 工程实践长文（docs/articles.md）
+// 长文档案馆（概念 3）：59 篇实体书脊微缩架 + 档案金句卡
 import Base from '../../layouts/Base.astro';
-import ArticleList from '../../components/ArticleList.astro';
 import I from '../../components/I.astro';
-import { allArticles } from '../../lib/articles';
+import L from '../../components/L.astro';
+import { url } from '../../lib/posts';
+import { allArticles, artDay, type Article } from '../../lib/articles';
+import { TAGS } from '../../content.config';
+import { iattr } from '../../lib/i18n';
+
 const arts = await allArticles();
+const total = arts.length;
+
+const cleanMd = (s: string) => s
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/https?:\/\/\S+/g, '')
+  .replace(/[*_`~]/g, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+const cut = (s: string, max: number) => (s.length > max ? s.slice(0, max).trimEnd() + '…' : s);
+
+const domainOf = (u: string) => {
+  try {
+    const h = new URL(u).hostname.replace(/^www\./, '');
+    const parts = h.split('.');
+    return parts.length > 2 && !/^(co|com|org|ac|gov)\./.test(parts.slice(-2).join('.'))
+      ? parts.slice(-2).join('.')
+      : h;
+  } catch { return ''; }
+};
+
+const shortAuthor = (a: string) => a.split(/[（(]/)[0].trim();
+
+/** 从正文提取首段有实质内容的原文与对应译文（用于无 takeaways 的爆款全文） */
+function bodyThesis(a: Article): { zh: string; en: string } {
+  const blocks = (a.body || '').split(/\n\n+/).map((b) => b.trim()).filter(Boolean);
+  let orig = '';
+  let tr = '';
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (/^(#|!\[|>|本文为|---|-\s|\*\s|\d+\.)/.test(b)) continue;
+    const text = cleanMd(b);
+    if (text.length < 28) continue;
+    orig = text;
+    const next = blocks[i + 1] || '';
+    const tm = next.match(/^>\s*[\[［]\s*(zh|en)\s*[\]］]\s*([\s\S]+)$/i);
+    if (tm) tr = cleanMd(tm[2]);
+    break;
+  }
+  return a.data.lang === 'zh'
+    ? { zh: orig, en: tr || orig }
+    : { en: orig, zh: tr || orig };
+}
+
+function thesisOf(a: Article): { zh: string; en: string } {
+  const tk = a.data.takeaways;
+  if (tk) {
+    const raw = (tk.viewpoints && tk.viewpoints[0]) || tk.problem || '';
+    const cleaned = cleanMd(raw);
+    if (cleaned) {
+      const short = cut(cleaned, 96);
+      return { zh: `「${short}」`, en: `“${cut(cleaned, 120)}”` };
+    }
+  }
+  const bt = bodyThesis(a);
+  const zh = bt.zh ? `「${cut(bt.zh, 96)}」` : '';
+  const en = bt.en ? `“${cut(bt.en, 130)}”` : '';
+  return { zh: zh || en, en: en || zh };
+}
+
+const items = arts.map((a, idx) => {
+  const d = a.data;
+  const no = String(total - idx).padStart(3, '0');
+  const day = artDay(a);
+  const mode = d.mode === 'summary' ? 'summary' : 'full';
+  const zhTitle = d.lang === 'zh' ? d.title : (d.title_tr || d.title);
+  const enTitle = d.lang === 'en' ? d.title : (d.title_tr || d.title);
+  const thesis = thesisOf(a);
+  const tk = d.takeaways;
+  const vpCount = tk?.viewpoints?.length || 0;
+  const solCount = tk?.solutions?.length || 0;
+  const domain = domainOf(d.source_url);
+  const authorShort = shortAuthor(d.author);
+  const tags = d.tags || [];
+  // 书脊高度：全文双语更高，细读要点按干货条数微调（20px–36px）
+  const bodyLen = (a.body || '').length;
+  const spineH = mode === 'full'
+    ? Math.min(36, 30 + Math.round(Math.min(bodyLen, 18000) / 3000))
+    : Math.min(28, 20 + Math.min(8, Math.round((vpCount + solCount) / 2)));
+  const searchText = [zhTitle, enTitle, d.author, d.handle || '', domain, thesis.zh, thesis.en, ...tags]
+    .join(' ')
+    .toLowerCase();
+  return {
+    id: a.id,
+    no,
+    day,
+    md: day.slice(5),
+    mode,
+    href: url(`/article/${a.id}/`),
+    zhTitle,
+    enTitle,
+    showSub: zhTitle !== enTitle,
+    author: d.author,
+    authorShort,
+    domain,
+    tags,
+    thesis,
+    hasTk: !!tk,
+    vpCount,
+    solCount,
+    spineH,
+    searchText,
+  };
+});
+
+const fullCount = items.filter((x) => x.mode === 'full').length;
+const sumCount = items.filter((x) => x.mode === 'summary').length;
+const tagCounts = TAGS
+  .map((tg) => ({ tag: tg, count: items.filter((x) => x.tags.includes(tg)).length }))
+  .filter((x) => x.count > 0)
+  .sort((a, b) => b.count - a.count);
+
+const newestDay = items[0]?.day || '';
+const oldestDay = items.at(-1)?.day?.slice(0, 7) || '';
+const firstItem = items[0];
 ---
-<Base tkey="art.list.title">
-  <I tag="h1" k="art.list.title" />
-  <p class="muted"><I k="art.list.intro" /> · <I k={arts.length === 1 ? 'arts.one' : 'arts'} a={{ n: arts.length }} /></p>
-  <ArticleList articles={arts} />
+<Base wide tkey="art.list.title" description="Daily AI long-form articles archive: engineering write-ups and curated bilingual essays.">
+  <section class="ar" data-ar-root>
+    <header class="ar-head">
+      <div class="ar-titles">
+        <h1 class="ptitle"><span class="ar-mark" aria-hidden="true">§</span> <I k="art.arch.title" /></h1>
+        <I tag="p" class="muted ar-intro" k="art.arch.intro" a={{ n: total }} />
+      </div>
+      <div class="ar-legend" role="group" aria-label="Reading mode filter" data-pagefind-ignore>
+        <button type="button" class="ar-leg" data-ar-mode="full" aria-pressed="false">
+          <i class="sw full" aria-hidden="true"></i>
+          <span><I k="art.arch.full" /> ({fullCount})</span>
+        </button>
+        <button type="button" class="ar-leg" data-ar-mode="summary" aria-pressed="false">
+          <i class="sw sum" aria-hidden="true"></i>
+          <span><I k="art.arch.sum" /> ({sumCount})</span>
+        </button>
+        <button type="button" class="ar-leg" data-ar-mode="read" aria-pressed="false">
+          <i class="sw read" aria-hidden="true"></i>
+          <span><I k="art.arch.read" /> (<span data-ar-read-cnt>0</span>)</span>
+        </button>
+      </div>
+    </header>
+
+    {items.length > 0 && (
+      <section class="ar-shelf" aria-label="Articles bookshelf" data-pagefind-ignore>
+        <div class="ar-shelf-bar">
+          <a class="ar-shelf-cur" data-ar-cur href={firstItem.href}>
+            <strong class="ar-cur-no">NO.{firstItem.no}</strong>
+            <span class="ar-cur-sep" aria-hidden="true">·</span>
+            <span class="ar-cur-author">{firstItem.authorShort}</span>
+            <span class="ar-cur-dash" aria-hidden="true">—</span>
+            <span class="ar-cur-title" data-ar-cur-title><L en={firstItem.enTitle} zh={firstItem.zhTitle} /></span>
+          </a>
+          <span class="ar-shelf-span muted">
+            <span class="ar-span-d">{newestDay}</span>
+            <span aria-hidden="true"> ← </span><I k="art.arch.timeline" /><span aria-hidden="true"> → </span>
+            <span class="ar-span-d">{oldestDay}</span>
+          </span>
+        </div>
+        <div class="ar-spines" data-ar-spines>
+          {items.map((x, idx) => (
+            <button
+              type="button"
+              class:list={['ar-spine', x.mode, { on: idx === 0 }]}
+              style={`height:${x.spineH}px`}
+              data-ar-spine={x.id}
+              data-no={x.no}
+              data-author={x.authorShort}
+              data-zh={x.zhTitle}
+              data-en={x.enTitle}
+              data-href={x.href}
+              title={`NO.${x.no} · ${x.authorShort} — ${x.zhTitle}`}
+              aria-label={`NO.${x.no} ${x.zhTitle}`}
+            ></button>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <div class="ar-bar" data-pagefind-ignore>
+      <div class="ar-tags" data-ar-tags>
+        <button type="button" class="on" data-tag="" aria-pressed="true">
+          <I k="all" /> <span class="ar-cnt">{total}</span>
+        </button>
+        {tagCounts.map(({ tag, count }) => (
+          <button type="button" data-tag={tag} aria-pressed="false">
+            <span class="ar-h" aria-hidden="true">#</span><I k={`tag.${tag}`} /> <span class="ar-cnt">{count}</span>
+          </button>
+        ))}
+      </div>
+      <div class="ar-search-wrap">
+        <span class="ar-search-ic" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          class="ar-search"
+          data-ar-q
+          {...iattr({ placeholder: 'art.arch.search', 'aria-label': 'art.arch.search' })}
+        />
+      </div>
+    </div>
+
+    <p class="muted ar-status" data-ar-status hidden></p>
+
+    <div class="ar-grid" data-ar-grid>
+      {items.map((x) => (
+        <article
+          class="ar-card"
+          id={`ar-${x.id}`}
+          data-ar-card={x.id}
+          data-mode={x.mode}
+          data-tags={x.tags.join('|')}
+          data-q={x.searchText}
+        >
+          <div class="ar-stamp">
+            <span class="ar-stamp-l">
+              <strong class="ar-no">NO.{x.no}</strong>
+              <span aria-hidden="true"> · </span>
+              <time datetime={x.day}>{x.md}</time>
+              <span class="ar-rdot" data-ar-rdot hidden aria-label="Read">✓</span>
+            </span>
+            <span class="ar-stamp-r">
+              {x.domain && <span class="ar-dom">{x.domain}</span>}
+              <I class={`ar-mbadge ${x.mode}`} k={x.mode === 'full' ? 'art.arch.full.short' : 'art.arch.sum.short'} />
+            </span>
+          </div>
+
+          <div class="ar-body">
+            <a class="ar-title-link" href={x.href}>
+              <span class="ar-tmain"><L en={x.enTitle} zh={x.zhTitle} /></span>
+              {x.showSub && (
+                <>
+                  <span class="ar-tsub" data-l="zh" lang="en">{x.enTitle}</span>
+                  <span class="ar-tsub" data-l="en" lang="zh-CN">{x.zhTitle}</span>
+                </>
+              )}
+            </a>
+
+            {(x.thesis.zh || x.thesis.en) && (
+              <blockquote class="ar-thesis">
+                <L en={x.thesis.en} zh={x.thesis.zh} />
+              </blockquote>
+            )}
+
+            <div class="ar-foot">
+              <span class="ar-author" title={x.author}>— {x.authorShort}</span>
+              <span class="ar-stat">
+                {x.hasTk
+                  ? <I k="art.arch.stats" a={{ v: x.vpCount, s: x.solCount }} />
+                  : <I k="art.arch.fulltext" />}
+              </span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="ar-empty" data-ar-empty hidden>
+      <p><I k="art.arch.empty" /></p>
+      <button type="button" class="ibtn" data-ar-reset><I k="art.arch.reset" /></button>
+    </div>
+  </section>
 </Base>
+
+<script>
+  import { load, isRead, onStore } from '../../lib/store';
+  import { tt, getLang, onLang } from '../../lib/i18n';
+
+  const root = document.querySelector<HTMLElement>('[data-ar-root]');
+  if (root) {
+    const spines = [...root.querySelectorAll<HTMLButtonElement>('[data-ar-spine]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-ar-card]')];
+    const tagBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-ar-tags] button')];
+    const modeBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-ar-mode]')];
+    const qInput = root.querySelector<HTMLInputElement>('[data-ar-q]')!;
+    const curLink = root.querySelector<HTMLAnchorElement>('[data-ar-cur]');
+    const readCntEl = root.querySelector<HTMLElement>('[data-ar-read-cnt]');
+    const statusEl = root.querySelector<HTMLElement>('[data-ar-status]')!;
+    const emptyEl = root.querySelector<HTMLElement>('[data-ar-empty]')!;
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-ar-reset]');
+
+    const cardMap = new Map(cards.map((c) => [c.dataset.arCard!, c]));
+    const spineMap = new Map(spines.map((s) => [s.dataset.arSpine!, s]));
+
+    let curTag = '';
+    let curMode = '';
+    let curQ = '';
+    let activeSpineId = spines[0]?.dataset.arSpine || '';
+
+    function paintCurSpine(id: string) {
+      const s = spineMap.get(id);
+      if (!s || !curLink) return;
+      activeSpineId = id;
+      for (const sp of spines) sp.classList.toggle('on', sp === s);
+      const lang = getLang();
+      curLink.href = s.dataset.href || '#';
+      curLink.querySelector('.ar-cur-no')!.textContent = `NO.${s.dataset.no}`;
+      curLink.querySelector('.ar-cur-author')!.textContent = s.dataset.author || '';
+      const titleEl = curLink.querySelector('[data-ar-cur-title]')!;
+      titleEl.textContent = (lang === 'zh' ? s.dataset.zh : s.dataset.en) || s.dataset.zh || '';
+    }
+
+    function paintRead() {
+      const st = load();
+      let readTotal = 0;
+      for (const c of cards) {
+        const id = c.dataset.arCard!;
+        const r = isRead(st, `article:${id}`);
+        if (r) readTotal++;
+        c.classList.toggle('is-read', r);
+        const dot = c.querySelector<HTMLElement>('[data-ar-rdot]');
+        if (dot) dot.hidden = !r;
+        const sp = spineMap.get(id);
+        if (sp) sp.classList.toggle('is-read', r);
+      }
+      if (readCntEl) readCntEl.textContent = String(readTotal);
+      if (curMode === 'read') applyFilter();
+    }
+
+    function applyFilter() {
+      const st = load();
+      const q = curQ.trim().toLowerCase();
+      let shown = 0;
+      let firstVisibleId = '';
+
+      for (const c of cards) {
+        const id = c.dataset.arCard!;
+        const tags = (c.dataset.tags || '').split('|').filter(Boolean);
+        const mode = c.dataset.mode || '';
+        const read = isRead(st, `article:${id}`);
+        const okTag = !curTag || tags.includes(curTag);
+        const okMode = !curMode || (curMode === 'read' ? read : mode === curMode);
+        const okQ = !q || (c.dataset.q || '').includes(q);
+        const ok = okTag && okMode && okQ;
+        c.hidden = !ok;
+        const sp = spineMap.get(id);
+        if (sp) sp.classList.toggle('dim', !ok);
+        if (ok) {
+          shown++;
+          if (!firstVisibleId) firstVisibleId = id;
+        }
+      }
+
+      const filtering = Boolean(curTag || curMode || q);
+      statusEl.hidden = !filtering;
+      if (filtering) statusEl.textContent = tt('art.arch.shown', { n: shown, t: cards.length });
+      emptyEl.hidden = shown > 0;
+      if (firstVisibleId && (!activeSpineId || cardMap.get(activeSpineId)?.hidden)) {
+        paintCurSpine(firstVisibleId);
+      }
+    }
+
+    function resetAll() {
+      curTag = '';
+      curMode = '';
+      curQ = '';
+      qInput.value = '';
+      for (const b of tagBtns) {
+        const on = b.dataset.tag === '';
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      }
+      for (const b of modeBtns) {
+        b.classList.remove('on');
+        b.setAttribute('aria-pressed', 'false');
+      }
+      applyFilter();
+    }
+
+    for (const s of spines) {
+      s.addEventListener('mouseenter', () => paintCurSpine(s.dataset.arSpine!));
+      s.addEventListener('focus', () => paintCurSpine(s.dataset.arSpine!));
+      s.addEventListener('click', () => {
+        const id = s.dataset.arSpine!;
+        paintCurSpine(id);
+        const target = cardMap.get(id);
+        if (!target) return;
+        if (target.hidden) resetAll();
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.remove('flash');
+        void target.offsetWidth;
+        target.classList.add('flash');
+      });
+    }
+
+    for (const b of tagBtns) {
+      b.addEventListener('click', () => {
+        curTag = b.dataset.tag || '';
+        for (const x of tagBtns) {
+          const on = x === b;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', String(on));
+        }
+        applyFilter();
+      });
+    }
+
+    for (const b of modeBtns) {
+      b.addEventListener('click', () => {
+        const m = b.dataset.arMode || '';
+        curMode = curMode === m ? '' : m;
+        for (const x of modeBtns) {
+          const on = x.dataset.arMode === curMode;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', String(on));
+        }
+        applyFilter();
+      });
+    }
+
+    qInput.addEventListener('input', () => {
+      curQ = qInput.value;
+      applyFilter();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== qInput && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement?.tagName || ''))) {
+        e.preventDefault();
+        qInput.focus();
+      } else if (e.key === 'Escape' && document.activeElement === qInput) {
+        qInput.value = '';
+        curQ = '';
+        qInput.blur();
+        applyFilter();
+      }
+    });
+
+    resetBtn?.addEventListener('click', resetAll);
+
+    paintRead();
+    if (activeSpineId) paintCurSpine(activeSpineId);
+    onStore(paintRead);
+    onLang(() => {
+      if (activeSpineId) paintCurSpine(activeSpineId);
+      applyFilter();
+    });
+  }
+</script>
+
+<style is:global>
+  .ar {
+    --ar-terra: #c96a4b;
+    --ar-terra-bg: rgba(201, 106, 75, .11);
+    --ar-terra-bd: rgba(201, 106, 75, .34);
+    --ar-spine-full: rgba(201, 106, 75, .72);
+    --ar-spine-sum: rgba(35, 131, 226, .52);
+    --ar-spine-read: rgba(55, 53, 47, .16);
+  }
+  [data-theme=dark] .ar {
+    --ar-terra: #e0a38a;
+    --ar-terra-bg: rgba(224, 163, 138, .15);
+    --ar-terra-bd: rgba(224, 163, 138, .36);
+    --ar-spine-full: rgba(224, 163, 138, .72);
+    --ar-spine-sum: rgba(82, 156, 202, .58);
+    --ar-spine-read: rgba(255, 255, 255, .15);
+  }
+  .ar-mark { color: var(--ar-terra); font-weight: 500; }
+  .ar-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 12px 24px; margin-bottom: 18px;
+  }
+  .ar-titles { min-width: 0; flex: 1 1 420px; }
+  .ar-intro { margin: 2px 0 0; line-height: 1.65; }
+
+  .ar-legend {
+    display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center;
+    font-size: 12px; font-variant-numeric: tabular-nums;
+  }
+  .ar-leg {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: none; border: 1px solid transparent; border-radius: 6px;
+    padding: 3px 8px; color: var(--muted); font: inherit; cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .ar-leg:hover { background: var(--hover); color: var(--fg); }
+  .ar-leg.on { background: var(--prev); border-color: var(--ar-terra-bd); color: var(--fg); font-weight: 600; }
+  .ar-leg .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; flex: none; }
+  .ar-leg .sw.full { background: var(--ar-spine-full); }
+  .ar-leg .sw.sum { background: var(--ar-spine-sum); }
+  .ar-leg .sw.read { background: var(--ar-spine-read); box-shadow: inset 0 0 0 1px var(--line); }
+
+  /* 59-Spine Miniature Bookshelf */
+  .ar-shelf {
+    background: var(--prev); border: 1px solid var(--line); border-radius: 11px;
+    padding: 12px 16px 0; margin-bottom: 18px;
+  }
+  .ar-shelf-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 6px 14px; font-size: 12.5px; margin-bottom: 10px;
+  }
+  .ar-shelf-cur {
+    display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; flex: 1 1 320px;
+    color: var(--ar-terra); text-decoration: none; overflow: hidden;
+  }
+  .ar-shelf-cur:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .ar-cur-no { font-weight: 700; font-variant-numeric: tabular-nums; flex: none; }
+  .ar-cur-author { font-weight: 600; flex: none; }
+  .ar-cur-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ar-shelf-span { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .ar-spines {
+    display: flex; align-items: flex-end; gap: 3px; height: 40px;
+    border-bottom: 2px solid var(--line); padding: 0 2px;
+  }
+  .ar-spine {
+    flex: 1 1 0; min-width: 4px; max-width: 14px; padding: 0; border: none;
+    border-radius: 2px 2px 0 0; cursor: pointer;
+    transition: transform .12s ease, opacity .15s ease, background-color .15s ease, box-shadow .12s ease;
+  }
+  .ar-spine.full { background: var(--ar-spine-full); }
+  .ar-spine.summary { background: var(--ar-spine-sum); }
+  .ar-spine.is-read { background: var(--ar-spine-read); }
+  .ar-spine.dim { opacity: .2; }
+  .ar-spine:hover, .ar-spine:focus-visible, .ar-spine.on {
+    background: var(--ar-terra);
+    opacity: 1;
+    transform: scaleY(1.08);
+    transform-origin: bottom;
+    box-shadow: 0 0 0 1px var(--fg);
+    outline: none;
+  }
+
+  /* Filter & Search Bar */
+  .ar-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px 14px; margin-bottom: 16px;
+  }
+  .ar-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .ar-tags button {
+    border: 1px solid var(--line); background: var(--card); color: var(--fg);
+    border-radius: 999px; padding: 2px 11px; line-height: 22px; font: inherit;
+    font-size: 12.5px; cursor: pointer; transition: background .15s, border-color .15s;
+  }
+  .ar-tags button:hover { background: var(--hover); }
+  .ar-tags button.on { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 600; }
+  .ar-h { opacity: .6; margin-right: 1px; }
+  .ar-cnt { opacity: .72; font-size: 11.5px; font-variant-numeric: tabular-nums; margin-left: 2px; }
+
+  .ar-search-wrap { position: relative; flex: 0 1 240px; min-width: 190px; }
+  .ar-search-ic {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: 13px; pointer-events: none;
+  }
+  .ar-search {
+    width: 100%; background: var(--prev); color: var(--fg);
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 5px 10px 5px 28px; font: inherit; font-size: 12.5px; line-height: 1.5;
+  }
+  .ar-search::placeholder { color: var(--muted); }
+  .ar-search:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+
+  .ar-status { margin: -4px 0 12px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+  /* 3-Column Swiss Archival Thesis Cards */
+  .ar-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  }
+  @media (max-width: 980px) { .ar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .ar-grid { grid-template-columns: 1fr; } }
+
+  .ar-card {
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    transition: border-color .15s, background-color .15s, opacity .2s;
+    box-shadow: 0 1px 2px rgba(0,0,0,.05);
+  }
+  .ar-card[hidden] { display: none; }
+  .ar-card:hover { border-color: color-mix(in srgb, var(--fg) 22%, transparent); }
+  .ar-card.is-read { opacity: .78; }
+  .ar-card.is-read:hover { opacity: 1; }
+  @keyframes ar-flash {
+    0% { box-shadow: 0 0 0 2px var(--ar-terra); }
+    100% { box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  }
+  .ar-card.flash { animation: ar-flash 1.1s ease-out; }
+
+  .ar-stamp {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 14px; border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--prev) 55%, var(--card));
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .ar-stamp-l, .ar-stamp-r { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+  .ar-no { color: var(--ar-terra); font-weight: 700; }
+  .ar-rdot { color: var(--ar-terra); font-weight: 700; margin-left: 2px; }
+  .ar-dom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 10em; }
+
+  .ar-mbadge {
+    border-radius: 5px; padding: 0 6px; line-height: 19px; font-size: 11px; font-weight: 650;
+    white-space: nowrap;
+  }
+  .ar-mbadge.full { background: var(--ar-terra-bg); color: var(--ar-terra); border: 1px solid var(--ar-terra-bd); }
+  .ar-mbadge.summary { background: var(--b1); color: var(--b1f); }
+
+  .ar-body {
+    padding: 13px 15px 12px; display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0;
+  }
+  .ar-title-link { display: block; color: var(--fg); text-decoration: none; min-width: 0; }
+  .ar-title-link:hover { text-decoration: none; }
+  .ar-title-link:hover .ar-tmain { color: var(--accent); }
+  .ar-tmain {
+    display: block; font-size: 15px; font-weight: 700; line-height: 1.4;
+    transition: color .15s;
+  }
+  .ar-tsub {
+    display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  .ar-thesis {
+    margin: 0; padding: 9px 11px; flex: 1;
+    background: var(--prev); border-left: 2px solid var(--ar-terra);
+    border-radius: 0 6px 6px 0;
+    font-size: 12.5px; line-height: 1.62; color: var(--fg); opacity: .9;
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  .ar-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding-top: 7px; border-top: 1px dashed var(--line);
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .ar-author {
+    color: var(--fg); opacity: .82;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+  }
+  .ar-stat { white-space: nowrap; flex: none; }
+
+  .ar-empty {
+    margin: 24px 0; padding: 28px 16px; text-align: center;
+    border: 1px dashed var(--line); border-radius: 10px; color: var(--muted);
+  }
+  .ar-empty[hidden] { display: none; }
+  .ar-empty p { margin: 0 0 12px; }
+
+  @media (max-width: 640px) {
+    .ar-shelf { padding: 10px 12px 0; }
+    .ar-spines { gap: 2px; }
+    .ar-bar { flex-direction: column; align-items: stretch; }
+    .ar-tags { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .ar-tags::-webkit-scrollbar { display: none; }
+    .ar-tags button { flex: 0 0 auto; }
+    .ar-search-wrap { flex: none; width: 100%; }
+  }
+</style>
