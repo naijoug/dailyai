@@ -37,10 +37,12 @@ const rawRows = TAGS.map((tag) => {
   const pulseCount = heat.filter((h) => h.on).length;
   const pct = totalDays > 0 ? Math.round((tDays.length / totalDays) * 100) : 0;
   const zhLabel = t(`tag.${tag}`, {}, 'zh');
+  const enLabel = t(`tag.${tag}`, {}, 'en');
   return {
     tag,
+    enLabel,
     slug: tagSlug(tag),
-    showEnSub: zhLabel !== tag && tag.length <= 14,
+    showEnSub: zhLabel !== enLabel && enLabel.length <= 14,
     dayCount: tDays.length,
     artCount: tArts.length,
     ivCount: tIvs.length,
@@ -162,7 +164,7 @@ const rows = rawRows.map((r) => {
                 <td class="tm-td-topic">
                   <a class="tm-topic" href={url(`/tags/${r.slug}/`)}>
                     <span class="tm-hash" aria-hidden="true">#</span><I class="tm-tname" k={`tag.${r.tag}`} />
-                    {r.showEnSub && <span class="tm-ten" data-l="zh">{r.tag}</span>}
+                    {r.showEnSub && <span class="tm-ten" data-l="zh">{r.enLabel}</span>}
                   </a>
                 </td>
                 <td class="tm-td-cov">
