@@ -6,7 +6,7 @@
 - 作者 Author: 宝玉
 - 原文 Source: https://baoyu.io/blog/2026-08-24/ai-native-dev-workflow
 - 发布 Published: 2026-08-24
-- 标签 Tags: AI Engineering, Agents, Dev Tools
+- 标签 Tags: AI Engineering, Agents, Dev Tools, Skills
 - 网页 Web: [https://naijoug.github.io/dailyai/article/baoyu-ai-native-dev-workflow/](https://naijoug.github.io/dailyai/article/baoyu-ai-native-dev-workflow/)
 
 > 版权归原作者所有，本页为 AI 总结与细读要点。All rights belong to the original author.

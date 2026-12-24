@@ -1218,10 +1218,10 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 - [Concrete techniques instead of "software factory"](articles/poteto-software-factory-concrete-techniques.md) — poteto · 2026-12-08
 - [一些关于开发的杂谈话题 - 中大型 AI 项目工程治理（上）](articles/onevcat-surviving-large-codebases-1.md) — 王巍 (onevcat) · 2026-12-05 · AI Engineering, Agents, Dev Tools
 - [How Far Behind Are Open-Weight Models?](articles/sebastian-raschka-how-far-behind-open-weight-models.md) — Sebastian Raschka · 2026-12-04
-- [Getting Claude to learn my taste using Projects](articles/dan-fein-claude-learn-my-taste.md) — Dan Fein · 2026-12-03
+- [Getting Claude to learn my taste using Projects](articles/dan-fein-claude-learn-my-taste.md) — Dan Fein · 2026-12-03 · Skills
 - [Your Ambition is your Agent's Bottleneck.](articles/addy-osmani-your-ambition-is-your-agents-bottleneck.md) — Addy Osmani · 2026-12-02
 - [Lessons from 12 Evals: Where They Break and What to Measure Instead](articles/eugene-yan-lessons-from-12-evals.md) — Eugene Yan · 2026-11-22 · AI Engineering, Research
-- [How to build a knowledge factory](articles/harrison-chase-knowledge-factory.md) — Harrison Chase · 2026-11-22
+- [How to build a knowledge factory](articles/harrison-chase-knowledge-factory.md) — Harrison Chase · 2026-11-22 · Skills
 - [Automate Anything with Grok Bot](articles/lauren-tan-automate-anything-with-grok-bot.md) — lauren · 2026-11-19
 - [How the Claude Code team thinks about verification](articles/claude-code-team-verification.md) — Addy Osmani · 2026-11-17
 - [Tests as data: ensuring AI-generated code does what we want](articles/matteo-vaccari-tests-as-data.md) — Matteo Vaccari (martinfowler.com) · 2026-11-11 · AI Engineering, Dev Tools
@@ -1234,13 +1234,13 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 - [Agentic Verification](articles/addy-osmani-agentic-verification.md) — Addy Osmani · 2026-10-14 · AI Engineering, Agents, Dev Tools
 - [Redesigning source control at Anthropic](articles/anthropic-redesigning-source-control.md) — Anthropic Engineering · 2026-10-13 · AI Engineering, Dev Tools, Industry
 - [Are Harnesses Worth the Cost?](articles/naresh-jain-are-harnesses-worth-the-cost.md) — Naresh Jain (martinfowler.com) · 2026-10-13 · AI Engineering, Agents, Dev Tools
-- [Agent 越多，我越忙：我如何走出 AI 编程的监工困境](articles/minimax-agent-supervisor-workflow.md) — MiniMax Code 团队（MCode 后端工程师） · 2026-10-08 · AI Engineering, Agents, Dev Tools
+- [Agent 越多，我越忙：我如何走出 AI 编程的监工困境](articles/minimax-agent-supervisor-workflow.md) — MiniMax Code 团队（MCode 后端工程师） · 2026-10-08 · AI Engineering, Agents, Dev Tools, Skills
 - [What is Codemode](articles/armin-ronacher-what-is-codemode.md) — Armin Ronacher · 2026-10-06 · AI Engineering, Agents, Dev Tools
 - [一些关于开发的杂谈话题 - 代码审核](articles/onevcat-agent-review.md) — 王巍 (onevcat) · 2026-10-05 · AI Engineering, Agents, Dev Tools
 - [The Code Nobody Reads](articles/addy-osmani-the-code-nobody-reads.md) — Addy Osmani · 2026-09-28 · AI Engineering, Agents, Dev Tools
 - [给 Coding Agent 建一座试验场](articles/minimax-coding-agent-eval-playground.md) — MiniMax Code 团队 · 2026-09-22 · AI Engineering, Agents, Dev Tools
 - [MiniMax Code 正式开源：拆解 Coding Agent 背后的 Harness 架构](articles/minimax-code-harness-architecture.md) — MiniMax Code 团队 · 2026-09-19 · AI Engineering, Agents, Dev Tools, Open Source
-- [我的 AI 原生开发流程：一个真实案例的完整复盘](articles/baoyu-ai-native-dev-workflow.md) — 宝玉 · 2026-08-24 · AI Engineering, Agents, Dev Tools
+- [我的 AI 原生开发流程：一个真实案例的完整复盘](articles/baoyu-ai-native-dev-workflow.md) — 宝玉 · 2026-08-24 · AI Engineering, Agents, Dev Tools, Skills
 - [Building a software factory for AI SDK](articles/vercel-ai-sdk-software-factory.md) — Vercel · 2026-08-12 · AI Engineering, Agents, Dev Tools, Open Source
 - [sqlite-utils 4.0rc2, mostly written by Claude Fable (for about $149.25)](articles/simon-willison-sqlite-utils-fable.md) — Simon Willison · 2026-07-05 · AI Engineering, Agents, Dev Tools, Open Source
 - [sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代](articles/onevcat-sim-use.md) — 王巍 (onevcat) · 2026-07-03 · AI Engineering, Agents, Dev Tools, Open Source

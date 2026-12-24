@@ -6,7 +6,7 @@
 - 作者 Author: MiniMax Code 团队（MCode 后端工程师）
 - 原文 Source: https://code.minimax.cn/docs/techblog/coding-agent-workflow-and-skills
 - 发布 Published: 2026-10-08
-- 标签 Tags: AI Engineering, Agents, Dev Tools
+- 标签 Tags: AI Engineering, Agents, Dev Tools, Skills
 - 网页 Web: [https://naijoug.github.io/dailyai/article/minimax-agent-supervisor-workflow/](https://naijoug.github.io/dailyai/article/minimax-agent-supervisor-workflow/)
 
 > 版权归原作者所有，本页为 AI 总结与细读要点。All rights belong to the original author.

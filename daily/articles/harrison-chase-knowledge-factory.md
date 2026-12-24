@@ -6,6 +6,7 @@
 - 作者 Author: Harrison Chase (@hwchase17)
 - 原文 Source: https://www.langchain.com/blog/knowledge-factory
 - 发布 Published: 2026-11-21
+- 标签 Tags: Skills
 - 来自 From: [2026-11-22 digest](../2026/11/2026-11-22.md) · 网页 Web: [https://naijoug.github.io/dailyai/article/harrison-chase-knowledge-factory/](https://naijoug.github.io/dailyai/article/harrison-chase-knowledge-factory/)
 
 > 版权归原作者所有，译文仅为阅读方便。All rights belong to the original author.

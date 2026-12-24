@@ -6,6 +6,7 @@
 - 作者 Author: Dan Fein (@dfeinition)
 - 原文 Source: https://x.com/dfeinition/status/2127793511445533031
 - 发布 Published: 2026-12-01
+- 标签 Tags: Skills
 - 来自 From: [2026-12-03 digest](../2026/12/2026-12-03.md) · 网页 Web: [https://naijoug.github.io/dailyai/article/dan-fein-claude-learn-my-taste/](https://naijoug.github.io/dailyai/article/dan-fein-claude-learn-my-taste/)
 
 > 版权归原作者所有，译文仅为阅读方便。All rights belong to the original author.
