@@ -181,7 +181,7 @@ npm run check:reset
 
 ## 标签（英文）
 
-导入脚本 `scripts/import.mjs` 的 `TAG_RULES` 自动打标签，取值固定为英文（见 `src/content.config.ts` 的 `TAGS`）：Models、Agents、Dev Tools、Open Source、Products、Research、Industry、Security、Chinese Community。标签页 URL 用小写连字符 slug（如 `/tags/dev-tools/`）。产品 JSON 的 `tags` 也用同一组英文值。
+导入脚本 `scripts/import.mjs` 的 `TAG_RULES` 自动打标签，取值固定为英文（见 `src/content.config.ts` 的 `TAGS`）：Models、Agents、Dev Tools、Open Source、Products、Research、Industry、Security、Chinese Community、AI Engineering、Skills。`Skills` 用于 Agent Skills 生态（技能包发布、`SKILL.md`、技能注册表与分发、技能评测与安全等）：`scripts/lib/digest.mjs` 在正文出现高置信信号（`SKILL.md`、`Agent Skills`、`Claude Code skill`、`npx skills`、`skills.sh`、`技能包` 等）1 次，或大写 `Skill` 等一般信号 ≥ 2 次时自动打标，普通英文 skill(s)（如 learning skills）不算；每期最多 4 个标签，超出时优先保留 `Skills`。收集规范见 `Collect.md`「Skills（Agent 技能生态）收集规范」。标签页 URL 用小写连字符 slug（如 `/tags/dev-tools/`）。产品 JSON 的 `tags` 也用同一组英文值。
 
 
 > 注：顶层 `daily/` 是由 `scripts/export-md.mjs` 从 `src/content/` 自动生成的纯 Markdown 导出（GitHub Actions 在推送后自动提交），不要手改；只改 `src/content/` 即可。推送前先 `git pull --rebase`。

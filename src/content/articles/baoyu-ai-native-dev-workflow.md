@@ -5,7 +5,7 @@ author: "宝玉"
 source_url: "https://baoyu.io/blog/2026-08-24/ai-native-dev-workflow"
 published: "2026-08-24"
 lang: "zh"
-tags: ["AI Engineering", "Agents", "Dev Tools"]
+tags: ["AI Engineering", "Agents", "Dev Tools", "Skills"]
 mode: "summary"
 takeaways:
   problem: "很多人把 AI 开发理解成「让 AI 帮我写代码」，但写代码只是软件开发中的一个环节，而且在 AI 时代反而是变化最小的环节。宝玉用给自己的字幕转录翻译 App（BaoCut）加「远程转录」功能的真实案例，复盘了需求、设计、原型、实现和测试各环节里，人和 Agent 各自做什么。"

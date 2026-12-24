@@ -46,7 +46,7 @@ const en: Dict = {
   'tr.show.zh': 'Show 中文 translation', 'tr.hide.zh': 'Hide 中文 translation', 'tr.show.en': 'Show English translation', 'tr.hide.en': 'Hide English translation',
   // tags
   'tags.title': 'Tags', 'tag.title': 'Tag: {tag}', 'days': '{n} days', 'days.one': '1 day',
-  'tag.Models': 'Models', 'tag.Agents': 'Agents', 'tag.Dev Tools': 'Dev Tools', 'tag.Open Source': 'Open Source', 'tag.Products': 'Products', 'tag.Research': 'Research', 'tag.Industry': 'Industry', 'tag.Security': 'Security', 'tag.Chinese Community': 'Chinese Community', 'tag.AI Engineering': 'AI Engineering',
+  'tag.Models': 'Models', 'tag.Agents': 'Agents', 'tag.Dev Tools': 'Dev Tools', 'tag.Open Source': 'Open Source', 'tag.Products': 'Products', 'tag.Research': 'Research', 'tag.Industry': 'Industry', 'tag.Security': 'Security', 'tag.Chinese Community': 'Chinese Community', 'tag.AI Engineering': 'AI Engineering', 'tag.Skills': 'Skills',
   // search
   'search.title': 'Search', 'search.ph': 'Search all digests…', 'search.zero': 'No results for “[SEARCH_TERM]”', 'search.many': '[COUNT] results for “[SEARCH_TERM]”', 'search.one': '1 result for “[SEARCH_TERM]”',
   // favorites
@@ -138,7 +138,7 @@ const zh: Dict = {
   'bl.orig': '原文', 'bl.tr': '译文', 'bl.l.en': 'English', 'bl.l.zh': '中文',
   'tr.show.zh': '显示中文翻译', 'tr.hide.zh': '收起中文翻译', 'tr.show.en': '显示英文翻译', 'tr.hide.en': '收起英文翻译',
   'tags.title': '标签', 'tag.title': '标签：{tag}', 'days': '共 {n} 天', 'days.one': '共 1 天',
-  'tag.Models': '模型', 'tag.Agents': 'Agent', 'tag.Dev Tools': '编程工具', 'tag.Open Source': '开源', 'tag.Products': '产品', 'tag.Research': '研究', 'tag.Industry': '行业', 'tag.Security': '安全', 'tag.Chinese Community': '中文社区', 'tag.AI Engineering': 'AI 工程实践',
+  'tag.Models': '模型', 'tag.Agents': 'Agent', 'tag.Dev Tools': '编程工具', 'tag.Open Source': '开源', 'tag.Products': '产品', 'tag.Research': '研究', 'tag.Industry': '行业', 'tag.Security': '安全', 'tag.Chinese Community': '中文社区', 'tag.AI Engineering': 'AI 工程实践', 'tag.Skills': 'Skills',
   'search.title': '全文搜索', 'search.ph': '搜索全部汇总…', 'search.zero': '没有找到“[SEARCH_TERM]”的结果', 'search.many': '找到 [COUNT] 条“[SEARCH_TERM]”的结果', 'search.one': '找到 1 条“[SEARCH_TERM]”的结果',
   'fav.title': '收藏', 'fav.desc': '收藏、已读和个人评分保存在这台浏览器里。可以在设置里用 GitHub 登录，同步到一个私密 Gist，也可以导出 JSON。',
   'fav.s.ts': '按收藏时间', 'fav.s.mine': '按我的评分', 'fav.s.ai': '按 AI 评分', 'fav.s.day': '按日期', 'sort': '排序',

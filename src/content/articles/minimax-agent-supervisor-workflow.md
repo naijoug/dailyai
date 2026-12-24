@@ -5,7 +5,7 @@ author: "MiniMax Code 团队（MCode 后端工程师）"
 source_url: "https://code.minimax.cn/docs/techblog/coding-agent-workflow-and-skills"
 published: "2026-10-08"
 lang: "zh"
-tags: ["AI Engineering", "Agents", "Dev Tools"]
+tags: ["AI Engineering", "Agents", "Dev Tools", "Skills"]
 mode: "summary"
 takeaways:
   problem: "作者写了一个编排器 Agent Lord，让多个编程 Agent 在各自的 git worktree 里并行干活。一次拆成 8 个模块的任务跑了 14 小时，其中约 76% 的时间只有一个 CLI 在工作。作者原以为需要更多 Agent，审计执行记录和此前 30 天约 1,700 个会话后，发现问题不在并行度。"

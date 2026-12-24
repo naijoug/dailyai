@@ -12,6 +12,16 @@ const TAG_RULES = {
   'Chinese Community': /V2EX|LinuxDo|linux\.do|知乎|中文圈|掘金|少数派|IT之家|公众号|宝玉|dotey/i,
 };
 
+// Skills（Agent 技能生态，2026-12-24 起）：只认明确的 Agent Skills 信号，普通英文 skill(s)（learning skills、coding skills 等）不算
+// 高置信：命中 1 次即打标
+const SKILLS_STRONG = /SKILL\.md|\bAgent[- ]Skills?\b|\b(?:Claude(?: Code)?|Codex|Cursor|Gemini|Antigravity) skills?\b|\bskills?\.sh\b|\b(?:npx|bunx) skills\b|\b(?:anthropics|openai)\/skills\b|\bagent[- ]skills?\b|技能包|技能集|技能规范|技能库|技能市场|技能生态|开源.{0,6}技能/i;
+// 一般信号：大写的 Skill / Skills（中文语境里通常指 Agent Skill）、`xxx-skill` 仓库名、中文「技能」紧跟 Agent / 编程工具名，或「Agent … 技能」；命中 ≥ 2 次才打标
+const SKILLS_GENERAL = /\bSkills?\b|[a-z0-9]+-skills?\b|(?:Agent|智能体|Claude|Codex|Cursor)\s*(?:的)?\s*技能|技能.{0,4}(?:Agent|Claude|Codex)/;
+const count = (body, re) => (body.match(new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g')) || []).length;
+function skillsTriggered(body) {
+  return count(body, SKILLS_STRONG) >= 1 || count(body, SKILLS_GENERAL) >= 2;
+}
+
 // 关注 / List 管理相关行（注意：不要匹配普通英文单词 Following，否则会误删英文条目）
 const FOLLOW_RE = /新关注|关注了|已关注|Following(?:\s+list\b|\s*[:：])|List「|加进.{0,20}List|私密 List|加入.{0,20}List|待关注|分批关注/;
 // 内部运行状态说明（工具失败、限流、补跑、抓取失败等）
@@ -139,14 +149,21 @@ function autoTags(body) {
     if (n >= (tag === 'Chinese Community' ? 2 : 3)) scored.push([tag, n]);
   }
   scored.sort((a, b) => b[1] - a[1]);
-  const order = Object.keys(TAG_RULES);
-  return scored.slice(0, 4).map(([t]) => t).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  const order = [...Object.keys(TAG_RULES), 'Skills'];
+  let top = scored.slice(0, 4);
+  // Skills 单独判定：高置信 1 次或一般信号 2 次即触发；触发后即使被截到 4 个之外也保留（挤掉计数最低的一个）
+  if (skillsTriggered(body)) {
+    if (!top.some(([t]) => t === 'Skills')) top = [...top.slice(0, 3), ['Skills', 0]];
+  } else {
+    top = top.filter(([t]) => t !== 'Skills');
+  }
+  return top.map(([t]) => t).sort((a, b) => order.indexOf(a) - order.indexOf(b));
 }
 
 const yq = (s) => JSON.stringify(s);
 
 // 从条目行解析产品信息并登记（新建或更新）；返回 slug，失败返回 null
-const TAG_LIST = Object.keys(TAG_RULES);
+const TAG_LIST = [...Object.keys(TAG_RULES), 'Skills'];
 const REGION = { cn: 'cn', global: 'global', 国内: 'cn', 海外: 'global' };
 function registerProduct(pr, day, products, aliases, report) {
   const text = pr.line.replace(ITEM_RE, '').trim();

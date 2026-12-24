@@ -8,6 +8,7 @@ published: "2026-12-01T15:54:40Z"
 lang: "en"
 day: "2026-12-03"
 item: "x-ai-2026-12-03-2014-6"
+tags: ["Skills"]
 ---
 When I tell Claude to cut the last five seconds of a video, I really mean end it as soon as the point's been made. A lot of my notes are like that. I type way less than I mean, so my actual taste is at least one level below whatever I sent. I wired up the Claude Projects I already work in to also learn from those notes, and the first drafts keep getting closer to mine. Here's how you can do the same, and most of it is one prompt you can paste in.
 

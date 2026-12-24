@@ -8,6 +8,7 @@ published: "2026-11-21T16:40:42Z"
 lang: "en"
 day: "2026-11-22"
 item: "x-ai-2026-11-22-1111-6"
+tags: ["Skills"]
 ---
 In order to make AI work for your company, the missing bit is not better models, it’s not just more context - it’s better knowledge. It’s knowledge of how your company works, what standards for operating you have in place, where data is stored and how it’s accessed.
 

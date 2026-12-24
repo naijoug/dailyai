@@ -151,6 +151,21 @@ npm run check:reset
 
 **AI 工程实践长文**：刷 X、科技站、博客订阅和中文独立工程师博客（如 [onevcat](https://onevcat.com/)，Atom `https://onevcat.com/feed.xml`）时，多留意一线工程方法论、架构 / Spec / 代码审查 / 评测 / 工程治理等高密度实战长文。这类长文不以互动量为门槛，按 [长文格式](docs/articles.md) 第二节收录：有 CC 或明确授权时收「顶部 AI 干货总结 + 完整全文 + 作者 / 原文链接 / 协议说明」，没有全文授权时收「顶部 AI 干货总结 + 分节细读要点与关键引述 + 原文链接」，不搬运全文。长文直接写入 `src/content/articles/`，走独立入库流程，不经过 `check-digest.mjs`。
 
+**Skills（Agent 技能生态）收集规范**（2026-12-24 起）：收集 Agent Skills（以 `SKILL.md` 为核心的可复用技能包）的发布、更新、盘点和工程实践，站点统一用 `Skills` 标签（中英文都显示 `Skills`，标签页 `/tags/skills/`）。
+
+- **重点关注对象**：
+  1. **模型与工具官方**：Anthropic（Claude / Claude Code）、OpenAI（Codex / ChatGPT）、Google（如 Creative Lab 开源的 GemJam 技能集、Gemini 团队的技能）、Cursor、GitHub 等发布的官方 Skills 仓库、Agent Skills 规范或新能力（如 Skills over MCP）。
+  2. **国内外大 V 与开源社区爆款**：个人或团队出圈的技能包、一线工程师开源的高星 `SKILL.md` 仓库、Skills 清单与盘点（如 Top 10 Agent Skills）、技能工程经验（怎么写、怎么精简、怎么归档 Skill）。
+  3. **Skills 基础设施**：注册表与分发工具（如 `skills.sh`、`npx skills`、Skillsync）、技能评测与安全扫描（如 NVIDIA SkillEvaluator、ClawVet）、权限与安全规范（如恶意技能、通过 SKILL.md 的提示词注入）。
+- **核验与写法**：
+  - 必须有可核查的公开仓库、官方文档或原帖链接；只有标题党、转发截图或拿不到公开内容的先不收。
+  - 条目写清「解决什么问题、适配哪些 Agent（Claude Code / Codex / Cursor 等）、安装方式」，有安装权限或安全注意点（需要执行脚本、读取本地文件、来源不明）时一并写明。
+  - 区分「发布了技能」和「产品顺带支持 skills」：后者只是产品功能，不算 Skills 动态。
+- **归类与打标**：
+  - 新发布、更新、盘点等动态按来源写进 `x-ai` 或 `tech` 汇总，导入时由 `scripts/lib/digest.mjs` 自动带上 `Skills` 标签（高置信信号如 `SKILL.md`、`Agent Skills`、`npx skills`、`技能包` 命中 1 次即打标；大写 `Skill` 等一般信号需 ≥ 2 次；每期最多 4 个标签时优先保留 `Skills`）。
+  - 系统拆解 Skill 设计、编写、评测与治理方法的深度长文，按 [长文格式](docs/articles.md) 第二节收进 `src/content/articles/`，标签加 `Skills`，属于工程实践的同时加 `AI Engineering`。
+  - 本身就是技能包或 Skills 工具的新产品，产品 JSON 的 `tags` 也加 `Skills`。
+
 ## 5.5 每日 Reset 与优惠政策收集（`/reset/`）
 
 **内嵌到每日新闻扫描中同步执行**：每天执行 `x-ai` 巡检和 `tech` 科技速递扫描时，顺便检查本轮来源中是否出现主流 Coding Agent 与 AI 平台的公开**额度重置**与**优惠 / 限额政策**，核实后在同一批发布中通过 `scripts/reset-refresh.mjs` 合并写入 `src/data/resets.json`（无新增则跳过，无需另起人工提醒；若 dot 另配独立每日任务也可直接复用同一套规则）。数据字段、事件分类和复制即用的采集提示词见 [docs/reset.md](docs/reset.md)。

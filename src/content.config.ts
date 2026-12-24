@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-export const TAGS = ['Models', 'Agents', 'Dev Tools', 'Open Source', 'Products', 'Research', 'Industry', 'Security', 'Chinese Community', 'AI Engineering'] as const;
+export const TAGS = ['Models', 'Agents', 'Dev Tools', 'Open Source', 'Products', 'Research', 'Industry', 'Security', 'Chinese Community', 'AI Engineering', 'Skills'] as const;
 export const tagSlug = (t: string) => t.toLowerCase().replace(/\s+/g, '-');
 
 const posts = defineCollection({
