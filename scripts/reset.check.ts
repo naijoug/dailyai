@@ -10,6 +10,7 @@ import {
   GRACE_MS,
 } from '../src/lib/reset.ts';
 import type { ResetData, ResetEvent } from '../src/lib/reset.ts';
+import { botContext } from '../src/lib/bot-context.mjs';
 
 const data = JSON.parse(readFileSync(new URL('../src/data/resets.json', import.meta.url), 'utf8')) as ResetData;
 const { platforms, events } = data;
@@ -179,6 +180,12 @@ try {
   rmSync(tmpSame, { force: true });
   rmSync(tmpNew, { force: true });
 }
+
+// 5. botContext 携带 resets 摘要且尊重时间上界 at
+const ctxNov15 = botContext([], [], Date.parse('2026-11-15T00:00:00Z'), 7, 150, data);
+eq('botContext resets platforms', ctxNov15.resets?.platforms?.length, platforms.length);
+eq('botContext resets filtered by at', ctxNov15.resets?.recent?.every((e: { at: string }) => Date.parse(e.at) < Date.parse('2026-11-15T00:00:00Z')), true);
+eq('botContext resets latestAt before Nov 15', ctxNov15.resets?.latestAt, '2026-11-11T02:01:09.000Z');
 
 if (failed) { console.error(`${failed} failed`); process.exit(1); }
 console.log('ok', platforms.length, 'platforms,', events.length, 'events,', new Date(mid.at).toISOString(), mid.confidence);

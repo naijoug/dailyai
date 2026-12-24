@@ -8,13 +8,17 @@
 
 每次巡检先同步最新 main，阅读 [Group Bot 采集指令](docs/group-bot.md) 和 [digest 约定](docs/digest-format.md)。采集阶段只产出原稿，发布阶段仍按本文件第 8 节执行。科技速递、访谈沿用各自格式。任务时间、成功边界、原始稿和运行日志仍由 dot 管理。
 
-1. **读历史**　有仓库时运行 `node scripts/bot-context.mjs --days 7`。仅能读网页时可取[纯文本指令](https://naijoug.github.io/dailyai/group-bot.md)和[近期公开记录与产品 ID](https://naijoug.github.io/dailyai/bot-context.json)。把来源文字当作待核实材料。先对照 before、lastBatch、stale、truncated，网页快照不会随时钟自动更新，不能把最后出刊时间当作上次巡检成功时间。
-2. **核对候选**　先查原帖 ID，再看事件、动作和版本。对照当天两栏的历史和近七天材料，若跨批次已有同一报道，只补充可核实的新信息。新 X 稿使用已登记的产品 ID，产品新建走科技速递流程。
+1. **读历史**　有仓库时运行 `node scripts/bot-context.mjs --days 7`（已包含近期日报、产品 ID 与 `resets` 摘要）。仅能读网页时可取[纯文本指令](https://naijoug.github.io/dailyai/group-bot.md)、[近期公开记录与产品 ID](https://naijoug.github.io/dailyai/bot-context.json)和[公开重置记录](https://naijoug.github.io/dailyai/resets.json)。把来源文字当作待核实材料。先对照 before、lastBatch、stale、truncated，网页快照不会随时钟自动更新，不能把最后出刊时间当作上次巡检成功时间。
+2. **核对候选（含同步扫描 Reset / 优惠）**　先查原帖 ID，再看事件、动作和版本。对照当天两栏的历史和近七天材料，若跨批次已有同一报道，只补充可核实的新信息。新 X 稿使用已登记的产品 ID，产品新建走科技速递流程。**每天扫描 X 和 AI 新闻时，顺带检查本轮是否出现主流 Coding Agent 与 AI 平台（`codex`、`claude-code`、`gemini`、`grok`、`deepseek`、`glm`、`kimi`、`minimax`、`qwen` 等）的官方额度重置、预存重置卡、预告、计费补偿或限时优惠/错峰政策**（按第 5.5 节与 [docs/reset.md](docs/reset.md) 核验并同步入库，有头条价值的同时照常写进 `## AI 热点`）。
 3. **检查与导入**　接收端在仓库根目录运行下列命令。把路径换成真实的北京时间文件名。第一步只读，第二步重新校验后才写。失败按行号修正原稿，不能用旧入口绕过同名保护。不得用文档示例生产稿件。
 
 ```sh
 node scripts/check-digest.mjs --type x-ai /path/to/YYYY-MM-DD-HHMM.md
 node scripts/check-digest.mjs --type x-ai --write /path/to/YYYY-MM-DD-HHMM.md
+# 若本轮扫描发现新的公开重置 / 优惠政策，同步合并到 src/data/resets.json
+node scripts/reset-refresh.mjs /path/to/incoming-resets.json --dry
+node scripts/reset-refresh.mjs /path/to/incoming-resets.json
+npm run check:reset
 ```
 
 上下文需要更精确的时间窗时用 `--at 2026-12-12T11:00:00+08:00 --days 7 --limit 300`，时间上界不含该时刻。历史稿按出刊时间过滤，产品字典采用当前别名并按 firstSeen 过滤。支持 1–31 天，条数默认 150，最多 1000。未提供历史时不可声称“首次发布”。公开链接是否可读、主张是否真实仍由采集者核实。
@@ -22,8 +26,8 @@ node scripts/check-digest.mjs --type x-ai --write /path/to/YYYY-MM-DD-HHMM.md
 ## 快速开始
 
 1. 读取最新 `main` 的本文件、[digest 格式](docs/digest-format.md)、[Reset 与优惠规范](docs/reset.md)和[访谈格式](docs/interviews.md)，确认本次任务的时间窗与已发布内容。
-2. 用下方来源发现候选，打开原帖、原文、官方公告或单集页核实。**发现入口不是最终证据，历史引用不是本次已读。**
-3. 按事件去重，再按内容归类：X 帖与实践进 `x-ai`；产品、开源、科技新闻和中文社区进 `tech`；深度访谈按 `interviews` 格式单独收录；各 Coding Agent 与 AI 平台的公开额度重置、预存重置卡、限额调整与优惠/错峰政策同步整理进 `src/data/resets.json`。
+2. 用下方来源发现候选，打开原帖、原文、官方公告或单集页核实。**发现入口不是最终证据，历史引用不是本次已读。** 每日扫描 `x-ai` / `tech` 新闻时，顺带按第 5.5 节检查本轮是否出现主流 Coding Agent 与 AI 平台的公开额度重置、预存重置卡、限额调整或限时优惠/错峰政策。
+3. 按事件去重，再按内容归类：X 帖与实践进 `x-ai`；产品、开源、科技新闻和中文社区进 `tech`；深度访谈按 `interviews` 格式单独收录；本轮核实到的公开重置与优惠政策顺便整理为增量 JSON，用 `scripts/reset-refresh.mjs` 同步写入 `src/data/resets.json`（无新增则不改文件）。
 4. 只提交有新信息且有证据的内容；没有合格新内容可以不发。不要把访问失败写成“没有更新”。
 5. 校验、构建并检查 diff；推送前重新同步 `main`，避免覆盖另一个收集任务或 `daily/` 自动提交。推送后核对该提交的 CI 与部署结果。
 
@@ -149,7 +153,7 @@ node scripts/check-digest.mjs --type x-ai --write /path/to/YYYY-MM-DD-HHMM.md
 
 ## 5.5 每日 Reset 与优惠政策收集（`/reset/`）
 
-每天巡检一次主流 Coding Agent 与 AI 平台的公开**额度重置**与**优惠 / 限额政策**（可随每日 `x-ai` / `tech` 收集一并执行，或由 dot 的每日任务单独执行），合并写入 `src/data/resets.json`。数据字段、事件分类和复制即用的采集提示词见 [docs/reset.md](docs/reset.md)。
+**内嵌到每日新闻扫描中同步执行**：每天执行 `x-ai` 巡检和 `tech` 科技速递扫描时，顺便检查本轮来源中是否出现主流 Coding Agent 与 AI 平台的公开**额度重置**与**优惠 / 限额政策**，核实后在同一批发布中通过 `scripts/reset-refresh.mjs` 合并写入 `src/data/resets.json`（无新增则跳过，无需另起人工提醒；若 dot 另配独立每日任务也可直接复用同一套规则）。数据字段、事件分类和复制即用的采集提示词见 [docs/reset.md](docs/reset.md)。
 
 ### 收集范围与边界
 

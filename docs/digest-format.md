@@ -146,6 +146,20 @@ cd /workspace/dailyai && export PATH=~/.local/node22/bin:$PATH && node scripts/p
 - 幂等、只增不删：同一天重跑只覆盖当天快照和同 `source+list+date` 的记录；某个源抓取失败只打印 `!` 警告并跳过，不会写空文件；退出码恒为 0。`--dry` 只抓不写，`--only openrouter,hf` 只跑部分来源。
 - 月度榜单（AICPB 公众号月榜、aicpb.com、a16z）和 LMArena（脚本访问 403）手工录入：按同样格式新建一个快照 JSON（注明 `url`、`period`、`published`、`note`，手工的加 `"manual": true`），下次运行脚本即会写进对应产品。
 
+## 额度重置与优惠同步（`scripts/reset-refresh.mjs`，随每日扫描同步）
+
+每天跑 `x-ai` 或 `tech` 扫描 AI 新闻时，顺便检查本轮来源中是否有主流 Coding Agent 与 AI 平台（`codex`、`claude-code`、`gemini`、`grok`、`deepseek`、`glm`、`kimi`、`minimax`、`qwen` 等）发布的官方额度重置、预存重置卡、预告、计费补偿或限时优惠/错峰政策：
+
+```bash
+node scripts/reset-refresh.mjs /path/to/incoming-resets.json --dry
+node scripts/reset-refresh.mjs /path/to/incoming-resets.json
+npm run check:reset
+```
+
+- 先对照 `src/data/resets.json`（或 `bot-context.mjs` 输出中的 `resets` 字段）去重；无新增事件时跳过，不改文件。
+- 只收录有第一方出处（官方账号、官方博客、定价/公告页）的公开政策；个人 5 小时/每周滚动窗口与无出处传闻不收录。字段规范与分类见 [docs/reset.md](reset.md)。
+- 幂等、只增不删；同一事件若具备新闻价值，照常写入当日 `x-ai` / `tech` 日报正文，并与 `/reset/` 同步归档。
+
 ## 不要写进 digest 的内容
 
 导入脚本会尽力过滤，但请源头就不要输出：关注列表 / 新关注账号、X List 名称或 ID、任务失败 / 限流 / 补跑 / 抓取失败等内部运行说明。
@@ -162,6 +176,7 @@ cd /workspace/dailyai && export PATH=~/.local/node22/bin:$PATH && node scripts/p
 | 已读 / 个人评分 / 收藏 | 读者浏览器 localStorage `dailyai:v1`，收藏页可导出/导入 JSON；产品用 `product:<slug>` 作键 |
 | 产品 | `src/content/products/<slug>.json`；条目关联在 post frontmatter `products` |
 | 榜单快照 | `src/data/snapshots/<key>/<日期或月份>.json` |
+| 额度重置与优惠 | `src/data/resets.json`（通过 `scripts/reset-refresh.mjs` 增量合并，渲染到 `/reset/`） |
 
 
 ## 标签（英文）

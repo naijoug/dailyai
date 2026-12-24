@@ -13,7 +13,7 @@
 
 ## 自动收集和发布
 
-X 巡检先读 [Collect.md](Collect.md) 和 [Group Bot 采集指令](docs/group-bot.md)。运行 `node scripts/bot-context.mjs` 读取最近七天的公开记录，用 `node scripts/check-digest.mjs --type x-ai <文件>` 预检，通过后加 `--write` 导入。浏览器和只读客户端也可从 [llms.txt](https://naijoug.github.io/dailyai/llms.txt) 找到纯文本指令、公开历史、日刊和订阅源。试验与验收见[计划](docs/plans/2026-12-12-group-bot-dailyai.md)。
+X 巡检先读 [Collect.md](Collect.md) 和 [Group Bot 采集指令](docs/group-bot.md)。运行 `node scripts/bot-context.mjs` 读取最近七天的公开记录（含近期 `resets` 摘要），用 `node scripts/check-digest.mjs --type x-ai <文件>` 预检，通过后加 `--write` 导入；每日扫描 AI 新闻时同步检查各 Coding Agent 与 AI 平台的官方额度重置与优惠政策，有新增时用 `node scripts/reset-refresh.mjs` 合并进 `src/data/resets.json`（见 [docs/reset.md](docs/reset.md)）。浏览器和只读客户端也可从 [llms.txt](https://naijoug.github.io/dailyai/llms.txt) 找到纯文本指令、公开历史、重置数据、日刊和订阅源。试验与验收见[计划](docs/plans/2026-12-12-group-bot-dailyai.md)。
 
 网页、RSS、Markdown 共用全天精选。按明确来源分组，四星起选，每天最多五件，保留两个栏目中的合格候选。原条目顺序和锚点不变。周报按北京时间周一至周日生成，比较最多三款有明确关联的编程工具。收藏页在浏览器内从公开索引匹配收藏之后的相关材料，不向站点发送收藏清单。
 
