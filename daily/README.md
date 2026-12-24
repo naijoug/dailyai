@@ -7,15 +7,29 @@
 
 ## 2026 年 12 月
 
+### 2026-12-24 · 星期四
+
+Claude Code 创始人 Boris Cherny 分享他如今如何使用 Claude Code；Claude Code 的 Projects 现在可以互相发消息；智谱在 Hugging Face 开源 GLM-5.4 权重
+
+🆕 今日新品：Lelu、GemJam、Osaurus for iPhone and iPad
+
+📄 长文：我现在是这样用 Claude Code 的
+
+AI Hot 7 · Tech 11 · ⭐ 9 条高分
+
+[→ 查看当天详情](2026/12/2026-12-24.md)
+
 ### 2026-12-23 · 星期三
 
 Mistral Discovery；METR 发布针对 Anthropic 内部模型的控制与对齐评估报告；宝玉精编斯坦福 CS146S 讲稿：Lee Robinson 拆解常驻型 AI 智能体架构
 
 🆕 今日新品：Mistral Discovery、Agent Leak Scan、OpenRouter Verified ZDR
 
+🎙 访谈与播客：Founder Park（转载自海外独角兽）
+
 📄 长文：常驻型 AI 智能体如何运转：斯坦福 CS146S 完整讲稿实录
 
-AI Hot 10 · Tech 12 · ⭐ 18 条高分
+AI Hot 10 · Tech 12 · 访谈/播客 1 · ⭐ 18 条高分
 
 [→ 查看当天详情](2026/12/2026-12-23.md)
 
@@ -1055,6 +1069,7 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 
 ## 访谈与播客
 
+- [Founder Park（转载自海外独角兽）：拾象年末闭门讨论：哪些前沿信号正在改写 2027？](2026/12/2026-12-23.md#interviews) — 访谈 · 2026-12-23 · [原文](https://www.163.com/dy/article/LES6G5Q205566TJ2.html)
 - [Latent Space：Y Combinator 如何面向 AI 自我重塑——对话 YC 合伙人 Jared Friedman](2026/12/2026-12-22.md#interviews) — 播客 · 2026-12-22 · [原文](https://latent.space/p/yc-ai)
 - [Latent Space：Y Combinator 如何面向 AI 彻底重塑自身——专访 YC 合伙人 Jared Friedman](2026/12/2026-12-22.md#interviews) — 播客 · 2026-12-22 · [原文](https://latent.space/p/yc-ai)
 - [硅谷101：E265｜AI十倍速的一周：聊聊Skydive、Astra6.3和被吃掉的垂直模型](2026/12/2026-12-21.md#interviews) — 播客 · 2026-12-21 · [原文](https://sv101.fireside.fm/279)
@@ -1191,6 +1206,7 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 
 ## 全文文章
 
+- [This is how I use Claude Code today](articles/boris-cherny-how-i-use-claude-code-today.md) — Boris Cherny · 2026-12-24 · AI Engineering, Agents, Dev Tools
 - [常驻型 AI 智能体如何运转：斯坦福 CS146S 完整讲稿实录](articles/lee-robinson-cs146s-always-on-agents.md) — Lee Robinson（宝玉整理） · 2026-12-23 · AI Engineering, Agents, Dev Tools
 - [We are entering the software singularity](articles/boris-cherny-software-singularity.md) — Boris Cherny · 2026-12-22 · AI Engineering, Agents, Dev Tools
 - [Testing for coding agents](articles/addy-osmani-testing-for-coding-agents.md) — Addy Osmani · 2026-12-20 · AI Engineering, Agents, Dev Tools
