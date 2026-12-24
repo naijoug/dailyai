@@ -117,7 +117,7 @@ NVIDIA Nemotron 3.5 Decision；Go 项目给 LLM 辅助贡献立规矩；Claude C
 
 🎙 访谈与播客：AI炼金术、Latent Space
 
-📄 长文：在 Agent 标准成熟之前，用 Agent Skills 搭一座能先交付的桥、重新思考 Claude Code 最佳实践
+📄 长文：在 Agent 标准成熟之前，用 Agent Skills 搭一座能先交付的桥、如何用评估让 GitHub Copilot 更有效：用评估驱动开发和改进 Skill、重新思考 Claude Code 最佳实践
 
 AI Hot 8 · Tech 10 · 访谈/播客 2 · ⭐ 11 条高分
 
@@ -406,6 +406,8 @@ GLM-5.4；OpenAI 首席科学家公开内部困惑度数据，提议设定行业
 🆕 今日新品：GLM-5.4、Sierra、CLI-Anything +5
 
 🎙 访谈与播客：How I AI、晚点聊 LateTalk
+
+📄 长文：Uber 如何评估每月一百万次 Agent Skill 调用
 
 AI Hot 15 · Tech 22 · 访谈/播客 2 · ⭐ 13 条高分
 
@@ -1029,13 +1031,33 @@ MiniMax Code 正式开源：拆解 Coding Agent 背后的 Harness 架构
 
 [→ 查看当天详情](2026/09/2026-09-19.md)
 
+### 2026-09-11 · 星期五
+
+为 GPT-6 Astra 重新思考 Skills 和提示词
+
+📄 长文：为 GPT-6 Astra 重新思考 Skills 和提示词
+
+
+
+[→ 查看当天详情](2026/09/2026-09-11.md)
+
 ## 2026 年 8 月
+
+### 2026-08-26 · 星期三
+
+Warp 如何基于 Claude 构建自我改进的 Agent
+
+📄 长文：Warp 如何基于 Claude 构建自我改进的 Agent
+
+
+
+[→ 查看当天详情](2026/08/2026-08-26.md)
 
 ### 2026-08-24 · 星期一
 
 我的 AI 原生开发流程：一个真实案例的完整复盘
 
-📄 长文：我的 AI 原生开发流程：一个真实案例的完整复盘
+📄 长文：我的 AI 原生开发流程：一个真实案例的完整复盘、信号还是噪声？Web 开发中 Agent Skills 的基准研究
 
 
 
@@ -1043,15 +1065,35 @@ MiniMax Code 正式开源：拆解 Coding Agent 背后的 Harness 架构
 
 ### 2026-08-12 · 星期三
 
-为 AI SDK 构建软件工厂
+Agent Skills 可能有害：LLM Agent 中由 Skill 引发的失败的实证研究
 
-📄 长文：为 AI SDK 构建软件工厂
+📄 长文：Agent Skills 可能有害：LLM Agent 中由 Skill 引发的失败的实证研究、为 AI SDK 构建软件工厂
 
 
 
 [→ 查看当天详情](2026/08/2026-08-12.md)
 
+### 2026-08-09 · 星期日
+
+是什么阻碍了 Agent Skills 的复用？来自 13.8 万个 SKILL.md 文件的证据
+
+📄 长文：是什么阻碍了 Agent Skills 的复用？来自 13.8 万个 SKILL.md 文件的证据
+
+
+
+[→ 查看当天详情](2026/08/2026-08-09.md)
+
 ## 2026 年 7 月
+
+### 2026-07-27 · 星期一
+
+编写 Agent Skills：一种软件工程方法
+
+📄 长文：编写 Agent Skills：一种软件工程方法
+
+
+
+[→ 查看当天详情](2026/07/2026-07-27.md)
 
 ### 2026-07-05 · 星期日
 
@@ -1221,6 +1263,7 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 - [Agent Skills security: how secure are SKILL.md files?](articles/softscheck-agent-skills-security.md) — softScheck · 2026-12-18 · Skills, Security, Agents
 - [Lies, Damned Lies, and AI Benchmarks](articles/hamel-husain-lies-damned-lies-ai-benchmarks.md) — Hamel Husain · 2026-12-17 · AI Engineering, Research, Industry
 - [Agent Skills as a bridge we can ship while agent standards mature](articles/aaif-agent-skills-bridge.md) — Ayesha Dissanayaka（Choreo Labs，AAIF 大使） · 2026-12-16 · Skills, AI Engineering, Agents, Security
+- [How to use evals to make GitHub Copilot more effective](articles/github-evals-improve-copilot-skills.md) — Ronnie Geraghty、Kay Venkatrajan（GitHub） · 2026-12-16 · Skills, Dev Tools, AI Engineering
 - [Rethinking Claude Code best practices](articles/lydia-hallie-rethinking-claude-code-best-practices.md) — Lydia Hallie (Claude Code 团队) · 2026-12-16 · AI Engineering, Agents, Dev Tools
 - [automatically verifying software via loops of agony](articles/ghuntley-loops-of-agony.md) — Geoffrey Huntley · 2026-12-14 · AI Engineering, Agents, Dev Tools
 - [The Superpowers plugin is probably making your AI coding agent worse](articles/randal-olson-superpowers-plugin-benchmark.md) — Randal S. Olson · 2026-12-12 · Skills, AI Engineering, Agents, Dev Tools
@@ -1234,10 +1277,12 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 - [Your Ambition is your Agent's Bottleneck.](articles/addy-osmani-your-ambition-is-your-agents-bottleneck.md) — Addy Osmani · 2026-12-02
 - [How to evaluate an agent skill](articles/langfuse-how-to-evaluate-agent-skill.md) — Lotte Verheyden（Langfuse） · 2026-12-01 · Skills, AI Engineering, Agents
 - [MCP servers can now ship skills, run tasks, and more with Claude](articles/anthropic-skills-over-mcp.md) — Anthropic（Claude） · 2026-11-24 · Skills, Agents, Dev Tools
+- [How Uber Evals 1 Million Agent Skill Invocations a Month](articles/uber-evals-million-agent-skill-invocations.md) — Andrew Mager、Jason Varbedian、Uday Kiran Medisetty（Uber） · 2026-11-23 · Skills, AI Engineering, Agents
 - [Lessons from 12 Evals: Where They Break and What to Measure Instead](articles/eugene-yan-lessons-from-12-evals.md) — Eugene Yan · 2026-11-22 · AI Engineering, Research
 - [How to build a knowledge factory](articles/harrison-chase-knowledge-factory.md) — Harrison Chase · 2026-11-22 · Skills
 - [Automate Anything with Grok Bot](articles/lauren-tan-automate-anything-with-grok-bot.md) — lauren · 2026-11-19
 - [How the Claude Code team thinks about verification](articles/claude-code-team-verification.md) — Addy Osmani · 2026-11-17
+- [Build once, run on any agent: A practical guide to agent skills](articles/github-build-once-run-any-agent-skills.md) — Andrea Griffiths（GitHub） · 2026-11-12 · Skills, Dev Tools, Agents
 - [Tests as data: ensuring AI-generated code does what we want](articles/matteo-vaccari-tests-as-data.md) — Matteo Vaccari (martinfowler.com) · 2026-11-11 · AI Engineering, Dev Tools
 - [Long-horizon agents and durable execution](articles/kiran-prakash-long-horizon-agents-durable-execution.md) — Kiran Prakash (martinfowler.com) · 2026-11-10 · AI Engineering, Agents
 - [pstack 新手教程](articles/poteto-pstack-skills-guide.md) — 小小东（Xiaoxiaodong） · 2026-11-10 · Skills, AI Engineering, Agents, Dev Tools
@@ -1256,7 +1301,15 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 - [State of agent skills](articles/vercel-state-of-agent-skills.md) — Amelia Charles、Andrew Qu、Jonathan Hefner（Vercel） · 2026-09-25 · Skills, Agents, Industry
 - [给 Coding Agent 建一座试验场](articles/minimax-coding-agent-eval-playground.md) — MiniMax Code 团队 · 2026-09-22 · AI Engineering, Agents, Dev Tools
 - [MiniMax Code 正式开源：拆解 Coding Agent 背后的 Harness 架构](articles/minimax-code-harness-architecture.md) — MiniMax Code 团队 · 2026-09-19 · AI Engineering, Agents, Dev Tools, Open Source
+- [Rethinking skills and prompts for GPT-6 Astra](articles/openai-rethinking-skills-prompts-gpt-6-astra.md) — Eric Provencher（OpenAI） · 2026-09-11 · Skills, Models, AI Engineering
+- [How Warp builds self-improving agents on Claude](articles/claude-warp-self-improving-agents-skills.md) — Michael Segner（Claude / Anthropic） · 2026-08-26 · Skills, Agents, AI Engineering
 - [我的 AI 原生开发流程：一个真实案例的完整复盘](articles/baoyu-ai-native-dev-workflow.md) — 宝玉 · 2026-08-24 · AI Engineering, Agents, Dev Tools, Skills
+- [Signal or Noise? A Benchmark Study of Agent Skills in Web Development](articles/signal-or-noise-agent-skills-webdev.md) — Ziyue Yang、Fan Ding（arXiv） · 2026-08-24 · Skills, Research, AI Engineering
+- [Agent Skills Can Be Harmful: An Empirical Study of Skill-Induced Failures in LLM Agents](articles/agent-skills-can-be-harmful.md) — Gen Dong、Yanjie Gao、Liqun Li、Tianyin Xu、Yu Hua、Fan Yang（arXiv） · 2026-08-12 · Skills, Research, AI Engineering
+- [show-me: a coding agent skill for compact visual representations](articles/humanlayer-show-me-skill.md) — Dex（HumanLayer） · 2026-08-12 · Skills, Dev Tools, Agents
 - [Building a software factory for AI SDK](articles/vercel-ai-sdk-software-factory.md) — Vercel · 2026-08-12 · AI Engineering, Agents, Dev Tools, Open Source
+- [What Keeps Agent Skills from Being Reusable? Evidence from 138K SKILL.md Files](articles/skill-reusability-138k-skillmd.md) — Chi Zhang、Yimin Liu、Xinze Chen、Ping Ji（arXiv） · 2026-08-09 · Skills, Research, AI Engineering
+- [Introducing Agent Plugins](articles/vercel-introducing-agent-plugins.md) — Jonathan Hefner（Vercel） · 2026-08-06 · Skills, Open Source, Dev Tools
+- [Authoring Agent Skills: A Software-Engineering Approach](articles/destefanis-authoring-agent-skills-software-engineering.md) — Giuseppe Destefanis（arXiv） · 2026-07-27 · Skills, Research, AI Engineering
 - [sqlite-utils 4.0rc2, mostly written by Claude Fable (for about $149.25)](articles/simon-willison-sqlite-utils-fable.md) — Simon Willison · 2026-07-05 · AI Engineering, Agents, Dev Tools, Open Source
 - [sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代](articles/onevcat-sim-use.md) — 王巍 (onevcat) · 2026-07-03 · AI Engineering, Agents, Dev Tools, Open Source
