@@ -1,15 +1,442 @@
 ---
 import Base from '../../layouts/Base.astro';
+import I from '../../components/I.astro';
+import L from '../../components/L.astro';
 import { url } from '../../lib/posts';
 import { allDays } from '../../lib/days';
+import { allArticles, artDay, isEngineering } from '../../lib/articles';
+import { allInterviews, ivDay, ivText } from '../../lib/interviews';
+import { allProducts } from '../../lib/products';
 import { TAGS, tagSlug } from '../../content.config';
-import I from '../../components/I.astro';
-import { allArticles } from '../../lib/articles';
+import { t, iattr } from '../../lib/i18n';
+
 const days = await allDays();
 const arts = await allArticles();
-const counts = TAGS.map((t) => [t, days.filter((d) => d.tags.includes(t)).length, arts.filter((a) => (a.data.tags || []).includes(t)).length] as const).filter(([, n, m]) => n > 0 || m > 0);
+const ivs = await allInterviews();
+const prods = await allProducts();
+
+const digestDays = days.filter((d) => d.posts.length > 0);
+const totalDays = digestDays.length || days.length;
+const recent = (digestDays.length ? digestDays : days).slice(0, 14).reverse();
+const pulseWindow = recent.length || 14;
+const engCount = arts.filter(isEngineering).length;
+const viralCount = Math.max(0, arts.length - engCount);
+
+type Signal = { date: string; prio: number; href: string; zh: string; en: string };
+
+const rawRows = TAGS.map((tag) => {
+  const tDays = days.filter((d) => d.tags.includes(tag));
+  const tArts = arts.filter((a) => (a.data.tags || []).includes(tag));
+  const tIvs = ivs.filter((iv) => (iv.data.tags || []).includes(tag));
+  const tProds = prods.filter((p) => (p.tags || []).includes(tag));
+  const artDays = new Set(tArts.map(artDay));
+  const heat = recent.map((d) => ({
+    date: d.date,
+    on: tDays.length > 0 ? d.tags.includes(tag) : artDays.has(d.date),
+  }));
+  const pulseCount = heat.filter((h) => h.on).length;
+  const pct = totalDays > 0 ? Math.round((tDays.length / totalDays) * 100) : 0;
+  const zhLabel = t(`tag.${tag}`, {}, 'zh');
+  return {
+    tag,
+    slug: tagSlug(tag),
+    showEnSub: zhLabel !== tag && tag.length <= 14,
+    dayCount: tDays.length,
+    artCount: tArts.length,
+    ivCount: tIvs.length,
+    prodCount: tProds.length,
+    pct,
+    heat,
+    pulseCount,
+    tDays,
+    tArts,
+    tIvs,
+  };
+}).filter((r) => r.dayCount > 0 || r.artCount > 0);
+
+rawRows.sort((a, b) => (b.dayCount - a.dayCount) || (b.artCount - a.artCount) || (b.pulseCount - a.pulseCount));
+
+const usedHrefs = new Set<string>();
+const rows = rawRows.map((r) => {
+  const cands: Signal[] = [];
+  for (const a of r.tArts.slice(0, 6)) {
+    const d = a.data;
+    const zhT = d.lang === 'zh' ? d.title : (d.title_tr || d.title);
+    const enT = d.lang === 'en' ? d.title : (d.title_tr || d.title);
+    cands.push({
+      date: artDay(a),
+      prio: 3,
+      href: url(`/article/${a.id}/`),
+      zh: `${d.author}：${zhT}`,
+      en: `${d.author}: ${enT}`,
+    });
+  }
+  for (const iv of r.tIvs.slice(0, 5)) {
+    const ti = ivText(iv, 'title');
+    cands.push({
+      date: ivDay(iv),
+      prio: 2,
+      href: url(`/interview/${iv.id}/`),
+      zh: `${iv.data.show}：${ti.zh || ti.en || ''}`,
+      en: `${iv.data.show}: ${ti.en || ti.zh || ''}`,
+    });
+  }
+  for (const d of r.tDays.slice(0, 5)) {
+    if (!d.summary && !d.summaryEn) continue;
+    cands.push({
+      date: d.date,
+      prio: 1,
+      href: url(`/day/${d.date}/`),
+      zh: d.summary || d.summaryEn,
+      en: d.summaryEn || d.summary,
+    });
+  }
+  cands.sort((a, b) => b.date.localeCompare(a.date) || (b.prio - a.prio));
+  const latest = cands.find((c) => !usedHrefs.has(c.href)) || cands[0] || null;
+  if (latest) usedHrefs.add(latest.href);
+  return { ...r, latest };
+});
 ---
-<Base tkey="tags.title">
-  <I tag="h1" k="tags.title" />
-  <p>{counts.map(([tg, n, m]) => <a class="chip" href={url(`/tags/${tagSlug(tg)}/`)}><I k={`tag.${tg}`} />{n > 0 && <> · <I k="days" a={{ n }} /></>}{m > 0 && <> · <I k={m === 1 ? 'arts.one' : 'arts'} a={{ n: m }} /></>}</a>)} <a class="chip" href={url('/articles/')}>📄 <I k="art.list" /> · <I k={arts.length === 1 ? 'arts.one' : 'arts'} a={{ n: arts.length }} /></a></p>
+<Base wide tkey="tags.title">
+  <section class="tm">
+    <header class="tm-head">
+      <div class="tm-titles">
+        <h1 class="ptitle"><span class="tm-mark" aria-hidden="true">▤</span> <I k="tags.heading" /></h1>
+        <I tag="p" class="muted tm-intro" k="tags.intro" a={{ n: rows.length }} />
+      </div>
+      <div class="tm-kpis" data-pagefind-ignore>
+        <div class="tm-kpi">
+          <I class="tm-kpi-k" k="tags.kpi.days" />
+          <I class="tm-kpi-v" k="tags.kpi.days.v" a={{ n: totalDays }} />
+        </div>
+        <a class="tm-kpi tm-kpi-link" href={url('/articles/')}>
+          <I class="tm-kpi-k" k="tags.kpi.arts" />
+          <I class="tm-kpi-v terra" k="tags.kpi.arts.v" a={{ n: arts.length }} />
+        </a>
+        <a class="tm-kpi tm-kpi-link" href={url('/products/')}>
+          <I class="tm-kpi-k" k="tags.kpi.assets" />
+          <span class="tm-kpi-v">{ivs.length} / {prods.length}</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="tm-box">
+      <div class="tm-scroll">
+        <table class="tm-table" data-tm-table>
+          <thead>
+            <tr>
+              <th><I k="tags.th.topic" /></th>
+              <th aria-sort="descending">
+                <button type="button" class="tm-sort on" data-tm-sort="days" data-dir="desc">
+                  <I k="tags.th.cov" /><span class="tm-arr" aria-hidden="true">↓</span>
+                </button>
+              </th>
+              <th aria-sort="none">
+                <button type="button" class="tm-sort" data-tm-sort="pulse">
+                  <I k="tags.th.pulse" /><span class="tm-arr" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th aria-sort="none">
+                <button type="button" class="tm-sort" data-tm-sort="arts">
+                  <I k="tags.th.arts" /><span class="tm-arr" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th aria-sort="none">
+                <button type="button" class="tm-sort" data-tm-sort="assets">
+                  <I k="tags.th.assets" /><span class="tm-arr" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th class="tm-col-latest"><I k="tags.th.latest" /></th>
+            </tr>
+          </thead>
+          <tbody data-tm-body>
+            {rows.map((r, idx) => (
+              <tr
+                data-tm-row
+                data-idx={idx}
+                data-days={r.dayCount}
+                data-pulse={r.pulseCount}
+                data-arts={r.artCount}
+                data-assets={r.ivCount + r.prodCount}
+              >
+                <td class="tm-td-topic">
+                  <a class="tm-topic" href={url(`/tags/${r.slug}/`)}>
+                    <span class="tm-hash" aria-hidden="true">#</span><I class="tm-tname" k={`tag.${r.tag}`} />
+                    {r.showEnSub && <span class="tm-ten" data-l="zh">{r.tag}</span>}
+                  </a>
+                </td>
+                <td class="tm-td-cov">
+                  {r.dayCount > 0 ? (
+                    <a class="tm-cov" href={url(`/tags/${r.slug}/`)}>
+                      <I class="tm-ndays" k="tags.ndays" a={{ n: r.dayCount }} />
+                      <span class="tm-bar" aria-hidden="true">
+                        <span class="tm-bar-fill" style={`width:${r.pct}%`}></span>
+                      </span>
+                      <span class="tm-pct">{r.pct}%</span>
+                    </a>
+                  ) : (
+                    <a class="tm-essay" href={url(`/tags/${r.slug}/#articles`)}>
+                      <I k="tags.essayTrack" />
+                    </a>
+                  )}
+                </td>
+                <td class="tm-td-pulse">
+                  <div class="tm-pulse" {...iattr({ title: 'tags.pulse.tip' }, { c: r.pulseCount, t: pulseWindow })}>
+                    <span class="tm-heat" role="img" {...iattr({ 'aria-label': 'tags.pulse.tip' }, { c: r.pulseCount, t: pulseWindow })}>
+                      {r.heat.map((h) => <i class:list={[{ on: h.on }]} title={h.date}></i>)}
+                    </span>
+                    <span class="tm-pnum">{r.pulseCount}/{pulseWindow}</span>
+                  </div>
+                </td>
+                <td class="tm-td-arts">
+                  {r.artCount > 0 ? (
+                    <a class="tm-artpill" href={url(`/tags/${r.slug}/#articles`)}>
+                      <I k="tags.narts" a={{ n: r.artCount }} />
+                    </a>
+                  ) : (
+                    <span class="tm-dash" aria-hidden="true">—</span>
+                  )}
+                </td>
+                <td class="tm-td-assets">
+                  {r.ivCount > 0 || r.prodCount > 0 ? (
+                    <span class="tm-assets">
+                      {r.ivCount > 0 && (
+                        <span class="tm-ast" {...iattr({ title: 'tags.iv.tip' }, { n: r.ivCount })}>
+                          <svg class="ic tm-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>
+                          <span>{r.ivCount}</span>
+                        </span>
+                      )}
+                      {r.ivCount > 0 && r.prodCount > 0 && <span class="tm-dot" aria-hidden="true">·</span>}
+                      {r.prodCount > 0 && (
+                        <span class="tm-ast tm-ast-prod" {...iattr({ title: 'tags.prod.tip' }, { n: r.prodCount })}>
+                          <svg class="ic tm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+                          <span>{r.prodCount}</span>
+                        </span>
+                      )}
+                    </span>
+                  ) : (
+                    <span class="tm-dash" aria-hidden="true">—</span>
+                  )}
+                </td>
+                <td class="tm-td-latest">
+                  {r.latest ? (
+                    <a class="tm-latest" href={r.latest.href}>
+                      <L en={r.latest.en} zh={r.latest.zh} />
+                    </a>
+                  ) : (
+                    <span class="tm-dash" aria-hidden="true">—</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <aside class="tm-hub">
+      <div class="tm-hub-main">
+        <svg class="ic tm-hub-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>
+        </svg>
+        <div class="tm-hub-copy">
+          <strong class="tm-hub-t"><I k="tags.hub.title" a={{ n: arts.length }} /></strong>
+          <I class="tm-hub-s" k={viralCount > 0 ? 'tags.hub.sub' : 'tags.hub.sub.eng'} a={{ e: engCount, v: viralCount }} />
+        </div>
+      </div>
+      <I tag="a" class="tm-hub-btn" href={url('/articles/')} k="tags.hub.cta" />
+    </aside>
+  </section>
 </Base>
+
+<script>
+  const table = document.querySelector<HTMLTableElement>('[data-tm-table]');
+  const tbody = document.querySelector<HTMLTableSectionElement>('[data-tm-body]');
+  if (table && tbody) {
+    const btns = [...table.querySelectorAll<HTMLButtonElement>('[data-tm-sort]')];
+    const rows = [...tbody.querySelectorAll<HTMLTableRowElement>('[data-tm-row]')];
+    let curKey = 'days';
+    let desc = true;
+
+    const num = (r: HTMLTableRowElement, k: string) => Number(r.dataset[k] || 0);
+
+    function applySort(key: string) {
+      if (curKey === key) desc = !desc;
+      else { curKey = key; desc = true; }
+
+      rows.sort((a, b) => {
+        const d = num(b, curKey) - num(a, curKey);
+        if (d !== 0) return desc ? d : -d;
+        const dDays = num(b, 'days') - num(a, 'days');
+        if (dDays !== 0) return dDays;
+        return Number(a.dataset.idx) - Number(b.dataset.idx);
+      });
+
+      for (const r of rows) tbody!.appendChild(r);
+
+      for (const b of btns) {
+        const on = b.dataset.tmSort === curKey;
+        b.classList.toggle('on', on);
+        b.dataset.dir = on ? (desc ? 'desc' : 'asc') : '';
+        const arr = b.querySelector<HTMLElement>('.tm-arr');
+        if (arr) arr.textContent = on ? (desc ? '↓' : '↑') : '';
+        const th = b.closest('th');
+        if (th) th.setAttribute('aria-sort', on ? (desc ? 'descending' : 'ascending') : 'none');
+      }
+    }
+
+    for (const b of btns) {
+      b.addEventListener('click', () => applySort(b.dataset.tmSort!));
+    }
+  }
+</script>
+
+<style is:global>
+  .tm {
+    --tm-terra: #c96a4b;
+    --tm-terra-bg: rgba(201, 106, 75, .11);
+    --tm-terra-bd: rgba(201, 106, 75, .34);
+    --tm-prod: #21794a;
+  }
+  [data-theme=dark] .tm {
+    --tm-terra: #e0a38a;
+    --tm-terra-bg: rgba(224, 163, 138, .15);
+    --tm-terra-bd: rgba(224, 163, 138, .35);
+    --tm-prod: #8fd6ac;
+  }
+  .tm-mark { color: var(--tm-terra); font-weight: 500; }
+  .tm-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 16px 24px; margin-bottom: 22px;
+  }
+  .tm-titles { min-width: 0; flex: 1 1 420px; }
+  .tm-intro { margin: 2px 0 0; max-width: 68ch; line-height: 1.65; }
+  .tm-kpis {
+    display: flex; flex-wrap: wrap; gap: 10px; font-variant-numeric: tabular-nums;
+  }
+  .tm-kpi {
+    display: flex; flex-direction: column; gap: 2px;
+    background: var(--prev); border: 1px solid var(--line); border-radius: 9px;
+    padding: 8px 14px; min-width: 96px; color: var(--fg);
+  }
+  .tm-kpi-link { text-decoration: none; transition: background .15s, border-color .15s; }
+  .tm-kpi-link:hover { background: var(--hover); text-decoration: none; border-color: var(--tm-terra-bd); }
+  .tm-kpi-k { font-size: 12px; line-height: 1.35; color: var(--muted); }
+  .tm-kpi-v { font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--fg); }
+  .tm-kpi-v.terra { color: var(--tm-terra); }
+
+  .tm-box {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05);
+  }
+  .tm-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tm-table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; }
+  .tm-table thead tr { background: var(--prev); border-bottom: 1px solid var(--line); }
+  .tm-table th {
+    text-align: left; font-weight: 600; font-size: 12px; color: var(--muted);
+    padding: 11px 12px; white-space: nowrap;
+  }
+  .tm-table th:first-child, .tm-table td:first-child { padding-left: 16px; }
+  .tm-table th:last-child, .tm-table td:last-child { padding-right: 16px; }
+  .tm-sort {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: none; border: none; padding: 0; font: inherit; font-weight: 600;
+    color: var(--muted); cursor: pointer; transition: color .15s;
+  }
+  .tm-sort:hover, .tm-sort.on { color: var(--fg); }
+  .tm-sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  .tm-arr { font-size: 11.5px; color: var(--tm-terra); min-width: .7em; text-align: left; }
+
+  .tm-table tbody tr { border-bottom: 1px solid var(--line); transition: background .12s; }
+  .tm-table tbody tr:last-child { border-bottom: none; }
+  .tm-table tbody tr:hover { background: var(--hover); }
+  .tm-table td { padding: 11px 12px; vertical-align: middle; }
+
+  .tm-td-topic { white-space: nowrap; }
+  .tm-topic {
+    display: inline-flex; align-items: baseline; gap: 0;
+    color: var(--fg); text-decoration: none; font-weight: 700; font-size: 14.5px;
+  }
+  .tm-topic:hover { text-decoration: none; }
+  .tm-topic:hover .tm-tname { text-decoration: underline; text-underline-offset: 3px; }
+  .tm-hash { color: var(--tm-terra); font-weight: 600; margin-right: 2px; }
+  .tm-ten { margin-left: 6px; font-size: 12px; font-weight: 400; color: var(--muted); }
+
+  .tm-td-cov { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tm-cov {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--fg); text-decoration: none;
+  }
+  .tm-cov:hover { text-decoration: none; }
+  .tm-ndays { font-weight: 650; min-width: 3.4em; }
+  .tm-bar {
+    width: 68px; height: 6px; border-radius: 99px; background: var(--chip);
+    overflow: hidden; flex: none;
+  }
+  .tm-bar-fill { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+  .tm-pct { font-size: 12px; color: var(--muted); min-width: 2.8em; }
+  .tm-essay { font-size: 12.5px; color: var(--muted); text-decoration: none; }
+  .tm-essay:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+
+  .tm-td-pulse { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tm-pulse { display: inline-flex; align-items: center; gap: 8px; }
+  .tm-heat { display: inline-flex; align-items: center; gap: 3px; }
+  .tm-heat i {
+    display: inline-block; width: 6px; height: 13px; border-radius: 2px;
+    background: color-mix(in srgb, var(--fg) 13%, transparent);
+  }
+  .tm-heat i.on { background: var(--tm-terra); }
+  .tm-pnum { font-size: 12px; color: var(--muted); min-width: 2.7em; }
+
+  .tm-td-arts { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tm-artpill {
+    display: inline-block; padding: 1px 9px; line-height: 20px; border-radius: 6px;
+    background: var(--tm-terra-bg); border: 1px solid var(--tm-terra-bd);
+    color: var(--tm-terra); font-size: 12px; font-weight: 650; text-decoration: none;
+    transition: filter .15s, border-color .15s;
+  }
+  .tm-artpill:hover { text-decoration: none; filter: brightness(1.08); border-color: var(--tm-terra); }
+  .tm-dash { color: var(--muted); opacity: .55; font-size: 12.5px; }
+
+  .tm-td-assets { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tm-assets { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+  .tm-ast { display: inline-flex; align-items: center; gap: 4px; cursor: default; }
+  .tm-ic { width: 13.5px; height: 13.5px; stroke-width: 1.85; opacity: .82; }
+  .tm-ast-prod .tm-ic { color: var(--tm-prod); opacity: .92; }
+  .tm-dot { opacity: .55; }
+
+  .tm-td-latest { width: 100%; max-width: 0; min-width: 170px; }
+  .tm-latest {
+    display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: var(--muted); font-size: 12.5px; text-decoration: none;
+  }
+  .tm-latest:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+
+  .tm-hub {
+    margin-top: 18px; padding: 14px 18px;
+    background: var(--prev); border: 1px solid var(--line); border-left: 3px solid var(--tm-terra);
+    border-radius: 10px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px;
+  }
+  .tm-hub-main { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 320px; }
+  .tm-hub-ic { width: 20px; height: 20px; flex: none; color: var(--tm-terra); stroke-width: 1.85; }
+  .tm-hub-copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; }
+  .tm-hub-t { font-size: 14.5px; font-weight: 700; color: var(--fg); }
+  .tm-hub-s { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .tm-hub-btn {
+    flex: none; display: inline-block; padding: 5px 14px; border-radius: 7px;
+    background: var(--tm-terra-bg); border: 1px solid var(--tm-terra-bd);
+    color: var(--tm-terra); font-size: 12.5px; font-weight: 650; text-decoration: none;
+    white-space: nowrap; transition: filter .15s, border-color .15s;
+  }
+  .tm-hub-btn:hover { text-decoration: none; filter: brightness(1.08); border-color: var(--tm-terra); }
+
+  @media (max-width: 720px) {
+    .tm-head { align-items: stretch; }
+    .tm-kpis { width: 100%; }
+    .tm-kpi { flex: 1 1 0; min-width: 84px; padding: 7px 10px; }
+    .tm-kpi-v { font-size: 15px; }
+    .tm-hub { padding: 12px 14px; }
+    .tm-hub-btn { width: 100%; text-align: center; }
+  }
+</style>

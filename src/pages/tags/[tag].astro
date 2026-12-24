@@ -15,11 +15,16 @@ const { tag, days, arts } = Astro.props;
 ---
 <Base wide tkey="tag.title" targs={{ tag, tagk: `tag.${tag}` }}>
   <h1><I k="tag.title" a={{ tag, tagk: `tag.${tag}` }} /></h1>
-  {days.length > 0 && <I tag="p" class="muted" style="margin-bottom:20px" k="days" a={{ n: days.length }} />}
+  {(days.length > 0 || arts.length > 0) && (
+    <p class="muted" style="margin-bottom:20px">
+      {days.length > 0 && <I k="days" a={{ n: days.length }} />}
+      {days.length > 0 && arts.length > 0 && <> · <a href="#articles"><I k={arts.length === 1 ? 'arts.one' : 'arts'} a={{ n: arts.length }} /> ↓</a></>}
+    </p>
+  )}
   {days.length > 0 && <Gallery days={days} />}
-  {arts.length > 0 && <section class="tagarts">
+  {arts.length > 0 && <section class="tagarts" id="articles">
     <h2 class="tagarts-h"><I k="tag.articles" /> · <I k={arts.length === 1 ? 'arts.one' : 'arts'} a={{ n: arts.length }} /></h2>
     <ArticleList articles={arts} showTags={false} />
   </section>}
-  <style>.tagarts { margin-top: 28px; } .tagarts-h { font-size: 18px; margin: 0 0 12px; }</style>
+  <style>.tagarts { margin-top: 28px; scroll-margin-top: 72px; } .tagarts-h { font-size: 18px; margin: 0 0 12px; }</style>
 </Base>
