@@ -26,6 +26,23 @@ takeaways:
     - "委托、执行和验收：每个切片控制在一两千行（含测试），必须能发布并能端到端验收；验收标准在讨论阶段就和切片一起写进决策文档，agent 交付时必须拿出证据，切片汇合处另设更大范围的检查点。"
     - "长 loop：按依赖顺序逐个切片，每个切片开新 session，只读决策文档中相关的部分，实现、自测、附证据、提 PR、走完 review 再合并；互不依赖的切片可多 agent 并行。实现中发现决策站不住，要停下回到讨论阶段修改决策文档，而不是在实现的 session 里就地拐弯。"
   scope: "面向有效代码约 10 万行以上的中大型项目，小型项目不必照搬。上篇只讲失控的成因和讨论阶段的对策，实现与校准、review 和重构留给下篇。决策锚点的具体做法见作者此前的代码审核文章和 write-ai-doc skill。"
+takeaways_en:
+  problem: "In mid-to-large codebases of roughly 100k to several million lines of effective code, letting AI continuously develop and maintain the project unchecked causes gradual rot and loss of control. The author calls \"Chat Driven Development\" (CDD—describing requirements directly in a chat session and having an agent implement immediately) the root of all project rot in the agent era: humans grow dependent on agent proposals until they are \"hijacked\" into rubber-stamp approval machines, while limited context leads agents to unknowingly overturn earlier decisions. Other rot paths include over-defensive code from excessive review, delayed modularization, and decision drift or flip-flopping."
+  viewpoints:
+    - "Small projects under a few tens of thousands of lines can be handed entirely to AI; mid-to-large projects no longer require humans to write code by hand, yet still require engineering discipline to avoid spinning out of control."
+    - "\"Wish-driven\" Chat Driven Development does not work—at least not today—and causes projects to lose control rapidly."
+    - "Persistent memory is the foundation of progress: an agent's built-in project memory is scattered, fragile, and hard to share across different agents; teams need specification docs readable and writable by both humans and agents, with human oversight and sign-off."
+    - "Writing code is a solved problem; a developer's core skill shifts to \"directing coding\"—studying the AI-era software lifecycle and building a better working environment for agents."
+  solutions:
+    - "Project anchors and persistent decisions: maintain a repo directory like docs/ai paired with a helper skill to create a decision anchor for every feature, bug fix, or major investigation, recording decision paths and trade-offs."
+    - "Decision slicing: break complex changes upfront into independently testable, verifiable slices; in practice anywhere from a handful to 20–30 slices stays manageable, and beyond that the feature should be split."
+    - "Separate discussion from delegation: collaborate closely with the agent during the discussion phase to produce the decision doc, then delegate execution so the agent implements and verifies autonomously—a longer-horizon, larger-scale \"plan mode\"."
+    - "Four-quadrant knowledge calibration: before discussing, map out \"known knowns / known unknowns / unknown knowns / unknown unknowns\" with the goal of moving more information into knowns and jointly surfacing unknown unknowns."
+    - "Form your own proposal first: do not open by asking the agent \"give me a plan\"; first work out \"how I would do it\" without AI, then prompt the agent neutrally for its proposal and compare differences to uncover blind spots on both sides. The author spends 70%–80% of total effort in this phase."
+    - "Front-load the \"dirty\" work: for areas unknown to both human and agent, have the agent run a spike or PoC in a clean minimal context to lock down viable paths and evidence before implementation begins."
+    - "Delegation, execution, and verification: keep each slice to ~1,000–2,000 lines (including tests), shippable, and verifiable end-to-end; define acceptance criteria alongside slices in the decision doc, require evidence upon delivery, and place broader checkpoints where slices converge."
+    - "Long loop: execute slices in dependency order, opening a fresh session per slice that reads only the relevant sections of the decision doc, then implements, self-tests, attaches evidence, opens a PR, completes review, and merges; independent slices can run in parallel across multiple agents. If a decision breaks down during implementation, stop and return to the discussion phase to update the decision doc rather than improvising inside the implementation session."
+  scope: "Intended for mid-to-large projects above roughly 100k lines of effective code; small projects do not need this ceremony. Part 1 covers root causes of loss of control and discussion-phase practices, leaving implementation/calibration, review, and refactoring to Part 2. See the author's earlier code-review article and write-ai-doc skill for decision-anchor details."
 ---
 古法手工编程的时代显然已经离我们远去，我相信时至今日，还在坚持自己开个 IDE 或编辑器手写代码的工程师应该已是凤毛麟角了。AI 对软件开发行业的渗透和浸入速度远超想象，我自己周围也充满了各种疑惑：软件开发的出路何在，新时代下人类开发者是否还有必要。
 

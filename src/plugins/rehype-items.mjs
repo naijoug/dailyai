@@ -46,7 +46,11 @@ function takeTranslation(bq) {
   const fp = first && first.tagName === 'p' ? first : null;
   const t0 = fp?.children?.[0];
   if (t0 && t0.type === 'text') { const m = t0.value.match(MARK); if (m) { lang = m[1].toLowerCase(); t0.value = t0.value.slice(m[0].length); } }
-  const children = bq.children.filter((c) => !(c.type === 'text' && !c.value.trim()));
+  const children = bq.children.filter((c) => {
+    if (c.type === 'text' && !c.value.trim()) return false;
+    if (c === fp && fp.children.every((x) => x.type === 'text' && !x.value.trim())) return false;
+    return true;
+  });
   if (!lang) lang = langOf(plain(bq));
   return { lang, children };
 }
@@ -88,6 +92,34 @@ function articleTree(tree) {
       if (tr.children.length && prev && prev.type === 'element' && prev.tagName !== 'div') {
         out.pop();
         const olang = tr.lang === 'zh' ? 'en' : 'zh';
+        if (/^h[1-6]$/.test(prev.tagName)) {
+          let trCh = tr.children;
+          if (trCh.length === 1 && trCh[0].type === 'element') {
+            const inner = trCh[0].children || [];
+            if (inner[0] && inner[0].type === 'text') inner[0].value = inner[0].value.replace(/^#{1,6}\s+/, '');
+            trCh = [el(prev.tagName, {}, inner)];
+          }
+          const a = arrange([prev], olang, { lang: tr.lang, children: trCh });
+          const d = trNode(a.tr); d.properties.className = ['itr', 'atr'];
+          out.push(el('div', { className: ['apara', 'apara-h'], dataOl: olang, dataCur: a.cur }, [el('div', { className: ['atext', 'blp'], lang: a.priLang === 'zh' ? 'zh-CN' : 'en' }, a.pri), d]));
+          continue;
+        }
+        if (['ul', 'ol'].includes(prev.tagName) && tr.children.length === 1 && tr.children[0].type === 'element' && tr.children[0].tagName === prev.tagName) {
+          const origLis = (prev.children || []).filter((x) => x.type === 'element' && x.tagName === 'li');
+          const trLis = (tr.children[0].children || []).filter((x) => x.type === 'element' && x.tagName === 'li');
+          if (origLis.length > 0 && origLis.length === trLis.length) {
+            const pairedLis = origLis.map((oli, i) => {
+              const a = arrange(oli.children || [], olang, { lang: tr.lang, children: trLis[i].children || [] });
+              const d = trNode(a.tr); d.properties.className = ['itr', 'atr'];
+              return el('li', { className: ['apara', 'ali'], dataOl: olang, dataCur: a.cur }, [
+                el('div', { className: ['atext', 'blp'], lang: a.priLang === 'zh' ? 'zh-CN' : 'en' }, a.pri),
+                d,
+              ]);
+            });
+            out.push(el(prev.tagName, { ...prev.properties, className: ['abi-list', prev.tagName === 'ol' ? 'abi-ol' : 'abi-ul'] }, pairedLis));
+            continue;
+          }
+        }
         const a = arrange([prev], olang, tr);
         const d = trNode(a.tr); d.properties.className = ['itr', 'atr'];
         out.push(el('div', { className: ['apara'], dataOl: olang, dataCur: a.cur }, [el('div', { className: ['atext', 'blp'], lang: a.priLang === 'zh' ? 'zh-CN' : 'en' }, a.pri), d]));

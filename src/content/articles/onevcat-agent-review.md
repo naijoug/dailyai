@@ -24,6 +24,21 @@ takeaways:
     - "Review Loop 让 agent 互相审核：main 写简报，独立的 reviewer 给出带编号、严重程度和位置的问题列表，main 逐条修复或用证据拒绝，循环直到 clean；min_rounds 默认为 2，每轮都把完整 diff 当作第一次看到一样重新审核，双方都要拿出证据。reviewer 一般选用与 main 不同的模型。"
     - "用 Prowl workflow 编排自己的审核流程：用 YAML 描述谁参与、按什么顺序做什么，可按 verdict 分支和循环，例如实现前让两个模型轮流审 plan、要求 reviewer 附截图、多个 reviewer 分别关注正确性、性能和安全性。"
   scope: "适合以 agent 为主写代码的个人或团队开发；文中的 docs-ai 和 Review Loop 以作者自己的项目 Prowl 为例。作者也承认，企业开发中审核「背锅」的作用大概仍然存在。"
+takeaways_en:
+  problem: "Once AI leads development, both traditional goals of code review break down: agents can run tireless end-to-end verification and rapidly comprehend an entire repository, while humans neither need to nor can keep up with thousands of lines of AI-generated diffs. Meanwhile, information travels along a longer chain—from human intent through issue/spec, prompt/context, and LLM interpretation to code—introducing \"semantic drift\" at every handoff."
+  viewpoints:
+    - "AI-written code still needs review, just not traditional line-by-line diff inspection."
+    - "Humans add real value only at the two ends of the information chain: the start (true intent that exists solely in the human's mind) and the end (the running artifact)."
+    - "Elevate review upward to requirements and specs, push review downward to the final artifact, and let agents review the intermediate code among themselves."
+    - "The closer semantic drift is caught to its source, the cheaper it is to fix: one ambiguous sentence in a spec can turn into an entire wrong—yet \"near-perfectly implemented\"—abstraction in code."
+    - "Artifact review looks strictly at evidence: \"never trust an agent's conclusions; only trust the evidence the agent provides.\""
+  solutions:
+    - "Elevate review to the spec: read every line of a 100–200-line spec to verify goals and explicit non-goals, alternatives and trade-offs, irreversible changes like public APIs or data migrations, and how correctness will be proven; lock in acceptance criteria at the spec stage. Iterate on the spec across multiple rounds with an agent, and cross-check with different models when needed."
+    - "Push review down to evidence: shift automated verification left and make it mandatory with real commands and outputs; enforce TDD for bug fixes (red first, then green); attach screenshots or screen recordings for UI and hard-to-test areas; distinguish verified results from inferences in reports. Humans then check the evidence against the spec's acceptance criteria."
+    - "Discuss and record specs with docs-ai: maintain numbered directories docs-ai/NNN-<slug>/ in the repo, where 000-plan.md captures the pre-code spec (background, goals/non-goals, design, alternatives, decisions), 001-action.md records what was actually done, deviations, and open issues, and subsequent revisions append as 002+, drafted with the write-ai-doc skill. Skip it for tiny tasks, require every referenced path to actually exist, and never claim unexecuted builds or tests passed."
+    - "Review Loop for agent-to-agent code review: the main agent writes a summary, an independent reviewer produces a numbered issue list with severity and locations, and main fixes each item or refutes it with evidence, looping until clean; min_rounds defaults to 2, re-reviewing the full diff fresh every round with evidence required from both sides. The reviewer typically uses a different model from main."
+    - "Orchestrate custom review pipelines with Prowl workflows: define in YAML who participates, in what order, with verdict-based branching and loops—for example, having two models review a plan before implementation, requiring screenshots from reviewers, or running specialized reviewers for correctness, performance, and security."
+  scope: "Best suited for individual or team workflows where agents write most of the code; docs-ai and Review Loop are illustrated through the author's own project, Prowl. The author also acknowledges that the \"shared blame\" function of code review likely persists in enterprise environments."
 ---
 上一次开这个开发杂谈话题已经是[三年前聊的测试](https://onevcat.com/2023/04/dev-talk-testing/)了。当时的 AI 编程还是 Kite 和 Tabnine 的时代，GH 的 Copilot 还只是一个刚起步的补全工具，ChatGPT 也还是只有单纯的聊天框。那时候的一些见解，今天来看其实还是比较精准地预测了未来，比如：
 

@@ -24,6 +24,21 @@ takeaways:
     - "跨平台设计：按设备编号自动判断平台，主动把 5 个 iOS 专属命令从顶层命令面移到 sim-use ios 下，保证顶层 --help 列出的命令两端都可用。"
     - "多指触控：用 SimulatorKit 私有符号 IndigoHIDMessageForMouseNSEvent 的 9 参数调用形式生成双指 HID 报文，并在验证中发现 iOS 认的是 finger identifier 的连续性、同点 pinch 等于双指 tap 等细节。"
   scope: "面向用 agent 做 iOS / Android 开发、需要让 agent 自己运行和验证 app 的开发者。文中性能数字和实现细节来自作者团队的实践。"
+takeaways_en:
+  problem: "Agents can already write mobile code rapidly, yet verifying correctness still falls back on developers manually running the app, taking screenshots, and feeding issues back to the agent. Mobile platforms are more closed than the Web—with no structured DOM equivalent—while screenshot-plus-multimodal loops are slow and costly, and raw UI tree dumps are huge and frequently miss elements, making verification the bottleneck of the mobile dev loop."
+  viewpoints:
+    - "Code generation is only half of the development loop; accelerating upstream generation 10x amplifies the downstream verification bottleneck 10x."
+    - "Giving agents fast, accurate, reliable, and efficient vision and control over an app largely determines how much of verification they can take over."
+    - "Giving agents a comfortable working environment is key to solving problems efficiently: UI representations should be compact, stable, and diffable, and errors should surface early and specifically."
+    - "Cross-platform does not mean forcing one platform's design onto the other; the top-level CLI surface should expose only capabilities that work on both platforms."
+  solutions:
+    - "sim-use is a cross-platform CLI that lets agents inspect and operate iOS simulators and Android emulators/devices like a human—viewing, tapping, typing, gesturing, screenshotting, and recording—with unified commands, selectors, and JSON output across both platforms."
+    - "Outline: converts the accessibility tree in the CLI layer into a compact text DSL, shrinking a screen from 24 KB / 1,600+ lines to 1.2 KB / under 30 lines; built around byte-level stability, concise selectors (@N, #N, #id), never inventing semantics for the agent, and avoiding forced cross-platform alignment. List detection scores clusters of nodes with uniform height or spacing heuristically and supports selectors like #N@2 to target the second list."
+    - "Quadtree probe: recovers elements missed by accessibility tree traversal yet reachable via objectAtPoint: using an adaptive quadtree that recursively subdivides a coarse grid for hit-testing, paired with rectangular seeding, coverage pruning before XPC calls, and deduplication."
+    - "Daemon architecture: runs a persistent daemon per device over a Unix-domain socket to reuse initialization, saving ~200ms per call on iOS and dropping Android from ~150ms to ~10ms, while handling correctness edge cases such as stale daemons after upgrades, closed simulators, and stdin conflicts."
+    - "Cross-platform design: auto-detects the platform from the device identifier and moves 5 iOS-only commands out of the top-level surface under sim-use ios, ensuring every command listed in top-level --help works on both platforms."
+    - "Multi-touch: invokes SimulatorKit's private symbol IndigoHIDMessageForMouseNSEvent with its 9-argument signature to craft two-finger HID packets, uncovering details during verification such as iOS tracking finger-identifier continuity and a same-point pinch acting as a two-finger tap."
+  scope: "Targeted at developers using agents for iOS/Android development who want agents to run and verify apps autonomously. Performance numbers and implementation details come from the author's team."
 ---
 最近在公司捣鼓了一个工具，叫 [`sim-use`](https://github.com/lycorp-jp/sim-use)：一个跨平台 CLI，让 agent 能在 iOS 和 Android 上高效且准确地”看见画面、点按元素、验证结果”。前段时间它正式开源了，日文版的介绍文章也发在了[公司的 Tech Blog](https://techblog.lycorp.co.jp/ja/20260701b) 上。不过说来有趣，那篇文章的初稿其实是用中文写的，后来才翻译成日文发表；现在再把它从日文”翻译”回中文、发在自己的博客上，多少有点出口转内销的行为艺术。趁着记忆还新鲜，用母语把里面的技术细节好好聊一遍。
 

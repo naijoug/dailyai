@@ -23,13 +23,14 @@ const who = d.handle ? `${d.author} (@${d.handle})` : d.author;
 const translated = hasTranslation(a);
 const mode = d.mode || 'full';
 const tk = d.takeaways;
+const tkEn = d.takeaways_en;
 const tags = d.tags || [];
 const licUrl = d.license_url || (d.license && /CC BY 4\.0/i.test(d.license) ? 'https://creativecommons.org/licenses/by/4.0/' : undefined);
 const zhOnly = d.lang === 'zh' && !translated;
 ---
 <Base title={d.title} description={`${d.title} — ${d.author}`}>
   <meta slot="head" name="robots" content="noindex" />
-  <article class="artp" data-tlang={trLang} data-art-id={a.id}>
+  <article class:list={['artp', { 'is-summary': mode === 'summary' }]} data-tlang={trLang} data-art-id={a.id}>
     <nav class="crumb muted">{d.day ? <a href={url(`/day/${d.day}/`)}><I k="art.day" a={{ d: d.day }} /></a> : <a href={url('/articles/')}><I k="art.list" /></a>} / <I k="art.crumb" /></nav>
     <h1><BL orig={d.lang === 'zh' ? 'zh' : 'en'} en={d.lang === 'zh' ? d.title_tr : d.title} zh={d.lang === 'zh' ? d.title : d.title_tr} /></h1>
     <div class="ameta muted">
@@ -50,10 +51,10 @@ const zhOnly = d.lang === 'zh' && !translated;
     </aside>
     {tk && <section class="atk" aria-labelledby="atk-h">
       <div class="atk-head"><strong id="atk-h">✨ <I k="art.tk.title" /></strong><span class="muted atk-note"><I k="art.tk.note" /></span></div>
-      <div class="atk-sec"><h2><I k="art.tk.problem" /></h2><p>{tk.problem}</p></div>
-      {tk.viewpoints.length > 0 && <div class="atk-sec"><h2><I k="art.tk.viewpoints" /></h2><ul>{tk.viewpoints.map((v) => <li>{v}</li>)}</ul></div>}
-      {tk.solutions.length > 0 && <div class="atk-sec"><h2><I k="art.tk.solutions" /></h2><ol>{tk.solutions.map((v) => <li>{v}</li>)}</ol></div>}
-      {tk.scope && <div class="atk-sec"><h2><I k="art.tk.scope" /></h2><p>{tk.scope}</p></div>}
+      <div class="atk-sec"><h2><I k="art.tk.problem" /></h2><div class="atk-p"><BL orig="zh" zh={tk.problem} en={tkEn?.problem} /></div></div>
+      {tk.viewpoints.length > 0 && <div class="atk-sec"><h2><I k="art.tk.viewpoints" /></h2><ul>{tk.viewpoints.map((v, i) => <li><BL orig="zh" zh={v} en={tkEn?.viewpoints?.[i]} /></li>)}</ul></div>}
+      {tk.solutions.length > 0 && <div class="atk-sec"><h2><I k="art.tk.solutions" /></h2><ol>{tk.solutions.map((v, i) => <li><BL orig="zh" zh={v} en={tkEn?.solutions?.[i]} /></li>)}</ol></div>}
+      {tk.scope && <div class="atk-sec"><h2><I k="art.tk.scope" /></h2><div class="atk-p"><BL orig="zh" zh={tk.scope} en={tkEn?.scope} /></div></div>}
     </section>}
     <div class:list={['abody', { zhonly: zhOnly }]} lang={d.lang === 'zh' ? 'zh-CN' : 'en'}><Content /></div>
     <p class="aback muted"><a href={itemHref}>← {d.day ? <I k="art.day" a={{ d: d.day }} /> : <I k="art.list" />}</a></p>
@@ -76,6 +77,15 @@ const zhOnly = d.lang === 'zh' && !translated;
     .artp.sbs .abody .apara > details.atr > .itr-body { margin:0; }
     .artp.sbs .abody .apara > .atext > :first-child, .artp.sbs .abody .apara > .atext > .lic + * { margin-top:0; }
     .artp.sbs .abody { max-width:none; }
+    .artp.sbs .atk .blx { display:grid; grid-template-columns:1fr 1fr; gap:0 24px; align-items:start; }
+    .artp.sbs .atk .blx > details.itr { display:block; margin:0; }
+    .artp.sbs .atk .blx .itr-body { margin:0; }
+    .artp.sbs .abody .abi-list { list-style:none; padding-left:0; counter-reset:abili; }
+    .artp.sbs .abody li.apara.ali { display:grid; grid-template-columns:1fr 1fr; gap:0 28px; margin:0 0 .75em; counter-increment:abili; }
+    .artp.sbs .abody li.apara.ali > details.atr { display:block; margin:0; }
+    .artp.sbs .abody li.apara.ali > .atext { position:relative; padding-left:1.35em; }
+    .artp.sbs .abody .abi-ul > li.apara.ali > .atext::before { content:"•"; position:absolute; left:.2em; top:0; color:var(--muted); }
+    .artp.sbs .abody .abi-ol > li.apara.ali > .atext::before { content:counter(abili) "."; position:absolute; left:0; top:0; color:var(--muted); font-variant-numeric:tabular-nums; }
   }
   .atoggle.on { color:#c96a4b; } [data-theme=dark] .atoggle.on { color:#e0a38a; }
   .abanner { margin:14px 0 22px; padding:10px 14px; border:1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-left:4px solid var(--accent); border-radius:8px; background:color-mix(in srgb, var(--accent) 7%, transparent); font-size:13.5px; }
@@ -113,8 +123,19 @@ const zhOnly = d.lang === 'zh' && !translated;
   .abody img.oimg-dark { display:none; }
   [data-theme=dark] .abody img.oimg-light { display:none; }
   [data-theme=dark] .abody img.oimg-dark { display:block; }
-  /* 中文原文直出：隐藏原文/译文小图标 */
-  .abody.zhonly .lic { display:none; }
+  /* 中文原文直出：隐藏原文/译文小图标；AI 干货总结与细读要点均为整理摘要，同样不显示原文引号图标 */
+  .abody.zhonly .lic, .atk .lic, .artp.is-summary .abody .lic { display:none; }
+  .abody .atext > :first-child, .abody .atext > .lic + * { margin-top:0; }
+  .abody .atext > :last-child { margin-bottom:0; }
+  .abody .apara-h { margin:1.5em 0 .55em; }
+  .abody .apara-h .atext > h2, .abody .apara-h .atext > h3, .abody .apara-h .atext > h4 { margin:0; }
+  .abody .apara-h > details.atr:not([open]), .abody li.apara.ali > details.atr:not([open]) { display:none; }
+  .abody .apara-h > details.atr[open] { display:block; margin:4px 0 8px; }
+  .abody .apara-h .itr-body h2, .abody .apara-h .itr-body h3, .abody .apara-h .itr-body h4 { margin:0; font-size:1em; font-weight:600; }
+  .abody .abi-list { margin:.6em 0 1.1em; padding-left:1.4em; }
+  .abody li.apara.ali { margin:.45em 0; }
+  .abody li.apara.ali > .atext > p { margin:0; }
+  .abody li.apara.ali > details.atr[open] { display:block; margin:4px 0 6px; }
 </style>
 <script>
   import { tt, onLang } from '../../lib/i18n';

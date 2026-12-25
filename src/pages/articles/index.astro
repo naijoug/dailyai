@@ -55,12 +55,15 @@ function bodyThesis(a: Article): { zh: string; en: string } {
 
 function thesisOf(a: Article): { zh: string; en: string } {
   const tk = a.data.takeaways;
-  if (tk) {
-    const raw = (tk.viewpoints && tk.viewpoints[0]) || tk.problem || '';
-    const cleaned = cleanMd(raw);
-    if (cleaned) {
-      const short = cut(cleaned, 96);
-      return { zh: `「${short}」`, en: `“${cut(cleaned, 120)}”` };
+  const tkEn = a.data.takeaways_en;
+  if (tk || tkEn) {
+    const rawZh = cleanMd((tk?.viewpoints && tk.viewpoints[0]) || tk?.problem || '');
+    const rawEn = cleanMd((tkEn?.viewpoints && tkEn.viewpoints[0]) || tkEn?.problem || rawZh);
+    if (rawZh || rawEn) {
+      return {
+        zh: rawZh ? `「${cut(rawZh, 96)}」` : `“${cut(rawEn, 130)}”`,
+        en: rawEn ? `“${cut(rawEn, 130)}”` : `「${cut(rawZh, 96)}」`,
+      };
     }
   }
   const bt = bodyThesis(a);

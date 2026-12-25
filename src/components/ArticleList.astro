@@ -4,6 +4,7 @@ import { url } from '../lib/posts';
 import { tagSlug } from '../content.config';
 import { isEngineering, type Article } from '../lib/articles';
 import I from './I.astro';
+import L from './L.astro';
 const { articles, showTags = true } = Astro.props as { articles: Article[]; showTags?: boolean };
 ---
 <ul class="alist">
@@ -21,7 +22,7 @@ const { articles, showTags = true } = Astro.props as { articles: Article[]; show
           {d.mode === 'summary' && <span class="abadge"><I k="art.mode.summary" /></span>}
           {d.license && <span>· {d.license}</span>}
         </div>
-        {d.takeaways && <p class="aprob">{d.takeaways.problem}</p>}
+        {(d.takeaways || d.takeaways_en) && <p class="aprob"><L en={d.takeaways_en?.problem || d.takeaways?.problem} zh={d.takeaways?.problem || d.takeaways_en?.problem} /></p>}
         {showTags && (d.tags || []).length > 0 && <div class="atags2">{(d.tags || []).map((tg) => <a class="chip" href={url(`/tags/${tagSlug(tg)}/`)}><I k={`tag.${tg}`} /></a>)}</div>}
       </li>
     );

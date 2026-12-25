@@ -39,6 +39,12 @@ const products = defineCollection({
     mentionExclude: z.array(z.string()).default([]), matchNames: z.array(z.string()).optional(), rankings: z.array(ranking).default([]),
   }),
 });
+const takeawaysSchema = z.object({
+  problem: z.string(),
+  viewpoints: z.array(z.string()).default([]),
+  solutions: z.array(z.string()).default([]),
+  scope: z.string().optional(),
+});
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
   schema: z.object({
@@ -52,12 +58,8 @@ const articles = defineCollection({
     license: z.string().optional(),          // 如 "CC BY 4.0"；省略表示未取得全文授权
     license_url: z.string().url().optional(),
     mode: z.enum(['full', 'summary']).optional(), // full（默认）= 全文；summary = 无全文授权，只放分节细读要点与关键引述
-    takeaways: z.object({
-      problem: z.string(),
-      viewpoints: z.array(z.string()).default([]),
-      solutions: z.array(z.string()).default([]),
-      scope: z.string().optional(),
-    }).optional(),
+    takeaways: takeawaysSchema.optional(),
+    takeaways_en: takeawaysSchema.optional(),
   }),
 });
 // 访谈与播客（docs/interviews.md）：只存摘要要点 + 少量原话引用 + 原文链接，绝不转载全文
