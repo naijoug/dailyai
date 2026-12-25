@@ -644,6 +644,29 @@
         "en": "Global reset took a while longer to propagate, but all done. Tomorrow, we reset again (by EOD).",
         "zh": "全球重置生效得慢了一点，但已经全部完成。明天我们再重置一次（当天结束前）。"
       }
+    },
+    {
+      "id": "2136233307503525904",
+      "platform": "gemini",
+      "at": "2026-12-24T22:51:24.000Z",
+      "kind": "global",
+      "url": "https://x.com/_mohansolo/status/2136233307503525904",
+      "quote": {
+        "en": "Santa is in town with gifts, resetting Gemini quota on Antigravity. We've changed the reset system so your weekly refresh time is unchanged. So if your quota was supposed to reset in a couple days, it still will. Resets should only be positive.",
+        "zh": "Varun Mohan 宣布为 Antigravity 派发圣诞 Gemini 额度重置，并称已升级重置机制：用户原有的每周常规刷新日期保持不变，额外重置只会带来正向增量。"
+      },
+      "source": {
+        "name": "Varun Mohan",
+        "handle": "_mohansolo"
+      },
+      "title": {
+        "en": "Antigravity holiday Gemini quota reset without shifting weekly refresh dates",
+        "zh": "Antigravity 圣诞全员重置 Gemini 额度，且不推迟原有周刷新日"
+      },
+      "scope": {
+        "en": "All Antigravity Gemini users",
+        "zh": "所有 Antigravity Gemini 用户"
+      }
     }
   ],
   "sites": [

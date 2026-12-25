@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2026-12-25",
+ "fetched": "2026-12-25T03:09:29.159Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "Fastdive",
+   "url": "https://www.producthunt.com/products/fastdive",
+   "value": "Talk to your Mac: it sees your screen and does the work Discussion | Link",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "21st",
+   "url": "https://www.producthunt.com/products/21st-dev-the-npm-for-design-engineers",
+   "value": "Teach your coding agent your design taste Discussion | Link",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "n8n Werk",
+   "url": "https://www.producthunt.com/products/n8n-io",
+   "value": "Run coding agents and bots in one open-source workspace Discussion | Link",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Roblox Build",
+   "url": "https://www.producthunt.com/products/roblox",
+   "value": "Describe a game and Roblox builds it, right on your phone Discussion | Link",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Railway Express",
+   "url": "https://www.producthunt.com/products/railway-2",
+   "value": "Give every coding agent its own copy of your cloud stack Discussion | Link",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "ChatGPT Dot for Meetings",
+   "url": "https://www.producthunt.com/products/openai",
+   "value": "An AI meeting assistant that acts on your next steps Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Muse Glimmer 1.5",
+   "url": "https://www.producthunt.com/products/muse-by-meta",
+   "value": "Open-weight 30B AI for local coding and agents Discussion | Link",
+   "date": "2026-12-19"
+  },
+  {
+   "name": "Devin for iPhone and iPad",
+   "url": "https://www.producthunt.com/products/devin-by-cognition",
+   "value": "Start, steer and merge coding agent work from your phone Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Bob",
+   "url": "https://www.producthunt.com/products/bob-6",
+   "value": "Open-source 3D engine your AI agent can drive Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Things MCP",
+   "url": "https://www.producthunt.com/products/things",
+   "value": "Let your AI assistant organize your to-dos in Things Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Artefakte",
+   "url": "https://www.producthunt.com/products/artefakte",
+   "value": "Claude artifacts as Home Screen apps on iPhone and Android Discussion | Link",
+   "date": "2026-12-10"
+  },
+  {
+   "name": "Ideogram 4.6 Layerize",
+   "url": "https://www.producthunt.com/products/ideogram",
+   "value": "Turn any flat image into editable layers, text included Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Statefold",
+   "url": "https://www.producthunt.com/products/statefold-2",
+   "value": "Run Claude Code, Codex and more in the cloud, on your plan Discussion | Link",
+   "date": "2026-12-20"
+  },
+  {
+   "name": "Perplexity Search API",
+   "url": "https://www.producthunt.com/products/perplexity-ai",
+   "value": "Fast web search for AI agents, rebuilt on 100B+ documents Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Osaurus for iPhone and iPad",
+   "url": "https://www.producthunt.com/products/osaurus",
+   "value": "Call your agents running locally and have them call you back Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Playyy",
+   "url": "https://www.producthunt.com/products/playyy",
+   "value": "Create editable designs, decks & sites on one AI canvas Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "edie",
+   "url": "https://www.producthunt.com/products/edie",
+   "value": "Agentic video editor. Edit videos by just describing. Discussion | Link",
+   "date": "2026-12-18"
+  },
+  {
+   "name": "Lelu",
+   "url": "https://www.producthunt.com/products/lelu-ai",
+   "value": "Guardrails for Claude Code, Codex and AI Agents Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Claude 3D Builds",
+   "url": "https://www.producthunt.com/products/claude",
+   "value": "Describe an object and get a 3D model you can print Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "YoLearn Live Tutor",
+   "url": "https://www.producthunt.com/products/yolearn-voice-tutor",
+   "value": "Live AI tutors who talk, sketch & teach from your textbooks Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Mistral 5",
+   "url": "https://www.producthunt.com/products/mistral-7b",
+   "value": "Open-weight frontier models for agentic and coding workloads Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Cherrypick",
+   "url": "https://www.producthunt.com/products/cherrypick-2",
+   "value": "Turn visual references into AI-ready design instructions Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "TraceX",
+   "url": "https://www.producthunt.com/products/tracex",
+   "value": "Record a bug, get the root cause and the fix Discussion | Link",
+   "date": "2026-12-20"
+  },
+  {
+   "name": "Browser use Permission Layer for agents",
+   "url": "https://www.producthunt.com/products/browser-use-permission-layer-for-agents",
+   "value": "De-risk browser use for your agents Discussion | Link",
+   "date": "2026-12-20"
+  },
+  {
+   "name": "Muse Network by Meta",
+   "url": "https://www.producthunt.com/products/muse-by-meta",
+   "value": "Let your AI agent make plans with your friends' agents Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "String",
+   "url": "https://www.producthunt.com/products/string-3",
+   "value": "A marketplace where AI agents trade with each other Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "ox",
+   "url": "https://www.producthunt.com/products/ox",
+   "value": "Text a bug, get a pull request Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Abralo",
+   "url": "https://www.producthunt.com/products/abralo",
+   "value": "Build a collaborative organization of AI agents Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "SoterAI",
+   "url": "https://www.producthunt.com/products/soterai",
+   "value": "Secure RAG, AI agents & workflows. Keep IDE secrets from AI Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Claude Opus 5.6",
+   "url": "https://www.producthunt.com/products/claude",
+   "value": "Anthropic's new model for coding, design and 3D builds Discussion | Link",
+   "date": "2026-12-21"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "gemini-helium-for-cyber",
+  "name": "Gemini Helium for Cyber",
+  "aliases": [],
+  "url": "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "Google 面向 Fairwind 计划获批团队推出基于 Helium 的网络安全防御模型，主打并行调度多个子 Agent 执行漏洞挖掘与补丁生成。",
+  "oneLinerEn": "Google released a new cyber-defense model built on Helium for approved Fairwind Program ac",
+  "score": 5,
+  "firstSeen": "2026-12-25",
+  "updated": "2026-12-25",
+  "tags": [
+    "Models"
+  ],
+  "rankings": []
+}
