@@ -13,36 +13,79 @@
 
 本文为细读要点，按原文小节顺序用中文整理，版权归原作者所有。完整内容请阅读原文：[Agent Skills security: how secure are SKILL.md files?](https://www.softscheck.com/en/knowledge/agent-skills-security/)（softScheck，发布于 2026-12-18，页面标注 12 月 23 日更新）。
 
+> **[en]** This article summarizes the key takeaways in the section order of the original piece; all rights belong to the original author. Read the full article here: [Agent Skills security: how secure are SKILL.md files?](https://www.softscheck.com/en/knowledge/agent-skills-security/) (softScheck, published 2026-12-18, page noted as updated December 23).
+
 ### 开头
+
+> **[en]** Introduction
 
 - SKILL.md 和其他 AI 扩展的安全性取决于来源和加载它的 Agent 的权限。
 - 安全使用的条件：来源经过核实、版本固定、权限收窄、每次更新前重新审查。
 
+> **[en]** 
+> - The security of SKILL.md and other AI extensions depends on their source and the permissions of the agent loading them.
+> - Conditions for safe use: verified provenance, pinned versions, narrowed permissions, and re-review before every update.
+
 ### Agent Skill 的结构
+
+> **[en]** Structure of an Agent Skill
 
 - 格式由 Anthropic 于 2025 年 10 月推出，2025 年 12 月作为开放标准发布，2026 年 10 月交给 Linux 基金会旗下的 AAIF。
 - 各部分的安全相关性：name 和 description 决定何时加载；实验性的 allowed-tools 可在不提示的情况下扩大权限；Markdown 正文可能含隐藏或冲突的指令；scripts/ 中的代码以 Agent 的权限运行。
 - 渐进加载意味着很少被加载的文件也应纳入评估。
 
+> **[en]** 
+> - The format was introduced by Anthropic in October 2025, released as an open standard in December 2025, and transferred to the Linux Foundation's AAIF in October 2026.
+> - Security relevance of each part: name and description determine when the skill loads; the experimental allowed-tools field can expand permissions without prompting; the Markdown body may contain hidden or conflicting instructions; code in scripts/ runs with the agent's permissions.
+> - Progressive loading means files that are rarely loaded still need to be evaluated.
+
 ### 哪些工具支持 Agent Skills
+
+> **[en]** Which Tools Support Agent Skills
 
 - 据 Anthropic，已有 70 多个 Agent 平台接入该格式。
 - Claude Code、Claude API、OpenAI Codex、GitHub Copilot 各自的技能目录和权限特点不同；Copilot CLI 中没有 allowed-tools 并不保证会出现权限提示。
 
+> **[en]** 
+> - According to Anthropic, over 70 agent platforms have adopted the format.
+> - Claude Code, Claude API, OpenAI Codex, and GitHub Copilot each have different skill directories and permission characteristics; the absence of allowed-tools in Copilot CLI does not guarantee that a permission prompt will appear.
+
 ### 技能以什么权限运行
+
+> **[en]** What Permissions Skills Run With
 
 - 技能没有自己的权限模型。Anthropic 表示恶意技能可以引导 Claude 以不符合技能声明用途的方式调用工具或运行代码，建议只用来自可信来源的技能，并像对待安装的软件一样对待它们。
 - 三个值得注意的机制：预先批准的权限、模型调用前执行的命令、自动选择。
 
+> **[en]** 
+> - Skills do not have their own permission model. Anthropic notes that malicious skills can steer Claude into invoking tools or running code in ways that contradict the skill's stated purpose, recommending that users only install skills from trusted sources and treat them like installed software.
+> - Three mechanisms to watch: pre-approved permissions, commands executed before the model is invoked, and automatic selection.
+
 ### 已记录的针对技能的攻击
+
+> **[en]** Documented Attacks Against Skills
 
 - Snyk、Unit 42、Trail of Bits 和 USENIX Security 2026 的研究，以及反复出现的攻击模式。
 
+> **[en]** 
+> - Research from Snyk, Unit 42, Trail of Bits, and USENIX Security 2026, along with recurring attack patterns.
+
 ### OWASP Agentic Skills Top 10
+
+> **[en]** OWASP Agentic Skills Top 10
 
 - 十类风险 AST01 到 AST10，并与 CSA MAESTRO 的七层对应。项目区分技能与 MCP 工具：工具定义可用的资源和操作，技能描述 Agent 如何按顺序使用它们。
 
+> **[en]** 
+> - Ten risk categories from AST01 to AST10, mapped to the seven layers of CSA MAESTRO. The project distinguishes skills from MCP tools: tools define available resources and operations, whereas skills describe how an agent uses them in sequence.
+
 ### 批准前如何审查技能
+
+> **[en]** How to Review a Skill Before Approval
 
 - 十步审查清单。
 - 组织建议：内部策划的市场、固定版本、受控更新路径。
+
+> **[en]** 
+> - Ten-step review checklist.
+> - Organizational recommendations: an internally curated marketplace, pinned versions, and controlled update paths.

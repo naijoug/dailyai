@@ -13,19 +13,37 @@
 
 本文为细读要点，按原文小节顺序用中文整理，版权归原作者所有。完整内容请阅读原文：[The Superpowers plugin is probably making your AI coding agent worse](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/)（Randal S. Olson，2026-12-12）。
 
+> **[en]** Structured reading notes organized by the original sections; all rights belong to the original author. Read the full post: [The Superpowers plugin is probably making your AI coding agent worse](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/) (Randal S. Olson, 2026-12-12).
+
 ### 开头
+
+> **[en]** Introduction
 
 - 作者过去不认同新模型发布就删除指令和技能的建议。
 - Superpowers 给编程 Agent 一组技能，并要求遵循特定开发流程，例如编码前先写规格和实现计划。
 - 作者用 42 个真实编程 issue 检验这套结构是否有帮助。
 
+> **[en]** 
+> - The author previously disagreed with the advice to strip out instructions and skills whenever a new model launches.
+> - Superpowers gives coding agents a set of skills and enforces a specific development workflow, such as writing a spec and implementation plan before coding.
+> - The author tested across 42 real programming issues whether that added structure helps.
+
 ### 我是怎么测试 Superpowers 插件的
+
+> **[en]** How I tested the Superpowers plugin
 
 - 30 个 issue 来自 Longtail-SWE 的 hard 分组，12 个来自 SWE-bench-Live（Python、TypeScript、Go）。
 - 在 Codex 中用 Sol、Terra、Luna 三个模型，分别在装与不装 Superpowers 的情况下运行；补丁须通过所有必需检查才算解决。
 - 基准仓库提供结果、方法和重跑说明。
 
+> **[en]** 
+> - Selected 30 issues from the hard split of Longtail-SWE and 12 from SWE-bench-Live (Python, TypeScript, Go).
+> - Evaluated Sol, Terra, and Luna in Codex both with and without Superpowers; a patch had to pass all required checks to count as solved.
+> - A companion benchmark repository publishes the results, methodology, and reproduction instructions.
+
 ### Superpowers 让 Codex 更慢，也更不容易解决问题
+
+> **[en]** Superpowers made Codex slower and less likely to solve issues
 
 - Sol 和 Terra 装上后解决的 issue 更少，Luna 更多。作者认为它可能更适合较小的模型。
 - 运行时间上升可以理解，因为流程要求写文档、测试和审查。
@@ -33,9 +51,24 @@
 - 他人在 Claude Code 中用 Fable 5.2 重跑，运行时间和估计成本翻倍多，解决率没有提升。
 - 这些结果与作者长期的信念相反：严格的开发实践能让 Agent 做出更好的软件，即使更慢、更贵。
 
+> **[en]** 
+> - Sol and Terra solved fewer issues with Superpowers installed, while Luna solved more—suggesting it may fit smaller models better.
+> - Higher runtime is expected because the workflow requires writing docs, tests, and reviews.
+> - Median token cost per issue for Sol rose from $0.75 to $2.19, and median cost increased across all three models.
+> - An independent rerun in Claude Code with Fable 5.2 more than doubled runtime and estimated cost with no gain in solve rate.
+> - These findings contradicted the author's long-held belief that disciplined development practices help agents build better software even at higher time and cost.
+
 ### 新模型出来时，重新测试你的指令
+
+> **[en]** Re-test your instructions when new models ship
 
 - 作者猜测部分流程在教更强的模型做它们已经会决定的事，但没有逐步拆开验证。
 - 模型可能「长过」自己的指令，这一说法现在对作者更有说服力；他打算测试自己积累在技能和 AGENTS.md 中的规则。
 - 作者还怀疑，告诉 Agent「怎么做」会压缩它以后找到更好解法的空间；聚焦「要做什么」和「什么算好」的指令可能更持久。
 - 结论：升级模型时重新测试指令和技能。
+
+> **[en]** 
+> - The author suspects parts of the workflow prescribe decisions stronger models already make well on their own, though he did not ablate individual steps.
+> - The idea that models can "outgrow" their instructions now feels far more persuasive; he plans to benchmark the rules accumulated in his own skills and `AGENTS.md`.
+> - He also suspects prescribing "how" narrows the space for future models to find better solutions, whereas instructions focused on "what to do" and "what good looks like" should age better.
+> - Bottom line: re-test your instructions and skills whenever you upgrade models.

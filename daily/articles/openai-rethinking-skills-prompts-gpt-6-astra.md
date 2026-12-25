@@ -13,13 +13,24 @@
 
 本文为细读要点，按原文小节顺序用中文整理，版权归原作者所有。完整内容请阅读原文：[Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)（Eric Provencher，OpenAI Developers，2026-09-11）。
 
+> **[en]** Structured reading notes organized by the original sections; all rights belong to the original author. Read the full post: [Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) (Eric Provencher, OpenAI Developers, 2026-09-11).
+
 ### 开头
+
+> **[en]** Introduction
 
 - 模型更强后，过去需要的大量引导不再必要。
 - 一年下来积累的指令分布在 Skills、AGENTS.md 和任务提示词中，都在影响模型如何完成工作。
 - 每次模型发布都值得重新审视这些假设，GPT-6 Astra 尤其如此。
 
+> **[en]** 
+> - As models grow stronger, much of the heavy hand-holding previously required is no longer necessary.
+> - A year's worth of accumulated instructions spread across Skills, `AGENTS.md`, and task prompts all shape how the model does its work.
+> - Every model release is a good moment to revisit those assumptions—especially GPT-6 Astra.
+
 ### 更好的 Skills
+
+> **[en]** Better Skills
 
 - Skill 本质上是存成 Markdown 文件的提示词，也可以打包资源和脚本，最适合针对特定工作流或特定应用的指引。
 - 描述过长、Skill 过多时，Codex 会缩短描述，模型更难选对。
@@ -29,7 +40,18 @@
 - 渐进式披露：多工作流 Skill 的根文档应是最小路由器，指向辅助文档和脚本。
 - 避免写成详尽菜谱；考虑仓库 Skill 会被使用不同模型的其他贡献者的 Agent 读取。
 
+> **[en]** 
+> - A Skill is essentially a prompt stored in a Markdown file that can also bundle resources and scripts, best suited for workflow-specific or app-specific guidance.
+> - When descriptions are too long and there are too many Skills, Codex truncates them, making it harder for the model to pick the right one.
+> - Contradictory descriptions or over-eager triggering language cause the model to load instructions that do not help with the task.
+> - `$skill-creator` guidance has been updated accordingly.
+> - Keep descriptions concise and explicit about when to apply—illustrated by good vs. bad examples for a database migration Skill.
+> - Progressive disclosure: for multi-workflow Skills, keep the root doc as a minimal router pointing to supporting docs and scripts.
+> - Avoid exhaustive step-by-step recipes, and remember that repo Skills are read by other contributors' agents running different models.
+
 ### 保持 AGENTS.md 更新
+
+> **[en]** Keeping AGENTS.md up to date
 
 - AGENTS.md 在模型处理仓库时始终生效，应经常检查每条指令是否仍然需要。
 - 每次编辑前要求读一堆文档或完整仓库地图，对小修小补来说过度；Astra 能自己判断需要读什么。
@@ -37,18 +59,44 @@
 - 以前鼓励运行测试的指令，现在可能导致不必要的测试。
 - Astra 对推进任务可能偏谨慎，可以为安全的流程明确授权。
 
+> **[en]** 
+> - `AGENTS.md` is always active when the model works in a repository, so regularly audit whether every instruction is still needed.
+> - Requiring the model to read a stack of docs or a full repo map before every edit is overkill for small fixes; Astra can decide what it needs to read on its own.
+> - Point to docs conditionally based on the task, and keep those docs up to date.
+> - Legacy prompts that nudge the model to run tests can now cause unnecessary test runs.
+> - Because Astra can be cautious about pushing ahead, explicitly authorize safe workflows.
+
 ### 决策边界
+
+> **[en]** Decision boundaries
 
 - 注意边界的描述方式。过去为防止其他模型未经许可擅自行动而加入的强硬措辞，可能让 Astra 在本可继续的地方停下。
 - Astra 的判断力更好，不会在不确定安全时执行任务，措辞应据此调整。
 
+> **[en]** 
+> - Pay attention to how boundaries are phrased: strict language added to keep earlier models from acting without permission may cause Astra to stop where it could safely proceed.
+> - Astra has stronger judgment and will not act when unsure whether it is safe, so wording should be adjusted accordingly.
+
 ### 持续执行
+
+> **[en]** Sustained execution
 
 - 习惯了 GPT-5.6 Sol 长时间持续执行的人，可能觉得 Astra 在何时停下上更犹豫，完成第一版实现后就回来请人审查。
 - 开始前定义完成标准；把运行实现、检查结果、修复失败写进请求。
 - 要求第一版后停下审查，会让模型更早停止，应确认这是否真的是你需要做的决定。
 - 希望它在第一轮之后继续探索时，说明要探索什么、在哪里停止。
 
+> **[en]** 
+> - Developers used to GPT-5.6 Sol's long autonomous runs may find Astra more hesitant about when to stop, returning for human review right after a first-pass implementation.
+> - Define completion criteria upfront; explicitly include running the implementation, checking results, and fixing failures in the prompt.
+> - Asking it to stop for review after the first pass will make it halt earlier—make sure that is truly a decision you need to make.
+> - When you want it to keep exploring past the first round, specify what to explore and where to stop.
+
 ### 结尾
 
+> **[en]** Closing
+
 - 新模型是清理指令的好机会，可以让 GPT-6 Astra 按文章内容做审查。
+
+> **[en]** 
+> - A new model release is a great opportunity to clean up instructions—and you can ask GPT-6 Astra to audit them using this post's guidance.

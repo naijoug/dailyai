@@ -13,13 +13,24 @@
 
 本文为细读要点，按原文小节顺序用中文整理，版权归原作者所有。完整内容请阅读原文：[Build once, run on any agent: A practical guide to agent skills](https://github.blog/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/)（Andrea Griffiths，GitHub Blog，2026-11-12）。
 
+> **[en]** These are detailed reading notes organized in Chinese following the section order of the original article; all rights remain with the original author. For the full text, please read the original: [Build once, run on any agent: A practical guide to agent skills](https://github.blog/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/) (Andrea Griffiths, GitHub Blog, 2026-11-12).
+
 ### 定义一个任务及其适用时机
+
+> **[en]** Define one task and when it applies
 
 - Skill 有明确的任务、输入和输出时效果最好。
 - Proof Agent：由独立验证者检查 AI 生成的工作，核心规则是自我验证不算验证。
 - 「何时验证」部分说明调用时机，其余指令说明检查内容和所需证据。
 
+> **[en]** 
+> - Skills work best when they have a clear task, inputs, and outputs.
+> - Proof Agent: an independent verifier checks AI-generated work, built on the core rule that self-verification is not verification.
+> - A "When to verify" section explains when to invoke it, while the remaining instructions specify what to check and what evidence is required.
+
 ### 协调多个 Skill 完成更大的工作流
+
+> **[en]** Coordinate multiple Skills for larger workflows
 
 - 判断分散在多人头脑中时，流程依赖这些人的时间和知识。
 - 支持台管道示例：forge-init 发现项目细节并写入清单，其他 Skill 读取清单获取上下文。
@@ -27,33 +38,76 @@
 - 职责分离、共享上下文，改一步只需改一个 Skill。
 - Skill 适合有边界、可重复的工作；需要稳定接口、共享状态、审计记录、长时控制或模型外权限时，应用更合适。
 
+> **[en]** 
+> - When judgment is scattered across multiple people's heads, the workflow depends on their time and knowledge.
+> - Support desk pipeline example: forge-init discovers project details and writes them into a manifest, and other Skills read that manifest for context.
+> - forge-builder coordinates the workflow from issue to PR using forge-dbx and forge-lint, while humans review proposed decisions.
+> - With separated responsibilities and shared context, changing one step only requires updating a single Skill.
+> - Skills fit bounded, repeatable work; when you need stable interfaces, shared state, audit logs, long-running controls, or permissions outside the model, an application is more appropriate.
+
 ### 把项目配置留在 Skill 之外
+
+> **[en]** Keep project configuration outside the Skills
 
 - 清单描述项目、指标存储和平台（引擎、管道框架等），避免把项目名称、数据库、约定写死在 Skill 中。
 - 区分发现的项目细节和团队标准：forge-init 可以发现现有 schema 和代码模式，forge-lint 提供生成代码前要遵守的规则。
 - 发现的模式不自动等于规则，应让人确认。
 - 可移植性检验：别的团队能否换上自己的清单直接使用。
 
+> **[en]** 
+> - A manifest describes the project, metrics store, and platform (engine, pipeline framework, etc.), avoiding hardcoding project names, databases, and conventions inside Skills.
+> - Separate discovered project details from team standards: forge-init discovers existing schemas and code patterns, while forge-lint provides the rules to follow before generating code.
+> - Discovered patterns are not automatically rules and should be confirmed by humans.
+> - Portability test: whether another team can drop in their own manifest and use the Skills directly.
+
 ### 在 Skill 之间共享执行路径
+
+> **[en]** Share execution paths across Skills
 
 - forge-dbx 提供统一的数据平台访问，按清单选择适配器。
 - 清单选择引擎，主机提供访问权限；安装 CLI 和授权属于环境设置。
 
+> **[en]** 
+> - forge-dbx provides unified access to the data platform, selecting an adapter based on the manifest.
+> - The manifest selects the engine while the host provides access; installing CLIs and granting permissions belong to environment setup.
+
 ### 在工作流中放入检查和审批点
+
+> **[en]** Put checks and approval gates in the workflow
 
 - Data Forge 七个阶段，每阶段有人工检查点，schema 变更前需要批准。
 - Proof Agent：验证者不看编码 Agent 的自评，返回 PASS、FAIL 或 PARTIAL 并引用证据。
 - GitHub Action 只做 diff 的静态审查，不执行代码或测试。演示中 block-on-fail 设为 false，发现仅作建议；默认情况下 FAIL 会使检查失败，若该检查是必需的就会阻止合并。
 - 测试结果和合并要求应保留在仓库的 CI 检查和规则中。
 
+> **[en]** 
+> - Data Forge has seven stages, each with a human checkpoint, and requires approval before schema changes.
+> - Proof Agent: the verifier does not see the coding agent's self-assessment, returning PASS, FAIL, or PARTIAL with cited evidence.
+> - The GitHub Action performs only static diff review and does not run code or tests. In the demo, block-on-fail is set to false so findings are advisory; by default, FAIL fails the check and blocks merging if the check is required.
+> - Test results and merge requirements should remain in the repository's CI checks and rules.
+
 ### 为每个客户端打包，再验证安装
+
+> **[en]** Package for each client, then verify the installation
 
 - 多客户端可能意味着同步多份相同指令，用打包脚本从 skills/*/SKILL.md 生成各客户端文件，并用检查模式接入 CI。
 - 客户端的模型、工具、凭据和权限可能不同，安装后要验证识别、加载引用、使用工具和返回证据。
 
+> **[en]** 
+> - Supporting multiple clients can mean keeping multiple copies of the same instructions in sync; use a packaging script to generate each client's files from skills/*/SKILL.md and hook its check mode into CI.
+> - Clients may differ in models, tools, credentials, and permissions, so verify recognition, reference loading, tool usage, and evidence reporting after installation.
+
 ### 构建 Agent Skills 的三条实践
+
+> **[en]** Three practices for building Agent Skills
 
 - 业务上下文放在一个文件中。
 - 相关 Skill 用一致的方式访问平台。
 - 指令引导工作，检查验证结果；需要阻止合并或部署时在仓库规则中配置。
 - 从你厌倦反复解释的任务开始，写下它需要什么、在哪里停止、审查者会看到什么，再换一个 Agent 试用并改进。
+
+> **[en]** 
+> - Keep business context in a single file.
+> - Have related Skills access platforms in a consistent way.
+> - Use instructions to guide work and checks to verify results; configure repository rules when merges or deployments must be blocked.
+> - Start with a task you are tired of explaining repeatedly, write down what it needs, where it should stop, and what reviewers will see, then test and refine it on a different agent.

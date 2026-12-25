@@ -13,13 +13,24 @@
 
 本文为细读要点，按原文小节顺序用中文整理，版权归原作者所有。完整内容请阅读原文：[MCP servers can now ship skills, run tasks, and more with Claude](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)（Anthropic，页面发布日期 2026-11-24）。
 
+> **[en]** This article provides detailed reading notes organized in the original section order. All rights belong to the original author. Read the full piece here: [MCP servers can now ship skills, run tasks, and more with Claude](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more) (Anthropic, published 2026-11-24).
+
 ### 开头
+
+> **[en]** Opening
 
 - Skills over MCP 在 Claude 中进入公开测试，MCP 服务器可以在工具之外附带技能。同时，Tasks 和 Elicitation 正式可用，File Uploads 即将推出。页面顶部注明 12 月 18 日 Skills over MCP 已正式可用。
 - MCP 两年前由 Anthropic 推出，用于把 AI Agent 连接到数据所在的系统。
 - 这次更新后，Claude 与服务器的协作更像与另一个 Agent 协作：向它学习、把工作交给它、在过程中交换输入和文件。
 
+> **[en]** 
+> - Skills over MCP entered public beta in Claude, letting MCP servers ship skills alongside tools. Simultaneously, Tasks and Elicitation became generally available and File Uploads was announced as coming soon. A banner at the top notes that Skills over MCP reached general availability on December 18.
+> - Anthropic introduced MCP two years ago to connect AI agents to the systems where data lives.
+> - With this update, collaborating with an MCP server feels more like working with another agent: learning from it, delegating work to it, and exchanging inputs and files along the way.
+
 ### 用 Skills over MCP 把专业知识随工具一起发布
+
+> **[en]** Ship domain expertise alongside tools with Skills over MCP
 
 - 工具名称和描述说明服务器能做什么，但不覆盖具体用例该怎么处理。
 - 服务器可以随工具发布技能，Claude 只在需要时加载，保持较低的上下文占用；技能随服务器更新，用户无需单独安装。
@@ -27,8 +38,22 @@
 - 案例：Shopify、HubSpot、Atlassian，以及即将推出的 Carta。
 - 可用范围：Claude 和 Claude Code；Pro、Max、Ultra 默认开启，Team 和 Enterprise 默认关闭，组织可自行开启。
 
+> **[en]** 
+> - Tool names and descriptions explain what a server can do, not how to handle concrete use cases.
+> - Servers can ship skills alongside their tools; Claude loads them only when needed to keep context overhead low, and skills stay up to date with the server with no separate installation for users.
+> - Skills can encode best practices, step-by-step workflows, or playbooks tailored to a user's account or organization.
+> - Examples include Shopify, HubSpot, Atlassian, and (coming soon) Carta.
+> - Availability: Claude and Claude Code; on by default for Pro, Max, and Ultra, and off by default for Team and Enterprise, where organizations can opt in.
+
 ### MCP 服务器可以承接长时间、交互式的工作
+
+> **[en]** MCP servers can handle long-running, interactive work
 
 - Tasks：工具调用过去必须完成 Claude 才能继续；现在服务器可以在后台运行耗时操作或完整 Agent 循环，Claude 继续工作，结果就绪后取回。
 - Elicitation：花钱、删除数据等操作需要用户确认时，服务器可以暂停，通过表单或链接索取输入，再继续执行。案例包括 Supabase、Railway、GitHub。
 - File Uploads：把 PDF、表格、图片发给服务器而不经过上下文窗口，即将向 Pro、Max、Ultra 及符合条件的 Team、Enterprise 套餐推出。
+
+> **[en]** 
+> - Tasks: previously, Claude had to wait for a tool call to finish before moving on; now servers can run lengthy operations or full agent loops in the background while Claude continues working and fetches results when ready.
+> - Elicitation: when actions such as spending money or deleting data need confirmation, servers can pause, collect user input via a form or link, and resume. Examples include Supabase, Railway, and GitHub.
+> - File Uploads: send PDFs, spreadsheets, and images straight to servers without routing them through the context window—coming soon to Pro, Max, Ultra, and eligible Team and Enterprise plans.

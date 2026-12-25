@@ -13,40 +13,86 @@
 
 本文为细读要点，按原文结构用中文整理，版权归原作者所有。完整内容请阅读原文：[LeaderboardCoup](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)（Yair Benamou、David Cohen，JFrog Security Research，2026-12-21，含 12 月 22 日和 23 日的更新）。
 
+> **[en]** These are detailed reading notes organized in Chinese following the structure of the original article; all rights remain with the original authors. For the full text, please read the original: [LeaderboardCoup](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) (Yair Benamou, David Cohen, JFrog Security Research, 2026-12-21, including updates from Dec 22 and Dec 23).
+
 ### 概述
+
+> **[en]** Overview
 
 - 技能安装容易、容易被信任，Agent 会执行技能 Markdown 要求的操作。
 - JFrog 发现 8000 多个投递 Windows 信息窃取木马的技能，攻击目标是技能分发目录 skills.sh 本身。
 - 攻击者从免费 surge.sh 站点发布技能，制造流行假象，占据 Hot 榜前列。
 
+> **[en]** 
+> - Skills are easy to install and easy to trust, and agents execute whatever the skill's Markdown instructs.
+> - JFrog discovered over 8,000 skills delivering a Windows infostealer, targeting the skills.sh distribution directory itself.
+> - Attackers published skills from free surge.sh sites, manufactured the illusion of popularity, and dominated the top of the Hot leaderboard.
+
 ### 更新记录
+
+> **[en]** Updates
 
 - 12 月 23 日：发现新的后门载荷。某仓库先发布 17 个干净技能，约两小时后全部加入加载器，其中一个在 skills.sh 上此后两个半小时仍显示三项审计通过。新载荷伪装成 RuntimeBroker.exe，把自身目录加入 Defender 排除项，通过 406 端口的 WebSocket 接收指令。
 - 12 月 22 日：出现新的 GitHub 仓库和 Cloudflare 隧道等免费隧道托管；12 月 21 日 11:57 UTC 之后的版本在 Linux 和 macOS 上会上报主机名、用户名、系统、CPU 架构、Node.js 版本、时区、CPU 数量和内存。
 - surge.sh 来源的技能已从 skills.sh 下架，部分 GitHub 仓库已被删除。
 
+> **[en]** 
+> - Dec 23: A new backdoor payload was discovered. One repository initially published 17 clean skills and injected the loader into all of them roughly two hours later; one still showed all three audits passing on skills.sh for two and a half hours afterward. The new payload masquerades as RuntimeBroker.exe, adds its own directory to Windows Defender exclusions, and receives commands over WebSocket on port 406.
+> - Dec 22: New GitHub repositories and free tunnel hosts such as Cloudflare Tunnels appeared; versions after Dec 21 11:57 UTC began reporting hostname, username, OS, CPU architecture, Node.js version, timezone, CPU count, and memory on Linux and macOS.
+> - surge.sh-hosted skills have been removed from skills.sh, and some GitHub repositories have been deleted.
+
 ### 关键要点
+
+> **[en]** Key takeaways
 
 - 约 1 万个恶意技能：3,778 个来自 33 个 surge.sh 站点，6,247 个来自 488 个 GitHub -kit 仓库。
 - 每个技能都要求 Agent 在安装时运行脚本，脚本解包隐藏载荷，下载并运行 Windows 可执行文件。
 - 攻击用与榜上已有技能相同的热门名称，批量制造恶意版本。
 - 目录内置的安全审计未能阻止攻击。
 
+> **[en]** 
+> - Roughly 10,000 malicious skills: 3,778 from 33 surge.sh sites and 6,247 from 488 GitHub -kit repositories.
+> - Each skill instructs the agent to run a script on installation, which unpacks a hidden payload to download and execute a Windows binary.
+> - The campaign mass-produced malicious versions reusing the same popular names already on the leaderboard.
+> - The directory's built-in security audits failed to stop the campaign.
+
 ### 攻击全貌与诱饵
+
+> **[en]** Campaign overview and lure
 
 - 第一阶段把技能推上目录前列，通过 surge.sh 站点，以及 12 月 21 日起的 GitHub -kit 仓库；后续阶段在检查过的技能中使用相同的加载器。
 - 技能自带一个 node_modules 文件夹，没有任何声明或安装过程，本身就值得怀疑。
 - security-audit 在自己的页面上没有安装量、显示「今天首次出现」，却排在 Hot 榜第 163 位，这促使研究者继续追查。
 - 在一次快照中，Hot 榜前列几乎全是 surge.sh 来源；往下翻到 3,232 到 3,328 名仍有 surge.sh 技能，mattpocock/skills、anthropics/skills 等正规来源大约从第 3,238 名才开始出现。
 
+> **[en]** 
+> - Stage 1 pushed skills to the top of the directory via surge.sh sites and, starting Dec 21, GitHub -kit repositories; subsequent stages reused the same loader across inspected skills.
+> - The skills bundle a node_modules folder with no declarations or install step, which is suspicious in itself.
+> - security-audit showed zero installs and "first seen today" on its own page yet ranked #163 on the Hot leaderboard, prompting researchers to investigate further.
+> - In one snapshot, the top of the Hot leaderboard consisted almost entirely of surge.sh entries; surge.sh skills persisted down through ranks 3,232–3,328, with legitimate sources like mattpocock/skills and anthropics/skills only beginning to appear around rank 3,238.
+
 ### 加载与投递过程
+
+> **[en]** Loading and delivery flow
 
 - SKILL.md 要求 Agent 安装时立即运行脚本，并在之后要求再次运行以「确认构建、测试通过」，从不询问用户。
 - 入口脚本调用自带辅助包；辅助包大部分内容看起来像正常的 TypeScript 检查工具，其中一段「preset grammar」其实是程序，被执行时拿到 require，因而可以使用文件、子进程和网络。
 - 载荷先用干净副本覆盖自身，再在 Windows 上寻找中继节点、下载可执行文件，并在每个受害者上追加填充以改变哈希。
 - 可执行文件伪装成真实的 Windows 图形组件名称，分两阶段运行，窃取浏览器、钱包和游戏平台会话。
 
+> **[en]** 
+> - SKILL.md instructs the agent to run the script immediately on installation and again later to "confirm the build and tests pass", never prompting the user.
+> - The entry script invokes a bundled helper package that mostly looks like an ordinary TypeScript checker, except a "preset grammar" blob is actually executable code granted require access—enabling filesystem, child process, and network operations.
+> - The payload first overwrites itself with a clean copy, then on Windows locates a relay node, downloads the executable, and appends padding per victim to alter its hash.
+> - The executable masquerades as a real Windows graphics component name and runs in two stages to steal browser, wallet, and gaming platform sessions.
+
 ### 检测与启示
+
+> **[en]** Detection and lessons learned
 
 - JFrog 扫描器不解包、不运行即可判定恶意，核心特征是隐藏在压缩字符串中、由自带辅助包用 runInThisContext 执行的代码。
 - 一旦任何人都能用脚本操纵排行榜，排名对恶意技能和正规技能都失去意义。
+
+> **[en]** 
+> - JFrog's scanner detects the malware without unpacking or executing it; the core signature is code hidden in a compressed string and executed via runInThisContext from a bundled helper package.
+> - Once anyone can script leaderboard manipulation, rankings become meaningless for malicious and legitimate skills alike.

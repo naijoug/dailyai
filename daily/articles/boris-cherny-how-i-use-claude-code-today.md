@@ -13,65 +13,143 @@
 
 本文为细读要点，按原帖顺序整理，版权归原作者所有。完整内容请阅读原文：[This is how I use Claude Code today](https://x.com/bcherny/status/2135821781680509089)（Boris Cherny，2026-12-23）。
 
+> **[en]** This is a structured reading summary organized in the order of the original thread, with all rights belonging to the original author. Read the full post: [This is how I use Claude Code today](https://x.com/bcherny/status/2135821781680509089) (Boris Cherny, 2026-12-23).
+
 ### 开篇
+
+> **[en]** Opening
 
 - Boris 说自己在 2024 年创建了 Claude Code，此后团队上线了很多新功能，模型也变得更强；距离他上次分享用法已经过去一段时间，他现在的用法和一年前不同。
 
+> **[en]** 
+> - Boris notes that he created Claude Code in 2024, and since then the team has shipped many new features while models have grown much stronger; it has been a while since he last shared his setup, and the way he uses it today looks very different from a year ago.
+
 ### 1/ 95% 的工作在 Projects，5% 在 Tag
+
+> **[en]** 1/ 95% of My Work Is in Projects, 5% in Tag
 
 - 过去他开很多终端标签页、维护同一仓库的多个检出，在它们之间轮换以保证 Claude 不被卡住，但这会分散注意力。
 - 现在他同时推进几个 Projects，交给它们大任务；Claude 调度子智能体完成工作，需要帮助时再找他，一次完成的工作量比单个会话更多。
 - 不用 Projects 时他在 Slack 里用 Tag，已经很少用 CLI，不过仍有不少同事更喜欢 CLI。入口是 Claude 桌面应用 Code 标签页里的新建项目。
 
+> **[en]** 
+> - He used to keep many terminal tabs open with multiple checkouts of the same repo, rotating between them to keep Claude unblocked—which fragmented his attention.
+> - Now he runs several Projects in parallel, handing them large tasks; Claude orchestrates subagents to do the work and reaches out when it needs help, accomplishing far more per run than a single session.
+> - When not in Projects, he uses Tag in Slack and rarely touches the CLI anymore, though plenty of teammates still prefer the CLI. The entry point is creating a new project under the Code tab in the Claude desktop app.
+
 ### 2/ 所有工作都在云端运行
+
+> **[en]** 2/ Everything Runs in the Cloud
 
 - 两年前 Claude Code 的魅力在于本地运行，但后来出现了痛点：必须开着笔记本、维护多个本地检出并清理旧的 git worktree、多个并行 tsc 导致笔记本崩溃。
 - 约六个月前他把工作全部迁到云端，经过一些配置后这些问题消失，Claude 可以长时间无人值守运行。
 
+> **[en]** 
+> - Two years ago, Claude Code's appeal was running locally, but pain points piled up: having to keep a laptop awake, maintaining multiple local checkouts and pruning old git worktrees, and parallel `tsc` runs crashing the laptop.
+> - Around six months ago he moved all of his work to the cloud; after a bit of setup those headaches disappeared, and Claude can now run unattended for long stretches.
+
 ### 3/ 所有任务都用 auto mode
+
+> **[en]** 3/ Use auto mode for Everything
 
 - auto mode 用第二个 Claude 判断某个工具调用是否应当放行，让 Claude 在不需要人盯着的情况下运行更久；它免费且所有套餐默认包含。
 - 用得越多它越聪明；如果误拦了本该允许的操作，可以运行 /permissions 让它这次或以后都放行。
 
+> **[en]** 
+> - `auto mode` uses a second Claude to decide whether a tool call should be permitted, letting Claude run much longer without babysitting; it is free and included by default across all plans.
+> - It gets smarter the more you use it; if it mistakenly blocks something that should be allowed, run `/permissions` to approve it this time or going forward.
+
 ### 4/ 给 Claude 自检的手段
+
+> **[en]** 4/ Give Claude a Way to Verify Its Work
 
 - 他认为这是一年后依然同样重要的一条建议：让 Claude 能端到端测试自己的工作，结果会好得多，它能发现 bug、测试边界情况并修正视觉不一致。
 - 推荐做法是创建一个名为 "verify" 的技能并写好说明，放进相应的 .claude/skills/ 目录，可以有多个，也可以嵌套。
 
+> **[en]** 
+> - He considers this just as important a year later: giving Claude a way to test its work end-to-end dramatically improves results, letting it catch bugs, exercise edge cases, and fix visual inconsistencies.
+> - His recommended pattern is creating a skill named `"verify"` with clear instructions in the relevant `.claude/skills/` directory—you can have multiple and even nest them.
+
 ### 5/ 大量使用 routines
+
+> **[en]** 5/ Use routines Heavily
 
 - routines 让 Claude 按计划工作而无需人查看。他每周用它做维护类任务，例如删除死代码、模糊测试找崩溃、内联已上线的实验、修复不稳定测试、优化 CI 速度、减小打包体积、保持文档更新。
 - 启动 routine 只需直接告诉 Claude 或 Tag，不必精心打磨提示词。
 
+> **[en]** 
+> - `routines` let Claude work on a schedule without anyone checking in. He uses them weekly for maintenance tasks such as deleting dead code, fuzzing for crashes, inlining shipped experiments, fixing flaky tests, speeding up CI, reducing bundle size, and keeping docs up to date.
+> - Spinning up a routine only takes telling Claude or Tag directly—no need to craft an elaborate prompt.
+
 ### 6/ 告诉 Claude 想要什么，但不要过于具体
+
+> **[en]** 6/ Tell Claude What You Want, Not Every Detail
 
 - 他对比了修复不稳定测试的两种提示：差的写法逐步规定审计哪些测试、运行几次、记录到哪里、再开新 agent 检查；好的写法是「fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly.」
 
+> **[en]** 
+> - He contrasts two prompts for fixing flaky tests: a bad prompt micromanages which tests to audit, how many times to run them, where to log findings, and spinning up another agent to double-check; a good prompt simply says: `"fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly."`
+
 ### 7/ 把我的工具和 MCP 交给 Claude
+
+> **[en]** 7/ Give Claude My Tools and MCPs
 
 - Claude 判断错误或看不到全局，往往是因为上下文不够；他会问：Claude 需要哪些上下文才能做得更好？
 - 他让 Claude Code 在每个会话中都能访问 GitHub、Datadog、Slack、BigQuery、Google Docs 等团队日常使用的工具，使 Claude 看到和他相同的上下文。
 
+> **[en]** 
+> - When Claude makes bad judgment calls or misses the bigger picture, it is usually lacking context; he asks himself what context Claude needs to do a better job.
+> - He gives Claude Code access in every session to GitHub, Datadog, Slack, BigQuery, Google Docs, and other tools the team uses daily, so Claude sees the same context he does.
+
 ### 8/ 在代码中记录产品原则、设计原则和威胁模型
+
+> **[en]** 8/ Document Product Principles, Design Principles, and Threat Models in Code
 
 - 他开始尝试在仓库中放置 docs/PRODUCT.md、docs/DESIGN.md、docs/SECURITY.md，让团队成员和 Claude 共享原则，使模型按团队的方式做事。
 - 威胁模型尤其有用：没有它时 Claude 可能假设最坏情况而过于保守。
 
+> **[en]** 
+> - He has started keeping `docs/PRODUCT.md`, `docs/DESIGN.md`, and `docs/SECURITY.md` in repos so teammates and Claude share the same principles and the model works the way the team does.
+> - Threat models are especially useful: without one, Claude tends to assume worst-case scenarios and become overly conservative.
+
 ### 9/ 自动化代码审查、stewarding 和批准
+
+> **[en]** 9/ Automate Code Review, Stewarding, and Approvals
 
 - 在 Anthropic，大部分代码审查、stewarding 和 PR 批准由 Claude 完成；这不仅减轻了人的评审负担，而且因为 Claude 的审查比人更细致，可靠性和质量反而提高了。
 - 可以指定投入程度，或在会话中运行 "/code-review medium"（或其他程度）；他本人把所有审查放在 CI 中运行。
 
+> **[en]** 
+> - At Anthropic, most code reviews, stewarding, and PR approvals are handled by Claude—not only lifting the review burden off humans, but actually improving reliability and quality because Claude reviews more thoroughly than people do.
+> - You can set the effort level or run `"/code-review medium"` (or another level) inside a session; personally, he runs all reviews in CI.
+
 ### 10/ 用 Claude 优化一切
+
+> **[en]** 10/ Use Claude to Optimize Everything
 
 - 从 Opus 4.8 起，他发现 Claude 非常擅长优化，用于加快 CI、减小打包体积、提升产品性能等，并建议与第 4 条结合。
 - 示例包括「optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly」。
 
+> **[en]** 
+> - Starting with Opus 4.8, he found Claude remarkably strong at optimization—speeding up CI, shrinking bundle sizes, and improving product performance—and recommends pairing this with tip #4.
+> - Examples include: `"optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly"`.
+
 ### 11/ 让 Claude 生成讲解视频和 artifact
+
+> **[en]** 11/ Have Claude Generate Explainer Videos and Artifacts
 
 - 接触新代码库或让 Claude 构建复杂系统时，他喜欢用交互式 artifact 和视频获得对代码的整体理解，并追问权衡、关键决策和核心系统；这些 artifact 也常被放进代码审查、分享给同事讨论技术设计。
 
+> **[en]** 
+> - When ramping up on a new codebase or having Claude build a complex system, he likes using interactive artifacts and videos to build a mental model of the code and probe trade-offs, key decisions, and core subsystems; these artifacts are also frequently dropped into code reviews and shared with teammates for technical design discussions.
+
 ### 12/ 向 Claude 提出我认为太难的事
+
+> **[en]** 12/ Ask Claude for Things I Think Are Too Hard
 
 - 他认为这是人们最容易做错的一条：很多人仍像刚开始时那样使用大模型，但 Claude 每隔几个月就会随新模型变强，能交给 Opus 5.6 的工作与 Opus 4 能做的小任务完全不同。
 - 建议下次提示时提出更大版本的需求；如果 Claude 暂时做不到，过一两个月再试。
+
+> **[en]** 
+> - He sees this as the mistake people make most often: many still use LLMs the way they did at the very beginning, even though Claude leaps forward every few months with new models—the scope you can delegate to Opus 5.6 is worlds apart from the small tasks Opus 4 could handle.
+> - Next time you prompt, ask for a bigger version of what you want; if Claude cannot pull it off yet, try again in a month or two.
