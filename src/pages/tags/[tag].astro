@@ -1,30 +1,1004 @@
 ---
+// 标签时间线详情页（方案 1 · 脉搏时间轴 / Pulse Chronicle，连续不断线）
 import Base from '../../layouts/Base.astro';
-import Gallery from '../../components/Gallery.astro';
-import { allDays } from '../../lib/days';
-import { TAGS, tagSlug } from '../../content.config';
-import { allArticles } from '../../lib/articles';
-import ArticleList from '../../components/ArticleList.astro';
 import I from '../../components/I.astro';
+import L from '../../components/L.astro';
+import { url } from '../../lib/posts';
+import { TAGS } from '../../content.config';
+import { iattr } from '../../lib/i18n';
+import { allTagTimelines, type TagEntry, type TagTimeline } from '../../lib/tag-timeline';
+
 export async function getStaticPaths() {
-  const days = await allDays();
-  const arts = await allArticles();
-  return TAGS.map((tag) => ({ params: { tag: tagSlug(tag) }, props: { tag, days: days.filter((d) => d.tags.includes(tag)), arts: arts.filter((a) => (a.data.tags || []).includes(tag)) } })).filter((x) => x.props.days.length || x.props.arts.length);
+  const map = await allTagTimelines();
+  return TAGS.map((tag) => {
+    const tl = map.get(tag)!;
+    return { params: { tag: tl.slug }, props: { tl } };
+  }).filter((x) => x.props.tl.entries.length > 0);
 }
-const { tag, days, arts } = Astro.props;
+
+const { tl } = Astro.props as { tl: TagTimeline };
+
+const PAGE_SIZE = 40;
+const initialEntries = tl.entries.slice(0, PAGE_SIZE);
+const hasMoreInit = tl.entries.length > PAGE_SIZE;
+
+// 按日期分组用于首屏 SSR
+type DayGroup = { day: string; md: string; year: string; showYear: boolean; wd: number; entries: TagEntry[] };
+function groupByDay(list: TagEntry[]): DayGroup[] {
+  const groups: DayGroup[] = [];
+  const firstYear = list[0]?.day.slice(0, 4) || '';
+  let prevYear = firstYear;
+  for (const e of list) {
+    let g = groups[groups.length - 1];
+    if (!g || g.day !== e.day) {
+      const yr = e.day.slice(0, 4);
+      g = { day: e.day, md: e.day.slice(5), year: yr, showYear: yr !== prevYear, wd: e.wd, entries: [] };
+      prevYear = yr;
+      groups.push(g);
+    }
+    g.entries.push(e);
+  }
+  return groups;
+}
+const initialGroups = groupByDay(initialEntries);
+
+const PRODS_PREVIEW = 7;
+const extraProdCount = Math.max(0, tl.prods.length - PRODS_PREVIEW);
+const pulseWindow = tl.pulse30.length || 30;
+
+// 精简客户端 JSON 负载（支持全量筛选、搜索与渐进加载）
+const compactPayload = tl.entries.map((e) => {
+  const o: Record<string, unknown> = {
+    k: e.kind === 'article' ? 'a' : e.kind === 'interview' ? 'i' : e.kind === 'x' ? 'x' : 't',
+    d: e.day,
+    w: e.wd,
+    h: e.href,
+    zt: e.zhTitle,
+  };
+  if (e.enTitle && e.enTitle !== e.zhTitle) o.et = e.enTitle;
+  if (e.zhBody) o.zb = e.zhBody;
+  if (e.enBody && e.enBody !== e.zhBody) o.eb = e.enBody;
+  if (e.score) o.s = e.score;
+  if (e.artNo) o.no = e.artNo;
+  if (e.artMode) o.m = e.artMode === 'summary' ? 's' : 'f';
+  if (e.author) o.au = e.author;
+  if (e.vpCount) o.vp = e.vpCount;
+  if (e.solCount) o.so = e.solCount;
+  if (e.ivKind) o.ik = e.ivKind === 'podcast' ? 'p' : 'a';
+  if (e.show) o.sh = e.show;
+  if (e.guests) o.gu = e.guests;
+  if (e.duration) o.du = e.duration;
+  if (e.host) o.ho = e.host;
+  if (e.sourceUrl) o.su = e.sourceUrl;
+  if (e.itemNum) o.in = e.itemNum;
+  return o;
+});
+
+const safeJson = JSON.stringify({
+  dayBase: url('/day/'),
+  pageSize: PAGE_SIZE,
+  items: compactPayload,
+}).replace(/</g, '\\u003c');
+
+const searchArgs = { tag: tl.tag, tagk: `tag.${tl.tag}` };
 ---
-<Base wide tkey="tag.title" targs={{ tag, tagk: `tag.${tag}` }}>
-  <h1><I k="tag.title" a={{ tag, tagk: `tag.${tag}` }} /></h1>
-  {(days.length > 0 || arts.length > 0) && (
-    <p class="muted" style="margin-bottom:20px">
-      {days.length > 0 && <I k="days" a={{ n: days.length }} />}
-      {days.length > 0 && arts.length > 0 && <> · <a href="#articles"><I k={arts.length === 1 ? 'arts.one' : 'arts'} a={{ n: arts.length }} /> ↓</a></>}
-    </p>
-  )}
-  {days.length > 0 && <Gallery days={days} />}
-  {arts.length > 0 && <section class="tagarts" id="articles">
-    <h2 class="tagarts-h"><I k="tag.articles" /> · <I k={arts.length === 1 ? 'arts.one' : 'arts'} a={{ n: arts.length }} /></h2>
-    <ArticleList articles={arts} showTags={false} />
-  </section>}
-  <style>.tagarts { margin-top: 28px; scroll-margin-top: 72px; } .tagarts-h { font-size: 18px; margin: 0 0 12px; }</style>
+<Base wide tkey="tag.title" targs={{ tag: tl.tag, tagk: `tag.${tl.tag}` }}>
+  <section class="ttl" data-ttl-root data-tag={tl.tag}>
+    <nav class="ttl-crumb" aria-label="Breadcrumb" data-pagefind-ignore>
+      <a class="ttl-back" href={url('/tags/')}>← <I k="ttl.back" /></a>
+      <span class="ttl-sep" aria-hidden="true">/</span>
+      <span class="ttl-cur">#<I k={`tag.${tl.tag}`} /></span>
+    </nav>
+
+    <header class="ttl-head">
+      <div class="ttl-head-main">
+        <h1 class="ttl-h1">
+          <span class="ttl-hash" aria-hidden="true">#</span><I k={`tag.${tl.tag}`} />
+        </h1>
+        <p class="ttl-stats muted">
+          <I k="ttl.stat.items" a={{ n: tl.entries.length }} />
+          {tl.dayCount > 0 && <> · <I k="ttl.stat.days" a={{ n: tl.dayCount }} /></>}
+          {tl.artCount > 0 && <> · <I k="ttl.stat.arts" a={{ n: tl.artCount }} /></>}
+          {tl.ivCount > 0 && <> · <I k="ttl.stat.ivs" a={{ n: tl.ivCount }} /></>}
+          {tl.prods.length > 0 && <> · <I k="ttl.stat.prods" a={{ n: tl.prods.length }} /></>}
+        </p>
+      </div>
+      {tl.pulse30.length > 0 && (
+        <div class="ttl-pulse" data-pagefind-ignore>
+          <span class="ttl-pulse-l"><I k="ttl.pulse.label" a={{ t: pulseWindow }} /></span>
+          <span class="ttl-heat" role="img" {...iattr({ 'aria-label': 'ttl.pulse.label' }, { t: pulseWindow })}>
+            {tl.pulse30.map((p) => (
+              <i
+                class:list={[{ on: p.on, hi: p.count >= 3 }]}
+                title={p.count > 0 ? `${p.date} · ${p.count}` : p.date}
+              ></i>
+            ))}
+          </span>
+        </div>
+      )}
+    </header>
+
+    {tl.prods.length > 0 && (
+      <div class="ttl-prods" data-ttl-prods data-pagefind-ignore>
+        <span class="ttl-prods-l"><I k="ttl.prods.label" a={{ n: tl.prods.length }} /></span>
+        <div class="ttl-prod-list">
+          {tl.prods.map((p, idx) => (
+            <a
+              class="ttl-prod"
+              href={p.href}
+              data-prod-extra={idx >= PRODS_PREVIEW ? '1' : undefined}
+              hidden={idx >= PRODS_PREVIEW}
+            >
+              <i aria-hidden="true"></i>
+              <span>{p.name}</span>
+            </a>
+          ))}
+        </div>
+        {extraProdCount > 0 && (
+          <button
+            type="button"
+            class="ttl-prods-more"
+            data-ttl-prods-toggle
+            data-extra={extraProdCount}
+            aria-expanded="false"
+          >
+            <I k="ttl.prods.more" a={{ n: extraProdCount }} /> →
+          </button>
+        )}
+      </div>
+    )}
+
+    <div class="ttl-bar" id="articles" data-pagefind-ignore>
+      <div class="ttl-pills" role="group" aria-label="Timeline filters">
+        <button type="button" class="ttl-pill on" data-ttl-f="all" aria-pressed="true">
+          <I k="ttl.f.all" /> <span class="ttl-cnt">{tl.entries.length}</span>
+        </button>
+        {tl.artCount > 0 && (
+          <button type="button" class="ttl-pill" data-ttl-f="a" aria-pressed="false">
+            <span class="ttl-g g-a" aria-hidden="true">◆</span>
+            <I k="ttl.f.art" /> <span class="ttl-cnt">{tl.artCount}</span>
+          </button>
+        )}
+        {tl.xCount > 0 && (
+          <button type="button" class="ttl-pill" data-ttl-f="x" aria-pressed="false">
+            <span class="ttl-g g-x" aria-hidden="true">●</span>
+            <I k="ttl.f.x" /> <span class="ttl-cnt">{tl.xCount}</span>
+          </button>
+        )}
+        {tl.techCount > 0 && (
+          <button type="button" class="ttl-pill" data-ttl-f="t" aria-pressed="false">
+            <span class="ttl-g g-t" aria-hidden="true">●</span>
+            <I k="ttl.f.tech" /> <span class="ttl-cnt">{tl.techCount}</span>
+          </button>
+        )}
+        {tl.ivCount > 0 && (
+          <button type="button" class="ttl-pill" data-ttl-f="i" aria-pressed="false">
+            <span class="ttl-g g-i" aria-hidden="true">◆</span>
+            <I k="ttl.f.iv" /> <span class="ttl-cnt">{tl.ivCount}</span>
+          </button>
+        )}
+        {tl.topCount > 0 && (
+          <button type="button" class="ttl-pill ttl-pill-top" data-ttl-top aria-pressed="false">
+            <span class="ttl-g g-top" aria-hidden="true">★</span>
+            <I k="ttl.f.top" />
+          </button>
+        )}
+      </div>
+
+      <label class="ttl-search">
+        <span class="ttl-sic" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          data-ttl-q
+          autocomplete="off"
+          spellcheck="false"
+          {...iattr({ placeholder: 'ttl.search', 'aria-label': 'ttl.search' }, searchArgs)}
+        />
+      </label>
+    </div>
+
+    <div class="ttl-status" data-ttl-status hidden data-pagefind-ignore>
+      <span data-ttl-shown></span>
+      <button type="button" class="ttl-reset-link" data-ttl-reset><I k="ttl.reset" /></button>
+    </div>
+
+    <div class="ttl-stream" data-ttl-stream data-empty={initialGroups.length === 0 ? '1' : '0'}>
+      {initialGroups.map((g) => (
+        <section class="ttl-day" data-day={g.day}>
+          <aside class="ttl-date">
+            {g.showYear && <span class="ttl-yr">{g.year}</span>}
+            <a class="ttl-md" href={url(`/day/${g.day}/`)} title={g.day}>{g.md}</a>
+            <span class="ttl-dsub">
+              <I k={`ttl.wd.${g.wd}`} /> · <span data-day-cnt><I k="ttl.day.cnt" a={{ n: g.entries.length }} /></span>
+            </span>
+          </aside>
+          <div class="ttl-cards">
+            {g.entries.map((e) => (
+              <div class="ttl-row">
+                <span
+                  class:list={[
+                    'ttl-node',
+                    e.kind === 'article' || e.kind === 'interview' ? 'diamond' : 'dot',
+                    `k-${e.kind === 'article' ? 'a' : e.kind === 'interview' ? 'i' : e.kind === 'x' ? 'x' : 't'}`,
+                  ]}
+                  aria-hidden="true"
+                ></span>
+
+                {e.kind === 'article' ? (
+                  <article class="ttl-card is-art">
+                    <div class="ttl-meta">
+                      <span class="ttl-badge-art">
+                        <I k={e.artMode === 'summary' ? 'ttl.art.sum' : 'ttl.art.full'} />
+                      </span>
+                      <span class="ttl-by">
+                        {e.artNo && <>NO.{e.artNo}</>}
+                        {e.artNo && e.author && <> · </>}
+                        {e.author}
+                      </span>
+                      {e.host && <span class="ttl-right ttl-host">{e.host}</span>}
+                    </div>
+                    <h2 class="ttl-title">
+                      <a href={e.href}><L en={e.enTitle} zh={e.zhTitle} /></a>
+                    </h2>
+                    {(e.zhBody || e.enBody) && (
+                      <blockquote class="ttl-quote">
+                        <L en={e.enBody || e.zhBody} zh={e.zhBody || e.enBody} />
+                      </blockquote>
+                    )}
+                    <div class="ttl-foot">
+                      <span class="ttl-fstat">
+                        {(e.vpCount || 0) > 0 || (e.solCount || 0) > 0 ? (
+                          <I k="art.arch.stats" a={{ v: e.vpCount || 0, s: e.solCount || 0 }} />
+                        ) : (
+                          <I k="art.arch.fulltext" />
+                        )}
+                      </span>
+                      <a class="ttl-cta" href={e.href}>
+                        <I k={e.artMode === 'summary' ? 'ttl.art.open.sum' : 'ttl.art.open.full'} />
+                      </a>
+                    </div>
+                  </article>
+                ) : e.kind === 'interview' ? (
+                  <article class="ttl-card is-iv">
+                    <div class="ttl-meta">
+                      <span class:list={['tlb', e.ivKind === 'podcast' ? 'tl-podcast' : 'tl-interview']}>
+                        <I k={e.ivKind === 'podcast' ? 'iv.kind.podcast' : 'iv.kind.article'} />
+                      </span>
+                      {e.score && (
+                        <span class:list={['ascore', e.score >= 5 ? 's5' : e.score >= 4 ? 's4' : '']}>{e.score}</span>
+                      )}
+                      <span class="ttl-by">
+                        {e.show}
+                        {e.guests && <> · {e.guests}</>}
+                      </span>
+                      {(e.duration || e.host) && (
+                        <span class="ttl-right ttl-host">{e.duration || e.host}</span>
+                      )}
+                    </div>
+                    <h2 class="ttl-title">
+                      <a href={e.href}><L en={e.enTitle} zh={e.zhTitle} /></a>
+                    </h2>
+                    {(e.zhBody || e.enBody) && (
+                      <p class="ttl-body"><L en={e.enBody || e.zhBody} zh={e.zhBody || e.enBody} /></p>
+                    )}
+                    <div class="ttl-foot">
+                      <span class="ttl-fstat"></span>
+                      <a class="ttl-cta is-iv" href={e.href}><I k="ttl.iv.open" /></a>
+                    </div>
+                  </article>
+                ) : (
+                  <article class:list={['ttl-card', e.kind === 'x' ? 'is-x' : 'is-tech']}>
+                    <div class="ttl-meta">
+                      <span class:list={['tlb', e.kind === 'x' ? 'tl-x' : 'tl-news']}>
+                        <I k={e.kind === 'x' ? 'ttl.f.x' : 'ttl.f.tech'} />
+                      </span>
+                      {e.score && (
+                        <span class:list={['ascore', e.score >= 5 ? 's5' : e.score >= 4 ? 's4' : '']}>{e.score}</span>
+                      )}
+                      {e.host && (
+                        e.sourceUrl ? (
+                          <a class="ttl-host ttl-host-link" href={e.sourceUrl} target="_blank" rel="noopener noreferrer">{e.host}</a>
+                        ) : (
+                          <span class="ttl-host">{e.host}</span>
+                        )
+                      )}
+                      {e.itemNum && (
+                        <a class="ttl-right ttl-ref" href={e.href}>
+                          <I k={e.kind === 'x' ? 'ttl.ref.x' : 'ttl.ref.tech'} a={{ md: g.md, n: e.itemNum }} />
+                        </a>
+                      )}
+                    </div>
+                    <h2 class="ttl-title">
+                      <a href={e.href}><L en={e.enTitle} zh={e.zhTitle} /></a>
+                    </h2>
+                    {(e.zhBody || e.enBody) && (
+                      <p class="ttl-body"><L en={e.enBody || e.zhBody} zh={e.zhBody || e.enBody} /></p>
+                    )}
+                  </article>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div class="ttl-empty" data-ttl-empty hidden data-pagefind-ignore>
+      <p><I k="ttl.empty" /></p>
+      <button type="button" class="ttl-more-btn" data-ttl-reset-empty><I k="ttl.reset" /></button>
+    </div>
+
+    <div class="ttl-more-wrap" data-ttl-more-wrap hidden={!hasMoreInit} data-pagefind-ignore>
+      <button type="button" class="ttl-more-btn" data-ttl-more>
+        <I k="ttl.more" a={{ r: Math.max(0, tl.entries.length - PAGE_SIZE) }} />
+      </button>
+    </div>
+    <div class="ttl-sentinel" data-ttl-sentinel aria-hidden="true"></div>
+  </section>
+
+  <script type="application/json" data-ttl-data set:html={safeJson}></script>
 </Base>
+
+<script>
+  import { getLang, tt, onLang } from '../../lib/i18n';
+
+  interface CompactEntry {
+    k: 'a' | 'i' | 'x' | 't';
+    d: string;
+    w: number;
+    h: string;
+    zt: string;
+    et?: string;
+    zb?: string;
+    eb?: string;
+    s?: number;
+    no?: string;
+    m?: 's' | 'f';
+    au?: string;
+    vp?: number;
+    so?: number;
+    ik?: 'a' | 'p';
+    sh?: string;
+    gu?: string;
+    du?: string;
+    ho?: string;
+    su?: string;
+    in?: number;
+  }
+
+  interface Payload {
+    dayBase: string;
+    pageSize: number;
+    items: CompactEntry[];
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-ttl-root]');
+  const dataEl = document.querySelector<HTMLScriptElement>('script[data-ttl-data]');
+  if (root && dataEl) {
+    const data = JSON.parse(dataEl.textContent || '{}') as Payload;
+    const allItems = data.items || [];
+    const PAGE = data.pageSize || 40;
+    const dayBase = data.dayBase || '/day/';
+
+    const streamEl = root.querySelector<HTMLElement>('[data-ttl-stream]')!;
+    const emptyEl = root.querySelector<HTMLElement>('[data-ttl-empty]')!;
+    const moreWrap = root.querySelector<HTMLElement>('[data-ttl-more-wrap]')!;
+    const moreBtn = root.querySelector<HTMLButtonElement>('[data-ttl-more]')!;
+    const sentinel = root.querySelector<HTMLElement>('[data-ttl-sentinel]')!;
+    const statusEl = root.querySelector<HTMLElement>('[data-ttl-status]')!;
+    const shownEl = root.querySelector<HTMLElement>('[data-ttl-shown]')!;
+    const qInput = root.querySelector<HTMLInputElement>('[data-ttl-q]')!;
+    const fBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-ttl-f]')];
+    const topBtn = root.querySelector<HTMLButtonElement>('[data-ttl-top]');
+    const prodsToggle = root.querySelector<HTMLButtonElement>('[data-ttl-prods-toggle]');
+
+    // 预构建搜索索引
+    const hay = allItems.map((it) =>
+      [it.zt, it.et, it.zb, it.eb, it.au, it.sh, it.gu, it.ho, it.d, it.no ? `no.${it.no}` : '']
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase(),
+    );
+
+    let activeKind: 'all' | 'a' | 'x' | 't' | 'i' = 'all';
+    let onlyTop = false;
+    let query = '';
+    let filtered: CompactEntry[] = allItems;
+    let renderedCount = Math.min(PAGE, allItems.length);
+    let lastRenderedYear = allItems[0]?.d.slice(0, 4) || '';
+
+    const esc = (s: string) =>
+      s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const pick = (zh?: string, en?: string) => {
+      const l = getLang();
+      return l === 'zh' ? (zh || en || '') : (en || zh || '');
+    };
+
+    function renderRowHtml(e: CompactEntry): string {
+      const md = e.d.slice(5);
+      const isDiamond = e.k === 'a' || e.k === 'i';
+      const node = `<span class="ttl-node ${isDiamond ? 'diamond' : 'dot'} k-${e.k}" aria-hidden="true"></span>`;
+      const title = esc(pick(e.zt, e.et));
+      const body = esc(pick(e.zb, e.eb));
+
+      if (e.k === 'a') {
+        const isSum = e.m === 's';
+        const badge = esc(tt(isSum ? 'ttl.art.sum' : 'ttl.art.full'));
+        const byParts = [e.no ? `NO.${esc(e.no)}` : '', e.au ? esc(e.au) : ''].filter(Boolean).join(' · ');
+        const host = e.ho ? `<span class="ttl-right ttl-host">${esc(e.ho)}</span>` : '';
+        const quote = body ? `<blockquote class="ttl-quote">${body}</blockquote>` : '';
+        const fstat = (e.vp || 0) > 0 || (e.so || 0) > 0
+          ? esc(tt('art.arch.stats', { v: e.vp || 0, s: e.so || 0 }))
+          : esc(tt('art.arch.fulltext'));
+        const cta = esc(tt(isSum ? 'ttl.art.open.sum' : 'ttl.art.open.full'));
+        return `<div class="ttl-row">${node}<article class="ttl-card is-art"><div class="ttl-meta"><span class="ttl-badge-art">${badge}</span><span class="ttl-by">${byParts}</span>${host}</div><h2 class="ttl-title"><a href="${esc(e.h)}">${title}</a></h2>${quote}<div class="ttl-foot"><span class="ttl-fstat">${fstat}</span><a class="ttl-cta" href="${esc(e.h)}">${cta}</a></div></article></div>`;
+      }
+
+      if (e.k === 'i') {
+        const isPod = e.ik === 'p';
+        const badge = esc(tt(isPod ? 'iv.kind.podcast' : 'iv.kind.article'));
+        const scoreHtml = e.s ? `<span class="ascore ${e.s >= 5 ? 's5' : e.s >= 4 ? 's4' : ''}">${e.s}</span>` : '';
+        const byParts = [e.sh ? esc(e.sh) : '', e.gu ? esc(e.gu) : ''].filter(Boolean).join(' · ');
+        const right = e.du || e.ho ? `<span class="ttl-right ttl-host">${esc(e.du || e.ho || '')}</span>` : '';
+        const bodyHtml = body ? `<p class="ttl-body">${body}</p>` : '';
+        const cta = esc(tt('ttl.iv.open'));
+        return `<div class="ttl-row">${node}<article class="ttl-card is-iv"><div class="ttl-meta"><span class="tlb ${isPod ? 'tl-podcast' : 'tl-interview'}">${badge}</span>${scoreHtml}<span class="ttl-by">${byParts}</span>${right}</div><h2 class="ttl-title"><a href="${esc(e.h)}">${title}</a></h2>${bodyHtml}<div class="ttl-foot"><span class="ttl-fstat"></span><a class="ttl-cta is-iv" href="${esc(e.h)}">${cta}</a></div></article></div>`;
+      }
+
+      const isX = e.k === 'x';
+      const badge = esc(tt(isX ? 'ttl.f.x' : 'ttl.f.tech'));
+      const scoreHtml = e.s ? `<span class="ascore ${e.s >= 5 ? 's5' : e.s >= 4 ? 's4' : ''}">${e.s}</span>` : '';
+      const hostHtml = e.ho
+        ? (e.su
+            ? `<a class="ttl-host ttl-host-link" href="${esc(e.su)}" target="_blank" rel="noopener noreferrer">${esc(e.ho)}</a>`
+            : `<span class="ttl-host">${esc(e.ho)}</span>`)
+        : '';
+      const refHtml = e.in
+        ? `<a class="ttl-right ttl-ref" href="${esc(e.h)}">${esc(tt(isX ? 'ttl.ref.x' : 'ttl.ref.tech', { md, n: e.in }))}</a>`
+        : '';
+      const bodyHtml = body ? `<p class="ttl-body">${body}</p>` : '';
+      return `<div class="ttl-row">${node}<article class="ttl-card ${isX ? 'is-x' : 'is-tech'}"><div class="ttl-meta"><span class="tlb ${isX ? 'tl-x' : 'tl-news'}">${badge}</span>${scoreHtml}${hostHtml}${refHtml}</div><h2 class="ttl-title"><a href="${esc(e.h)}">${title}</a></h2>${bodyHtml}</article></div>`;
+    }
+
+    function makeDaySection(day: string, wd: number, showYear: boolean): HTMLElement {
+      const sec = document.createElement('section');
+      sec.className = 'ttl-day';
+      sec.dataset.day = day;
+      sec.dataset.wd = String(wd);
+      const yr = day.slice(0, 4);
+      const md = day.slice(5);
+      sec.innerHTML = `<aside class="ttl-date">${showYear ? `<span class="ttl-yr">${esc(yr)}</span>` : ''}<a class="ttl-md" href="${esc(dayBase + day + '/')}" title="${esc(day)}">${esc(md)}</a><span class="ttl-dsub">${esc(tt('ttl.wd.' + wd))} · <span data-day-cnt></span></span></aside><div class="ttl-cards"></div>`;
+      return sec;
+    }
+
+    function updateDayCount(sec: HTMLElement) {
+      const cnt = sec.querySelectorAll('.ttl-row').length;
+      const el = sec.querySelector<HTMLElement>('[data-day-cnt]');
+      if (el) el.textContent = tt('ttl.day.cnt', { n: cnt });
+    }
+
+    function appendBatch(slice: CompactEntry[]) {
+      let curSec = streamEl.lastElementChild as HTMLElement | null;
+      let curDay = curSec?.dataset.day || '';
+      for (const item of slice) {
+        if (!curSec || curDay !== item.d) {
+          const yr = item.d.slice(0, 4);
+          const showYear = Boolean(lastRenderedYear && yr !== lastRenderedYear);
+          lastRenderedYear = yr;
+          curSec = makeDaySection(item.d, item.w, showYear);
+          curDay = item.d;
+          streamEl.appendChild(curSec);
+        }
+        const cards = curSec.querySelector<HTMLElement>('.ttl-cards')!;
+        cards.insertAdjacentHTML('beforeend', renderRowHtml(item));
+        updateDayCount(curSec);
+      }
+    }
+
+    function syncChrome() {
+      const total = filtered.length;
+      const shown = Math.min(renderedCount, total);
+      const rem = Math.max(0, total - shown);
+      const isFiltered = activeKind !== 'all' || onlyTop || query.length > 0;
+
+      streamEl.dataset.empty = total === 0 ? '1' : '0';
+      emptyEl.hidden = total > 0;
+      moreWrap.hidden = rem === 0;
+      if (rem > 0) moreBtn.textContent = tt('ttl.more', { r: rem });
+
+      statusEl.hidden = !isFiltered;
+      if (isFiltered) shownEl.textContent = tt('ttl.shown', { n: total, t: allItems.length });
+
+      for (const b of fBtns) {
+        const on = b.dataset.ttlF === activeKind;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      }
+      if (topBtn) {
+        topBtn.classList.toggle('on', onlyTop);
+        topBtn.setAttribute('aria-pressed', String(onlyTop));
+      }
+    }
+
+    function rerender(resetPage = true) {
+      const q = query.trim().toLowerCase();
+      filtered = [];
+      for (let i = 0; i < allItems.length; i++) {
+        const it = allItems[i];
+        if (activeKind !== 'all' && it.k !== activeKind) continue;
+        if (onlyTop && (it.s || 0) < 4) continue;
+        if (q && !hay[i].includes(q)) continue;
+        filtered.push(it);
+      }
+      renderedCount = resetPage ? Math.min(PAGE, filtered.length) : Math.min(renderedCount, filtered.length);
+      streamEl.innerHTML = '';
+      lastRenderedYear = filtered[0]?.d.slice(0, 4) || '';
+      if (renderedCount > 0) appendBatch(filtered.slice(0, renderedCount));
+      syncChrome();
+    }
+
+    function loadMore() {
+      if (renderedCount >= filtered.length) return;
+      const next = Math.min(filtered.length, renderedCount + PAGE);
+      appendBatch(filtered.slice(renderedCount, next));
+      renderedCount = next;
+      syncChrome();
+    }
+
+    // 筛选事件
+    for (const b of fBtns) {
+      b.addEventListener('click', () => {
+        activeKind = (b.dataset.ttlF || 'all') as typeof activeKind;
+        rerender(true);
+      });
+    }
+    topBtn?.addEventListener('click', () => {
+      onlyTop = !onlyTop;
+      rerender(true);
+    });
+    qInput.addEventListener('input', () => {
+      query = qInput.value;
+      rerender(true);
+    });
+    const doReset = () => {
+      activeKind = 'all';
+      onlyTop = false;
+      query = '';
+      qInput.value = '';
+      rerender(true);
+    };
+    root.querySelector('[data-ttl-reset]')?.addEventListener('click', doReset);
+    root.querySelector('[data-ttl-reset-empty]')?.addEventListener('click', doReset);
+    moreBtn.addEventListener('click', loadMore);
+
+    // 关联产品条展开 / 收起
+    if (prodsToggle) {
+      let expanded = false;
+      const extraCount = Number(prodsToggle.dataset.extra || 0);
+      const paintProdToggle = () => {
+        prodsToggle.textContent = expanded ? tt('ttl.prods.less') : `${tt('ttl.prods.more', { n: extraCount })} →`;
+        prodsToggle.setAttribute('aria-expanded', String(expanded));
+      };
+      prodsToggle.addEventListener('click', () => {
+        expanded = !expanded;
+        root.querySelectorAll<HTMLElement>('[data-prod-extra]').forEach((el) => { el.hidden = !expanded; });
+        paintProdToggle();
+      });
+      onLang(paintProdToggle);
+    }
+
+    // 键盘快捷键 `/` 聚焦筛选，Escape 清空
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const a = document.activeElement;
+        if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT')) return;
+        e.preventDefault();
+        qInput.focus();
+      } else if (e.key === 'Escape' && document.activeElement === qInput) {
+        if (qInput.value) {
+          query = '';
+          qInput.value = '';
+          rerender(true);
+        } else {
+          qInput.blur();
+        }
+      }
+    });
+
+    // 滚动自动加载更多
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((en) => en.isIntersecting) && renderedCount < filtered.length) loadMore();
+        },
+        { rootMargin: '420px 0px' },
+      );
+      io.observe(sentinel);
+    }
+
+    // 兼容 /tags/ 矩阵页的长文直达锚点 /tags/<slug>/#articles
+    const applyHash = () => {
+      if (location.hash === '#articles' && fBtns.some((b) => b.dataset.ttlF === 'a')) {
+        activeKind = 'a';
+        rerender(true);
+      }
+    };
+    applyHash();
+    window.addEventListener('hashchange', applyHash);
+
+    // 切换语言时重绘已渲染卡片与状态文案
+    onLang(() => {
+      rerender(false);
+    });
+  }
+</script>
+
+<style is:global>
+  .ttl {
+    --ttl-terra: #c96a4b;
+    --ttl-terra-bg: rgba(201, 106, 75, .11);
+    --ttl-terra-bd: rgba(201, 106, 75, .34);
+    --ttl-iv: #6b3fb3;
+    --ttl-prod: #21794a;
+    --ttl-spine: rgba(55, 53, 47, .16);
+    --ttl-rail: 86px;
+    --ttl-gutter: 32px;
+    --ttl-spine-x: 101px;
+  }
+  [data-theme=dark] .ttl {
+    --ttl-terra: #e0a38a;
+    --ttl-terra-bg: rgba(224, 163, 138, .15);
+    --ttl-terra-bd: rgba(224, 163, 138, .35);
+    --ttl-iv: #cdb2f2;
+    --ttl-prod: #8fd6ac;
+    --ttl-spine: rgba(255, 255, 255, .14);
+  }
+
+  /* 面包屑 */
+  .ttl-crumb {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--muted); margin: 0 0 10px;
+  }
+  .ttl-back { color: var(--accent); text-decoration: none; }
+  .ttl-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .ttl-sep { opacity: .5; }
+  .ttl-cur { color: var(--muted); }
+
+  /* 头部 + 30 期活跃脉冲 */
+  .ttl-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 14px 24px; margin-bottom: 18px;
+  }
+  .ttl-head-main {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; min-width: 0;
+  }
+  .ttl-h1 {
+    font-size: 34px; font-weight: 700; line-height: 1.25; margin: 0; letter-spacing: -.015em;
+  }
+  .ttl-hash { color: var(--ttl-terra); margin-right: 4px; font-weight: 600; }
+  .ttl-stats { margin: 0; font-size: 13.5px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+
+  .ttl-pulse {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none;
+  }
+  .ttl-pulse-l { font-size: 11.5px; color: var(--muted); line-height: 1.2; }
+  .ttl-heat { display: inline-flex; align-items: center; gap: 3px; }
+  .ttl-heat i {
+    display: inline-block; width: 5px; height: 14px; border-radius: 2px;
+    background: color-mix(in srgb, var(--fg) 13%, transparent);
+    transition: transform .12s;
+  }
+  .ttl-heat i.on { background: color-mix(in srgb, var(--ttl-terra) 72%, transparent); }
+  .ttl-heat i.on.hi { background: var(--ttl-terra); }
+
+  /* 关联产品条 */
+  .ttl-prods {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;
+    background: var(--prev); border: 1px solid var(--line); border-radius: 10px;
+    padding: 9px 14px; margin-bottom: 16px;
+  }
+  .ttl-prods-l {
+    font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; flex: none;
+  }
+  .ttl-prod-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1 1 240px; min-width: 0; }
+  .ttl-prod {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 2px 10px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line);
+    color: var(--fg); font-size: 12px; line-height: 20px; text-decoration: none;
+    transition: background .12s, border-color .12s;
+  }
+  .ttl-prod[hidden] { display: none; }
+  .ttl-prod i {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--ttl-prod); flex: none;
+  }
+  .ttl-prod:hover { background: var(--hover); border-color: color-mix(in srgb, var(--ttl-prod) 45%, var(--line)); text-decoration: none; }
+  .ttl-prods-more {
+    margin-left: auto; flex: none; background: none; border: none; padding: 2px 6px;
+    font: inherit; font-size: 12px; color: var(--muted); cursor: pointer; border-radius: 6px;
+  }
+  .ttl-prods-more:hover { color: var(--fg); background: var(--hover); }
+
+  /* 筛选与搜索条 */
+  .ttl-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 14px; margin-bottom: 22px; scroll-margin-top: 72px;
+  }
+  .ttl-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .ttl-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 12px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line); color: var(--muted);
+    font: inherit; font-size: 12.5px; line-height: 1.5; cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
+    font-variant-numeric: tabular-nums;
+  }
+  .ttl-pill:hover { background: var(--hover); color: var(--fg); }
+  .ttl-pill.on {
+    background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 650;
+  }
+  .ttl-pill.on .ttl-cnt { opacity: .82; }
+  .ttl-pill.ttl-pill-top.on {
+    background: var(--ttl-terra-bg); color: var(--ttl-terra); border-color: var(--ttl-terra-bd);
+  }
+  .ttl-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ttl-cnt { opacity: .72; font-size: 11.5px; }
+  .ttl-g { font-size: 10px; line-height: 1; }
+  .ttl-g.g-a { color: var(--ttl-terra); }
+  .ttl-g.g-x { color: var(--b1f); }
+  .ttl-g.g-t { color: var(--b2f); }
+  .ttl-g.g-i { color: var(--ttl-iv); }
+  .ttl-g.g-top { color: #d49b2a; font-size: 11px; }
+  .ttl-pill.on .ttl-g { color: currentColor; }
+
+  .ttl-search {
+    position: relative; display: flex; align-items: center; flex: 0 1 250px; min-width: 190px;
+  }
+  .ttl-sic {
+    position: absolute; left: 10px; color: var(--muted); font-size: 14px; pointer-events: none;
+  }
+  .ttl-search input {
+    width: 100%; background: var(--prev); color: var(--fg);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px 5px 28px; font: inherit; font-size: 12.5px; line-height: 1.5;
+    transition: border-color .15s, background .15s;
+  }
+  .ttl-search input:focus { outline: none; border-color: var(--ttl-terra-bd); background: var(--card); }
+  .ttl-search input::placeholder { color: var(--muted); opacity: .8; }
+
+  .ttl-status {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12.5px; color: var(--muted); margin: -10px 0 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ttl-status[hidden] { display: none; }
+  .ttl-reset-link {
+    background: none; border: none; padding: 0; font: inherit; font-size: 12.5px;
+    color: var(--ttl-terra); cursor: pointer;
+  }
+  .ttl-reset-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* 连续脉搏时间轴 —— 整条 .ttl-stream 单一贯穿纵线，跨日永不断裂 */
+  .ttl-stream {
+    position: relative;
+  }
+  .ttl-stream::before {
+    content: '';
+    position: absolute;
+    left: var(--ttl-spine-x);
+    top: 23px;
+    bottom: 18px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--ttl-spine);
+    pointer-events: none;
+  }
+  .ttl-stream[data-empty="1"]::before { display: none; }
+
+  .ttl-day {
+    display: grid;
+    grid-template-columns: var(--ttl-rail) minmax(0, 1fr);
+    column-gap: var(--ttl-gutter);
+    align-items: start;
+    padding-bottom: 24px;
+  }
+  .ttl-day:last-child { padding-bottom: 0; }
+
+  .ttl-date {
+    position: sticky;
+    top: 72px;
+    text-align: right;
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ttl-yr {
+    font-size: 11px; font-weight: 600; color: var(--ttl-terra); line-height: 1.2;
+  }
+  .ttl-md {
+    font-size: 14.5px; font-weight: 700; color: var(--fg); line-height: 1.3;
+    text-decoration: none;
+  }
+  .ttl-md:hover { color: var(--ttl-terra); text-decoration: none; }
+  .ttl-dsub {
+    font-size: 11.5px; color: var(--muted); line-height: 1.35; white-space: nowrap;
+  }
+
+  .ttl-cards {
+    display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  }
+  /* 无边框包装层：让 .ttl-node 相对 .ttl-row 精确定位在纵线正中，不受卡片左边框粗细影响 */
+  .ttl-row {
+    position: relative; min-width: 0;
+  }
+  .ttl-node {
+    position: absolute; z-index: 2; pointer-events: none; box-sizing: border-box;
+    border: 2px solid var(--bg);
+  }
+  /* 桌面几何：.ttl-row 起点 = 86 + 32 = 118px；纵线中心 = 101 + 1 = 102px；偏移 = -16px */
+  .ttl-node.dot {
+    left: -21px; top: 18px; width: 10px; height: 10px; border-radius: 50%;
+  }
+  .ttl-node.diamond {
+    left: -21.5px; top: 17.5px; width: 11px; height: 11px; border-radius: 2px;
+    transform: rotate(45deg);
+  }
+  .ttl-node.k-a { background: var(--ttl-terra); }
+  .ttl-node.k-i { background: var(--ttl-iv); }
+  .ttl-node.k-x { background: var(--b1f); }
+  .ttl-node.k-t { background: var(--b2f); }
+
+  /* 卡片样式 */
+  .ttl-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 18px;
+    transition: background .14s, border-color .14s;
+    min-width: 0;
+  }
+  .ttl-card:hover {
+    background: var(--hover);
+    border-color: color-mix(in srgb, var(--fg) 18%, transparent);
+  }
+  .ttl-card.is-art {
+    border-left: 3px solid var(--ttl-terra);
+  }
+  .ttl-card.is-art:hover {
+    border-color: var(--ttl-terra-bd);
+    border-left-color: var(--ttl-terra);
+  }
+  .ttl-card.is-iv {
+    border-left: 3px solid var(--ttl-iv);
+  }
+
+  .ttl-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+    font-size: 12px; line-height: 1.4; margin-bottom: 7px; min-width: 0;
+  }
+  .ttl-badge-art {
+    display: inline-block; padding: 1px 8px; line-height: 19px; border-radius: 5px;
+    background: var(--ttl-terra-bg); border: 1px solid var(--ttl-terra-bd);
+    color: var(--ttl-terra); font-size: 11.5px; font-weight: 650; white-space: nowrap;
+  }
+  .ttl-by { color: var(--muted); font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ttl-host {
+    color: var(--muted); font-size: 12px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34ch;
+  }
+  .ttl-host-link { text-decoration: none; }
+  .ttl-host-link:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+  .ttl-right { margin-left: auto; flex: none; }
+  .ttl-ref {
+    font-size: 12px; color: var(--accent); text-decoration: none; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .ttl-ref:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .ttl-title {
+    margin: 0; font-size: 15.5px; font-weight: 650; line-height: 1.48;
+    color: var(--fg); overflow-wrap: anywhere;
+  }
+  .ttl-card.is-art .ttl-title { font-size: 16.5px; }
+  .ttl-title a { color: inherit; text-decoration: none; }
+  .ttl-title a:hover { color: var(--ttl-terra); text-decoration: none; }
+  .ttl-card.is-x .ttl-title a:hover,
+  .ttl-card.is-tech .ttl-title a:hover { color: var(--accent); }
+
+  .ttl-quote {
+    margin: 10px 0 0; padding: 9px 13px;
+    background: var(--prev);
+    border-left: 2px solid var(--ttl-terra-bd);
+    border-radius: 0 7px 7px 0;
+    font-size: 13.5px; line-height: 1.65; color: var(--fg); opacity: .9;
+  }
+  .ttl-body {
+    margin: 6px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--muted);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ttl-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 10px; font-size: 12px;
+  }
+  .ttl-fstat { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ttl-cta {
+    color: var(--ttl-terra); font-weight: 650; text-decoration: none; white-space: nowrap;
+  }
+  .ttl-cta.is-iv { color: var(--ttl-iv); }
+  .ttl-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* 空状态 & 加载更多 */
+  .ttl-empty {
+    text-align: center; padding: 48px 16px; color: var(--muted);
+    border: 1px dashed var(--line); border-radius: 10px;
+  }
+  .ttl-empty[hidden] { display: none; }
+  .ttl-empty p { margin: 0 0 14px; font-size: 14px; }
+
+  .ttl-more-wrap {
+    margin-top: 22px; text-align: center;
+    padding-left: calc(var(--ttl-rail) + var(--ttl-gutter));
+  }
+  .ttl-more-wrap[hidden] { display: none; }
+  .ttl-more-btn {
+    background: var(--prev); color: var(--fg); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 20px; font: inherit; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: background .14s, border-color .14s;
+  }
+  .ttl-more-btn:hover { background: var(--hover); border-color: var(--ttl-terra-bd); }
+  .ttl-sentinel { height: 1px; }
+
+  /* 移动端响应式：纵线保持左对齐贯穿不断 */
+  @media (max-width: 720px) {
+    .ttl-head { align-items: flex-start; }
+    .ttl-pulse { align-items: flex-start; }
+    .ttl-h1 { font-size: 28px; }
+    .ttl-search { flex: 1 1 100%; min-width: 0; }
+  }
+  @media (max-width: 640px) {
+    .ttl {
+      --ttl-spine-x: 6px;
+    }
+    .ttl-prods {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 10px 12px;
+      gap: 8px;
+    }
+    .ttl-prod-list {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+    .ttl-prods-more {
+      margin-left: 0;
+      padding-left: 0;
+    }
+    .ttl-stream::before {
+      top: 12px;
+      bottom: 14px;
+    }
+    .ttl-day {
+      display: block;
+      padding-left: 24px;
+      padding-bottom: 20px;
+    }
+    .ttl-date {
+      position: static;
+      text-align: left;
+      padding-top: 0;
+      margin-bottom: 8px;
+      flex-direction: row;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .ttl-node.dot { left: -22px; top: 16px; }
+    .ttl-node.diamond { left: -22.5px; top: 15.5px; }
+    .ttl-card { padding: 12px 14px; }
+    .ttl-more-wrap { padding-left: 24px; }
+    .ttl-host { max-width: 18ch; }
+  }
+</style>
