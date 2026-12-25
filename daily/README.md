@@ -7,6 +7,16 @@
 
 ## 2026 年 12 月
 
+### 2026-12-25 · 星期五
+
+Google Antigravity 圣诞重置全员 Gemini 额度，且不推迟常规周刷新；马斯克称 Grok 4.8 改用 1.8T 循环架构模型，圣诞后不久推出测试版；Gemini Helium for Cyber
+
+🆕 今日新品：Gemini Helium for Cyber、Neutrino-2、Things MCP +1
+
+AI Hot 9 · Tech 13 · ⭐ 16 条高分
+
+[→ 查看当天详情](2026/12/2026-12-25.md)
+
 ### 2026-12-24 · 星期四
 
 Claude Code 创始人 Boris Cherny 分享他如今如何使用 Claude Code；Claude Code 的 Projects 现在可以互相发消息；智谱在 Hugging Face 开源 GLM-5.4 权重
@@ -25,11 +35,11 @@ Mistral Discovery；METR 发布针对 Anthropic 内部模型的控制与对齐�
 
 🆕 今日新品：Mistral Discovery、Agent Leak Scan、OpenRouter Verified ZDR
 
-🎙 访谈与播客：Founder Park（转载自海外独角兽）
+🎙 访谈与播客：Founder Park（转载自海外独角兽）、How I AI
 
 📄 长文：常驻型 AI 智能体如何运转：斯坦福 CS146S 完整讲稿实录
 
-AI Hot 10 · Tech 12 · 访谈/播客 1 · ⭐ 18 条高分
+AI Hot 10 · Tech 12 · 访谈/播客 2 · ⭐ 18 条高分
 
 [→ 查看当天详情](2026/12/2026-12-23.md)
 
@@ -1118,6 +1128,7 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 ## 访谈与播客
 
 - [Founder Park（转载自海外独角兽）：拾象年末闭门讨论：哪些前沿信号正在改写 2027？](2026/12/2026-12-23.md#interviews) — 访谈 · 2026-12-23 · [原文](https://www.163.com/dy/article/LES6G5Q205566TJ2.html)
+- [How I AI：微软如何重塑 Copilot，以及为何上下文比更聪明的模型更重要｜Jacob Andreou（微软）](2026/12/2026-12-23.md#interviews) — 播客 · 2026-12-23 · [原文](https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why)
 - [Latent Space：Y Combinator 如何面向 AI 自我重塑——对话 YC 合伙人 Jared Friedman](2026/12/2026-12-22.md#interviews) — 播客 · 2026-12-22 · [原文](https://latent.space/p/yc-ai)
 - [Latent Space：Y Combinator 如何面向 AI 彻底重塑自身——专访 YC 合伙人 Jared Friedman](2026/12/2026-12-22.md#interviews) — 播客 · 2026-12-22 · [原文](https://latent.space/p/yc-ai)
 - [硅谷101：E265｜AI十倍速的一周：聊聊Skydive、Astra6.3和被吃掉的垂直模型](2026/12/2026-12-21.md#interviews) — 播客 · 2026-12-21 · [原文](https://sv101.fireside.fm/279)
