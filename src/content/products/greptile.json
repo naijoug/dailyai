@@ -1,0 +1,25 @@
+{
+  "id": "greptile",
+  "name": "Greptile",
+  "aliases": [
+    "Greptile",
+    "Grep Loop"
+  ],
+  "url": "https://www.greptile.com/",
+  "domains": [
+    "https://greptile.com"
+  ],
+  "category": "编程/Agent",
+  "region": "global",
+  "maker": "Greptile",
+  "oneLiner": "理解整个代码库的 AI 代码审查 Agent，支持自动发现严重 Bug 并接入 Grep Loop 闭环修复",
+  "oneLinerEn": "AI code review agent with full-codebase context that catches critical bugs and loops fixes back into coding agents via Grep Loop.",
+  "score": 4,
+  "firstSeen": "2026-12-26",
+  "updated": "2026-12-26",
+  "tags": [
+    "Dev Tools",
+    "Agents"
+  ],
+  "rankings": []
+}

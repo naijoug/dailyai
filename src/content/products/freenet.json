@@ -1,0 +1,15 @@
+{
+  "id": "freenet",
+  "name": "Freenet 1.0",
+  "aliases": [],
+  "url": "https://freenet.org/about/news/freenet-1-0/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "Ian Clarke 正式发布去中心化网络平台 Freenet 1.0，开发者可发布无需中心服务器的实时 Web 与原生应用，由用户节点共同托管且连作者也无法单方面控制，在 HN ",
+  "oneLinerEn": "Ian Clarke released Freenet 1.0, a decentralized replacement for the World Wide Web that l",
+  "score": 3,
+  "firstSeen": "2026-12-26",
+  "updated": "2026-12-26",
+  "tags": [],
+  "rankings": []
+}

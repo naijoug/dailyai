@@ -1,0 +1,15 @@
+{
+  "id": "inference-cooperative",
+  "name": "Inference Cooperative",
+  "aliases": [],
+  "url": "https://docs.inference.coop/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "由非营利组织 Metagov 托管的会员共治 AI 推理合作社，采用按能力浮动的会费制，为成员提供共享治理基础设施上的聊天与 API 推理服务，并公开透明的数据留存规则。",
+  "oneLinerEn": "A member-governed AI inference project fiscally sponsored by nonprofit Metagov, offering s",
+  "score": 4,
+  "firstSeen": "2026-12-26",
+  "updated": "2026-12-26",
+  "tags": [],
+  "rankings": []
+}

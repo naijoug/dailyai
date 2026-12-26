@@ -1,0 +1,17 @@
+{
+  "id": "ai-crew-room",
+  "name": "AI Crew Room",
+  "aliases": [],
+  "url": "https://aicrewroom.com",
+  "category": "对话助手",
+  "region": "global",
+  "oneLiner": "支持在同一对话室内同时向 ChatGPT、Claude、Gemini 等最多 7 个 AI 提问并对比分歧的多模型工作台，提供免注册试用。",
+  "oneLinerEn": "A multi-model chat workspace letting users query ChatGPT, Claude, and Gemini (up to 7 AIs)",
+  "score": 3,
+  "firstSeen": "2026-12-26",
+  "updated": "2026-12-26",
+  "tags": [
+    "Models"
+  ],
+  "rankings": []
+}

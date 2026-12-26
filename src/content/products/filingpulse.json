@@ -1,0 +1,15 @@
+{
+  "id": "filingpulse",
+  "name": "FilingPulse",
+  "aliases": [],
+  "url": "https://filingpulse.neuramance.com/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "用 Rust 编写的开源风格信号接口与 MCP 服务，将公开的 SEC 8-K、FINRA 做空量与 FRED/CFTC 宏观数据转化为经过 Brier 校准的交易信号，供量化回测",
+  "oneLinerEn": "A Rust-based REST API and MCP server delivering Brier-calibrated public-domain SEC 8-K, FI",
+  "score": 3,
+  "firstSeen": "2026-12-26",
+  "updated": "2026-12-26",
+  "tags": [],
+  "rankings": []
+}

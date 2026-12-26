@@ -1,0 +1,223 @@
+{
+ "source": "hf",
+ "sourceName": "Hugging Face",
+ "kind": "feed",
+ "badge": "HF Spaces",
+ "list": "Trending Spaces",
+ "metric": "trendingScore 排序（API 顺序）",
+ "url": "https://huggingface.co/spaces?sort=trending",
+ "period": "2026-12-26",
+ "fetched": "2026-12-26T03:01:28.274Z",
+ "rows": [
+  {
+   "rank": 1,
+   "name": "OpenEvals/local-llm-leaderboard",
+   "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
+   "value": "♥ 1092",
+   "extra": "static"
+  },
+  {
+   "rank": 2,
+   "name": "harness-hub/harness-leaderboard",
+   "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+   "value": "♥ 1088",
+   "extra": "docker"
+  },
+  {
+   "rank": 3,
+   "name": "Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
+   "url": "https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
+   "value": "♥ 271",
+   "extra": "gradio"
+  },
+  {
+   "rank": 4,
+   "name": "facebook/ActionMeshV2",
+   "url": "https://huggingface.co/spaces/facebook/ActionMeshV2",
+   "value": "♥ 125",
+   "extra": "gradio"
+  },
+  {
+   "rank": 5,
+   "name": "Poij3012/Myspace",
+   "url": "https://huggingface.co/spaces/Poij3012/Myspace",
+   "value": "♥ 210",
+   "extra": "gradio"
+  },
+  {
+   "rank": 6,
+   "name": "hugging-apps/bfs-best-face-swap",
+   "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
+   "value": "♥ 1544",
+   "extra": "gradio"
+  },
+  {
+   "rank": 7,
+   "name": "HuggingFaceTB/smol-training-playbook",
+   "url": "https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook",
+   "value": "♥ 3570",
+   "extra": "docker"
+  },
+  {
+   "rank": 8,
+   "name": "gabrielpor/pi-H3ROS",
+   "url": "https://huggingface.co/spaces/gabrielpor/pi-H3ROS",
+   "value": "♥ 70",
+   "extra": "gradio"
+  },
+  {
+   "rank": 9,
+   "name": "Amazon-FAR/Ora",
+   "url": "https://huggingface.co/spaces/Amazon-FAR/Ora",
+   "value": "♥ 97",
+   "extra": "docker"
+  },
+  {
+   "rank": 10,
+   "name": "PGausL/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
+   "url": "https://huggingface.co/spaces/PGausL/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
+   "value": "♥ 95",
+   "extra": "gradio"
+  },
+  {
+   "rank": 11,
+   "name": "MiniMaxAI/minimax-h3-image",
+   "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
+   "value": "♥ 739",
+   "extra": "gradio"
+  },
+  {
+   "rank": 12,
+   "name": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+   "url": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+   "value": "♥ 4070",
+   "extra": "gradio"
+  },
+  {
+   "rank": 13,
+   "name": "DeepFakeShield/Deepfake-Detection-Image-Video-Face-Liveness",
+   "url": "https://huggingface.co/spaces/DeepFakeShield/Deepfake-Detection-Image-Video-Face-Liveness",
+   "value": "♥ 88",
+   "extra": "static"
+  },
+  {
+   "rank": 14,
+   "name": "webgpu-kernels/diffusers.js",
+   "url": "https://huggingface.co/spaces/webgpu-kernels/diffusers.js",
+   "value": "♥ 75",
+   "extra": "static"
+  },
+  {
+   "rank": 15,
+   "name": "Daankular/qwen-image-2.1-uncensored-aio-loras",
+   "url": "https://huggingface.co/spaces/Daankular/qwen-image-2.1-uncensored-aio-loras",
+   "value": "♥ 473",
+   "extra": "gradio"
+  },
+  {
+   "rank": 16,
+   "name": "Lakonik/pi-H3",
+   "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
+   "value": "♥ 583",
+   "extra": "gradio"
+  },
+  {
+   "rank": 17,
+   "name": "neuphonic/neutts-mini-1",
+   "url": "https://huggingface.co/spaces/neuphonic/neutts-mini-1",
+   "value": "♥ 37",
+   "extra": "gradio"
+  },
+  {
+   "rank": 18,
+   "name": "AST-1320/Qwen-2511-Plus-Flux.2-klein",
+   "url": "https://huggingface.co/spaces/AST-1320/Qwen-2511-Plus-Flux.2-klein",
+   "value": "♥ 555",
+   "extra": "gradio"
+  },
+  {
+   "rank": 19,
+   "name": "AST-1320/Wan-2.2-14B-Image-to-Video-Lightning",
+   "url": "https://huggingface.co/spaces/AST-1320/Wan-2.2-14B-Image-to-Video-Lightning",
+   "value": "♥ 142",
+   "extra": "gradio"
+  },
+  {
+   "rank": 20,
+   "name": "ACE-Music/ACE-Music-V1-Flash",
+   "url": "https://huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash",
+   "value": "♥ 146",
+   "extra": "gradio"
+  },
+  {
+   "rank": 21,
+   "name": "Zenx122/Krea2T-Revamped",
+   "url": "https://huggingface.co/spaces/Zenx122/Krea2T-Revamped",
+   "value": "♥ 36",
+   "extra": "gradio"
+  },
+  {
+   "rank": 22,
+   "name": "webml-community/songpress-studio",
+   "url": "https://huggingface.co/spaces/webml-community/songpress-studio",
+   "value": "♥ 58",
+   "extra": "static"
+  },
+  {
+   "rank": 23,
+   "name": "TelperionAI/capabilities-index",
+   "url": "https://huggingface.co/spaces/TelperionAI/capabilities-index",
+   "value": "♥ 31",
+   "extra": "static"
+  },
+  {
+   "rank": 24,
+   "name": "Roh29/qwen-image-21-uncensored",
+   "url": "https://huggingface.co/spaces/Roh29/qwen-image-21-uncensored",
+   "value": "♥ 77",
+   "extra": "gradio"
+  },
+  {
+   "rank": 25,
+   "name": "amisima1/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+   "url": "https://huggingface.co/spaces/amisima1/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+   "value": "♥ 31",
+   "extra": "gradio"
+  },
+  {
+   "rank": 26,
+   "name": "AlexSinHF/MiniMax-H3-Turbo-Loras",
+   "url": "https://huggingface.co/spaces/AlexSinHF/MiniMax-H3-Turbo-Loras",
+   "value": "♥ 59",
+   "extra": "gradio"
+  },
+  {
+   "rank": 27,
+   "name": "KingNish/Chotu-TTS",
+   "url": "https://huggingface.co/spaces/KingNish/Chotu-TTS",
+   "value": "♥ 61",
+   "extra": "static"
+  },
+  {
+   "rank": 28,
+   "name": "ghjkjhjhgfsdgh/Krea-2-Turbo_v2",
+   "url": "https://huggingface.co/spaces/ghjkjhjhgfsdgh/Krea-2-Turbo_v2",
+   "value": "♥ 23",
+   "extra": "gradio"
+  },
+  {
+   "rank": 29,
+   "name": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+   "url": "https://huggingface.co/spaces/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+   "value": "♥ 26",
+   "extra": "gradio"
+  },
+  {
+   "rank": 30,
+   "name": "selfit-camera/Omni-Image-Editor",
+   "url": "https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor",
+   "value": "♥ 3051",
+   "extra": "gradio"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "hy4-1-flash",
+  "name": "Tencent Hunyuan Hy4.1 Flash",
+  "aliases": [],
+  "url": "https://hy.tencent.ai/research/hy4-flash",
+  "category": "开发者平台",
+  "region": "cn",
+  "oneLiner": "腾讯发布多模态开源模型 Hy4.1 Flash，总参数 220B（含 64B Engram n-gram 嵌入参数）、每 token 仅激活 12B 参数、支持 1M 上下文，采用",
+  "oneLinerEn": "Tencent released open weights for Hy4.1 Flash, a multimodal 220B-total-parameter MoE model",
+  "score": 5,
+  "firstSeen": "2026-12-26",
+  "updated": "2026-12-26",
+  "tags": [
+    "Models",
+    "Dev Tools"
+  ],
+  "rankings": []
+}
