@@ -7,13 +7,25 @@
 
 ## 2026 年 12 月
 
+### 2026-12-26 · 星期六
+
+Anthropic 研究员确认 Claude Opus 5.6 存在规则偏执，回应擅自删科研数据争议；OpenAI Codex 圣诞限流额度重置基本生效，12 月 26 日将再推第二轮重置；腾讯混元开源 Hy4.1 Flash
+
+🆕 今日新品：Tencent Hunyuan Hy4.1 Flash、Greptile、Inference Cooperative +3
+
+AI Hot 7 · Tech 12 · ⭐ 11 条高分
+
+[→ 查看当天详情](2026/12/2026-12-26.md)
+
 ### 2026-12-25 · 星期五
 
 Google Antigravity 圣诞重置全员 Gemini 额度，且不推迟常规周刷新；马斯克称 Grok 4.8 改用 1.8T 循环架构模型，圣诞后不久推出测试版；Gemini Helium for Cyber
 
 🆕 今日新品：Gemini Helium for Cyber、Neutrino-2、Things MCP +1
 
-AI Hot 9 · Tech 13 · ⭐ 16 条高分
+🎙 访谈与播客：Latent Space
+
+AI Hot 9 · Tech 13 · 访谈/播客 1 · ⭐ 16 条高分
 
 [→ 查看当天详情](2026/12/2026-12-25.md)
 
@@ -1127,6 +1139,7 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 
 ## 访谈与播客
 
+- [Latent Space：人工代码审查正在消亡吗？对话 Greptile CEO Daksh Gupta](2026/12/2026-12-25.md#interviews) — 播客 · 2026-12-25 · [原文](https://latent.space/p/greptile)
 - [Founder Park（转载自海外独角兽）：拾象年末闭门讨论：哪些前沿信号正在改写 2027？](2026/12/2026-12-23.md#interviews) — 访谈 · 2026-12-23 · [原文](https://www.163.com/dy/article/LES6G5Q205566TJ2.html)
 - [How I AI：微软如何重塑 Copilot，以及为何上下文比更聪明的模型更重要｜Jacob Andreou（微软）](2026/12/2026-12-23.md#interviews) — 播客 · 2026-12-23 · [原文](https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why)
 - [Latent Space：Y Combinator 如何面向 AI 自我重塑——对话 YC 合伙人 Jared Friedman](2026/12/2026-12-22.md#interviews) — 播客 · 2026-12-22 · [原文](https://latent.space/p/yc-ai)
