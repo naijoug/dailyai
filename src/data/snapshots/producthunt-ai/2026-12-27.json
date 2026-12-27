@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2026-12-27",
+ "fetched": "2026-12-27T03:00:21.543Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "GPT-6.2 Cyber",
+   "url": "https://www.producthunt.com/products/openai",
+   "value": "OpenAI's security model for exploits, patches and binaries Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Figma for ChatGPT",
+   "url": "https://www.producthunt.com/products/figma",
+   "value": "Design, spec and hand off to code without leaving ChatGPT Discussion | Link",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Google Flow Agent",
+   "url": "https://www.producthunt.com/products/google-flow",
+   "value": "Make a 60-second video with voice and music in one chat Discussion | Link",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Second Brain for AI 4.2",
+   "url": "https://www.producthunt.com/products/second-brain-cloudflare",
+   "value": "One open-source memory for Claude, ChatGPT and Cursor Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Vercel Racing Club",
+   "url": "https://www.producthunt.com/products/vercel",
+   "value": "Race against drivers trained by leading AI models Discussion | Link",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "ThinkRail",
+   "url": "https://www.producthunt.com/products/thinkrail",
+   "value": "the agentic IDE that gets better every time you use it Discussion | Link",
+   "date": "2026-10-26"
+  },
+  {
+   "name": "Loglane",
+   "url": "https://www.producthunt.com/products/polylane",
+   "value": "Free Open Source observability for you and your agents Discussion | Link",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Hey Mint",
+   "url": "https://www.producthunt.com/products/hey-mint",
+   "value": "Open-source voice assistant that lives in your Mac's notch Discussion | Link",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "LangChain raven-1",
+   "url": "https://www.producthunt.com/products/langchain",
+   "value": "Evaluate agent trajectories with answers tied to evidence Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "Pushary for Partners",
+   "url": "https://www.producthunt.com/products/pushary",
+   "value": "Bring users back when your AI agent needs their OK Discussion | Link",
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Apps in ElevenCreative",
+   "url": "https://www.producthunt.com/products/elevencreative-by-elevenlabs",
+   "value": "Turn the creative work you repeat into a one-click tool Discussion | Link",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Neutrino-2",
+   "url": "https://www.producthunt.com/products/neutrino-2",
+   "value": "Frontier 26B reasoning in 4.8GB Discussion | Link",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Sound Generation in ChatGPT and Codex",
+   "url": "https://www.producthunt.com/products/chatgpt",
+   "value": "Generate realistic sound for games, videos and animations Discussion | Link",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Vercel Drives",
+   "url": "https://www.producthunt.com/products/vercel",
+   "value": "Persistent file storage for AI agents without a sandbox Discussion | Link",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Fixa 2.0",
+   "url": "https://www.producthunt.com/products/fixa-dev",
+   "value": "Assign it work like a teammate, get back a pull request Discussion | Link",
+   "date": "2026-12-13"
+  },
+  {
+   "name": "Diffkind",
+   "url": "https://www.producthunt.com/products/diffkind",
+   "value": "Catch broken API calls and get draft PRs when APIs change Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Roblox Build",
+   "url": "https://www.producthunt.com/products/roblox",
+   "value": "Describe a game and Roblox builds it, right on your phone Discussion | Link",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Fastdive",
+   "url": "https://www.producthunt.com/products/fastdive",
+   "value": "Talk to your Mac: it sees your screen and does the work Discussion | Link",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "n8n Werk",
+   "url": "https://www.producthunt.com/products/n8n-io",
+   "value": "Run coding agents and bots in one open-source workspace Discussion | Link",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Railway Express",
+   "url": "https://www.producthunt.com/products/railway-2",
+   "value": "Give every coding agent its own copy of your cloud stack Discussion | Link",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "21st",
+   "url": "https://www.producthunt.com/products/21st-dev-the-npm-for-design-engineers",
+   "value": "Teach your coding agent your design taste Discussion | Link",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "ChatGPT Dot for Meetings",
+   "url": "https://www.producthunt.com/products/chatgpt",
+   "value": "An AI meeting assistant that acts on your next steps Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Osaurus for iPhone and iPad",
+   "url": "https://www.producthunt.com/products/osaurus",
+   "value": "Call your agents running locally and have them call you back Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "YoLearn Live Tutor",
+   "url": "https://www.producthunt.com/products/yolearn-voice-tutor",
+   "value": "AI tutors who talk, sketch & teach NCERT to CBSE grades 6-12 Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Playyy",
+   "url": "https://www.producthunt.com/products/playyy",
+   "value": "Create editable designs, decks & sites on one AI canvas Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Statefold",
+   "url": "https://www.producthunt.com/products/statefold-2",
+   "value": "Run Claude Code, Codex and more in the cloud, on your plan Discussion | Link",
+   "date": "2026-12-20"
+  },
+  {
+   "name": "edie",
+   "url": "https://www.producthunt.com/products/edie",
+   "value": "Agentic video editor. Edit videos by just describing. Discussion | Link",
+   "date": "2026-12-18"
+  },
+  {
+   "name": "Perplexity Search API",
+   "url": "https://www.producthunt.com/products/perplexity-ai",
+   "value": "Fast web search for AI agents, rebuilt on 100B+ documents Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Lelu",
+   "url": "https://www.producthunt.com/products/lelu-ai",
+   "value": "Guardrails for Claude Code, Codex and AI Agents Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Mistral 5",
+   "url": "https://www.producthunt.com/products/mistral-7b",
+   "value": "Open-weight frontier models for agentic and coding workloads Discussion | Link",
+   "date": "2026-12-21"
+  }
+ ]
+}

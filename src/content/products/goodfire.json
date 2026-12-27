@@ -1,0 +1,26 @@
+{
+  "id": "goodfire",
+  "name": "Goodfire",
+  "aliases": [
+    "Goodfire",
+    "Goodfire AI"
+  ],
+  "url": "https://www.goodfire.ai/",
+  "domains": [
+    "https://goodfire.ai"
+  ],
+  "category": "AI研究与安全",
+  "region": "global",
+  "maker": "Goodfire",
+  "oneLiner": "专注大模型机制可解释性与对齐调试的 AI 研究公司，利用激活探针与神经元分析监测模型作弊与后训练行为",
+  "oneLinerEn": "AI interpretability and alignment company using activation probes and neuron-level analysis to debug post-training runs and detect reward hacking.",
+  "score": 4,
+  "firstSeen": "2026-12-27",
+  "updated": "2026-12-27",
+  "tags": [
+    "Research",
+    "Safety",
+    "Interpretability"
+  ],
+  "rankings": []
+}

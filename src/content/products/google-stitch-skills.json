@@ -1,0 +1,29 @@
+{
+  "id": "google-stitch-skills",
+  "name": "Google Stitch Skills",
+  "aliases": [
+    "Google Stitch Skills",
+    "Stitch Skills",
+    "Stitch by Google"
+  ],
+  "url": "https://stitch.withgoogle.com/",
+  "domains": [
+    "https://stitch.withgoogle.com",
+    "https://github.com/google-labs-code/stitch-skills"
+  ],
+  "category": "编程/Agent",
+  "region": "global",
+  "maker": "Google Labs",
+  "oneLiner": "Google Labs 开源的 16 个 Agent Skills 技能库，配合 Stitch MCP 适配 Claude Code、Codex、Cursor 与 Antigravity 实现 UI 生成与代码转换",
+  "oneLinerEn": "16 open-source Agent Skills by Google Labs for the Stitch MCP server, bringing UI generation, React/React Native conversion, and design-system extraction to Claude Code, Codex, Cursor, and Antigravity.",
+  "score": 5,
+  "firstSeen": "2026-12-27",
+  "updated": "2026-12-27",
+  "tags": [
+    "Agents",
+    "Dev Tools",
+    "Skills",
+    "Open Source"
+  ],
+  "rankings": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ling-3-3-flash",
+  "name": "Ant Ling-3.3-flash",
+  "aliases": [],
+  "url": "https://www.infoq.cn/article/2OXBHwpRX0p9QPiGV1Te",
+  "category": "其他",
+  "region": "cn",
+  "oneLiner": "蚂蚁百灵团队发布新一代原生多模态 MoE 开源模型 Ling-3.3-flash，支持 100 万 Token 上下文与文本/图像/视频原生处理，每 Token 激活 250 亿参",
+  "oneLinerEn": "Ant Group's Bailing team open-sourced Ling-3.3-flash, a native multimodal (text/image/vide",
+  "score": 4,
+  "firstSeen": "2026-12-27",
+  "updated": "2026-12-27",
+  "tags": [],
+  "rankings": []
+}
