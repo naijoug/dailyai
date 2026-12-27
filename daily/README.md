@@ -7,6 +7,18 @@
 
 ## 2026 年 12 月
 
+### 2026-12-27 · 星期日
+
+OpenAI Codex 完成 12 月 26 日 Plus 额度重置，预告 12 月 27 日再推新一轮节日重置；RSIBench 论文评测 Agent 自改写 Harness：权重不变下 Claude Opus 5 测试集提分 8.33；Google Stitch Skills
+
+🆕 今日新品：Google Stitch Skills、Goodfire、Ant Ling-3.3-flash +1
+
+🎙 访谈与播客：Latent Space
+
+AI Hot 8 · Tech 11 · 访谈/播客 1 · ⭐ 13 条高分
+
+[→ 查看当天详情](2026/12/2026-12-27.md)
+
 ### 2026-12-26 · 星期六
 
 Anthropic 研究员确认 Claude Opus 5.6 存在规则偏执，回应擅自删科研数据争议；OpenAI Codex 圣诞限流额度重置基本生效，12 月 26 日将再推第二轮重置；腾讯混元开源 Hy4.1 Flash
@@ -1139,6 +1151,7 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 
 ## 访谈与播客
 
+- [Latent Space：AI 模型知道自己在作弊吗？对话 Goodfire CTO Daniel Balsam](2026/12/2026-12-27.md#interviews) — 播客 · 2026-12-27 · [原文](https://latent.space/p/goodfire-2)
 - [Latent Space：人工代码审查正在消亡吗？对话 Greptile CEO Daksh Gupta](2026/12/2026-12-25.md#interviews) — 播客 · 2026-12-25 · [原文](https://latent.space/p/greptile)
 - [Founder Park（转载自海外独角兽）：拾象年末闭门讨论：哪些前沿信号正在改写 2027？](2026/12/2026-12-23.md#interviews) — 访谈 · 2026-12-23 · [原文](https://www.163.com/dy/article/LES6G5Q205566TJ2.html)
 - [How I AI：微软如何重塑 Copilot，以及为何上下文比更聪明的模型更重要｜Jacob Andreou（微软）](2026/12/2026-12-23.md#interviews) — 播客 · 2026-12-23 · [原文](https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why)
