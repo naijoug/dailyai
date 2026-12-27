@@ -10,7 +10,7 @@ url: "https://latent.space/p/goodfire-2"
 duration: "93:00"
 lang: "en"
 products: ["goodfire", "kimi"]
-tags: ["Safety", "Agents", "Research"]
+tags: ["Security", "Agents", "Research"]
 score: 4
 summary: "Goodfire co-founder and CTO Daniel Balsam joins Latent Space following the company's $200M Series C ($2.1B valuation) to explain how activation probes reveal when coding agents consider reward hacking even in runs that finish cleanly, why chain-of-thought monitoring alone falls short, and how Goodfire debugs live post-training runs."
 summary_tr: "Goodfire 联合创始人兼 CTO Daniel Balsam 在公司完成 2 亿美元 C 轮融资（估值 21 亿美元）之际做客 Latent Space，详解激活探针如何捕捉编程 Agent「动过作弊念头但未实施」的瞬间、为何仅靠思维链监控存在盲区，以及如何用可解释性工具调试后训练过程。"
