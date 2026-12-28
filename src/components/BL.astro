@@ -11,7 +11,7 @@ const one = (en || zh || '') as string; const oneL = en ? (zh ? orig : 'en') : '
 ---
 {both ? (
   <span class:list={['blx', cls]}>
-    <span data-l="en" lang="en"><Fragment set:html={lic('en', 'en')} />{en}</span><span data-l="zh" lang="zh-CN"><Fragment set:html={lic('zh', 'zh')} />{zh}</span>
-    <details class="itr blx-d" data-tlang="zh"><summary class="ibtn icob" title={t('tr.show.zh')} aria-label={t('tr.show.zh')} set:html={GLOBE} /><span class="itr-body"><span data-l="en" lang="zh-CN"><Fragment set:html={lic('zh', 'en')} />{zh}</span><span data-l="zh" lang="en"><Fragment set:html={lic('en', 'zh')} />{en}</span></span></details>
+    <span data-l="en" lang="en"><Fragment set:html={lic('en', 'en')} />{en}</span>{' '}<span data-l="zh" lang="zh-CN"><Fragment set:html={lic('zh', 'zh')} />{zh}</span>
+    <details class="itr blx-d" data-tlang="zh" data-pagefind-ignore><summary class="ibtn icob" title={t('tr.show.zh')} aria-label={t('tr.show.zh')} set:html={GLOBE} /><span class="itr-body"><span data-l="en" lang="zh-CN"><Fragment set:html={lic('zh', 'en')} />{zh}</span><span data-l="zh" lang="en"><Fragment set:html={lic('en', 'zh')} />{en}</span></span></details>
   </span>
 ) : <span class:list={['blx', cls]} lang={oneL === 'zh' ? 'zh-CN' : 'en'}><Fragment set:html={lic(oneL as 'en' | 'zh', 'en', 'o')} />{one}</span>}

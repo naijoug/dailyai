@@ -38,7 +38,16 @@ const host = p.url.replace(/^https?:\/\/(www\.)?/, '');
 ---
 <Base title={p.name} description={p.oneLinerEn || p.oneLiner}>
   <article class="prose pdetail" data-id={p.id} data-first={p.firstSeen} data-score={p.score || 0} data-pagefind-body>
-    <p class="muted crumb"><I tag="a" href={url('/products/')} k="p.crumb" /> / <I k={`cat.${p.category}`} /></p>
+    <span hidden data-pagefind-filter="type:product" data-pagefind-sort={`date:${p.updated || p.firstSeen}`}></span>
+    <meta data-pagefind-meta="type[content]" content="product" />
+    <meta data-pagefind-meta="date[content]" content={p.firstSeen} />
+    <meta data-pagefind-meta="cat[content]" content={p.category} />
+    <meta data-pagefind-meta="score[content]" content={p.score ? String(p.score) : ''} />
+    <meta data-pagefind-meta="zh_title[content]" content={p.name} />
+    <meta data-pagefind-meta="en_title[content]" content={p.name} />
+    <meta data-pagefind-meta="zh_sub[content]" content={p.oneLiner} />
+    <meta data-pagefind-meta="en_sub[content]" content={p.oneLinerEn || p.oneLiner} />
+    <p class="muted crumb" data-pagefind-ignore><I tag="a" href={url('/products/')} k="p.crumb" /> / <I k={`cat.${p.category}`} /></p>
     <h1>{p.name}</h1>
     <div class="dsum"><BL en={p.oneLinerEn} zh={p.oneLiner} /></div>
     <div class="dbar" data-pagefind-ignore>

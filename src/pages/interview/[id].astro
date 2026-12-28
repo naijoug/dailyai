@@ -22,7 +22,16 @@ const host = d.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
 ---
 <Base title={d.title} description={`${d.show} · ${d.summary_tr || d.summary}`}>
   <article class="prose ivp" data-pagefind-body>
-    <nav class="crumb muted"><a href={url(`/day/${day}/#interviews`)}><I k="iv.day" a={{ d: day }} /></a> / <I k={`iv.kind.${d.kind}`} /></nav>
+    <span hidden data-pagefind-filter="type:interview" data-pagefind-sort={`date:${day}`}></span>
+    <meta data-pagefind-meta="type[content]" content="interview" />
+    <meta data-pagefind-meta="ivkind[content]" content={d.kind} />
+    <meta data-pagefind-meta="date[content]" content={day} />
+    <meta data-pagefind-meta="show[content]" content={d.show} />
+    <meta data-pagefind-meta="guests[content]" content={d.guests.slice(0, 3).join(' · ')} />
+    <meta data-pagefind-meta="score[content]" content={d.score ? String(d.score) : ''} />
+    <meta data-pagefind-meta="zh_title[content]" content={title.zh || title.en || d.title} />
+    <meta data-pagefind-meta="en_title[content]" content={title.en || title.zh || d.title} />
+    <nav class="crumb muted" data-pagefind-ignore><a href={url(`/day/${day}/#interviews`)}><I k="iv.day" a={{ d: day }} /></a> / <I k={`iv.kind.${d.kind}`} /></nav>
     <h1><BL orig={d.lang} en={title.en} zh={title.zh} /></h1>
     <div class="ivmeta">
       <span class={`tlb tl-${d.kind === 'podcast' ? 'podcast' : 'interview'}`}><I k={`iv.kind.${d.kind}`} /></span>

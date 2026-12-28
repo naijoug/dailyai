@@ -28,7 +28,14 @@ const sections = [
 ---
 <Base tkey="day.title" targs={{ date: day.date, wdk: day.wd }} description={day.summaryEn || day.summary}>
   <article class="prose day" data-pagefind-body data-day={day.date} data-total={day.total} data-pids={day.pids.join(',')}>
-    <p class="muted crumb"><a href={url('/')}>Daily AI</a> / <I k="day.crumb" /></p>
+    <span hidden data-pagefind-filter="type:day" data-pagefind-sort={`date:${day.date}`}></span>
+    <meta data-pagefind-meta="type[content]" content="day" />
+    <meta data-pagefind-meta="date[content]" content={day.date} />
+    <meta data-pagefind-meta="wd[content]" content={String(day.wd)} />
+    <meta data-pagefind-meta="total[content]" content={String(day.total)} />
+    <meta data-pagefind-meta="zh_title[content]" content={`${day.date} 每日汇总`} />
+    <meta data-pagefind-meta="en_title[content]" content={`${day.date} Daily Digest`} />
+    <p class="muted crumb" data-pagefind-ignore><a href={url('/')}>Daily AI</a> / <I k="day.crumb" /></p>
     <h1><DayTitle date={day.date} wd={day.wd} /></h1>
     {!day.picks.length && <div class="dsum"><BL en={day.summaryEn} zh={day.summary} /></div>}
     {(day.picks.length > 0 || day.connections.length > 0) && <Highlights day={day} />}
