@@ -232,6 +232,13 @@ export function predict(events: readonly ResetEvent[], now: number, challenge?: 
   return { at: now, confidence: 'low', imminent: true, basis: 'history' };
 }
 
+export function medianGlobalGapDays(events: readonly ResetEvent[], now: number): number | null {
+  const gaps = gapsOf(globalsAtOrBefore(events ?? [], now));
+  const m = median(gaps);
+  if (!finite(m) || !(m > 0)) return null;
+  return Math.round((m / DAY_MS) * 10) / 10;
+}
+
 /** 最近一次已经发生的 global 或 banked 重置。 */
 export function lastReset(events: readonly ResetEvent[], now: number): ResetEvent | null {
   let best: ResetEvent | null = null;
