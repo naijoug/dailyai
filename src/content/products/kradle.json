@@ -9,7 +9,7 @@
   "domains": [
     "https://blog.kradle.ai"
   ],
-  "category": "评测与研究",
+  "category": "研究",
   "region": "global",
   "maker": "Kradle",
   "oneLiner": "打造动态多智能体实时评测平台 KradleBench，在 Minecraft 实时世界中观察前沿模型的协作、博弈与涌现行为",
