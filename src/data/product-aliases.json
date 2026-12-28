@@ -585,5 +585,9 @@
   "greptile": [
     "Greptile",
     "Grep Loop"
+  ],
+  "kradle": [
+    "Kradle",
+    "KradleBench"
   ]
 }

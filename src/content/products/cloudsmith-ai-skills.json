@@ -1,0 +1,19 @@
+{
+  "id": "cloudsmith-ai-skills",
+  "name": "Cloudsmith AI Skills Registry",
+  "aliases": [],
+  "url": "https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "Cloudsmith 推出面向企业级智能体治理的 AI 技能注册表，以软件包范式管理 Agent Skills 与 Claude 插件，支持语义化版本、SHA-256 校验、Git",
+  "oneLinerEn": "Cloudsmith introduced an AI Skills Registry managing Agent Skills and Claude plugins as ve",
+  "score": 4,
+  "firstSeen": "2026-12-28",
+  "updated": "2026-12-28",
+  "tags": [
+    "Dev Tools",
+    "Open Source",
+    "Skills"
+  ],
+  "rankings": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "vercel-ai-gateway",
+  "name": "Vercel AI Gateway Auto Routing",
+  "aliases": [],
+  "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "Vercel 为 AI Gateway 推出自动路由功能，依据持续更新的基准评测榜单自动在前沿模型间分发请求，并在切换时保持 Prompt 缓存命中。",
+  "oneLinerEn": "Vercel launched Auto Routing in public beta on AI Gateway, automatically routing requests ",
+  "score": 4,
+  "firstSeen": "2026-12-28",
+  "updated": "2026-12-28",
+  "tags": [],
+  "rankings": []
+}
