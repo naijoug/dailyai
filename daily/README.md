@@ -3,9 +3,19 @@
 
 每日 AI 热点（X）与科技速递，按天汇总。由 `scripts/export-md.mjs` 自动生成，请勿手动编辑。网页版：https://naijoug.github.io/dailyai/
 
-**编程工具周报** · [2026-W52](weeks/2026-W52.md) · [2026-W51](weeks/2026-W51.md) · [2026-W50](weeks/2026-W50.md) · [2026-W49](weeks/2026-W49.md) · [2026-W48](weeks/2026-W48.md) · [2026-W47](weeks/2026-W47.md) · [2026-W46](weeks/2026-W46.md) · [2026-W45](weeks/2026-W45.md) · [2026-W44](weeks/2026-W44.md) · [2026-W43](weeks/2026-W43.md)
+**编程工具周报** · [2026-W53](weeks/2026-W53.md) · [2026-W52](weeks/2026-W52.md) · [2026-W51](weeks/2026-W51.md) · [2026-W50](weeks/2026-W50.md) · [2026-W49](weeks/2026-W49.md) · [2026-W48](weeks/2026-W48.md) · [2026-W47](weeks/2026-W47.md) · [2026-W46](weeks/2026-W46.md) · [2026-W45](weeks/2026-W45.md) · [2026-W44](weeks/2026-W44.md) · [2026-W43](weeks/2026-W43.md)
 
 ## 2026 年 12 月
+
+### 2026-12-28 · 星期一
+
+OpenAI 在 openai/math 更新宣称证明完整 BSD 猜想；《中华人民共和国人工智能法（草案）》提请全国人大常委会初次审议；Google AI Studio 内测编程 Agent 免费一键部署
+
+🆕 今日新品：Cloudsmith AI Skills Registry、NVIDIA Dory 2.0 4B、Tencent Hy World 3 +2
+
+AI Hot 9 · Tech 12 · ⭐ 17 条高分
+
+[→ 查看当天详情](2026/12/2026-12-28.md)
 
 ### 2026-12-27 · 星期日
 
@@ -73,11 +83,11 @@ OpenAI 启动 Voyager 计划，向合作方开放未发布前沿模型 GPT-Ada�
 
 🆕 今日新品：CommonTraces、OpenAI introduces Voyager program for ea、Pi Roam +1
 
-🎙 访谈与播客：Latent Space、Latent Space
+🎙 访谈与播客：The Cognitive Revolution、Latent Space、Latent Space
 
 📄 长文：我们正在进入软件奇点
 
-AI Hot 9 · Tech 12 · 访谈/播客 2 · ⭐ 16 条高分
+AI Hot 9 · Tech 12 · 访谈/播客 3 · ⭐ 16 条高分
 
 [→ 查看当天详情](2026/12/2026-12-22.md)
 
@@ -1155,6 +1165,7 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 - [Latent Space：人工代码审查正在消亡吗？对话 Greptile CEO Daksh Gupta](2026/12/2026-12-25.md#interviews) — 播客 · 2026-12-25 · [原文](https://latent.space/p/greptile)
 - [Founder Park（转载自海外独角兽）：拾象年末闭门讨论：哪些前沿信号正在改写 2027？](2026/12/2026-12-23.md#interviews) — 访谈 · 2026-12-23 · [原文](https://www.163.com/dy/article/LES6G5Q205566TJ2.html)
 - [How I AI：微软如何重塑 Copilot，以及为何上下文比更聪明的模型更重要｜Jacob Andreou（微软）](2026/12/2026-12-23.md#interviews) — 播客 · 2026-12-23 · [原文](https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why)
+- [The Cognitive Revolution：对话 Kradle CEO Kemal El Moujahid：为何静态基准不够用，以及多智能体实时评测 KradleBench 的发现](2026/12/2026-12-22.md#interviews) — 播客 · 2026-12-22 · [原文](https://www.cognitiverevolution.ai/from-cage-to-kradle-multi-agent-real-time-evals-raising-independent-ais-w-kemal-el-moujahid/)
 - [Latent Space：Y Combinator 如何面向 AI 自我重塑——对话 YC 合伙人 Jared Friedman](2026/12/2026-12-22.md#interviews) — 播客 · 2026-12-22 · [原文](https://latent.space/p/yc-ai)
 - [Latent Space：Y Combinator 如何面向 AI 彻底重塑自身——专访 YC 合伙人 Jared Friedman](2026/12/2026-12-22.md#interviews) — 播客 · 2026-12-22 · [原文](https://latent.space/p/yc-ai)
 - [硅谷101：E265｜AI十倍速的一周：聊聊Skydive、Astra6.3和被吃掉的垂直模型](2026/12/2026-12-21.md#interviews) — 播客 · 2026-12-21 · [原文](https://sv101.fireside.fm/279)
