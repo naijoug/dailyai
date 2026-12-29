@@ -6,16 +6,15 @@ import { url } from '../../lib/posts';
 import { allWeeks } from '../../lib/weeks';
 export async function getStaticPaths() {
   const ws = await allWeeks();
-  return ws.map((w, i) => ({ params: { week: w.id }, props: { week: w, newer: ws[i - 1], older: ws[i + 1] } }));
+  const refs = ws.map(({ id, start, end }) => ({ id, start, end }));
+  return ws.map((w, i) => ({
+    params: { week: w.id },
+    props: { week: w, weeks: refs, newer: refs[i - 1], older: refs[i + 1] },
+  }));
 }
-const { week, newer, older } = Astro.props;
+const { week, weeks, newer, older } = Astro.props;
 ---
 <Base tkey="week.title" targs={{ w: week.id }} description={`Weekly hot topics ${week.id}: recurring products and topics across the week`}>
   <p class="muted crumb"><a href={url('/')}>Daily AI</a> / <I tag="a" href={url('/week/')} k="week.crumb" /></p>
-  <I tag="h1" k="week.title" a={{ w: week.id }} />
-  <WeekView week={week} />
-  <nav class="pager" aria-label="Pagination">
-    <span>{older && <a href={url(`/week/${older.id}/`)}>← {older.id}</a>}</span>
-    <span>{newer && <a href={url(`/week/${newer.id}/`)}>{newer.id} →</a>}</span>
-  </nav>
+  <WeekView week={week} weeks={weeks} newer={newer} older={older} />
 </Base>

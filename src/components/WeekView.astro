@@ -1,83 +1,1092 @@
 ---
 import BL from './BL.astro';
 import I from './I.astro';
+import L from './L.astro';
 import DayTitle from './DayTitle.astro';
 import { url } from '../lib/posts';
-import L from './L.astro';
+import { t, iattr } from '../lib/i18n';
 import { kinds } from '../lib/briefing.mjs';
 import type { Week, WItem } from '../lib/weeks';
-const { week } = Astro.props as { week: Week };
+
+interface WeekRef { id: string; start: string; end: string }
+interface Props {
+  week: Week;
+  weeks?: WeekRef[];
+  older?: WeekRef;
+  newer?: WeekRef;
+  isIndex?: boolean;
+}
+
+const { week, weeks = [], older, newer, isIndex = false } = Astro.props;
 const wd = (d: string) => new Date(`${d}T12:00:00+08:00`).getUTCDay();
 const link = (x: { day: string; id: string }) => url(`/day/${x.day}/#${x.id}`);
+
+const kindOrder = ['release', 'update', 'test', 'opinion', 'report'] as const;
+const presentKinds = new Set(week.comparison.flatMap((p) => p.items.map((x) => x.kind)));
+const filterKinds = kindOrder.filter((k) => presentKinds.has(k));
+
+const maxTop = Math.max(1, ...week.dayStats.map((d) => d.top));
+const peakDay = [...week.dayStats].filter((d) => d.hasDigest).sort((a, b) => b.top - a.top || (a.day < b.day ? -1 : 1))[0];
+
+const byDayDesc = [...week.byDay].reverse();
+const defaultDay = byDayDesc[0]?.day || '';
+
+const hasTools = week.comparison.length > 0;
+const signalsCount = week.products.length + week.clusters.length;
+const hasSignals = signalsCount > 0 || week.must.length > 0;
+const hasTimeline = byDayDesc.length > 0;
+const hasFresh = week.fresh.length > 0;
+
+const previewLimit = 6;
+const toolCols = Math.min(3, Math.max(1, week.comparison.length));
 ---
-<section class="wk">
-  <p class="muted wkmeta"><I k="week.range" a={{ s: week.start, e: week.end }} /> · <I k="week.stats" a={{ d: week.days.length, r: week.runs, n: week.items, t: week.top }} />{week.partial && <> · <I k="week.live" /></>}</p>
-  <div class="wkdays">{week.days.map((d) => <a class="chip" href={url(`/day/${d}/`)}>{d.slice(5)}</a>)}</div>
 
-  {week.comparison.length > 0 && <>
-    <h2 class="wkh"><L en="Developer tools this week" zh="本周编程工具对照" /></h2>
-    <p class="muted wknote"><L en="Explicitly linked reports, grouped by tool. Labels describe coverage, not verified availability." zh="按明确标记的产品归纳。标签描述报道类型，不代表已核实上线。" /></p>
-    <div class="wkgrid">{week.comparison.map(p => <article class="gcard wkcard">
-      <div class="gtitle"><a class="pname" href={url('/products/' + p.id + '/')}>{p.name}</a></div>
-      <ol class="wkline">{p.items.map(x => <li>
-        <span class="wkd">{x.day.slice(5)} · <L en={kinds[x.kind][0]} zh={kinds[x.kind][1]} /></span>
-        <a href={link(x)}><L en={x.en} zh={x.zh} /></a>
-      </li>)}</ol>
-    </article>)}</div>
-  </>}
-  {week.products.length > 0 && <>
-    <I tag="h2" class="wkh" k="week.products" />
-    <I tag="p" class="muted wknote" k="week.products.note" />
-    <div class="wkgrid">{week.products.map((p) => <article class="gcard wkcard">
-      <div class="gtitle"><a class="pname" href={url(`/products/${p.id}/`)}>{p.name}</a>{p.score && <span class={`ascore s${p.score}`}>{p.score}</span>}</div>
-      <div class="gmeta"><I k={`cat.${p.category}`} /> · <I k="week.pdays" a={{ n: p.days, m: p.total }} /></div>
-      <ol class="wkline">{p.line.map((l) => <li><a class="wkd" href={link(l)}>{l.day.slice(5)}</a> <BL en={l.en} zh={l.zh} orig={l.orig} /> {l.sc >= 4 && <span class={`ascore s${l.sc}`}>{l.sc}</span>}</li>)}</ol>
-    </article>)}</div>
-  </>}
+<section class="wk" data-wk-root>
+  <!-- Top Workspace Control Card -->
+  <header class="wk-ctrl">
+    <div class="wk-ctrl-top">
+      <div class="wk-head-l">
+        <div class="wk-title-row">
+          {isIndex ? (
+            <>
+              <I tag="h1" class="wk-h1" k="week.index" />
+              <span class="wk-id mono">{week.id}</span>
+            </>
+          ) : (
+            <I tag="h1" class="wk-h1" k="week.title" a={{ w: week.id }} />
+          )}
+          {week.partial && (
+            <span class="wk-live">
+              <i class="wk-live-dot" aria-hidden="true"></i>
+              <I k="week.live" />
+            </span>
+          )}
+        </div>
+        <p class="wk-sub">
+          <span class="mono"><I k="week.range" a={{ s: week.start, e: week.end }} /></span>
+          <span aria-hidden="true"> · </span>
+          <I k="week.stats" a={{ d: week.days.length, r: week.runs, n: week.items, t: week.top }} />
+        </p>
+      </div>
 
-  {week.clusters.length > 0 && <>
-    <I tag="h2" class="wkh" k="week.topics" />
-    <I tag="p" class="muted wknote" k="week.topics.note" />
-    <div class="wkgrid">{week.clusters.map((c) => <article class="gcard wkcard">
-      <div class="gtitle wkkw">{c.label}</div>
-      <div class="gmeta"><I k="week.pdays" a={{ n: c.days, m: c.items.length }} /></div>
-      <ol class="wkline">{c.items.map((x: WItem) => <li><a class="wkd" href={link(x)}>{x.day.slice(5)}</a> <BL en={x.en} zh={x.zh} orig={x.orig} /> {x.score >= 4 && <span class={`ascore s${x.score}`}>{x.score}</span>}</li>)}</ol>
-    </article>)}</div>
-  </>}
+      {weeks.length > 0 && (
+        <div class="wk-sw" data-pagefind-ignore>
+          {older ? (
+            <a class="wk-sw-btn mono" href={url(`/week/${older.id}/`)} title={older.id}>← {older.id.slice(5)}</a>
+          ) : (
+            <span class="wk-sw-btn mono off" aria-disabled="true">←</span>
+          )}
+          <select
+            class="wk-sw-sel mono"
+            data-wk-select
+            aria-label={t('week.switch')}
+            {...iattr({ 'aria-label': 'week.switch' })}
+          >
+            {weeks.map((w) => (
+              <option value={url(`/week/${w.id}/`)} selected={w.id === week.id}>
+                {w.id} · {w.start.slice(5)}–{w.end.slice(5)}
+              </option>
+            ))}
+          </select>
+          {newer ? (
+            <a class="wk-sw-btn mono" href={url(`/week/${newer.id}/`)} title={newer.id}>{newer.id.slice(5)} →</a>
+          ) : (
+            <span class="wk-sw-btn mono off" aria-disabled="true">→</span>
+          )}
+        </div>
+      )}
+    </div>
 
-  {week.must.length > 0 && <>
-    <I tag="h2" class="wkh" k="week.must" />
-    <ol class="wkline wkflat">{week.must.map((x) => <li><a class="wkd" href={link(x)}>{x.day.slice(5)}</a> <BL en={x.en} zh={x.zh} orig={x.orig} /> <span class="ascore s5">5</span></li>)}</ol>
-  </>}
+    <div class="wk-ctrl-bot" data-pagefind-ignore>
+      <div class="wk-tabs" role="tablist">
+        <button type="button" role="tab" class="wk-tab on" data-wk-tab="briefing" aria-selected="true">
+          <I k="week.tab.briefing" />
+        </button>
+        {hasTools && (
+          <button type="button" role="tab" class="wk-tab" data-wk-tab="tools" aria-selected="false">
+            <I k="week.tab.tools" />
+            <span class="wk-tcnt mono">{week.comparison.length}</span>
+          </button>
+        )}
+        {hasSignals && (
+          <button type="button" role="tab" class="wk-tab" data-wk-tab="signals" aria-selected="false">
+            <I k="week.tab.signals" />
+            <span class="wk-tcnt mono">{signalsCount || week.must.length}</span>
+          </button>
+        )}
+        {hasTimeline && (
+          <button type="button" role="tab" class="wk-tab" data-wk-tab="timeline" aria-selected="false">
+            <I k="week.tab.timeline" />
+            <span class="wk-tcnt mono">{byDayDesc.length}</span>
+          </button>
+        )}
+        {hasFresh && (
+          <button type="button" role="tab" class="wk-tab" data-wk-tab="fresh" aria-selected="false">
+            <I k="week.tab.fresh" />
+            <span class="wk-tcnt mono">{week.fresh.length}</span>
+          </button>
+        )}
+      </div>
 
-  {week.byDay.length > 0 && <>
-    <I tag="h2" class="wkh" k="week.timeline" />
-    <div class="wktl">{week.byDay.map((g) => <div class="wkday">
-      <h3><a href={url(`/day/${g.day}/`)}><DayTitle date={g.day} wd={wd(g.day)} /></a></h3>
-      <ol class="wkline">{g.items.map((x) => <li><BL en={x.en} zh={x.zh} orig={x.orig} /> <span class={`ascore s${x.score}`}>{x.score}</span> <a class="wkd" href={link(x)}>↗</a></li>)}</ol>
-    </div>)}</div>
-  </>}
+      {hasTools && filterKinds.length > 1 && (
+        <div class="wk-kfilters" data-wk-kfilters role="group" aria-label="Filter by coverage type">
+          <span class="wk-kflbl"><I k="week.filter.label" /></span>
+          <button type="button" class="wk-kf on" data-wk-kind="all" aria-pressed="true">
+            <I k="week.filter.all" />
+          </button>
+          {filterKinds.map((k) => (
+            <button type="button" class="wk-kf" data-wk-kind={k} aria-pressed="false">
+              <L en={kinds[k][0]} zh={kinds[k][1]} />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  </header>
 
-  {week.fresh.length > 0 && <>
-    <I tag="h2" class="wkh" k="week.fresh" />
-    <div class="wkdays">{week.fresh.slice(0, 24).map((p) => <a class="chip" href={url(`/products/${p.id}/`)}>{p.name}</a>)}{week.fresh.length > 24 && <span class="muted">+{week.fresh.length - 24}</span>}</div>
-  </>}
+  <!-- PANE 1: BRIEFING OVERVIEW (Bento Top + 3-Col Dev Tools Spine) -->
+  <div class="wk-pane" data-wk-pane="briefing">
+    <div class="wk-bento">
+      <!-- Left: Top Signals Hero Card -->
+      <section class="wk-lead">
+        <div class="wk-lead-h">
+          <span class="wk-kicker">
+            <span aria-hidden="true">✦</span>
+            <I k="week.lead.kicker" />
+          </span>
+          <span class="wk-lead-meta mono">
+            <I k="week.lead.meta" a={{ n: week.items, t: week.top }} />
+          </span>
+        </div>
+
+        {week.leads.length > 0 ? (
+          <div class="wk-lead-list">
+            {week.leads.slice(0, 4).map((x) => (
+              <article class="wk-lead-item">
+                <span class={`ascore s${x.score >= 5 ? 5 : 4} wk-sc`}>{x.score}</span>
+                <div class="wk-lead-body">
+                  <a class="wk-lead-t" href={link(x)}>
+                    <L en={x.en} zh={x.zh} />
+                  </a>
+                  <div class="wk-lead-m">
+                    <span class="mono">{x.day.slice(5)}</span>
+                    {x.product && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <a class="wk-lead-p" href={url(`/products/${x.product.id}/`)}>{x.product.name}</a>
+                      </>
+                    )}
+                    <span class={`wk-kb kb-${x.kind}`}>
+                      <L en={kinds[x.kind][0]} zh={kinds[x.kind][1]} />
+                    </span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p class="muted wk-empty-in"><I k="week.tools.empty" /></p>
+        )}
+
+        {week.must.length > 3 && hasSignals && (
+          <div class="wk-lead-foot" data-pagefind-ignore>
+            <button type="button" class="wk-jump" data-wk-jump="signals" data-wk-scroll="#wk-must-sec">
+              <I k="week.lead.all" a={{ n: week.must.length }} />
+            </button>
+          </div>
+        )}
+      </section>
+
+      <!-- Right: Stacked Bento Cards (7-Day Pulse + Keywords / Top Products) -->
+      <div class="wk-bside">
+        <section class="wk-bcard">
+          <div class="wk-bh">
+            <span class="wk-bt"><I k="week.pulse.title" /></span>
+            {peakDay && peakDay.top > 0 && (
+              <span class="wk-bpeak mono">
+                <I k="week.pulse.peak" a={{ d: peakDay.short, n: peakDay.top }} />
+              </span>
+            )}
+          </div>
+          <div class="wk-bars mono">
+            {week.dayStats.map((d) => {
+              const pct = d.hasDigest ? Math.max(14, Math.round((d.top / maxTop) * 100)) : 8;
+              const isPeak = peakDay && d.day === peakDay.day && d.top > 0;
+              const tipAttrs = iattr({ title: 'week.pulse.tip', 'aria-label': 'week.pulse.tip' }, { d: d.day, t: d.top, n: d.total });
+              return d.hasDigest ? (
+                <button
+                  type="button"
+                  class:list={['wk-bcol', { peak: isPeak }]}
+                  data-wk-jump-day={d.day}
+                  {...tipAttrs}
+                >
+                  <span class="wk-bval">{d.top}</span>
+                  <span class="wk-btrack">
+                    <span class="wk-bstick" style={`height:${pct}%`}></span>
+                  </span>
+                  <span class="wk-blbl">{d.short.slice(3)}</span>
+                </button>
+              ) : (
+                <div class="wk-bcol empty" title={d.day}>
+                  <span class="wk-bval">–</span>
+                  <span class="wk-btrack">
+                    <span class="wk-bstick" style="height:8%"></span>
+                  </span>
+                  <span class="wk-blbl">{d.short.slice(3)}</span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section class="wk-bcard">
+          {week.clusters.length > 0 ? (
+            <>
+              <div class="wk-bh">
+                <span class="wk-bt"><I k="week.kw.title" /></span>
+                <span class="wk-bsub"><I k="week.kw.sub" /></span>
+              </div>
+              <div class="wk-kw-list">
+                {week.clusters.slice(0, 4).map((c) => (
+                  <button type="button" class="wk-kw-row" data-wk-jump="signals">
+                    <span class="wk-kw-lbl mono"><span class="wk-hash">#</span>{c.label}</span>
+                    <span class="wk-kw-cnt mono">
+                      <I k="week.ndays" a={{ n: c.days }} /> · <I k="week.nitems" a={{ n: c.items.length }} />
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : week.products.length > 0 ? (
+            <>
+              <div class="wk-bh">
+                <span class="wk-bt"><I k="week.kw.fallback" /></span>
+                <span class="wk-bsub"><I k="week.kw.sub" /></span>
+              </div>
+              <div class="wk-kw-list">
+                {week.products.slice(0, 4).map((p) => (
+                  <button type="button" class="wk-kw-row" data-wk-jump="signals">
+                    <span class="wk-kw-lbl">{p.name}</span>
+                    <span class="wk-pulse" aria-hidden="true">
+                      {p.pulse.map((on) => <i class:list={[{ on }]}></i>)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : week.fresh.length > 0 ? (
+            <>
+              <div class="wk-bh">
+                <span class="wk-bt"><I k="week.kw.fresh" /></span>
+                <span class="wk-bpeak mono">+{week.fresh.length}</span>
+              </div>
+              <div class="wk-fresh-chips">
+                {week.fresh.slice(0, 8).map((p) => (
+                  <a class="wk-fchip" href={url(`/products/${p.id}/`)}>{p.name}</a>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <div class="wk-bh">
+                <span class="wk-bt"><I k="week.kw.title" /></span>
+                <span class="wk-bsub"><I k="week.kw.sub" /></span>
+              </div>
+              <p class="wk-early muted"><I k="week.kw.early" /></p>
+            </>
+          )}
+        </section>
+      </div>
+    </div>
+
+    <!-- 3-Column Dev Tools Spines (Briefing Preview) -->
+    {hasTools && (
+      <section class="wk-sec">
+        <div class="wk-sec-h">
+          <h2 class="wk-sh"><I k="week.tools.title" /></h2>
+          <p class="wk-snote muted"><I k="week.tools.note" /></p>
+        </div>
+        <div class="wk-spines" style={`--cols:${toolCols}`}>
+          {week.comparison.map((p, idx) => (
+            <article class="wk-sp" data-wk-sp>
+              <div class="wk-sp-h">
+                <a class="wk-sp-name" href={url('/products/' + p.id + '/')}>
+                  <span class={`wk-dot wk-d${idx % 3}`} aria-hidden="true"></span>
+                  <span>{p.name}</span>
+                </a>
+                <span class="wk-sp-cnt mono" data-wk-sp-cnt>{p.items.length}</span>
+              </div>
+              <ol class="wk-rail">
+                {p.items.map((x, j) => (
+                  <li
+                    class:list={['wk-node', { 'is-extra': j >= previewLimit }]}
+                    data-wk-node
+                    data-kind={x.kind}
+                  >
+                    <span class:list={['wk-ndot', { star: x.score >= 5 }]} aria-hidden="true"></span>
+                    <div class="wk-nmeta">
+                      <span class="mono">{x.day.slice(5)}</span>
+                      <span class={`wk-kb kb-${x.kind}`}>
+                        <L en={kinds[x.kind][0]} zh={kinds[x.kind][1]} />
+                      </span>
+                      {x.score >= 5 && <span class="wk-nstar mono">★5</span>}
+                    </div>
+                    <a class="wk-ntxt" href={link(x)}><L en={x.en} zh={x.zh} /></a>
+                  </li>
+                ))}
+              </ol>
+              <p class="wk-sp-empty muted" data-wk-sp-empty hidden><I k="week.tools.empty" /></p>
+              {p.items.length > previewLimit && (
+                <button type="button" class="wk-sp-more mono" data-wk-jump="tools" data-wk-sp-more>
+                  +{p.items.length - previewLimit} →
+                </button>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+
+  <!-- PANE 2: DEV TOOLS FULL VIEW -->
+  {hasTools && (
+    <div class="wk-pane" data-wk-pane="tools" hidden>
+      <div class="wk-sec-h top">
+        <h2 class="wk-sh"><I k="week.tools.title" /></h2>
+        <p class="wk-snote muted"><I k="week.tools.note" /></p>
+      </div>
+      <div class="wk-spines" style={`--cols:${toolCols}`}>
+        {week.comparison.map((p, idx) => (
+          <article class="wk-sp" data-wk-sp data-wk-full="1">
+            <div class="wk-sp-h">
+              <a class="wk-sp-name" href={url('/products/' + p.id + '/')}>
+                <span class={`wk-dot wk-d${idx % 3}`} aria-hidden="true"></span>
+                <span>{p.name}</span>
+              </a>
+              <span class="wk-sp-cnt mono" data-wk-sp-cnt>{p.items.length}</span>
+            </div>
+            <ol class="wk-rail">
+              {p.items.map((x) => (
+                <li class="wk-node" data-wk-node data-kind={x.kind}>
+                  <span class:list={['wk-ndot', { star: x.score >= 5 }]} aria-hidden="true"></span>
+                  <div class="wk-nmeta">
+                    <span class="mono">{x.day.slice(5)}</span>
+                    <span class={`wk-kb kb-${x.kind}`}>
+                      <L en={kinds[x.kind][0]} zh={kinds[x.kind][1]} />
+                    </span>
+                    {x.score >= 5 && <span class="wk-nstar mono">★5</span>}
+                  </div>
+                  <a class="wk-ntxt" href={link(x)}><L en={x.en} zh={x.zh} /></a>
+                </li>
+              ))}
+            </ol>
+            <p class="wk-sp-empty muted" data-wk-sp-empty hidden><I k="week.tools.empty" /></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <!-- PANE 3: RECURRING PRODUCTS, KEYWORDS & MUST-READS -->
+  {hasSignals && (
+    <div class="wk-pane" data-wk-pane="signals" hidden>
+      <div class="wk-sig-grid">
+        <div class="wk-sig-main">
+          {week.products.length > 0 && (
+            <section>
+              <div class="wk-sec-h top">
+                <h2 class="wk-sh"><I k="week.products" /></h2>
+                <p class="wk-snote muted"><I k="week.products.note" /></p>
+              </div>
+              <div class="wk-pgrid">
+                {week.products.map((p) => (
+                  <article class="wk-pcard">
+                    <div class="wk-pc-h">
+                      <div class="wk-pc-title">
+                        <a class="wk-pc-name" href={url(`/products/${p.id}/`)}>{p.name}</a>
+                        {p.score && <span class={`ascore s${p.score}`}>{p.score}</span>}
+                        <span class="wk-cat"><I k={`cat.${p.category}`} /></span>
+                      </div>
+                      <div class="wk-pc-stat">
+                        <span class="wk-pulse" aria-hidden="true">
+                          {p.pulse.map((on) => <i class:list={[{ on }]}></i>)}
+                        </span>
+                        <span class="mono wk-pc-m"><I k="week.pdays" a={{ n: p.days, m: p.total }} /></span>
+                      </div>
+                    </div>
+                    <ol class="wk-pline">
+                      {p.line.map((l) => (
+                        <li>
+                          <a class="wk-pd mono" href={link(l)}>{l.day.slice(5)}</a>
+                          <span class="wk-pt"><BL en={l.en} zh={l.zh} orig={l.orig} /></span>
+                          {l.sc >= 4 && <span class={`ascore s${l.sc}`}>{l.sc}</span>}
+                        </li>
+                      ))}
+                    </ol>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
+        <div class="wk-sig-side">
+          {week.clusters.length > 0 && (
+            <section class="wk-side-sec">
+              <div class="wk-sec-h top">
+                <h2 class="wk-sh"><I k="week.topics" /></h2>
+                <p class="wk-snote muted"><I k="week.topics.note" /></p>
+              </div>
+              <div class="wk-cstack">
+                {week.clusters.map((c) => (
+                  <article class="wk-ccard">
+                    <div class="wk-cc-h">
+                      <span class="wk-cc-lbl mono"><span class="wk-hash">#</span>{c.label}</span>
+                      <span class="mono wk-cc-m"><I k="week.pdays" a={{ n: c.days, m: c.items.length }} /></span>
+                    </div>
+                    <ol class="wk-pline">
+                      {c.items.map((x: WItem) => (
+                        <li>
+                          <a class="wk-pd mono" href={link(x)}>{x.day.slice(5)}</a>
+                          <span class="wk-pt"><BL en={x.en} zh={x.zh} orig={x.orig} /></span>
+                          {x.score >= 4 && <span class={`ascore s${x.score}`}>{x.score}</span>}
+                        </li>
+                      ))}
+                    </ol>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {week.must.length > 0 && (
+            <section class="wk-side-sec" id="wk-must-sec">
+              <div class="wk-sec-h">
+                <h2 class="wk-sh"><I k="week.must" /></h2>
+              </div>
+              <article class="wk-ccard">
+                <ol class="wk-pline">
+                  {week.must.map((x) => (
+                    <li>
+                      <a class="wk-pd mono" href={link(x)}>{x.day.slice(5)}</a>
+                      <span class="wk-pt"><BL en={x.en} zh={x.zh} orig={x.orig} /></span>
+                      <span class="ascore s5">5</span>
+                    </li>
+                  ))}
+                </ol>
+              </article>
+            </section>
+          )}
+        </div>
+      </div>
+    </div>
+  )}
+
+  <!-- PANE 4: 7-DAY TIMELINE (Master-Detail Day Rail) -->
+  {hasTimeline && (
+    <div class="wk-pane" data-wk-pane="timeline" hidden>
+      <div class="wk-tl-grid">
+        <nav class="wk-tl-rail" aria-label="Days of week" data-pagefind-ignore>
+          {byDayDesc.map((g) => (
+            <button
+              type="button"
+              class:list={['wk-tl-btn', { on: g.day === defaultDay }]}
+              data-wk-day={g.day}
+              aria-pressed={g.day === defaultDay ? 'true' : 'false'}
+            >
+              <span class="mono wk-tl-d">
+                {g.day.slice(5)}
+                <span class="wk-tl-wd"><I k={`ttl.wd.${wd(g.day)}`} /></span>
+              </span>
+              <span class="mono wk-tl-c"><I k="week.day.cnt" a={{ n: g.items.length }} /></span>
+            </button>
+          ))}
+        </nav>
+
+        <div class="wk-tl-stage">
+          {byDayDesc.map((g) => (
+            <article class="wk-day-panel" data-wk-day-panel={g.day} hidden={g.day !== defaultDay}>
+              <div class="wk-dp-h">
+                <div>
+                  <h2 class="wk-dp-t mono"><DayTitle date={g.day} wd={wd(g.day)} /></h2>
+                  <p class="wk-dp-s muted"><I k="week.day.sub" /></p>
+                </div>
+                <a class="wk-dp-open" href={url(`/day/${g.day}/`)}>
+                  <I k="week.day.open" />
+                </a>
+              </div>
+              <ol class="wk-dp-list">
+                {g.items.map((x) => (
+                  <li class="wk-dp-item">
+                    <span class={`ascore s${x.score}`}>{x.score}</span>
+                    <div class="wk-dp-body">
+                      <BL en={x.en} zh={x.zh} orig={x.orig} />
+                    </div>
+                    <a class="wk-dp-go mono" href={link(x)} aria-label="Open item">↗</a>
+                  </li>
+                ))}
+              </ol>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  )}
+
+  <!-- PANE 5: NEWLY CATALOGED PRODUCTS -->
+  {hasFresh && (
+    <div class="wk-pane" data-wk-pane="fresh" hidden>
+      <div class="wk-sec-h top">
+        <h2 class="wk-sh"><I k="week.fresh" /></h2>
+        <p class="wk-snote muted"><I k="week.fresh.sub" a={{ w: week.id }} /></p>
+      </div>
+      <div class="wk-fresh-grid">
+        {week.fresh.map((p) => (
+          <a class="wk-fcard" href={url(`/products/${p.id}/`)}>
+            <span class="wk-fc-name">{p.name}</span>
+            <span class="wk-fc-date mono"><I k="week.fresh.on" a={{ d: p.firstSeen.slice(5) }} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  )}
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-wk-root]').forEach((root) => {
+    const sel = root.querySelector<HTMLSelectElement>('[data-wk-select]');
+    sel?.addEventListener('change', () => {
+      if (sel.value) window.location.href = sel.value;
+    });
+
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-wk-tab]')];
+    const panes = [...root.querySelectorAll<HTMLElement>('[data-wk-pane]')];
+    const kfilterBox = root.querySelector<HTMLElement>('[data-wk-kfilters]');
+    const kbtns = [...root.querySelectorAll<HTMLButtonElement>('[data-wk-kind]')];
+    const dayBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-wk-day]')];
+    const dayPanels = [...root.querySelectorAll<HTMLElement>('[data-wk-day-panel]')];
+
+    let curTab = 'briefing';
+    let curKind = 'all';
+
+    function setTab(id: string) {
+      if (!panes.some((p) => p.dataset.wkPane === id)) return;
+      curTab = id;
+      for (const b of tabs) {
+        const on = b.dataset.wkTab === id;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', String(on));
+      }
+      for (const p of panes) {
+        p.hidden = p.dataset.wkPane !== id;
+      }
+      if (kfilterBox) {
+        kfilterBox.hidden = !(id === 'briefing' || id === 'tools');
+      }
+    }
+
+    function applyKind(kind: string) {
+      curKind = kind;
+      for (const b of kbtns) {
+        const on = b.dataset.wkKind === kind;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      }
+      root.querySelectorAll<HTMLElement>('[data-wk-sp]').forEach((card) => {
+        const isFull = card.dataset.wkFull === '1';
+        const nodes = [...card.querySelectorAll<HTMLElement>('[data-wk-node]')];
+        let matched = 0;
+        for (const n of nodes) {
+          const hit = kind === 'all' || n.dataset.kind === kind;
+          if (!hit) {
+            n.hidden = true;
+          } else {
+            matched++;
+            // In Briefing preview with "all", keep the 6-item cap; when filtering by a specific kind, show all matches.
+            n.hidden = !isFull && kind === 'all' && n.classList.contains('is-extra');
+          }
+        }
+        const cntEl = card.querySelector<HTMLElement>('[data-wk-sp-cnt]');
+        if (cntEl) cntEl.textContent = String(matched);
+        const empEl = card.querySelector<HTMLElement>('[data-wk-sp-empty]');
+        if (empEl) empEl.hidden = matched > 0;
+        const moreEl = card.querySelector<HTMLElement>('[data-wk-sp-more]');
+        if (moreEl) moreEl.hidden = kind !== 'all';
+      });
+    }
+
+    function setDay(day: string) {
+      if (!dayPanels.some((p) => p.dataset.wkDayPanel === day)) return;
+      for (const b of dayBtns) {
+        const on = b.dataset.wkDay === day;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      }
+      for (const p of dayPanels) {
+        p.hidden = p.dataset.wkDayPanel !== day;
+      }
+    }
+
+    tabs.forEach((b) => b.addEventListener('click', () => setTab(b.dataset.wkTab!)));
+    kbtns.forEach((b) => b.addEventListener('click', () => applyKind(b.dataset.wkKind!)));
+    dayBtns.forEach((b) => b.addEventListener('click', () => setDay(b.dataset.wkDay!)));
+
+    root.querySelectorAll<HTMLElement>('[data-wk-jump]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const target = el.dataset.wkJump!;
+        setTab(target);
+        const selScroll = el.dataset.wkScroll;
+        if (selScroll) {
+          requestAnimationFrame(() => {
+            root.querySelector(selScroll)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      });
+    });
+
+    root.querySelectorAll<HTMLElement>('[data-wk-jump-day]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const day = el.dataset.wkJumpDay!;
+        setTab('timeline');
+        setDay(day);
+      });
+    });
+
+    applyKind('all');
+  });
+</script>
+
 <style is:global>
-  .wkh { margin:28px 0 6px; font-size:19px; }
-  .wknote { margin:0 0 12px; font-size:13px; }
-  .wkmeta { margin:6px 0 8px; }
-  .wkdays { margin:0 0 4px; }
-  .wkgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-  @media (max-width:760px) { .wkgrid { grid-template-columns:1fr; } }
-  .wkcard { padding:14px 16px; gap:8px; min-height:0; }
-  .wkcard .gtitle { padding:0; font-size:15.5px; }
-  .wkkw { font-weight:700; }
-  .wkline { list-style:none; margin:4px 0 0; padding:0; display:grid; gap:6px; font-size:13.5px; line-height:1.5; }
-  .wkline li { display:block; overflow-wrap:anywhere; word-break:normal; }
-  .wkd { color:var(--muted); font-variant-numeric:tabular-nums; font-size:12.5px; margin-right:4px; text-decoration:none; }
-  .wkd:hover { text-decoration:underline; }
-  .wkday { margin:0 0 14px; }
-  .wkday h3 { font-size:15px; margin:10px 0 6px; }
-  .wkflat { gap:8px; }
+  .wk {
+    --wk-terra: #c96a4b;
+    --wk-terra-bg: rgba(201, 106, 75, .10);
+    --wk-terra-bd: rgba(201, 106, 75, .32);
+    --wk-terra-wash: rgba(201, 106, 75, .05);
+    --wk-green: #1f7a4c;
+    --wk-green-bg: rgba(31, 122, 76, .10);
+    --wk-purple: #6b3fb3;
+    --wk-purple-bg: rgba(107, 63, 179, .10);
+    --wk-accent-bg: rgba(35, 131, 226, .10);
+    --wk-line-hi: rgba(55, 53, 47, .20);
+    --wk-item-bg: rgba(55, 53, 47, .03);
+  }
+  [data-theme=dark] .wk {
+    --wk-terra: #e0a38a;
+    --wk-terra-bg: rgba(224, 163, 138, .14);
+    --wk-terra-bd: rgba(224, 163, 138, .35);
+    --wk-terra-wash: rgba(224, 163, 138, .07);
+    --wk-green: #7ecba1;
+    --wk-green-bg: rgba(126, 203, 161, .13);
+    --wk-purple: #c5a8f0;
+    --wk-purple-bg: rgba(197, 168, 240, .13);
+    --wk-accent-bg: rgba(82, 156, 202, .14);
+    --wk-line-hi: rgba(255, 255, 255, .16);
+    --wk-item-bg: rgba(0, 0, 0, .18);
+  }
+  .wk .mono { font-variant-numeric: tabular-nums; }
+  .wk [hidden] { display: none !important; }
+
+  /* ---- Top Control Card ---- */
+  .wk-ctrl {
+    background: var(--prev);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px 14px;
+    margin-bottom: 18px;
+  }
+  .wk-ctrl-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 18px;
+  }
+  .wk-head-l { min-width: 0; }
+  .wk-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+  .wk-h1 { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
+  .wk-id {
+    display: inline-block; font-size: 12px; font-weight: 700; line-height: 20px;
+    padding: 1px 8px; border-radius: 6px;
+    background: var(--wk-terra-bg); border: 1px solid var(--wk-terra-bd); color: var(--wk-terra);
+  }
+  .wk-live {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 600; color: var(--wk-green);
+  }
+  .wk-live-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--wk-green);
+    box-shadow: 0 0 0 3px var(--wk-green-bg);
+  }
+  .wk-sub { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+  .wk-sw {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 3px;
+    flex-shrink: 0;
+  }
+  .wk-sw-btn {
+    padding: 3px 8px; border-radius: 5px; font-size: 12px; line-height: 1.3;
+    color: var(--muted); text-decoration: none; white-space: nowrap;
+  }
+  .wk-sw-btn:hover:not(.off) { background: var(--hover); color: var(--fg); text-decoration: none; }
+  .wk-sw-btn.off { opacity: .35; cursor: default; }
+  .wk-sw-sel {
+    background: var(--card); color: var(--fg); border: 1px solid var(--line);
+    border-radius: 6px; padding: 3px 8px; font: inherit; font-size: 12px; cursor: pointer;
+  }
+  .wk-sw-sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .wk-ctrl-bot {
+    margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 14px;
+  }
+  .wk-tabs {
+    display: flex; gap: 4px; overflow-x: auto; white-space: nowrap; max-width: 100%;
+    scrollbar-width: none;
+  }
+  .wk-tabs::-webkit-scrollbar { display: none; }
+  .wk-tab {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: transparent; border: 1px solid transparent; border-radius: 7px;
+    color: var(--muted); font: inherit; font-size: 13px; font-weight: 500;
+    padding: 5px 11px; cursor: pointer; transition: background .14s, color .14s;
+  }
+  .wk-tab:hover { background: var(--hover); color: var(--fg); }
+  .wk-tab.on { background: var(--fg); color: var(--bg); font-weight: 650; }
+  .wk-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .wk-tcnt { font-size: 11px; opacity: .72; }
+
+  .wk-kfilters {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 11.5px;
+  }
+  .wk-kflbl { color: var(--muted); margin-right: 2px; }
+  .wk-kf {
+    background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+    color: var(--muted); font: inherit; font-size: 11.5px; line-height: 20px;
+    padding: 1px 10px; cursor: pointer; transition: background .14s, color .14s, border-color .14s;
+  }
+  .wk-kf:hover { background: var(--hover); color: var(--fg); }
+  .wk-kf.on { background: var(--wk-terra-bg); border-color: var(--wk-terra-bd); color: var(--wk-terra); font-weight: 600; }
+
+  /* ---- Kind Badges ---- */
+  .wk-kb {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10.5px; line-height: 16px; padding: 0 5px; border-radius: 4px;
+    font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  }
+  .wk-kb.kb-release { background: var(--wk-terra-bg); color: var(--wk-terra); border: 1px solid var(--wk-terra-bd); }
+  .wk-kb.kb-update  { background: var(--wk-accent-bg); color: var(--accent); }
+  .wk-kb.kb-test    { background: var(--wk-green-bg); color: var(--wk-green); }
+  .wk-kb.kb-opinion { background: var(--wk-purple-bg); color: var(--wk-purple); }
+  .wk-kb.kb-report  { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+
+  /* ---- Bento Top Row ---- */
+  .wk-bento {
+    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 860px) { .wk-bento { grid-template-columns: 1fr; } }
+
+  .wk-lead {
+    background: linear-gradient(180deg, var(--wk-terra-wash) 0%, var(--card) 42%);
+    border: 1px solid var(--line); border-top: 2px solid var(--wk-terra);
+    border-radius: 11px; padding: 15px 17px; display: flex; flex-direction: column;
+  }
+  .wk-lead-h {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 11px;
+  }
+  .wk-kicker {
+    font-size: 11.5px; font-weight: 700; letter-spacing: .03em; color: var(--wk-terra);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .wk-lead-meta { font-size: 11.5px; color: var(--muted); }
+  .wk-lead-list { display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .wk-lead-item {
+    background: var(--wk-item-bg); border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px 12px; display: flex; align-items: flex-start; gap: 10px;
+    transition: border-color .14s;
+  }
+  .wk-lead-item:hover { border-color: var(--wk-line-hi); }
+  .wk-sc { margin-top: 2px; flex-shrink: 0; }
+  .wk-lead-body { min-width: 0; flex: 1; }
+  .wk-lead-t {
+    display: block; font-size: 14px; font-weight: 600; line-height: 1.45;
+    color: var(--fg); text-decoration: none; overflow-wrap: anywhere;
+  }
+  .wk-lead-t:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .wk-lead-m {
+    margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    font-size: 11.5px; color: var(--muted); line-height: 1.4;
+  }
+  .wk-lead-p { color: var(--muted); text-decoration: none; }
+  .wk-lead-p:hover { color: var(--fg); text-decoration: underline; }
+  .wk-lead-foot { margin-top: 10px; display: flex; justify-content: flex-end; }
+  .wk-jump {
+    background: none; border: none; padding: 2px 0; font: inherit; font-size: 12px;
+    font-weight: 600; color: var(--wk-terra); cursor: pointer;
+  }
+  .wk-jump:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .wk-bside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .wk-bcard {
+    background: var(--card); border: 1px solid var(--line); border-radius: 11px;
+    padding: 14px 16px; flex: 1; display: flex; flex-direction: column;
+  }
+  .wk-bh {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .wk-bt { font-size: 13px; font-weight: 700; color: var(--fg); }
+  .wk-bpeak { font-size: 11.5px; font-weight: 600; color: var(--wk-terra); }
+  .wk-bsub { font-size: 11.5px; color: var(--muted); }
+
+  /* 7-Day Pulse Bar Chart */
+  .wk-bars {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px;
+    align-items: end; flex: 1; min-height: 86px; padding-top: 4px;
+  }
+  .wk-bcol {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    background: none; border: none; padding: 2px 0; cursor: pointer; font: inherit;
+    height: 100%; justify-content: flex-end; color: var(--muted); border-radius: 6px;
+    transition: background .12s;
+  }
+  .wk-bcol:not(.empty):hover { background: var(--hover); }
+  .wk-bcol.empty { cursor: default; opacity: .45; }
+  .wk-bval { font-size: 10.5px; line-height: 1; color: var(--muted); }
+  .wk-bcol.peak .wk-bval { color: var(--wk-terra); font-weight: 700; }
+  .wk-btrack {
+    width: 100%; max-width: 24px; height: 54px; display: flex; align-items: flex-end; justify-content: center;
+  }
+  .wk-bstick {
+    width: 100%; border-radius: 4px 4px 2px 2px; background: var(--accent); opacity: .78;
+    transition: opacity .14s;
+  }
+  .wk-bcol:hover .wk-bstick { opacity: 1; }
+  .wk-bcol.peak .wk-bstick { background: var(--wk-terra); opacity: 1; }
+  .wk-bcol.empty .wk-bstick { background: var(--line); opacity: 1; }
+  .wk-blbl { font-size: 11px; line-height: 1; color: var(--muted); }
+  .wk-bcol.peak .wk-blbl { color: var(--fg); font-weight: 600; }
+
+  /* Keyword Clusters Card */
+  .wk-kw-list { display: flex; flex-direction: column; }
+  .wk-kw-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    background: none; border: none; border-bottom: 1px dashed var(--line);
+    padding: 7px 4px; margin: 0 -4px; border-radius: 5px;
+    font: inherit; font-size: 12.5px; text-align: left; cursor: pointer;
+    transition: background .12s;
+  }
+  .wk-kw-row:last-child { border-bottom: none; }
+  .wk-kw-row:hover { background: var(--hover); }
+  .wk-kw-lbl {
+    font-weight: 650; color: var(--wk-terra); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .wk-hash { opacity: .75; margin-right: 3px; }
+  .wk-kw-cnt { font-size: 11.5px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+  .wk-fresh-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wk-fchip {
+    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; line-height: 20px;
+    background: var(--prev); border: 1px solid var(--line); color: var(--fg); text-decoration: none;
+    transition: background .12s, border-color .12s;
+  }
+  .wk-fchip:hover { background: var(--hover); border-color: var(--wk-terra-bd); text-decoration: none; }
+  .wk-early { margin: 4px 0 0; font-size: 12.5px; line-height: 1.55; }
+
+  /* ---- Section Headers ---- */
+  .wk-sec { margin-top: 22px; }
+  .wk-sec-h {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: 4px 14px; margin: 0 0 12px;
+  }
+  .wk-sec-h.top { margin-top: 2px; }
+  .wk-sh { margin: 0; font-size: 16.5px; font-weight: 700; color: var(--fg); }
+  .wk-snote { margin: 0; font-size: 12.5px; }
+
+  /* ---- 3-Column Dev Tools Timeline Spines ---- */
+  .wk-spines {
+    display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .wk-spines { grid-template-columns: 1fr; } }
+
+  .wk-sp {
+    background: var(--card); border: 1px solid var(--line); border-radius: 11px;
+    padding: 14px 16px; display: flex; flex-direction: column;
+  }
+  .wk-sp-h {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line);
+  }
+  .wk-sp-name {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 15px; color: var(--fg); text-decoration: none;
+  }
+  .wk-sp-name:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .wk-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .wk-d0 { background: #e08b6d; }
+  .wk-d1 { background: #5cb88a; }
+  .wk-d2 { background: #5ca4e0; }
+  .wk-sp-cnt {
+    font-size: 11.5px; color: var(--muted); background: var(--chip);
+    padding: 0 8px; line-height: 20px; border-radius: 999px;
+  }
+
+  .wk-rail {
+    list-style: none; margin: 0 0 0 5px; padding: 0 0 0 15px;
+    border-left: 1.5px solid var(--wk-line-hi);
+    display: flex; flex-direction: column; gap: 11px;
+  }
+  .wk-node { position: relative; }
+  .wk-ndot {
+    position: absolute; left: -20px; top: 5px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--muted); border: 2px solid var(--card);
+  }
+  .wk-ndot.star {
+    background: var(--wk-terra); width: 9px; height: 9px; left: -20.5px; top: 4.5px;
+  }
+  .wk-nmeta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    font-size: 11.5px; color: var(--muted); margin-bottom: 2px; line-height: 1.4;
+  }
+  .wk-nstar { font-size: 11px; font-weight: 700; color: var(--wk-terra); }
+  .wk-ntxt {
+    display: block; font-size: 13px; line-height: 1.5; color: var(--fg);
+    text-decoration: none; overflow-wrap: anywhere;
+  }
+  .wk-ntxt:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .wk-sp-empty { margin: 4px 0; font-size: 12.5px; }
+  .wk-sp-more {
+    align-self: flex-start; margin-top: 12px;
+    background: var(--prev); border: 1px solid var(--line); border-radius: 6px;
+    color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 600;
+    padding: 3px 10px; cursor: pointer;
+  }
+  .wk-sp-more:hover { background: var(--hover); color: var(--fg); }
+
+  /* ---- Pane 3: Signals (Products + Keywords + Must-Read) ---- */
+  .wk-sig-grid {
+    display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .wk-sig-grid { grid-template-columns: 1fr; } }
+
+  .wk-pgrid, .wk-cstack { display: flex; flex-direction: column; gap: 12px; }
+  .wk-pcard, .wk-ccard {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  }
+  .wk-pc-h {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    padding-bottom: 9px; margin-bottom: 9px; border-bottom: 1px solid var(--line);
+  }
+  .wk-pc-title { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .wk-pc-name { font-weight: 700; font-size: 15px; color: var(--fg); text-decoration: none; }
+  .wk-pc-name:hover { color: var(--accent); text-decoration: underline; }
+  .wk-cat {
+    font-size: 11.5px; color: var(--muted); background: var(--prev);
+    padding: 1px 7px; border-radius: 4px; line-height: 18px;
+  }
+  .wk-pc-stat { display: inline-flex; align-items: center; gap: 8px; }
+  .wk-pc-m { font-size: 11.5px; color: var(--muted); }
+  .wk-pulse { display: inline-flex; align-items: center; gap: 3px; }
+  .wk-pulse i {
+    display: inline-block; width: 6px; height: 12px; border-radius: 2px;
+    background: color-mix(in srgb, var(--fg) 13%, transparent);
+  }
+  .wk-pulse i.on { background: var(--wk-terra); }
+
+  .wk-cc-h {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed var(--line);
+  }
+  .wk-cc-lbl { font-weight: 700; font-size: 13.5px; color: var(--wk-terra); }
+  .wk-cc-m { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .wk-side-sec + .wk-side-sec { margin-top: 20px; }
+
+  .wk-pline {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;
+    font-size: 13.5px; line-height: 1.55;
+  }
+  .wk-pline li {
+    display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; align-items: baseline;
+  }
+  .wk-pd { color: var(--muted); font-size: 12px; text-decoration: none; white-space: nowrap; }
+  .wk-pd:hover { color: var(--accent); text-decoration: underline; }
+  .wk-pt { min-width: 0; overflow-wrap: anywhere; }
+
+  /* ---- Pane 4: 7-Day Timeline ---- */
+  .wk-tl-grid {
+    display: grid; grid-template-columns: 204px minmax(0, 1fr); gap: 16px; align-items: start;
+  }
+  @media (max-width: 760px) { .wk-tl-grid { grid-template-columns: 1fr; } }
+
+  .wk-tl-rail {
+    background: var(--prev); border: 1px solid var(--line); border-radius: 10px;
+    padding: 6px; display: flex; flex-direction: column; gap: 4px;
+    position: sticky; top: 68px;
+  }
+  @media (max-width: 760px) {
+    .wk-tl-rail {
+      position: static; flex-direction: row; overflow-x: auto; white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .wk-tl-rail::-webkit-scrollbar { display: none; }
+  }
+  .wk-tl-btn {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    background: transparent; border: 1px solid transparent; border-radius: 7px;
+    padding: 8px 10px; font: inherit; font-size: 12.5px; color: var(--muted);
+    cursor: pointer; transition: background .12s, color .12s;
+  }
+  .wk-tl-btn:hover { background: var(--hover); color: var(--fg); }
+  .wk-tl-btn.on { background: var(--card); border-color: var(--wk-line-hi); color: var(--fg); font-weight: 650; }
+  .wk-tl-d { display: inline-flex; align-items: baseline; gap: 6px; }
+  .wk-tl-wd { font-weight: 400; font-size: 11.5px; opacity: .78; }
+  .wk-tl-c { font-size: 11.5px; color: var(--muted); }
+  .wk-tl-btn.on .wk-tl-c { color: var(--wk-terra); }
+
+  .wk-day-panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 16px 18px;
+  }
+  .wk-dp-h {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;
+    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line);
+  }
+  .wk-dp-t { margin: 0; font-size: 16.5px; font-weight: 700; color: var(--fg); }
+  .wk-dp-s { margin: 3px 0 0; font-size: 12px; }
+  .wk-dp-open { font-size: 12.5px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .wk-dp-list {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px;
+  }
+  .wk-dp-item {
+    background: var(--prev); border: 1px solid var(--line); border-radius: 8px;
+    padding: 11px 13px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px; align-items: start; font-size: 13.5px; line-height: 1.6;
+  }
+  .wk-dp-body { min-width: 0; overflow-wrap: anywhere; }
+  .wk-dp-go { color: var(--muted); font-size: 13px; padding: 0 3px; text-decoration: none; }
+  .wk-dp-go:hover { color: var(--accent); text-decoration: none; }
+
+  /* ---- Pane 5: Fresh Products ---- */
+  .wk-fresh-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+  }
+  @media (max-width: 820px) { .wk-fresh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .wk-fresh-grid { grid-template-columns: 1fr; } }
+  .wk-fcard {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 9px;
+    padding: 12px 14px; color: var(--fg); text-decoration: none;
+    transition: background .14s, border-color .14s;
+  }
+  .wk-fcard:hover { background: var(--hover); border-color: var(--wk-terra-bd); text-decoration: none; }
+  .wk-fc-name { font-weight: 650; font-size: 14px; line-height: 1.4; }
+  .wk-fc-date { font-size: 11.5px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .wk-ctrl { padding: 13px 14px; }
+    .wk-h1 { font-size: 21px; }
+    .wk-sw { width: 100%; justify-content: space-between; }
+    .wk-sw-sel { flex: 1; min-width: 0; }
+    .wk-pline li { grid-template-columns: 40px minmax(0, 1fr); }
+    .wk-pline li .ascore { grid-column: 2; justify-self: start; }
+  }
 </style>

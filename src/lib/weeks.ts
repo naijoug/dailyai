@@ -41,9 +41,11 @@ export async function weekItems() {
   return out;
 }
 
-export type WProduct = { id: string; name: string; category: string; score?: number; days: number; total: number; heat: number; line: { day: string; id: string; en?: string; zh?: string; orig: 'en' | 'zh'; sc: number }[] };
+export type WProduct = { id: string; name: string; category: string; score?: number; days: number; total: number; heat: number; pulse: boolean[]; line: { day: string; id: string; en?: string; zh?: string; orig: 'en' | 'zh'; sc: number }[] };
 export type WCluster = { label: string; days: number; items: WItem[] };
-export type Week = { comparison: ReturnType<typeof comparisons>; id: string; start: string; end: string; days: string[]; partial: boolean; runs: number; items: number; top: number; products: WProduct[]; clusters: WCluster[]; must: WItem[]; byDay: { day: string; items: WItem[] }[]; fresh: { id: string; name: string; firstSeen: string }[] };
+export type WDayStat = { day: string; short: string; wd: number; total: number; top: number; top5: number; hasDigest: boolean };
+export type WLead = { id: string; day: string; score: number; kind: 'release' | 'update' | 'test' | 'opinion' | 'report'; en: string; zh: string; product?: { id: string; name: string } };
+export type Week = { comparison: ReturnType<typeof comparisons>; id: string; start: string; end: string; days: string[]; dayStats: WDayStat[]; leads: WLead[]; partial: boolean; runs: number; items: number; top: number; products: WProduct[]; clusters: WCluster[]; must: WItem[]; byDay: { day: string; items: WItem[] }[]; fresh: { id: string; name: string; firstSeen: string }[] };
 
 let memo: Promise<Week[]> | undefined;
 export const allWeeks = () => (memo ||= build());
@@ -58,10 +60,34 @@ async function build(): Promise<Week[]> {
   const weeks: Week[] = [];
   for (const [id, e] of byWeek) {
     const days = [...e.days].sort(); const set = new Set(days);
+    const startMs = Date.parse(e.w.start + 'T00:00:00Z');
+    const weekDates = Array.from({ length: 7 }, (_, i) => new Date(startMs + i * 864e5).toISOString().slice(0, 10));
     const current = allItems.filter(x => set.has(x.day));
     const comparison = comparisons(current, products);
-    const primary = new Set(eventsOf(current).map(x => x.id));
+    const events = eventsOf(current);
+    const primary = new Set(events.map(x => x.id));
     const its = items.filter((x) => primary.has(x.id));
+    const dayStats: WDayStat[] = weekDates.map((d) => {
+      const dayItems = current.filter((x) => x.day === d);
+      return {
+        day: d,
+        short: d.slice(5),
+        wd: new Date(`${d}T12:00:00+08:00`).getUTCDay(),
+        total: dayItems.length,
+        top: dayItems.filter((x) => x.score >= 4).length,
+        top5: dayItems.filter((x) => x.score >= 5).length,
+        hasDigest: set.has(d),
+      };
+    });
+    const leads: WLead[] = events
+      .filter((x) => x.score >= 4 && x.zh && x.en)
+      .sort((a, b) => b.score - a.score || b.time - a.time || a.id.localeCompare(b.id, 'en'))
+      .slice(0, 4)
+      .map((x) => {
+        const pid = [x, ...x.related].flatMap((r) => r.productIds).find((k) => pmap.has(k));
+        const prod = pid ? { id: pid, name: pmap.get(pid)!.name } : undefined;
+        return { id: x.id, day: x.day, score: x.score, kind: x.kind as WLead['kind'], en: x.en, zh: x.zh, product: prod };
+      });
     // 一周内至少两天有焦点提及的产品
     const wp: WProduct[] = [];
     const scoreOf = new Map(its.map((x) => [x.id, x.score]));
@@ -76,7 +102,8 @@ async function build(): Promise<Week[]> {
       const perDay = new Map<string, (typeof inW)[number]>();
       for (const m of [...inW].sort((a, b) => (scoreOf.get(b.id) ?? 0) - (scoreOf.get(a.id) ?? 0) || a.date.getTime() - b.date.getTime())) if (!perDay.has(m.day)) perDay.set(m.day, m);
       const line = [...perDay.values()].sort((a, b) => (a.day < b.day ? -1 : 1)).map((m) => { const ol = guessLang(m.text); const pair: { en?: string; zh?: string } = { [ol]: m.text }; if (m.tr && m.trLang && m.trLang !== ol) pair[m.trLang] = m.tr; return { day: m.day, id: m.id, ...pair, orig: ol, sc: scoreOf.get(m.id) ?? 0 }; });
-      wp.push({ id: pid, name: p.name, category: p.category, score: p.score, days: dset.size, total: inW.length, heat: line.reduce((a, l) => a + l.sc, 0), line });
+      const pulse = weekDates.map((d) => dset.has(d));
+      wp.push({ id: pid, name: p.name, category: p.category, score: p.score, days: dset.size, total: inW.length, heat: line.reduce((a, l) => a + l.sc, 0), pulse, line });
     }
     wp.sort((a, b) => b.days - a.days || b.heat - a.heat || a.name.localeCompare(b.name));
     // (c) 保守聚类：评分 ≥3 的条目之间共享 ≥2 个「本周少见」专有词，且跨至少两天，才算同一话题；标签直接用这些词，不另起主题名
@@ -106,7 +133,7 @@ async function build(): Promise<Week[]> {
     const must = its.filter((x) => x.score >= 5).sort((a, b) => b.t - a.t).slice(0, 12);
     const byDay = days.map((d) => ({ day: d, items: its.filter((x) => x.day === d && x.score >= 4).sort((a, b) => b.score - a.score || b.t - a.t).slice(0, 6) })).filter((x) => x.items.length);
     const fresh = products.filter((p) => set.has(p.firstSeen)).sort((a, b) => (b.score || 0) - (a.score || 0)).map((p) => ({ id: p.id, name: p.name, firstSeen: p.firstSeen }));
-    weeks.push({ comparison, id, start: e.w.start, end: e.w.end, days, partial: e.w.end >= today, runs: e.runs, items: current.length, top: current.filter((x) => x.score >= 4).length, products: wp.slice(0, 12), clusters: clusters.slice(0, 8), must, byDay, fresh });
+    weeks.push({ comparison, id, start: e.w.start, end: e.w.end, days, dayStats, leads, partial: e.w.end >= today, runs: e.runs, items: current.length, top: current.filter((x) => x.score >= 4).length, products: wp.slice(0, 12), clusters: clusters.slice(0, 8), must, byDay, fresh });
   }
   return weeks.sort((a, b) => (a.id < b.id ? 1 : -1));
 }
