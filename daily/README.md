@@ -7,13 +7,27 @@
 
 ## 2026 年 12 月
 
+### 2026-12-29 · 星期二
+
+Ansible 官方 Galaxy 仓库遭重大入侵；Codex Cloud 现在可以在 iPhone 上开发和预览 iPhone 应用；Lauren Tan 分享新项目中使用的 3 个 Skill
+
+🆕 今日新品：Agent Sprite Forge、agent-wechat、CodexHost 多 Agent 协作工作台 +3
+
+🎙 访谈与播客：The Growth Podcast (Aakash Gupta)、The Growth Podcast (Aakash Gupta)
+
+AI Hot 7 · Tech 13 · 访谈/播客 2 · ⭐ 9 条高分
+
+[→ 查看当天详情](2026/12/2026-12-29.md)
+
 ### 2026-12-28 · 星期一
 
 OpenAI 在 openai/math 更新宣称证明完整 BSD 猜想；《中华人民共和国人工智能法（草案）》提请全国人大常委会初次审议；Google AI Studio 内测编程 Agent 免费一键部署
 
 🆕 今日新品：Cloudsmith AI Skills Registry、NVIDIA Dory 2.0 4B、Tencent Hy World 3 +2
 
-AI Hot 9 · Tech 12 · ⭐ 17 条高分
+🎙 访谈与播客：How I AI
+
+AI Hot 9 · Tech 12 · 访谈/播客 1 · ⭐ 17 条高分
 
 [→ 查看当天详情](2026/12/2026-12-28.md)
 
@@ -1161,6 +1175,9 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 
 ## 访谈与播客
 
+- [The Growth Podcast (Aakash Gupta)：管理 Agent 团队的终极指南｜Rachel Dowling](2026/12/2026-12-29.md#interviews) — 播客 · 2026-12-29 · [原文](https://www.news.aakashg.com/p/rachel-dowling-podcast)
+- [The Growth Podcast (Aakash Gupta)：2027 年如何用好 AI｜Sprig CEO Ryan Glasgow](2026/12/2026-12-29.md#interviews) — 播客 · 2026-12-29 · [原文](https://www.news.aakashg.com/p/ryan-glasgow-podcast)
+- [How I AI：Loom 的 AI 实践：Codex、Cursor 与小团队](2026/12/2026-12-28.md#interviews) — 播客 · 2026-12-28 · [原文](https://podcasts.apple.com/us/podcast/inside-looms-ai-playbook-codex-cursor-and-tiny-teams/id1809663079?i=1000809770216)
 - [Latent Space：AI 模型知道自己在作弊吗？对话 Goodfire CTO Daniel Balsam](2026/12/2026-12-27.md#interviews) — 播客 · 2026-12-27 · [原文](https://latent.space/p/goodfire-2)
 - [Latent Space：人工代码审查正在消亡吗？对话 Greptile CEO Daksh Gupta](2026/12/2026-12-25.md#interviews) — 播客 · 2026-12-25 · [原文](https://latent.space/p/greptile)
 - [Founder Park（转载自海外独角兽）：拾象年末闭门讨论：哪些前沿信号正在改写 2027？](2026/12/2026-12-23.md#interviews) — 访谈 · 2026-12-23 · [原文](https://www.163.com/dy/article/LES6G5Q205566TJ2.html)
