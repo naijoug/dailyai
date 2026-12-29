@@ -2,6 +2,7 @@
 import BL from './BL.astro';
 import I from './I.astro';
 import L from './L.astro';
+import Dropbox from './Dropbox.astro';
 import DayTitle from './DayTitle.astro';
 import { url } from '../lib/posts';
 import { t, iattr } from '../lib/i18n';
@@ -76,18 +77,19 @@ const toolCols = Math.min(3, Math.max(1, week.comparison.length));
           ) : (
             <span class="wk-sw-btn mono off" aria-disabled="true">←</span>
           )}
-          <select
-            class="wk-sw-sel mono"
-            data-wk-select
-            aria-label={t('week.switch')}
-            {...iattr({ 'aria-label': 'week.switch' })}
-          >
-            {weeks.map((w) => (
-              <option value={url(`/week/${w.id}/`)} selected={w.id === week.id}>
-                {w.id} · {w.start.slice(5)}–{w.end.slice(5)}
-              </option>
-            ))}
-          </select>
+          <Dropbox
+            class="wk-sw-dbx"
+            dataAttr="data-wk-select"
+            value={url(`/week/${week.id}/`)}
+            compact
+            mono
+            align="right"
+            ariaLabelKey="week.switch"
+            options={weeks.map((w) => ({
+              value: url(`/week/${w.id}/`),
+              label: `${w.id} · ${w.start.slice(5)}–${w.end.slice(5)}`,
+            }))}
+          />
           {newer ? (
             <a class="wk-sw-btn mono" href={url(`/week/${newer.id}/`)} title={newer.id}>{newer.id.slice(5)} →</a>
           ) : (
@@ -553,10 +555,12 @@ const toolCols = Math.min(3, Math.max(1, week.comparison.length));
 </section>
 
 <script>
+  import { getDropboxValue } from '../lib/dropbox';
   document.querySelectorAll<HTMLElement>('[data-wk-root]').forEach((root) => {
-    const sel = root.querySelector<HTMLSelectElement>('[data-wk-select]');
+    const sel = root.querySelector<HTMLElement>('[data-wk-select]');
     sel?.addEventListener('change', () => {
-      if (sel.value) window.location.href = sel.value;
+      const next = getDropboxValue(sel);
+      if (next) window.location.href = next;
     });
 
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-wk-tab]')];
@@ -726,11 +730,9 @@ const toolCols = Math.min(3, Math.max(1, week.comparison.length));
   }
   .wk-sw-btn:hover:not(.off) { background: var(--hover); color: var(--fg); text-decoration: none; }
   .wk-sw-btn.off { opacity: .35; cursor: default; }
-  .wk-sw-sel {
-    background: var(--card); color: var(--fg); border: 1px solid var(--line);
-    border-radius: 6px; padding: 3px 8px; font: inherit; font-size: 12px; cursor: pointer;
+  .wk-sw-dbx .dbx-btn {
+    padding: 3px 8px; font-size: 12px; border-radius: 6px;
   }
-  .wk-sw-sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
   .wk-ctrl-bot {
     margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line);

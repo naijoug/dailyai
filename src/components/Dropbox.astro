@@ -1,0 +1,138 @@
+---
+// Reusable custom dropdown select ("Dropbox") component.
+// Unified dark/light popover listbox replacing browser-native <select>.
+import I from './I.astro';
+import { t, iattr } from '../lib/i18n';
+
+export interface DropboxOption {
+  value: string;
+  label?: string;
+  labelKey?: string;
+  desc?: string;
+  descKey?: string;
+}
+
+interface Props {
+  id?: string;
+  value?: string;
+  options?: DropboxOption[];
+  prefixKey?: string;
+  prefix?: string;
+  ariaLabelKey?: string;
+  ariaLabel?: string;
+  ariaLabelledBy?: string;
+  align?: 'left' | 'right';
+  full?: boolean;
+  compact?: boolean;
+  mono?: boolean;
+  icon?: 'sort' | 'none';
+  class?: string;
+  dataAttr?: string;
+  mode?: 'select' | 'menu';
+  triggerLabel?: string;
+  triggerLabelKey?: string;
+}
+
+const {
+  id,
+  value,
+  options = [],
+  prefixKey,
+  prefix,
+  ariaLabelKey,
+  ariaLabel,
+  ariaLabelledBy,
+  align = 'right',
+  full = false,
+  compact = false,
+  mono = false,
+  icon = 'none',
+  class: cls = '',
+  dataAttr,
+  mode = 'select',
+  triggerLabel,
+  triggerLabelKey,
+} = Astro.props;
+
+const selected = options.find((o) => o.value === value) || options[0];
+const initialVal = selected?.value ?? value ?? '';
+const popId = id ? `${id}-pop` : `dbx-${Math.random().toString(36).slice(2, 8)}`;
+const extraAttr = dataAttr ? { [dataAttr]: '' } : {};
+const ariaProps = ariaLabelledBy
+  ? { 'aria-labelledby': ariaLabelledBy }
+  : ariaLabelKey
+    ? iattr({ 'aria-label': ariaLabelKey })
+    : ariaLabel
+      ? { 'aria-label': ariaLabel }
+      : {};
+---
+<div
+  id={id}
+  class:list={['dbx', { 'dbx-full': full, 'dbx-compact': compact, 'dbx-mono': mono }, cls]}
+  data-dbx
+  data-value={initialVal}
+  data-align={align}
+  data-mode={mode}
+  {...extraAttr}
+>
+  <button
+    type="button"
+    class="dbx-btn"
+    data-dbx-btn
+    aria-haspopup={mode === 'menu' ? 'menu' : 'listbox'}
+    aria-expanded="false"
+    aria-controls={popId}
+    {...ariaProps}
+  >
+    {icon === 'sort' && (
+      <svg class="dbx-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h11M4 17h6" />
+      </svg>
+    )}
+    {prefixKey && <span class="dbx-pre"><I k={prefixKey} /></span>}
+    {!prefixKey && prefix && <span class="dbx-pre">{prefix}</span>}
+    {mode === 'menu' ? (
+      <span class="dbx-val" data-dbx-val>
+        {triggerLabelKey ? <I k={triggerLabelKey} /> : triggerLabel}
+      </span>
+    ) : (
+      <span class="dbx-val" data-dbx-val>
+        {selected?.labelKey ? t(selected.labelKey) : (selected?.label ?? '')}
+      </span>
+    )}
+    <svg class="dbx-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  </button>
+  <div id={popId} class="dbx-pop" role={mode === 'menu' ? 'menu' : 'listbox'} data-dbx-pop hidden>
+    {options.map((opt) => {
+      const on = mode !== 'menu' && opt.value === initialVal;
+      return (
+        <button
+          type="button"
+          class:list={['dbx-opt', { on }]}
+          role={mode === 'menu' ? 'menuitem' : 'option'}
+          data-dbx-opt
+          data-value={opt.value}
+          aria-selected={mode === 'menu' ? undefined : String(on)}
+        >
+          <span class="dbx-ot">
+            <span class="dbx-ol">
+              {opt.labelKey ? <I k={opt.labelKey} /> : opt.label}
+            </span>
+            {(opt.descKey || opt.desc) && (
+              <span class="dbx-od">
+                {opt.descKey ? <I k={opt.descKey} /> : opt.desc}
+              </span>
+            )}
+          </span>
+          {mode !== 'menu' && (
+            <svg class="dbx-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 13l4 4L19 7" />
+            </svg>
+          )}
+        </button>
+      );
+    })}
+  </div>
+</div>

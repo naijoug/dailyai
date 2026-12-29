@@ -2,6 +2,7 @@
 import { url } from '../lib/posts';
 import { t } from '../lib/i18n';
 import I from '../components/I.astro';
+import Dropbox from '../components/Dropbox.astro';
 interface Props { title?: string; tkey?: string; targs?: Record<string, any>; description?: string; wide?: boolean }
 const { title, tkey, targs, wide = false, description = 'Daily AI and tech news digest' } = Astro.props;
 const label = tkey ? t(tkey, targs) : title;
@@ -64,8 +65,8 @@ const nav = (p: string) => (p === '/' ? path === url('/') || path === url('') : 
                 </span>
               </div>
               <div class="setf">
-                <label class="setk" for="set-tz" data-i18n="tz.label">{t('tz.label')}</label>
-                <select id="set-tz"></select>
+                <span class="setk" id="set-tz-l" data-i18n="tz.label">{t('tz.label')}</span>
+                <Dropbox id="set-tz" full align="left" ariaLabelledBy="set-tz-l" />
               </div>
               <p class="muted setnote" data-i18n="tz.note">{t('tz.note')}</p>
               <div class="setf setf-row">
@@ -101,10 +102,12 @@ const nav = (p: string) => (p === '/' ? path === url('/') || path === url('') : 
     import { applyBL } from '../lib/bilang';
     import { applyTz, getPref, setPref, effectiveZone, offsetAt, offsetLabel, COMMON_ZONES, OFFSETS, onTz } from '../lib/tz';
     import { bootGithub, configured as ghConfigured, getSession } from '../lib/github-sync';
+    import { initDropboxes, createDropbox, setDropboxOptions, getDropboxValue, closeDropbox, type DropboxItem } from '../lib/dropbox';
     if (getLang() !== 'en') applyI18n();
     applyBL(); syncTr();
     updateSwitcher();
     applyTz();
+    initDropboxes();
     // 译文开关（地球图标）：名称随开合状态与语言同步
     document.addEventListener('toggle', (e) => { const d = e.target as HTMLElement; if (d.matches?.('details.itr')) syncTr(d.parentElement!); }, true);
     onLang(() => { applyBL(); syncTr(); });
@@ -115,19 +118,27 @@ const nav = (p: string) => (p === '/' ? path === url('/') || path === url('') : 
       const l = zlabel(getPref());
       document.querySelectorAll<HTMLElement>('[data-tz-open]').forEach((b) => { const txt = tt('tz.btn', { z: b.textContent || l }); b.title = txt; b.setAttribute('aria-label', txt); });
     };
-    const fillSelect = (sel: HTMLSelectElement) => {
-      const cur = getPref(); sel.innerHTML = '';
-      const opt = (v: string, text: string, parent: Element) => { const o = document.createElement('option'); o.value = v; o.textContent = text; if (v === cur) o.selected = true; parent.appendChild(o); };
+    const buildTzItems = (): { items: DropboxItem[]; cur: string } => {
+      const cur = getPref();
       const browser = effectiveZone('auto').z || 'UTC';
-      opt('auto', tt('tz.auto.cur', { z: `${browser} ${zlabel('auto')}` }), sel);
-      const g1 = document.createElement('optgroup'); g1.label = tt('tz.common'); sel.appendChild(g1);
-      for (const z of COMMON_ZONES) opt('z:' + z, `${tt('tz.' + z)} (${zlabel('z:' + z)})`, g1);
-      if (cur.startsWith('z:') && !COMMON_ZONES.includes(cur.slice(2))) opt(cur, `${cur.slice(2)} (${zlabel(cur)})`, g1);
-      const g2 = document.createElement('optgroup'); g2.label = tt('tz.offsets'); sel.appendChild(g2);
-      for (const m of OFFSETS) opt('o:' + m, offsetLabel(m), g2);
+      const items: DropboxItem[] = [
+        { value: 'auto', label: `${tt('tz.auto')} · ${zlabel('auto')}`, desc: browser },
+        { type: 'group', label: tt('tz.common') },
+      ];
+      for (const z of COMMON_ZONES) items.push({ value: 'z:' + z, label: tt('tz.' + z), desc: zlabel('z:' + z) });
+      if (cur.startsWith('z:') && !COMMON_ZONES.includes(cur.slice(2))) {
+        items.push({ value: cur, label: cur.slice(2), desc: zlabel(cur) });
+      }
+      items.push({ type: 'group', label: tt('tz.offsets') });
+      for (const m of OFFSETS) items.push({ value: 'o:' + m, label: offsetLabel(m) });
+      return { items, cur };
+    };
+    const fillTzDropbox = (dbx: HTMLElement) => {
+      const { items, cur } = buildTzItems();
+      setDropboxOptions(dbx, items, cur);
     };
     const fill = () => {
-      fillSelect(pop!.querySelector('select')!);
+      fillTzDropbox(pop!.querySelector<HTMLElement>('[data-dbx]')!);
       pop!.querySelector('[data-tzp-title]')!.textContent = tt('tz.label');
       pop!.querySelector('[data-tzp-note]')!.textContent = tt('tz.note');
       pop!.setAttribute('aria-label', tt('tz.label'));
@@ -137,32 +148,34 @@ const nav = (p: string) => (p === '/' ? path === url('/') || path === url('') : 
       if (!pop || !anchor) return; const r = anchor.getBoundingClientRect(); const w = pop.offsetWidth;
       pop.style.top = `${Math.round(r.bottom + 6)}px`; pop.style.left = `${Math.round(Math.max(8, Math.min(r.left, innerWidth - w - 8)))}px`;
     };
-    const closePop = (refocus = true) => { if (!pop || pop.hidden) return; pop.hidden = true; document.querySelectorAll('[data-tz-open]').forEach((b) => b.setAttribute('aria-expanded', 'false')); if (refocus) anchor?.focus(); };
+    const closePop = (refocus = true) => { if (!pop || pop.hidden) return; closeDropbox(); pop.hidden = true; document.querySelectorAll('[data-tz-open]').forEach((b) => b.setAttribute('aria-expanded', 'false')); if (refocus) anchor?.focus(); };
     const openPop = (a: HTMLElement) => {
       if (!pop) {
         pop = document.createElement('div'); pop.id = 'tzpop'; pop.setAttribute('role', 'dialog'); pop.hidden = true;
-        pop.innerHTML = '<div class="tzp-h"><strong data-tzp-title></strong><button type="button" data-tzp-close>×</button></div><select aria-labelledby="tzp-t"></select><p class="muted" data-tzp-note></p>';
+        pop.innerHTML = '<div class="tzp-h"><strong data-tzp-title></strong><button type="button" data-tzp-close>×</button></div><p class="muted" data-tzp-note></p>';
         pop.querySelector('[data-tzp-title]')!.id = 'tzp-t';
+        const tzDbx = createDropbox({ full: true, align: 'left', ariaLabelledBy: 'tzp-t' });
+        pop.insertBefore(tzDbx, pop.querySelector('[data-tzp-note]')!);
         document.body.appendChild(pop);
-        pop.querySelector('select')!.addEventListener('change', (e) => { setPref((e.target as HTMLSelectElement).value); closePop(); });
+        tzDbx.addEventListener('change', () => { setPref(getDropboxValue(tzDbx)); closePop(); });
         pop.querySelector('[data-tzp-close]')!.addEventListener('click', () => closePop());
-        pop.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); closePop(); } });
+        pop.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('.dbx.open')) { e.stopPropagation(); closePop(); } });
       }
       anchor = a; fill(); pop.hidden = false; place();
       document.querySelectorAll('[data-tz-open]').forEach((b) => b.setAttribute('aria-expanded', String(b === a)));
-      pop.querySelector('select')!.focus();
+      pop.querySelector<HTMLButtonElement>('[data-dbx-btn]')?.focus();
     };
     document.addEventListener('click', (e) => {
       const t = e.target as HTMLElement; const b = t.closest<HTMLElement>('[data-tz-open]');
       if (b) { if (pop && !pop.hidden && anchor === b) closePop(); else openPop(b); return; }
       if (pop && !pop.hidden && !pop.contains(t)) closePop(false);
     });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePop(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('.dbx.open')) closePop(); });
     addEventListener('resize', place);
-    const setSel = document.getElementById('set-tz') as HTMLSelectElement;
-    const fillSetTz = () => fillSelect(setSel);
+    const setDbx = document.getElementById('set-tz') as HTMLElement;
+    const fillSetTz = () => fillTzDropbox(setDbx);
     fillSetTz();
-    setSel.addEventListener('change', () => setPref(setSel.value));
+    setDbx.addEventListener('change', () => setPref(getDropboxValue(setDbx)));
     onTz(() => { paintBtns(); if (pop && !pop.hidden) fill(); fillSetTz(); }); onLang(() => { paintBtns(); if (pop && !pop.hidden) fill(); fillSetTz(); });
     paintBtns();
     document.documentElement.classList.remove('i18n-wait');
@@ -199,13 +212,13 @@ const nav = (p: string) => (p === '/' ? path === url('/') || path === url('') : 
     const gear = document.getElementById('settings') as HTMLButtonElement;
     const setpop = document.getElementById('setpop') as HTMLElement;
     const openSet = () => { fillSetTz(); paintTheme(); paintGh(); setpop.hidden = false; gear.setAttribute('aria-expanded', 'true'); setpop.focus(); };
-    const closeSet = (refocus = true) => { if (setpop.hidden) return; setpop.hidden = true; gear.setAttribute('aria-expanded', 'false'); if (refocus) gear.focus(); };
+    const closeSet = (refocus = true) => { if (setpop.hidden) return; closeDropbox(); setpop.hidden = true; gear.setAttribute('aria-expanded', 'false'); if (refocus) gear.focus(); };
     document.addEventListener('click', (e) => {
       const t = e.target as Node;
       if (gear.contains(t)) { if (setpop.hidden) openSet(); else closeSet(false); return; }
       if (!setpop.hidden && !setpop.contains(t)) closeSet(false);
     });
-    document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || setpop.hidden) return; e.stopPropagation(); closeSet(); }, true);
+    document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || setpop.hidden || document.querySelector('.dbx.open')) return; e.stopPropagation(); closeSet(); }, true);
     setpop.querySelector('[data-set-close]')!.addEventListener('click', () => closeSet());
   </script>
 </body>
@@ -252,12 +265,13 @@ const nav = (p: string) => (p === '/' ? path === url('/') || path === url('') : 
   .setf { margin-top:10px; }
   .setf-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .setk { color:var(--muted); font-size:12.5px; }
-  .setpop select { width:100%; margin-top:4px; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; font-size:12.5px; }
+  .setpop .dbx { margin-top:4px; }
+  .setpop .dbx-btn { background:var(--bg); font-size:12.5px; padding:6px 10px; }
   .setnote { margin:6px 0 0; font-size:11.5px; line-height:1.5; }
   .setpop .langsw { margin-left:0; flex:none; }
   .setpop .langsw button.on { background:rgba(201,106,75,.14); color:#c96a4b; }
   [data-theme=dark] .setpop .langsw button.on { background:rgba(224,163,138,.16); color:#e0a38a; }
-  .setpop select:focus-visible, .setpop button:focus-visible, .setp-x:focus-visible { outline:2px solid #c96a4b; outline-offset:1px; }
+  .setpop button:focus-visible, .setp-x:focus-visible { outline:2px solid #c96a4b; outline-offset:1px; }
   .setpop [hidden] { display:none !important; }
   .gh-row .setf-row { flex-wrap:wrap; }
   .gh-btn { background:none; border:1px solid var(--line); color:var(--fg); border-radius:7px; cursor:pointer; font:inherit; font-size:12px; line-height:1.3; padding:6px 10px; }
@@ -310,8 +324,8 @@ const nav = (p: string) => (p === '/' ? path === url('/') || path === url('') : 
   #tzpop .tzp-h { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
   #tzpop .tzp-h button { background:none; border:none; color:var(--muted); font-size:18px; line-height:1; cursor:pointer; padding:0 4px; border-radius:4px; }
   #tzpop .tzp-h button:hover { color:var(--fg); }
-  #tzpop select { width:100%; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; font-size:13px; }
-  #tzpop select:focus-visible, #tzpop button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  #tzpop .dbx-btn { background:var(--bg); font-size:13px; padding:6px 10px; }
+  #tzpop button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
   #tzpop p { margin:8px 0 0; font-size:12px; line-height:1.55; }
   .allhid { display:none !important; }
   .allread { margin:18px 0; padding:14px 16px; text-align:center; border:1px dashed var(--line); border-radius:10px; }
@@ -456,10 +470,90 @@ const nav = (p: string) => (p === '/' ? path === url('/') || path === url('') : 
   .ibtn:hover { background:var(--hover); color:var(--fg); }
   .ibtn.on { color:#d4405a; border-color:color-mix(in srgb, #d4405a 40%, transparent); }
   .imeta .ibtn[data-act=read] { margin-left:auto; }
-  .favbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:16px 0 8px; }
-  .favbar .grow { flex:1; }
-  .favbar select { background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:4px 8px; font:inherit; font-size:13.5px; }
   .favs { margin-top:12px; } .favs li.item { font-size:16px; line-height:1.8; }
+  /* ---- Shared Dropbox (custom dropdown select) ---- */
+  .dbx {
+    --dbx-terra: #c96a4b;
+    --dbx-terra-bg: rgba(201,106,75,.11);
+    --dbx-terra-bd: rgba(201,106,75,.36);
+    --dbx-pop-bg: #ffffff;
+    --dbx-pop-bd: rgba(55,53,47,.16);
+    --dbx-shadow: 0 12px 32px rgba(0,0,0,.14);
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+  }
+  [data-theme=dark] .dbx {
+    --dbx-terra: #e0a38a;
+    --dbx-terra-bg: rgba(224,163,138,.15);
+    --dbx-terra-bd: rgba(224,163,138,.36);
+    --dbx-pop-bg: #262626;
+    --dbx-pop-bd: rgba(255,255,255,.14);
+    --dbx-shadow: 0 16px 38px rgba(0,0,0,.62);
+  }
+  .dbx.dbx-full { display: flex; width: 100%; }
+  .dbx.dbx-mono .dbx-btn, .dbx.dbx-mono .dbx-ol { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dbx.dbx-mono .dbx-pop { min-width: max(254px, 100%); }
+  .dbx-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--card); color: var(--fg);
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 5px 10px; font: inherit; font-size: 13px; line-height: 1.4;
+    cursor: pointer; white-space: nowrap; min-width: 0;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .dbx.dbx-full .dbx-btn { width: 100%; justify-content: space-between; }
+  .dbx.dbx-compact .dbx-btn { padding: 3px 8px; font-size: 12px; border-radius: 6px; }
+  .dbx-btn:hover { background: var(--hover); border-color: var(--dbx-pop-bd); }
+  .dbx.open > .dbx-btn { border-color: var(--dbx-terra-bd); background: var(--hover); }
+  .dbx-btn:focus-visible { outline: 2px solid var(--dbx-terra); outline-offset: 2px; }
+  .dbx-ic { color: var(--muted); flex: none; }
+  .dbx-pre { color: var(--muted); flex: none; }
+  .dbx-val {
+    font-weight: 600; color: var(--fg);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .dbx.dbx-full .dbx-val { font-weight: 500; text-align: left; flex: 1; min-width: 0; }
+  .dbx-chev { color: var(--muted); flex: none; transition: transform .16s ease; }
+  .dbx.open > .dbx-btn .dbx-chev { transform: rotate(180deg); color: var(--dbx-terra); }
+  .dbx-pop {
+    position: absolute; top: calc(100% + 6px); right: 0; z-index: 60;
+    min-width: max(220px, 100%); max-width: min(320px, calc(100vw - 20px));
+    max-height: min(320px, 58vh); overflow-y: auto; overscroll-behavior: contain;
+    background: var(--dbx-pop-bg); color: var(--fg);
+    border: 1px solid var(--dbx-pop-bd); border-radius: 10px;
+    padding: 6px; box-shadow: var(--dbx-shadow);
+    scrollbar-width: thin;
+  }
+  .dbx-pop[hidden] { display: none !important; }
+  .dbx-pop.left { left: 0; right: auto; }
+  .dbx-pop.right { right: 0; left: auto; }
+  .dbx-pop.up { top: auto; bottom: calc(100% + 6px); }
+  .dbx-grp {
+    padding: 7px 10px 3px; font-size: 11px; font-weight: 600;
+    color: var(--muted); letter-spacing: .02em; user-select: none;
+  }
+  .dbx-grp:not(:first-child) {
+    margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line);
+  }
+  .dbx-opt {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 7px 10px; border: none; border-radius: 7px;
+    background: transparent; color: var(--fg);
+    font: inherit; font-size: 13px; line-height: 1.35;
+    text-align: left; cursor: pointer;
+    transition: background .12s, color .12s;
+  }
+  .dbx-opt + .dbx-opt { margin-top: 1px; }
+  .dbx-opt:hover, .dbx-opt:focus-visible { background: var(--hover); outline: none; }
+  .dbx-opt.on { background: var(--dbx-terra-bg); color: var(--dbx-terra); }
+  .dbx-opt.on:hover, .dbx-opt.on:focus-visible { background: var(--dbx-terra-bg); }
+  .dbx-ot { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .dbx-ol { font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+  .dbx-opt.on .dbx-ol { font-weight: 650; }
+  .dbx-od { font-size: 11.5px; line-height: 1.4; color: var(--muted); font-weight: 400; }
+  .dbx-chk { flex: none; opacity: 0; color: var(--dbx-terra); }
+  .dbx-opt.on .dbx-chk { opacity: 1; }
   .empty { color:var(--muted); padding:40px 0; text-align:center; }
   @media (max-width: 600px) {
     main { padding:20px 16px 32px; }
@@ -489,7 +583,6 @@ const nav = (p: string) => (p === '/' ? path === url('/') || path === url('') : 
   .pchips button { border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:999px; padding:2px 12px; cursor:pointer; font:inherit; font-size:13px; line-height:22px; }
   .pchips button:hover { background:var(--hover); }
   .pchips button.on { background:var(--fg); color:var(--bg); border-color:var(--fg); }
-  .pctl select, .favbar select { background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:4px 8px; font:inherit; font-size:13.5px; }
   .pcard { min-height:0; }
   .pcard[hidden] { display:none; }
   .pcard .gtitle { justify-content:space-between; }

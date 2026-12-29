@@ -2,6 +2,7 @@
 import BL from '../../components/BL.astro';
 import Base from '../../layouts/Base.astro';
 import RankTable from '../../components/RankTable.astro';
+import Dropbox from '../../components/Dropbox.astro';
 import { url } from '../../lib/posts';
 import { favBtn } from '../../lib/icons';
 import I from '../../components/I.astro';
@@ -28,6 +29,12 @@ const order = (k: string) => ['aicpb-pc-office', 'aicpb-pc-growth', 'aicpb-china
 prodBoards.sort((a, b) => order(a.key) - order(b.key) || a.key.localeCompare(b.key));
 const modelBoards = latestSnapshots('models').sort((a, b) => ['openrouter-models-week', 'aa-intelligence', 'lmarena-text'].indexOf(a.key) - ['openrouter-models-week', 'aa-intelligence', 'lmarena-text'].indexOf(b.key));
 const sorted = [...products].sort((a, b) => (b.score || 0) - (a.score || 0) || a.name.localeCompare(b.name));
+const productSortOptions = [
+  { value: 'score', labelKey: 'p.s.score.l', descKey: 'p.s.score.d' },
+  { value: 'trend', labelKey: 'p.s.trend.l', descKey: 'p.s.trend.d' },
+  { value: 'new', labelKey: 'p.s.new.l', descKey: 'p.s.new.d' },
+  { value: 'activity', labelKey: 'p.s.activity.l', descKey: 'p.s.activity.d' },
+];
 ---
 <Base wide tkey="p.title" description="AI product library: rankings from a16z, AICPB, OpenRouter and more, plus our daily digests">
   <h1 class="ptitle"><span>🧩</span> <I k="p.title" /></h1>
@@ -55,12 +62,15 @@ const sorted = [...products].sort((a, b) => (b.score || 0) - (a.score || 0) || a
         <div class="pchips" data-region>
           <button type="button" class="on" data-v=""><I k="all" /></button><button type="button" data-v="cn"><I k="region.cn" /></button><button type="button" data-v="global"><I k="region.global" /></button>
         </div>
-        <select data-sort {...iattr({ 'aria-label': 'sort' })}>
-          <I tag="option" value="score" k="p.s.score" />
-          <I tag="option" value="trend" k="p.s.trend" />
-          <I tag="option" value="new" k="p.s.new" />
-          <I tag="option" value="activity" k="p.s.activity" />
-        </select>
+        <Dropbox
+          dataAttr="data-sort"
+          value="score"
+          icon="sort"
+          prefixKey="p.sort.pre"
+          ariaLabelKey="sort"
+          align="right"
+          options={productSortOptions}
+        />
       </div>
     </div>
     <p class="muted" data-count></p>
@@ -99,6 +109,7 @@ const sorted = [...products].sort((a, b) => (b.score || 0) - (a.score || 0) || a
   import { load, save, isRead, isFav, ratingOf, markFav, onStore } from '../../lib/store';
   import { setFav, setRead, starsStatic } from '../../lib/icons';
   import { tt, getLang, onLang } from '../../lib/i18n';
+  import { getDropboxValue, setDropboxValue } from '../../lib/dropbox';
   const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
   const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
   const show = (t: string) => { tabs.forEach((b) => b.classList.toggle('on', b.dataset.tab === t)); panels.forEach((p) => (p.hidden = p.dataset.panel !== t)); };
@@ -108,11 +119,11 @@ const sorted = [...products].sort((a, b) => (b.score || 0) - (a.score || 0) || a
   const grid = document.querySelector<HTMLElement>('[data-grid]')!;
   const cards = [...grid.querySelectorAll<HTMLElement>('.pcard')];
   const state = { cat: '', region: '' };
-  const sortSel = document.querySelector<HTMLSelectElement>('[data-sort]')!;
+  const sortSel = document.querySelector<HTMLElement>('[data-sort]')!;
   const qs = new URLSearchParams(location.search);
-  if (qs.get('sort')) sortSel.value = qs.get('sort')!;
+  if (qs.get('sort')) setDropboxValue(sortSel, qs.get('sort')!, { silent: true });
   function apply() {
-    const k = sortSel.value;
+    const k = getDropboxValue(sortSel) || 'score';
     const val = (c: HTMLElement) => k === 'score' ? Number(c.dataset.score) : k === 'trend' ? (c.dataset.growth === '' ? -1e9 : Number(c.dataset.growth)) : 0;
     const byDate = (f: 'first' | 'activity') => (a: HTMLElement, b: HTMLElement) => (a.dataset[f]! < b.dataset[f]! ? 1 : a.dataset[f]! > b.dataset[f]! ? -1 : Number(b.dataset.score) - Number(a.dataset.score));
     cards.sort(k === 'new' ? byDate('first') : k === 'activity' ? byDate('activity') : (a, b) => val(b) - val(a));
