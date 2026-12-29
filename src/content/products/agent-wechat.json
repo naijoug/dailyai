@@ -1,0 +1,19 @@
+{
+  "id": "agent-wechat",
+  "name": "agent-wechat",
+  "aliases": [],
+  "url": "https://thisnick.github.io/agent-wechat/",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "面向桌面、命令行、API 和 AI Agent 的开源微信客户端替代方案：wx serve 无需微信 App 即可直接连接微信服务器，按微信自身的数据格式存储，并可让 OpenCl",
+  "oneLinerEn": "An open-source WeChat client alternative for desktop, CLI, API, and AI agents: its wx serv",
+  "score": 3,
+  "firstSeen": "2026-12-29",
+  "updated": "2026-12-29",
+  "tags": [
+    "Agents",
+    "Dev Tools",
+    "Open Source"
+  ],
+  "rankings": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "lusor",
+  "name": "Lusor",
+  "aliases": [],
+  "url": "https://docs.lusor.ai",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "把 Agent 带到移动端的平台，可在云端规模化部署真实的 iPhone 和 Android 设备，提供实时画面、Shell、基于 CDP 的 Chrome、Playwright、",
+  "oneLinerEn": "A platform to bring agents to mobile by deploying real iPhones and Android devices in the ",
+  "score": 3,
+  "firstSeen": "2026-12-29",
+  "updated": "2026-12-29",
+  "tags": [
+    "Dev Tools"
+  ],
+  "rankings": []
+}

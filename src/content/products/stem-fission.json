@@ -1,0 +1,15 @@
+{
+  "id": "stem-fission",
+  "name": "Stem Fission",
+  "aliases": [],
+  "url": "https://stemfission.com/",
+  "category": "音频",
+  "region": "global",
+  "oneLiner": "Meta 发布的音乐声源分离模型，登上 HN 首页，可把一首歌拆成人声、贝斯、鼓和其他乐器；",
+  "oneLinerEn": "Meta's state-of-the-art music source separation model, shown on the HN front page, splits ",
+  "score": 3,
+  "firstSeen": "2026-12-29",
+  "updated": "2026-12-29",
+  "tags": [],
+  "rankings": []
+}

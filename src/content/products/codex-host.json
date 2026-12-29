@@ -1,0 +1,19 @@
+{
+  "id": "codex-host",
+  "name": "CodexHost 多 Agent 协作工作台",
+  "aliases": [],
+  "url": "https://chost.dev/",
+  "category": "编程/Agent",
+  "region": "cn",
+  "oneLiner": "LinuxDo 上作者介绍已开源半年的 CodexHost，定位类似 T3、Orca 的多 Agent 协作工作台，增强能力建立在轻量 Skill + CLI 上以节省上下文，支持",
+  "oneLinerEn": "On LinuxDo, the author introduced CodexHost, open source for half a year and positioned li",
+  "score": 3,
+  "firstSeen": "2026-12-29",
+  "updated": "2026-12-29",
+  "tags": [
+    "Agents",
+    "Dev Tools",
+    "Chinese Community"
+  ],
+  "rankings": []
+}

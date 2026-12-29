@@ -1,0 +1,17 @@
+{
+  "id": "sprig",
+  "name": "Sprig",
+  "aliases": [],
+  "url": "https://sprig.com/",
+  "category": "研究",
+  "region": "global",
+  "oneLiner": "面向产品团队的用户研究平台，用设计、投放、分析和综合等研究 Agent 完成调研，并在每一步后安排审查。",
+  "oneLinerEn": "A user research platform for product teams, running studies through design, field, analyze, and synthesize research agents with review after each step.",
+  "firstSeen": "2026-12-29",
+  "updated": "2026-12-29",
+  "tags": [
+    "Products",
+    "Agents"
+  ],
+  "rankings": []
+}
