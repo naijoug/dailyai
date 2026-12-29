@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   predict, lastReset, lastActivity, challengeProgress, buildHeatmap, utcYmd,
-  formatCountdown, snapToward0500Utc, eventStatus, activeHighlights, filterEvents,
+  formatCountdown, snapToward0500Utc, eventStatus, activeHighlights, recentNotices, filterEvents,
   GRACE_MS,
 } from '../src/lib/reset.ts';
 import type { ResetData, ResetEvent } from '../src/lib/reset.ts';
@@ -133,6 +133,10 @@ eq('nov 15 highlights include claude, gemini, qwen', nov15Highlights.length, 3);
 const dec01Highlights = activeHighlights(events, Date.parse('2026-12-01T12:00:00Z'));
 eq('dec 01 highlights include codex announce + claude reset', dec01Highlights.length, 2);
 eq('lastActivity finds promo', lastActivity(promosOnly, Date.parse('2026-11-12T00:00:00Z'))?.kind, 'promo');
+const quietNotices = recentNotices(events, Date.parse('2026-12-20T00:00:00Z'), 7);
+eq('quiet state has zero recent notices on Dec 20', quietNotices.length, 0);
+const activeDec29Notices = recentNotices(events, Date.parse('2026-12-29T06:00:00Z'), 7);
+eq('dec 29 notices include codex announce + gemini reset', activeDec29Notices.length, 2);
 
 eq('countdown', formatCountdown((2 * 86400 + 3 * 3600 + 4 * 60 + 5) * 1000), '2:03:04:05');
 eq('countdown clamp', formatCountdown(-5000), '0:00:00:00');

@@ -307,6 +307,53 @@ export function activeHighlights(events: readonly ResetEvent[], now: number): Re
   });
 }
 
+/** 顶部条件通知区：返回未落地的近期/明确预告、当前生效或即将开始的优惠/预存卡，以及最近 recentDays 天内的重置动态。 */
+export function recentNotices(events: readonly ResetEvent[], now: number, recentDays = 7): ResetEvent[] {
+  const cutoff = now - recentDays * DAY_MS;
+  const out: ResetEvent[] = [];
+  const seen = new Set<string>();
+  const byPlatform = new Map<string, ResetEvent[]>();
+  for (const e of events ?? []) {
+    const arr = byPlatform.get(e.platform) || [];
+    arr.push(e);
+    byPlatform.set(e.platform, arr);
+  }
+  const add = (e: ResetEvent) => {
+    if (seen.has(e.id)) return;
+    seen.add(e.id);
+    out.push(e);
+  };
+  for (const e of events ?? []) {
+    const at = ts(e.at);
+    if (!finite(at) || at > now) continue;
+    const st = eventStatus(e, now);
+    if (st === 'active' || st === 'upcoming') {
+      add(e);
+      continue;
+    }
+    if (e.kind === 'announce') {
+      const list = byPlatform.get(e.platform) || [];
+      const resolved = list.some(
+        (g) => g.kind === 'global' && finite(ts(g.at)) && ts(g.at) > at && ts(g.at) <= now,
+      );
+      if (resolved) continue;
+      const stated = ts(e.statedAt);
+      if ((finite(stated) && stated > now) || at >= cutoff) add(e);
+      continue;
+    }
+    if ((e.kind === 'global' || e.kind === 'banked' || e.kind === 'promo') && st !== 'ended' && at >= cutoff) {
+      add(e);
+    }
+  }
+  const priority = (e: ResetEvent) => {
+    const st = eventStatus(e, now);
+    if (st === 'active' || st === 'upcoming') return 0;
+    if (e.kind === 'announce') return 1;
+    return 2;
+  };
+  return out.sort((a, b) => priority(a) - priority(b) || ts(b.at) - ts(a.at) || b.id.localeCompare(a.id));
+}
+
 export function matchKindGroup(kind: Kind, group: KindGroup): boolean {
   if (group === 'all') return true;
   if (group === 'reset') return kind === 'global' || kind === 'banked';

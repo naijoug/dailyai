@@ -8,39 +8,19 @@ import { url } from '../../lib/posts';
 import { t } from '../../lib/i18n';
 import { partsAt, labelAt } from '../../lib/tz';
 import {
-  predict, lastReset, challengeProgress, buildHeatmap, utcYmd, filterEvents,
-  medianGlobalGapDays, formatCountdown, agoParts, formatWhenParts, mdLabel, eventStatus,
+  recentNotices, formatWhenParts, eventStatus,
 } from '../../lib/reset';
-import type { ResetData, ResetEvent, PlatformInfo, HeatDay } from '../../lib/reset';
+import type { ResetData, ResetEvent, PlatformInfo } from '../../lib/reset';
 
 const resets = data as ResetData;
 const now = Date.now();
 const platformMap = new Map<string, PlatformInfo>(resets.platforms.map((p) => [p.id, p]));
-const codexPlatform = platformMap.get('codex');
-const codexEvents = filterEvents(resets.events, { platform: 'codex' });
-const pred = predict(codexEvents, now, codexPlatform?.challenge);
-const codexLastGlobal = codexEvents
-  .filter((e) => e.kind === 'global' && Date.parse(e.at) <= now)
-  .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0] || lastReset(codexEvents, now);
-const allLatestReset = lastReset(resets.events, now);
-const prog = challengeProgress(codexPlatform?.challenge, now);
-const gapDays = medianGlobalGapDays(codexEvents, now);
-const codexTotalResets = codexEvents.filter((e) => e.kind === 'global' || e.kind === 'banked').length;
-const codexBankedResets = codexEvents.filter((e) => e.kind === 'banked').length;
-
-const whenUtc = (epoch: number) => formatWhenParts(partsAt(epoch, 'o:0'), labelAt(epoch, 'o:0'));
-const rem = pred.imminent ? 0 : Math.max(0, pred.at - now);
 const eventsDesc = [...resets.events].sort((a, b) => Date.parse(b.at) - Date.parse(a.at) || b.id.localeCompare(a.id));
 const countByPlatform = new Map<string, number>();
 for (const e of resets.events) countByPlatform.set(e.platform, (countByPlatform.get(e.platform) || 0) + 1);
 
 const activePlatforms = resets.platforms.filter((p) => (countByPlatform.get(p.id) || 0) > 0);
 const zeroPlatforms = resets.platforms.filter((p) => (countByPlatform.get(p.id) || 0) === 0);
-
-const heat90 = buildHeatmap(resets.events, now, utcYmd, 90);
-const gCount = heat90.cells.filter((c) => c.kind === 'global').length;
-const bCount = heat90.cells.filter((c) => c.kind === 'banked').length;
-const pCount = heat90.cells.filter((c) => c.kind === 'promo').length;
 
 const platformNameEn = (id: string) => platformMap.get(id)?.name.en || id;
 const platformNameZh = (id: string) => platformMap.get(id)?.name.zh || id;
@@ -53,13 +33,40 @@ const PLAT_COLORS: Record<string, string> = {
 };
 const platColor = (id: string) => PLAT_COLORS[id] || '#8b8b8b';
 
-const cellLabel = (c: HeatDay) => {
-  let s = mdLabel(c.m, c.d);
-  if (c.kind) s += ' · ' + t('cr.kind.' + c.kind);
-  if (c.platforms.length) s += ' (' + c.platforms.map(platformNameEn).join(', ') + ')';
-  if (c.today) s += ' · ' + t('cr.today');
-  return s;
+const p2 = (n: number) => String(n).padStart(2, '0');
+const whenUtc = (epoch: number) => formatWhenParts(partsAt(epoch, 'o:0'), labelAt(epoch, 'o:0'));
+const shortUtc = (epoch: number) => {
+  const p = partsAt(epoch, 'o:0');
+  return `${p2(p.M)}-${p2(p.D)} ${p2(p.h)}:${p2(p.m)}`;
 };
+
+interface DayGroup {
+  key: string;
+  year: number;
+  md: string;
+  wd: number;
+  showYear: boolean;
+  items: ResetEvent[];
+}
+const dayGroups: DayGroup[] = [];
+const dayMap = new Map<string, DayGroup>();
+let prevYear = 0;
+for (const e of eventsDesc) {
+  const p = partsAt(Date.parse(e.at), 'o:480');
+  const key = `${p.Y}-${p2(p.M)}-${p2(p.D)}`;
+  let g = dayMap.get(key);
+  if (!g) {
+    const wd = new Date(Date.UTC(p.Y, p.M - 1, p.D)).getUTCDay();
+    const showYear = prevYear !== 0 && prevYear !== p.Y;
+    prevYear = p.Y;
+    g = { key, year: p.Y, md: `${p2(p.M)}-${p2(p.D)}`, wd, showYear, items: [] };
+    dayMap.set(key, g);
+    dayGroups.push(g);
+  }
+  g.items.push(e);
+}
+
+const initialNotices = recentNotices(resets.events, now);
 const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const letterOf = (name: string) => (name.match(/[A-Za-z0-9]/)?.[0] || '?').toUpperCase();
 const favicon = (u: string) => {
@@ -67,72 +74,63 @@ const favicon = (u: string) => {
   return host ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64` : '';
 };
 const productBase = url('/products/');
-
-const latestAgo = allLatestReset ? agoParts(now - Date.parse(allLatestReset.at)) : null;
-const codexLastAgo = codexLastGlobal ? agoParts(now - Date.parse(codexLastGlobal.at)) : null;
 ---
 <Base wide tkey="cr.title" description="Public usage-limit resets, banked reset cards, quota boosts, and pricing promos across Codex, Claude Code, Gemini, Grok, DeepSeek, GLM, Kimi, MiniMax, and more.">
   <article class="cr" data-pagefind-body data-product-base={productBase}>
-    <span hidden data-pagefind-filter="type:reset" data-pagefind-sort="date:2026-12-27"></span>
-    <meta data-pagefind-meta="type[content]" content="reset" />
-    <meta data-pagefind-meta="zh_title[content]" content="额度重置与优惠" />
-    <meta data-pagefind-meta="en_title[content]" content="Resets & promos" />
     <script is:inline>document.documentElement.classList.add('cr-wait');</script>
     <noscript><style>html.cr-wait .cr-live{visibility:visible!important}</style></noscript>
 
-    <!-- Compact Header + Right KPIs -->
+    <!-- Minimal Clean Header -->
     <header class="cr-head">
       <div class="cr-head-l">
         <h1 class="ptitle cr-title"><span class="cr-mark" aria-hidden="true">↺</span> <I k="cr.title" /></h1>
         <I tag="p" class="muted cr-intro" k="cr.intro" />
       </div>
-      <div class="cr-kpis" data-pagefind-ignore>
-        <div class="cr-kpi">
-          <I tag="div" class="cr-kpi-k" k="cr.kpi.latest" />
-          <div class="cr-kpi-v cr-live" data-cr-kpi-latest>
-            {allLatestReset
-              ? `${platformNameEn(allLatestReset.platform)} · ${t(latestAgo!.key, latestAgo!.n != null ? { n: latestAgo!.n } : {})}`
-              : t('cr.kpi.latest.none')}
-          </div>
-        </div>
-        <div class="cr-kpi">
-          <I tag="div" class="cr-kpi-k" k="cr.kpi.total" />
-          <div class="cr-kpi-v cr-live" data-cr-kpi-total>
-            {t('cr.kpi.total.v', { e: resets.events.length, a: activePlatforms.length, t: resets.platforms.length })}
-          </div>
-        </div>
+      <div class="cr-meta cr-live" data-cr-head-meta>
+        <I k="cr.head.meta" a={{ p: resets.platforms.length, e: resets.events.length }} />
       </div>
     </header>
 
-    <!-- Unified Single-Row Filter Bar -->
-    <div class="cr-bar" data-pagefind-ignore>
-      <div class="cr-plats" role="group" aria-label="Platforms">
-        <button type="button" class="cr-pill on" data-plat="all" aria-pressed="true">
+    <!-- Conditional Top Notices (ONLY rendered when recent resets, unresolved announcements, or active promos exist) -->
+    <section class="cr-notices cr-live" data-cr-notices hidden={initialNotices.length === 0} data-pagefind-ignore>
+      <div class="cr-nhead">
+        <span class="cr-ntag">
+          <i class="cr-pulse" aria-hidden="true"></i>
+          <span data-cr-notice-title></span>
+        </span>
+        <I tag="span" class="cr-nsub" k="cr.notice.sub" />
+      </div>
+      <div class="cr-ngrid" data-cr-notice-grid></div>
+    </section>
+
+    <!-- Clean Underline Platform Tabs + Inline Event Type Filter -->
+    <div class="cr-tabs" data-pagefind-ignore>
+      <div class="cr-ptabs" role="group" aria-label="Platforms">
+        <button type="button" class="cr-ptab on" data-plat="all" aria-pressed="true">
           <I k="cr.filter.all" /> <span class="cr-cnt">{resets.events.length}</span>
         </button>
         {activePlatforms.map((p) => {
           const cnt = countByPlatform.get(p.id) || 0;
           return (
-            <button type="button" class="cr-pill" data-plat={p.id} aria-pressed="false">
+            <button type="button" class="cr-ptab" data-plat={p.id} aria-pressed="false">
               <i class="cr-pdot" style={`--pc:${platColor(p.id)}`} aria-hidden="true"></i>
               <L en={p.name.en} zh={p.name.zh} /> <span class="cr-cnt">{cnt}</span>
             </button>
           );
         })}
         {zeroPlatforms.map((p) => (
-          <button type="button" class="cr-pill zero" data-plat={p.id} data-zero-plat hidden aria-pressed="false">
+          <button type="button" class="cr-ptab zero" data-plat={p.id} data-zero-plat hidden aria-pressed="false">
             <L en={p.name.en} zh={p.name.zh} /> <span class="cr-cnt">0</span>
           </button>
         ))}
         {zeroPlatforms.length > 0 && (
-          <button type="button" class="cr-pill cr-more-zero" data-cr-more-zero aria-expanded="false">
+          <button type="button" class="cr-ptab cr-more-zero" data-cr-more-zero aria-expanded="false">
             <I k="cr.watching.more" a={{ n: zeroPlatforms.length }} /> <span aria-hidden="true">▾</span>
           </button>
         )}
-        <button type="button" class="cr-pill on cr-date-chip" data-cr-date-chip hidden></button>
       </div>
 
-      <div class="cr-seg" role="group" aria-label="Event types">
+      <div class="cr-types" role="group" aria-label="Event types">
         <button type="button" class="on" data-group="all" aria-pressed="true"><I k="cr.group.all" /></button>
         <button type="button" data-group="reset" aria-pressed="false"><I k="cr.group.reset" /></button>
         <button type="button" data-group="promo" aria-pressed="false"><I k="cr.group.promo" /></button>
@@ -140,232 +138,87 @@ const codexLastAgo = codexLastGlobal ? agoParts(now - Date.parse(codexLastGlobal
       </div>
     </div>
 
-    <!-- Active Highlights Banner (shown when active promos / upcoming announcements exist) -->
-    <section class="cr-active cr-live" data-cr-active hidden data-pagefind-ignore>
-      <h2 class="cr-sec cr-active-h"><I k="cr.active" /></h2>
-      <div class="cr-active-list" data-cr-active-list></div>
-    </section>
+    <!-- Empty State -->
+    <div class="cr-empty" data-cr-empty hidden>
+      <p class="cr-empty-msg" data-cr-empty-msg><I k="cr.empty" /></p>
+      <div class="cr-empty-links" data-cr-empty-links hidden></div>
+    </div>
 
-    <!-- Bento 12-Col Above-the-Fold Grid -->
-    <section class="cr-bento" data-pagefind-ignore>
-      <!-- Left 7 cols: Codex Prediction Card (All / Codex) -->
-      <div class="cr-bcard cr-hero" data-cr-hero aria-labelledby="cr-next">
-        <div class="cr-hero-body">
-          <div class="cr-hero-top">
-            <div class="cr-hero-krow">
-              <strong class="cr-kicker" id="cr-next"><I k="cr.next" /></strong>
-              <span class="cr-badge cr-live" data-cr-conf data-level={pred.confidence}>{t('cr.conf.' + pred.confidence)}</span>
-            </div>
-            <time class="cr-when cr-live" data-cr-when datetime={new Date(pred.at).toISOString()}>{whenUtc(pred.at)}</time>
-          </div>
-
-          <div class="cr-clock-row">
-            <p class="cr-count cr-live" data-cr-count role="timer">{formatCountdown(rem)}</p>
-            <span class="cr-units"><I k="cr.units" /></span>
-          </div>
-
-          <p class="cr-soon cr-live" data-cr-soon hidden={!pred.imminent}><I k="cr.imminent" /></p>
-          <p class="cr-basis cr-live" data-cr-basis>{t('cr.basis.' + pred.basis)}</p>
-
-          <div class="cr-chal" data-cr-chal hidden={!prog.active}>
-            <div class="cr-chal-h">
-              <I k="cr.challenge" />
-              <span class="cr-live" data-cr-day>{prog.active ? t('cr.day', { n: prog.day, d: prog.total }) : ''}</span>
-            </div>
-            <div class="cr-track" data-cr-track role="progressbar" aria-valuemin="0" aria-valuemax={prog.total || 28} aria-valuenow={prog.day} aria-valuetext={prog.active ? t('cr.day', { n: prog.day, d: prog.total }) : undefined}>
-              <div class="cr-fill" data-cr-fill style={`width:${(prog.ratio * 100).toFixed(2)}%`}></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="cr-metrics">
-          <div class="cr-metric">
-            <I tag="div" class="cr-m-k" k="cr.metric.last" />
-            <div class="cr-m-v cr-live" data-cr-m-last>
-              {codexLastGlobal ? t(codexLastAgo!.key, codexLastAgo!.n != null ? { n: codexLastAgo!.n } : {}) : t('cr.kpi.latest.none')}
-            </div>
-          </div>
-          <div class="cr-metric">
-            <I tag="div" class="cr-m-k" k="cr.metric.gap" />
-            <div class="cr-m-v cr-live" data-cr-m-gap>
-              {gapDays != null ? t('cr.metric.gap.v', { d: gapDays }) : '—'}
-            </div>
-          </div>
-          <div class="cr-metric">
-            <I tag="div" class="cr-m-k" k="cr.metric.total" />
-            <div class="cr-m-v cr-live" data-cr-m-total>
-              {t('cr.metric.total.v', { n: codexTotalResets, b: codexBankedResets })}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Left 7 cols alternative: Selected Platform Profile Card -->
-      <div class="cr-bcard cr-platbox cr-live" data-cr-platbox hidden>
-        <div class="cr-platbox-body">
-          <div class="cr-platbox-h">
-            <div class="cr-platbox-id">
-              <i class="cr-pdot cr-pdot-lg" data-cr-plat-dot aria-hidden="true"></i>
-              <strong class="cr-platbox-name" data-cr-plat-name></strong>
-              <span class="muted" data-cr-plat-vendor></span>
-            </div>
-            <span class="cr-platbox-links" data-cr-plat-links></span>
-          </div>
-          <p class="muted cr-platbox-watch" data-cr-plat-watch hidden></p>
-        </div>
-
-        <div class="cr-metrics">
-          <div class="cr-metric">
-            <I tag="div" class="cr-m-k" k="cr.metric.resets" />
-            <div class="cr-m-v" data-cr-plat-resets>0</div>
-          </div>
-          <div class="cr-metric">
-            <I tag="div" class="cr-m-k" k="cr.metric.promos" />
-            <div class="cr-m-v" data-cr-plat-promos>0</div>
-          </div>
-          <div class="cr-metric">
-            <I tag="div" class="cr-m-k" k="cr.metric.recent" />
-            <div class="cr-m-v" data-cr-plat-recent>—</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right 5 cols: Interactive 30d / 90d Heatmap Card -->
-      <div class="cr-bcard cr-heatcard">
-        <div class="cr-heat-top">
-          <strong class="cr-heat-title cr-live" data-cr-heat-title>
-            <I k="cr.heat.title" />
-          </strong>
-          <div class="cr-seg cr-seg-sm" role="group" aria-label="Heatmap range">
-            <button type="button" data-heat-days="30" aria-pressed="false"><I k="cr.heat.30" /></button>
-            <button type="button" class="on" data-heat-days="90" aria-pressed="true"><I k="cr.heat.90" /></button>
-          </div>
-        </div>
-
-        <div class="cr-heat-wrap">
-          <div class="cr-wdays" data-cr-wdays hidden aria-hidden="true">
-            <I k="cr.wd.0" /><I k="cr.wd.1" /><I k="cr.wd.2" /><I k="cr.wd.3" /><I k="cr.wd.4" /><I k="cr.wd.5" /><I k="cr.wd.6" />
-          </div>
-          <div class="cr-heat d90 cr-live" data-cr-heat>
-            {heat90.cells.map((c) => (
-              <span class:list={['cr-cell', c.kind, { today: c.today }]} title={cellLabel(c)} aria-label={cellLabel(c)}></span>
-            ))}
-          </div>
-          <div class="cr-heat-axis cr-live" data-cr-heat-axis>
-            <span>{t('cr.heat.range90', { s: mdLabel(heat90.cells[0].m, heat90.cells[0].d) })}</span>
-            <span>{t('cr.heat.hint')}</span>
-            <span>{t('cr.heat.today', { s: mdLabel(heat90.cells[heat90.cells.length - 1].m, heat90.cells[heat90.cells.length - 1].d) })}</span>
-          </div>
-        </div>
-
-        <div class="cr-legend">
-          <span class="cr-leg-items">
-            <span><i class="cr-sw global" aria-hidden="true"></i> <I k="cr.kind.global" /></span>
-            <span><i class="cr-sw banked" aria-hidden="true"></i> <I k="cr.kind.banked" /></span>
-            <span><i class="cr-sw promo" aria-hidden="true"></i> <I k="cr.kind.promo" /></span>
-          </span>
-          <span class="muted cr-live" data-cr-heat-sum>{t('cr.heat.sum', { g: gCount, b: bCount, p: pCount })}</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Platform Pulse Strip (shown on All view) -->
-    <section class="cr-strip cr-live" data-cr-strip data-pagefind-ignore aria-label="Active platforms">
-      {activePlatforms.map((p) => {
-        const pevs = eventsDesc.filter((e) => e.platform === p.id);
-        const last = pevs[0];
-        const rCnt = pevs.filter((e) => e.kind === 'global' || e.kind === 'banked').length;
-        const pCnt = pevs.filter((e) => e.kind === 'promo').length;
-        const pAgo = last ? agoParts(now - Date.parse(last.at)) : null;
-        return (
-          <button type="button" class="cr-pcard" data-strip-plat={p.id}>
-            <div class="cr-pcard-h">
-              <span class="cr-pcard-name">
-                <i class="cr-pdot" style={`--pc:${platColor(p.id)}`} aria-hidden="true"></i>
-                <L en={p.name.en} zh={p.name.zh} />
-              </span>
-              <span class="cr-pcard-ago" data-strip-ago={p.id}>
-                {pAgo ? t(pAgo.key, pAgo.n != null ? { n: pAgo.n } : {}) : ''}
-              </span>
-            </div>
-            <p class="cr-pcard-text">
-              <L en={last?.title?.en || last?.quote.en || ''} zh={last?.title?.zh || last?.quote.zh || ''} />
-            </p>
-            <div class="cr-pcard-foot">
-              <I k="cr.strip.meta" a={{ r: rCnt, p: pCnt }} />
-            </div>
-          </button>
-        );
-      })}
-    </section>
-
-    <!-- Timeline & Evidence Stream -->
-    <section class="cr-block">
-      <div class="cr-sec-h">
-        <h2 class="cr-sec">
-          <I k="cr.evidence" /> <span class="cr-sec-cnt cr-live" data-cr-ev-cnt>({eventsDesc.length})</span>
-        </h2>
-        <I tag="span" class="muted cr-sec-hint" k="cr.evidence.hint" />
-      </div>
-
-      <p class="cr-empty" data-cr-empty hidden><I k="cr.empty" /></p>
-
-      <ol class="cr-cards" data-cr-cards>
-        {eventsDesc.map((e: ResetEvent) => {
-          const st = eventStatus(e, now);
-          return (
-            <li
-              class="cr-card"
-              data-cr-card
-              data-id={e.id}
-              data-platform={e.platform}
-              data-kind={e.kind}
-              data-at={e.at}
-              data-starts={e.startsAt || ''}
-              data-ends={e.endsAt || ''}
-            >
-              <div class="cr-card-top">
-                <button type="button" class="cr-ptag" data-jump-plat={e.platform}>
-                  <i class="cr-pdot" style={`--pc:${platColor(e.platform)}`} aria-hidden="true"></i>
-                  <L en={platformNameEn(e.platform)} zh={platformNameZh(e.platform)} />
-                </button>
-                <I class={`cr-kind ${e.kind}`} k={`cr.kind.${e.kind}`} />
-                {st && (
-                  <span class={`cr-st ${st} cr-live`} data-cr-st>
-                    {t('cr.status.' + st)}
-                  </span>
-                )}
-                <time class="cr-live" datetime={e.at} data-cr-abs={e.at}>{whenUtc(Date.parse(e.at))}</time>
-                {e.source?.handle && <span class="cr-handle">@{e.source.handle}</span>}
-                <span class="cr-links">
-                  <I tag="a" k="cr.post" href={e.url} target="_blank" rel="noopener noreferrer" />
-                  {e.confirm?.url && <I tag="a" k="cr.propagated" href={e.confirm.url} target="_blank" rel="noopener noreferrer" />}
-                </span>
-              </div>
-              {e.title && (
-                <p class="cr-card-title"><L en={e.title.en} zh={e.title.zh} /></p>
-              )}
-              {(e.scope || e.endsAt) && (
-                <p class="cr-card-meta">
-                  {e.scope && <L class="cr-scope" en={e.scope.en} zh={e.scope.zh} />}
-                  {e.scope && e.endsAt && <span aria-hidden="true"> · </span>}
-                  {e.endsAt && (
-                    <span class="cr-until">
-                      <I k="cr.ends" /> <time class="cr-live" datetime={e.endsAt} data-cr-abs={e.endsAt}>{whenUtc(Date.parse(e.endsAt))}</time>
+    <!-- Continuous Unbroken Chronicle Timeline -->
+    <section class="cr-stream" data-cr-stream aria-label="Reset timeline">
+      {dayGroups.map((g) => (
+        <div class="cr-day" data-cr-day={g.key}>
+          <aside class="cr-date">
+            {g.showYear && <span class="cr-yr">{g.year}</span>}
+            <span class="cr-md">{g.md}</span>
+            <span class="cr-dsub">
+              <I k={`ttl.wd.${g.wd}`} /> · <span data-cr-day-cnt>{t('cr.day.cnt', { n: g.items.length })}</span>
+            </span>
+          </aside>
+          <div class="cr-rail">
+            {g.items.map((e: ResetEvent) => {
+              const st = eventStatus(e, now);
+              const isMajor = e.kind === 'global' || e.kind === 'promo';
+              return (
+                <article
+                  class="cr-item"
+                  data-cr-card
+                  data-id={e.id}
+                  data-platform={e.platform}
+                  data-kind={e.kind}
+                  data-at={e.at}
+                  data-starts={e.startsAt || ''}
+                  data-ends={e.endsAt || ''}
+                >
+                  <span class={`cr-node ${isMajor ? 'diamond' : 'dot'} k-${e.kind}`} aria-hidden="true"></span>
+                  <div class="cr-item-top">
+                    <button type="button" class="cr-pname" data-jump-plat={e.platform}>
+                      <i class="cr-pdot" style={`--pc:${platColor(e.platform)}`} aria-hidden="true"></i>
+                      <L en={platformNameEn(e.platform)} zh={platformNameZh(e.platform)} />
+                    </button>
+                    <I class={`cr-kind ${e.kind}`} k={`cr.kind.${e.kind}`} />
+                    {st && (
+                      <span class={`cr-st ${st} cr-live`} data-cr-st>
+                        {t('cr.status.' + st)}
+                      </span>
+                    )}
+                    <time class="cr-live cr-time" datetime={e.at} data-cr-short={e.at}>{shortUtc(Date.parse(e.at))}</time>
+                    {e.source?.handle && <span class="cr-handle">@{e.source.handle}</span>}
+                    <span class="cr-links">
+                      <I tag="a" k="cr.post" href={e.url} target="_blank" rel="noopener noreferrer" />
+                      {e.confirm?.url && <I tag="a" k="cr.propagated" href={e.confirm.url} target="_blank" rel="noopener noreferrer" />}
                     </span>
+                  </div>
+                  {e.title && (
+                    <h2 class="cr-item-title"><L en={e.title.en} zh={e.title.zh} /></h2>
                   )}
-                </p>
-              )}
-              <blockquote class="cr-quote"><BL orig="en" en={e.quote.en} zh={e.quote.zh} /></blockquote>
-              {e.confirm?.quote?.en && <div class="cr-confirm"><BL orig="en" en={e.confirm.quote.en} zh={e.confirm.quote.zh} /></div>}
-            </li>
-          );
-        })}
-      </ol>
+                  <blockquote class="cr-quote"><BL orig="en" en={e.quote.en} zh={e.quote.zh} /></blockquote>
+                  {e.confirm?.quote?.en && <div class="cr-confirm"><BL orig="en" en={e.confirm.quote.en} zh={e.confirm.quote.zh} /></div>}
+                  {(e.scope || e.endsAt) && (
+                    <div class="cr-item-foot">
+                      {e.scope && (
+                        <span>
+                          <I k="cr.scope.prefix" /><L en={e.scope.en} zh={e.scope.zh} />
+                        </span>
+                      )}
+                      {e.scope && e.endsAt && <span aria-hidden="true">·</span>}
+                      {e.endsAt && (
+                        <span>
+                          <I k="cr.ends" /> <time class="cr-live" datetime={e.endsAt} data-cr-abs={e.endsAt}>{whenUtc(Date.parse(e.endsAt))}</time>
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      ))}
     </section>
 
     <!-- Related Sites -->
-    <section class="cr-block cr-sites-sec">
+    <section class="cr-sites-sec">
       <div class="cr-sec-h">
         <h2 class="cr-sec"><I k="cr.sites" /></h2>
         <I tag="span" class="muted cr-sec-hint" k="cr.sites.sub" />
@@ -391,18 +244,15 @@ const codexLastAgo = codexLastGlobal ? agoParts(now - Date.parse(codexLastGlobal
 <script>
   import data from '../../data/resets.json';
   import {
-    predict, lastReset, lastActivity, challengeProgress, buildHeatmap,
-    filterEvents, matchKindGroup, eventStatus, activeHighlights, medianGlobalGapDays,
-    formatCountdown, agoParts, remainParts, formatWhenParts, mdLabel,
+    recentNotices, filterEvents, matchKindGroup, eventStatus,
+    agoParts, remainParts, formatWhenParts,
   } from '../../lib/reset';
-  import type { ResetData, PlatformInfo, Kind, KindGroup, Ymd } from '../../lib/reset';
+  import type { ResetData, PlatformInfo, Kind, KindGroup } from '../../lib/reset';
   import { partsAt, labelAt, onTz, getPref } from '../../lib/tz';
   import { tt, onLang, getLang } from '../../lib/i18n';
 
   const resets = data as ResetData;
   const platformMap = new Map<string, PlatformInfo>(resets.platforms.map((p) => [p.id, p]));
-  const codexPlatform = platformMap.get('codex');
-  const codexEvents = filterEvents(resets.events, { platform: 'codex' });
   const rootEl = document.querySelector<HTMLElement>('.cr')!;
   const productBase = rootEl.dataset.productBase || '/products/';
 
@@ -413,16 +263,13 @@ const codexLastAgo = codexLastGlobal ? agoParts(now - Date.parse(codexLastGlobal
     qwen: '#2f9e63',
   };
   const platColor = (id: string) => PLAT_COLORS[id] || '#8b8b8b';
+  const p2 = (n: number) => String(n).padStart(2, '0');
 
-  const ymd = (epoch: number): Ymd => {
+  const whenFull = (epoch: number) => formatWhenParts(partsAt(epoch, getPref()), labelAt(epoch, getPref()));
+  const whenShort = (epoch: number) => {
     const p = partsAt(epoch, getPref());
-    return { y: p.Y, m: p.M, d: p.D };
+    return `${p2(p.M)}-${p2(p.D)} ${p2(p.h)}:${p2(p.m)}`;
   };
-  const dateKeyOf = (epoch: number) => {
-    const p = ymd(epoch);
-    return `${p.y}-${p.m}-${p.d}`;
-  };
-  const when = (epoch: number) => formatWhenParts(partsAt(epoch, getPref()), labelAt(epoch, getPref()));
   const platName = (id: string) => {
     const p = platformMap.get(id);
     if (!p) return id;
@@ -433,59 +280,25 @@ const codexLastAgo = codexLastGlobal ? agoParts(now - Date.parse(codexLastGlobal
     return tt(a.key, a.n != null ? { n: a.n } : {});
   };
 
-  const kpiLatestEl = document.querySelector<HTMLElement>('[data-cr-kpi-latest]')!;
-  const kpiTotalEl = document.querySelector<HTMLElement>('[data-cr-kpi-total]')!;
-
-  const heroEl = document.querySelector<HTMLElement>('[data-cr-hero]')!;
-  const countEl = document.querySelector<HTMLElement>('[data-cr-count]')!;
-  const soonEl = document.querySelector<HTMLElement>('[data-cr-soon]')!;
-  const confEl = document.querySelector<HTMLElement>('[data-cr-conf]')!;
-  const whenEl = document.querySelector<HTMLTimeElement>('[data-cr-when]')!;
-  const basisEl = document.querySelector<HTMLElement>('[data-cr-basis]')!;
-  const mLastEl = document.querySelector<HTMLElement>('[data-cr-m-last]')!;
-  const mGapEl = document.querySelector<HTMLElement>('[data-cr-m-gap]')!;
-  const mTotalEl = document.querySelector<HTMLElement>('[data-cr-m-total]')!;
-  const chalEl = document.querySelector<HTMLElement>('[data-cr-chal]')!;
-  const dayEl = document.querySelector<HTMLElement>('[data-cr-day]')!;
-  const trackEl = document.querySelector<HTMLElement>('[data-cr-track]')!;
-  const fillEl = document.querySelector<HTMLElement>('[data-cr-fill]')!;
-
-  const platBox = document.querySelector<HTMLElement>('[data-cr-platbox]')!;
-  const platDotEl = document.querySelector<HTMLElement>('[data-cr-plat-dot]')!;
-  const platNameEl = document.querySelector<HTMLElement>('[data-cr-plat-name]')!;
-  const platVendorEl = document.querySelector<HTMLElement>('[data-cr-plat-vendor]')!;
-  const platLinksEl = document.querySelector<HTMLElement>('[data-cr-plat-links]')!;
-  const platWatchEl = document.querySelector<HTMLElement>('[data-cr-plat-watch]')!;
-  const platResetsEl = document.querySelector<HTMLElement>('[data-cr-plat-resets]')!;
-  const platPromosEl = document.querySelector<HTMLElement>('[data-cr-plat-promos]')!;
-  const platRecentEl = document.querySelector<HTMLElement>('[data-cr-plat-recent]')!;
-
-  const activeSec = document.querySelector<HTMLElement>('[data-cr-active]')!;
-  const activeListEl = document.querySelector<HTMLElement>('[data-cr-active-list]')!;
-  const heatTitleEl = document.querySelector<HTMLElement>('[data-cr-heat-title]')!;
-  const wdaysEl = document.querySelector<HTMLElement>('[data-cr-wdays]')!;
-  const heatEl = document.querySelector<HTMLElement>('[data-cr-heat]')!;
-  const heatAxisEl = document.querySelector<HTMLElement>('[data-cr-heat-axis]')!;
-  const sumEl = document.querySelector<HTMLElement>('[data-cr-heat-sum]')!;
-  const stripEl = document.querySelector<HTMLElement>('[data-cr-strip]')!;
-  const evCntEl = document.querySelector<HTMLElement>('[data-cr-ev-cnt]')!;
+  const noticesSec = document.querySelector<HTMLElement>('[data-cr-notices]')!;
+  const noticeTitleEl = document.querySelector<HTMLElement>('[data-cr-notice-title]')!;
+  const noticeGridEl = document.querySelector<HTMLElement>('[data-cr-notice-grid]')!;
+  const streamEl = document.querySelector<HTMLElement>('[data-cr-stream]')!;
   const emptyEl = document.querySelector<HTMLElement>('[data-cr-empty]')!;
+  const emptyMsgEl = document.querySelector<HTMLElement>('[data-cr-empty-msg]')!;
+  const emptyLinksEl = document.querySelector<HTMLElement>('[data-cr-empty-links]')!;
 
   const platBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-plat]')];
   const zeroPlatBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-zero-plat]')];
   const moreZeroBtn = document.querySelector<HTMLButtonElement>('[data-cr-more-zero]');
-  const dateChipBtn = document.querySelector<HTMLButtonElement>('[data-cr-date-chip]')!;
   const groupBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-group]')];
-  const heatDaysBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-heat-days]')];
-  const cardEls = [...document.querySelectorAll<HTMLLIElement>('[data-cr-card]')];
+  // Snapshot all card elements once (in descending order) so we can re-group across timezone changes cleanly
+  const allCards = [...document.querySelectorAll<HTMLElement>('[data-cr-card]')];
 
   let curPlatform = 'all';
   let curGroup: KindGroup = 'all';
-  let heatDays = 90;
-  let selectedDate = '';
-  let selectedDateLabel = '';
   let showZeroPlats = false;
-  let stateStamp = '';
+  let lastStamp = '';
 
   const initParam = new URLSearchParams(location.search).get('platform');
   if (initParam && platformMap.has(initParam)) {
@@ -530,64 +343,46 @@ const codexLastAgo = codexLastGlobal ? agoParts(now - Date.parse(codexLastGlobal
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', String(on));
     }
-    for (const b of heatDaysBtns) {
-      const on = Number(b.dataset.heatDays) === heatDays;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', String(on));
-    }
-    if (selectedDate) {
-      dateChipBtn.hidden = false;
-      dateChipBtn.textContent = `${tt('cr.date.filter', { d: selectedDateLabel || selectedDate })} ×`;
-    } else {
-      dateChipBtn.hidden = true;
-    }
   }
 
-  function renderKpis(now: number) {
-    const latest = lastReset(resets.events, now);
-    if (latest) {
-      const pSpan = document.createElement('span');
-      pSpan.className = 'cr-kpi-plat';
-      pSpan.textContent = platName(latest.platform);
-      kpiLatestEl.replaceChildren(
-        pSpan,
-        document.createTextNode(` · ${fmtAgo(now - Date.parse(latest.at))}`),
-      );
-    } else {
-      kpiLatestEl.textContent = tt('cr.kpi.latest.none');
-    }
-    const activeCnt = new Set(resets.events.map((e) => e.platform)).size;
-    kpiTotalEl.textContent = tt('cr.kpi.total.v', {
-      e: resets.events.length,
-      a: activeCnt,
-      t: resets.platforms.length,
-    });
-  }
-
-  function renderActive(now: number) {
+  function renderNotices(now: number) {
     const scoped = filterEvents(resets.events, { platform: curPlatform });
-    const items = activeHighlights(scoped, now);
-    activeSec.hidden = items.length === 0;
+    const items = recentNotices(scoped, now, 7);
+    noticesSec.hidden = items.length === 0;
     if (!items.length) {
-      activeListEl.replaceChildren();
+      noticeGridEl.replaceChildren();
       return;
     }
+
+    const platCount = new Set(items.map((e) => e.platform)).size;
+    noticeTitleEl.textContent = tt('cr.notice.title', { n: platCount, p: platCount });
+    noticeGridEl.classList.toggle('single', items.length === 1);
+
     const lang = getLang();
     const frag = document.createDocumentFragment();
     for (const ev of items) {
-      const a = document.createElement('a');
-      a.className = `cr-act-card ${ev.kind}`;
-      a.href = ev.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
+      const card = document.createElement('article');
+      card.className = `cr-ncard k-${ev.kind}`;
 
       const top = document.createElement('div');
-      top.className = 'cr-act-top';
+      top.className = 'cr-item-top';
 
-      const pTag = document.createElement('span');
-      pTag.className = 'cr-ptag';
-      pTag.textContent = platName(ev.platform);
-      top.appendChild(pTag);
+      const pname = document.createElement('button');
+      pname.type = 'button';
+      pname.className = 'cr-pname';
+      pname.dataset.jumpPlat = ev.platform;
+      const dot = document.createElement('i');
+      dot.className = 'cr-pdot';
+      dot.style.setProperty('--pc', platColor(ev.platform));
+      dot.setAttribute('aria-hidden', 'true');
+      pname.appendChild(dot);
+      pname.appendChild(document.createTextNode(platName(ev.platform)));
+      pname.addEventListener('click', () => {
+        curPlatform = curPlatform === ev.platform ? 'all' : ev.platform;
+        syncUrl();
+        paint(true);
+      });
+      top.appendChild(pname);
 
       const kTag = document.createElement('span');
       kTag.className = `cr-kind ${ev.kind}`;
@@ -595,114 +390,88 @@ const codexLastAgo = codexLastGlobal ? agoParts(now - Date.parse(codexLastGlobal
       top.appendChild(kTag);
 
       const right = document.createElement('span');
-      right.className = 'cr-act-rem';
+      right.className = `cr-ntime k-${ev.kind}`;
+      const st = eventStatus(ev, now);
       if (ev.kind === 'announce' && ev.statedAt) {
-        const at = Date.parse(ev.statedAt);
-        right.textContent = at <= now ? tt('cr.imminent') : when(at);
+        const statedMs = Date.parse(ev.statedAt);
+        right.textContent = statedMs <= now
+          ? `${tt('cr.imminent')} · ${whenShort(statedMs)}`
+          : tt('cr.notice.eta', { t: whenShort(statedMs) });
+      } else if (st === 'upcoming' && ev.startsAt) {
+        const r = remainParts(Date.parse(ev.startsAt) - now);
+        right.textContent = tt('cr.active.starts', { rem: tt(r.key, r.n != null ? { n: r.n } : {}) });
+      } else if (st === 'active' && ev.endsAt) {
+        const r = remainParts(Date.parse(ev.endsAt) - now);
+        right.textContent = tt('cr.active.ends', { rem: tt(r.key, r.n != null ? { n: r.n } : {}) });
       } else {
-        const st = eventStatus(ev, now);
-        if (st === 'upcoming' && ev.startsAt) {
-          const r = remainParts(Date.parse(ev.startsAt) - now);
-          right.textContent = tt('cr.active.starts', { rem: tt(r.key, r.n != null ? { n: r.n } : {}) });
-        } else if (ev.endsAt) {
-          const r = remainParts(Date.parse(ev.endsAt) - now);
-          right.textContent = tt('cr.active.ends', { rem: tt(r.key, r.n != null ? { n: r.n } : {}) });
-        }
+        right.textContent = fmtAgo(now - Date.parse(ev.at));
       }
       top.appendChild(right);
-      a.appendChild(top);
+      card.appendChild(top);
 
-      const text = document.createElement('p');
-      text.className = 'cr-act-text';
-      text.textContent = ev.title ? (lang === 'zh' ? ev.title.zh : ev.title.en) : (lang === 'zh' ? ev.quote.zh : ev.quote.en);
-      a.appendChild(text);
+      const titleText = ev.title
+        ? (lang === 'zh' ? ev.title.zh : ev.title.en)
+        : (lang === 'zh' ? ev.quote.zh : ev.quote.en);
+      const titleEl = document.createElement('div');
+      titleEl.className = 'cr-ntitle';
+      titleEl.textContent = titleText;
+      card.appendChild(titleEl);
 
-      frag.appendChild(a);
+      if (ev.title) {
+        const bodyEl = document.createElement('p');
+        bodyEl.className = 'cr-nbody';
+        bodyEl.textContent = lang === 'zh' ? ev.quote.zh : ev.quote.en;
+        card.appendChild(bodyEl);
+      }
+
+      const foot = document.createElement('div');
+      foot.className = 'cr-nfoot';
+      const scopeSpan = document.createElement('span');
+      scopeSpan.textContent = ev.scope
+        ? (lang === 'zh' ? ev.scope.zh : ev.scope.en)
+        : (ev.source?.handle ? `@${ev.source.handle}` : '');
+      foot.appendChild(scopeSpan);
+
+      const srcA = document.createElement('a');
+      srcA.href = ev.url;
+      srcA.target = '_blank';
+      srcA.rel = 'noopener noreferrer';
+      srcA.textContent = tt('cr.post');
+      foot.appendChild(srcA);
+
+      card.appendChild(foot);
+      frag.appendChild(card);
     }
-    activeListEl.replaceChildren(frag);
+    noticeGridEl.replaceChildren(frag);
   }
 
-  function renderPlatformSummary(now: number) {
-    const showCodexHero = curPlatform === 'all' || curPlatform === 'codex';
-    heroEl.hidden = !showCodexHero;
-    stripEl.hidden = curPlatform !== 'all';
+  function renderTimeline(now: number) {
+    const pref = getPref();
+    const visibleCards: HTMLElement[] = [];
 
-    // Update ago labels inside the platform pulse strip
-    if (curPlatform === 'all') {
-      document.querySelectorAll<HTMLElement>('[data-strip-ago]').forEach((el) => {
-        const pid = el.dataset.stripAgo || '';
-        const evs = filterEvents(resets.events, { platform: pid });
-        const latest = evs.filter((e) => Date.parse(e.at) <= now).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
-        el.textContent = latest ? fmtAgo(now - Date.parse(latest.at)) : '';
+    for (const card of allCards) {
+      const p = card.dataset.platform || '';
+      const k = (card.dataset.kind || '') as Kind;
+      const show = (curPlatform === 'all' || p === curPlatform) && matchKindGroup(k, curGroup);
+      card.hidden = !show;
+
+      // Update timestamps inside card
+      card.querySelectorAll<HTMLTimeElement>('[data-cr-short]').forEach((el) => {
+        const at = Date.parse(el.dataset.crShort || '');
+        if (!Number.isNaN(at)) {
+          el.textContent = whenShort(at);
+          el.title = whenFull(at);
+        }
       });
-    }
-
-    const plat = !showCodexHero ? platformMap.get(curPlatform) : null;
-    platBox.hidden = !plat;
-    if (!plat) return;
-
-    const evs = filterEvents(resets.events, { platform: plat.id });
-    const resetCnt = evs.filter((e) => e.kind === 'global' || e.kind === 'banked').length;
-    const promoCnt = evs.filter((e) => e.kind === 'promo').length;
-    platDotEl.style.setProperty('--pc', platColor(plat.id));
-    platNameEl.textContent = platName(plat.id);
-    platVendorEl.textContent = plat.vendor ? `· ${plat.vendor}` : '';
-    platResetsEl.textContent = tt('cr.metric.count', { n: resetCnt });
-    platPromosEl.textContent = tt('cr.metric.count', { n: promoCnt });
-
-    const lastEv = lastActivity(evs, now) || evs.filter((e) => Date.parse(e.at) <= now).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
-    platRecentEl.textContent = lastEv ? fmtAgo(now - Date.parse(lastEv.at)) : tt('cr.kpi.latest.none');
-
-    const linkFrag = document.createDocumentFragment();
-    if (plat.url) {
-      const siteA = document.createElement('a');
-      siteA.href = plat.url;
-      siteA.target = '_blank';
-      siteA.rel = 'noopener noreferrer';
-      siteA.textContent = tt('cr.plat.site');
-      linkFrag.appendChild(siteA);
-    }
-    if (plat.product) {
-      const prodA = document.createElement('a');
-      prodA.href = `${productBase}${plat.product}/`;
-      prodA.textContent = tt('cr.plat.product');
-      linkFrag.appendChild(prodA);
-    }
-    platLinksEl.replaceChildren(linkFrag);
-
-    if (plat.handles?.length) {
-      platWatchEl.hidden = false;
-      const wFrag = document.createDocumentFragment();
-      wFrag.appendChild(document.createTextNode(tt('cr.plat.watch') + ' '));
-      plat.handles.forEach((h, idx) => {
-        if (idx > 0) wFrag.appendChild(document.createTextNode(' · '));
-        const a = document.createElement('a');
-        a.href = `https://x.com/${h}`;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.textContent = `@${h}`;
-        wFrag.appendChild(a);
+      card.querySelectorAll<HTMLTimeElement>('[data-cr-abs]').forEach((el) => {
+        const at = Date.parse(el.dataset.crAbs || '');
+        if (!Number.isNaN(at)) el.textContent = whenFull(at);
       });
-      platWatchEl.replaceChildren(wFrag);
-    } else {
-      platWatchEl.hidden = true;
-    }
-  }
 
-  function renderCards(now: number) {
-    let visible = 0;
-    for (const li of cardEls) {
-      const p = li.dataset.platform || '';
-      const k = (li.dataset.kind || '') as Kind;
-      const atMs = Date.parse(li.dataset.at || '');
-      const dateMatch = !selectedDate || (!Number.isNaN(atMs) && dateKeyOf(atMs) === selectedDate);
-      const show = (curPlatform === 'all' || p === curPlatform) && matchKindGroup(k, curGroup) && dateMatch;
-      li.hidden = !show;
-      if (show) visible++;
-      const stEl = li.querySelector<HTMLElement>('[data-cr-st]');
+      const stEl = card.querySelector<HTMLElement>('[data-cr-st]');
       if (stEl) {
         const st = eventStatus(
-          { id: '', platform: p, at: '', kind: k, url: '', quote: { en: '', zh: '' }, startsAt: li.dataset.starts || undefined, endsAt: li.dataset.ends || undefined },
+          { id: '', platform: p, at: '', kind: k, url: '', quote: { en: '', zh: '' }, startsAt: card.dataset.starts || undefined, endsAt: card.dataset.ends || undefined },
           now,
         );
         if (st) {
@@ -713,144 +482,126 @@ const codexLastAgo = codexLastGlobal ? agoParts(now - Date.parse(codexLastGlobal
           stEl.hidden = true;
         }
       }
+
+      if (show) visibleCards.push(card);
     }
-    evCntEl.textContent = `(${visible})`;
-    emptyEl.hidden = visible > 0;
-  }
 
-  function renderHeat(now: number) {
-    const scoped = filterEvents(resets.events, { platform: curPlatform });
-    const { pad, cells } = buildHeatmap(scoped, now, ymd, heatDays);
-    const scopeName = curPlatform === 'all' ? tt('cr.filter.all') : platName(curPlatform);
-    heatTitleEl.textContent = `${tt('cr.heat.title')} · ${scopeName}`;
+    if (visibleCards.length === 0) {
+      streamEl.hidden = true;
+      emptyEl.hidden = false;
+      const plat = curPlatform !== 'all' ? platformMap.get(curPlatform) : null;
+      if (plat && curGroup === 'all') {
+        emptyMsgEl.textContent = tt('cr.empty.watch', { name: platName(plat.id) });
+        const lFrag = document.createDocumentFragment();
+        if (plat.url) {
+          const a = document.createElement('a');
+          a.href = plat.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = tt('cr.plat.site');
+          lFrag.appendChild(a);
+        }
+        if (plat.product) {
+          const a = document.createElement('a');
+          a.href = `${productBase}${plat.product}/`;
+          a.textContent = tt('cr.plat.product');
+          lFrag.appendChild(a);
+        }
+        if (plat.handles?.length) {
+          for (const h of plat.handles) {
+            const a = document.createElement('a');
+            a.href = `https://x.com/${h}`;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = `@${h}`;
+            lFrag.appendChild(a);
+          }
+        }
+        emptyLinksEl.hidden = lFrag.childNodes.length === 0;
+        emptyLinksEl.replaceChildren(lFrag);
+      } else {
+        emptyMsgEl.textContent = tt('cr.empty');
+        emptyLinksEl.hidden = true;
+        emptyLinksEl.replaceChildren();
+      }
+      return;
+    }
 
-    const is30 = heatDays === 30;
-    wdaysEl.hidden = !is30;
-    heatEl.className = `cr-heat ${is30 ? 'd30' : 'd90'} cr-live`;
+    streamEl.hidden = false;
+    emptyEl.hidden = true;
+
+    // Group visible cards by date in user's selected timezone
+    const groups = new Map<string, { year: number; md: string; wd: number; cards: HTMLElement[] }>();
+    for (const card of visibleCards) {
+      const at = Date.parse(card.dataset.at || '');
+      const p = partsAt(at, pref);
+      const key = `${p.Y}-${p2(p.M)}-${p2(p.D)}`;
+      let g = groups.get(key);
+      if (!g) {
+        const wd = new Date(Date.UTC(p.Y, p.M - 1, p.D)).getUTCDay();
+        g = { year: p.Y, md: `${p2(p.M)}-${p2(p.D)}`, wd, cards: [] };
+        groups.set(key, g);
+      }
+      g.cards.push(card);
+    }
 
     const frag = document.createDocumentFragment();
-    if (is30) {
-      for (let i = 0; i < pad; i++) {
-        const padEl = document.createElement('span');
-        padEl.className = 'cr-pad';
-        padEl.setAttribute('aria-hidden', 'true');
-        frag.appendChild(padEl);
-      }
-    }
-    let g = 0, b = 0, p = 0;
-    for (const c of cells) {
-      if (c.kind === 'global') g++;
-      else if (c.kind === 'banked') b++;
-      else if (c.kind === 'promo') p++;
-      const hasEv = c.count > 0;
-      const el = document.createElement(hasEv ? 'button' : 'span');
-      if (hasEv) {
-        (el as HTMLButtonElement).type = 'button';
-        el.dataset.heatDate = c.key;
-        el.dataset.heatLabel = mdLabel(c.m, c.d);
-      }
-      el.className = `cr-cell${c.kind ? ' ' + c.kind : ''}${c.today ? ' today' : ''}${hasEv ? ' hit' : ''}${selectedDate === c.key ? ' selected' : ''}`;
-      if (is30) el.textContent = String(c.d);
-      let label = mdLabel(c.m, c.d);
-      if (c.kind) label += ' · ' + tt('cr.kind.' + c.kind);
-      if (c.platforms.length) label += ' (' + c.platforms.map(platName).join(', ') + ')';
-      if (c.today) label += ' · ' + tt('cr.today');
-      el.title = label;
-      el.setAttribute('aria-label', label);
-      frag.appendChild(el);
-    }
-    heatEl.replaceChildren(frag);
+    let prevYear = 0;
+    for (const [key, g] of groups) {
+      const dayEl = document.createElement('div');
+      dayEl.className = 'cr-day';
+      dayEl.dataset.crDay = key;
 
-    heatAxisEl.hidden = is30;
-    if (!is30 && cells.length) {
-      const first = cells[0];
-      const last = cells[cells.length - 1];
-      const s1 = document.createElement('span');
-      s1.textContent = tt('cr.heat.range90', { s: mdLabel(first.m, first.d) });
-      const s2 = document.createElement('span');
-      s2.textContent = tt('cr.heat.hint');
-      const s3 = document.createElement('span');
-      s3.textContent = tt('cr.heat.today', { s: mdLabel(last.m, last.d) });
-      heatAxisEl.replaceChildren(s1, s2, s3);
-    }
+      const aside = document.createElement('aside');
+      aside.className = 'cr-date';
+      if (prevYear !== 0 && prevYear !== g.year) {
+        const yrEl = document.createElement('span');
+        yrEl.className = 'cr-yr';
+        yrEl.textContent = String(g.year);
+        aside.appendChild(yrEl);
+      }
+      prevYear = g.year;
 
-    sumEl.textContent = tt('cr.heat.sum', { g, b, p });
+      const mdEl = document.createElement('span');
+      mdEl.className = 'cr-md';
+      mdEl.textContent = g.md;
+      aside.appendChild(mdEl);
+
+      const subEl = document.createElement('span');
+      subEl.className = 'cr-dsub';
+      subEl.textContent = `${tt('ttl.wd.' + g.wd)} · ${tt('cr.day.cnt', { n: g.cards.length })}`;
+      aside.appendChild(subEl);
+
+      const rail = document.createElement('div');
+      rail.className = 'cr-rail';
+      for (const c of g.cards) rail.appendChild(c);
+
+      dayEl.appendChild(aside);
+      dayEl.appendChild(rail);
+      frag.appendChild(dayEl);
+    }
+    streamEl.replaceChildren(frag);
   }
 
   function paint(force = false) {
     const now = Date.now();
-    const pred = predict(codexEvents, now, codexPlatform?.challenge);
-    const ms = pred.imminent ? 0 : Math.max(0, pred.at - now);
-    const clock = formatCountdown(ms);
-    countEl.textContent = clock;
-    countEl.setAttribute('aria-label', pred.imminent ? tt('cr.imminent') : clock);
-    soonEl.hidden = !pred.imminent;
-    confEl.dataset.level = pred.confidence;
-    confEl.textContent = tt('cr.conf.' + pred.confidence);
-    whenEl.textContent = when(pred.at);
-    whenEl.dateTime = new Date(pred.at).toISOString();
-    basisEl.textContent = tt('cr.basis.' + pred.basis);
-
-    const lastGlobal = codexEvents
-      .filter((e) => e.kind === 'global' && Date.parse(e.at) <= now)
-      .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0] || lastReset(codexEvents, now);
-    if (lastGlobal) {
-      const lp = partsAt(Date.parse(lastGlobal.at), getPref());
-      mLastEl.textContent = `${fmtAgo(now - Date.parse(lastGlobal.at))} (${mdLabel(lp.M, lp.D)})`;
-    } else {
-      mLastEl.textContent = tt('cr.kpi.latest.none');
-    }
-    const gap = medianGlobalGapDays(codexEvents, now);
-    mGapEl.textContent = gap != null ? tt('cr.metric.gap.v', { d: gap }) : '—';
-    const cResets = codexEvents.filter((e) => (e.kind === 'global' || e.kind === 'banked') && Date.parse(e.at) <= now).length;
-    const cBanked = codexEvents.filter((e) => e.kind === 'banked' && Date.parse(e.at) <= now).length;
-    mTotalEl.textContent = tt('cr.metric.total.v', { n: cResets, b: cBanked });
-
-    const progress = challengeProgress(codexPlatform?.challenge, now);
-    chalEl.hidden = !progress.active;
-    if (progress.active) {
-      const dayText = tt('cr.day', { n: progress.day, d: progress.total });
-      dayEl.textContent = dayText;
-      fillEl.style.width = `${(progress.ratio * 100).toFixed(2)}%`;
-      trackEl.setAttribute('aria-valuenow', String(progress.day));
-      trackEl.setAttribute('aria-valuemax', String(progress.total));
-      trackEl.setAttribute('aria-valuetext', dayText);
-    }
-
-    document.querySelectorAll<HTMLTimeElement>('[data-cr-abs]').forEach((el) => {
-      const at = Date.parse(el.dataset.crAbs || '');
-      if (!Number.isNaN(at)) el.textContent = when(at);
-    });
-
-    const today = ymd(now);
-    const stamp = `${getPref()}|${getLang()}|${curPlatform}|${curGroup}|${heatDays}|${selectedDate}|${showZeroPlats}|${today.y}-${today.m}-${today.d}`;
-    if (force || stamp !== stateStamp) {
-      stateStamp = stamp;
-      syncFilterButtons();
-      renderKpis(now);
-      renderActive(now);
-      renderPlatformSummary(now);
-      renderHeat(now);
-      renderCards(now);
-    }
+    const stamp = `${getPref()}|${getLang()}|${curPlatform}|${curGroup}|${showZeroPlats}`;
+    if (!force && stamp === lastStamp) return;
+    lastStamp = stamp;
+    syncFilterButtons();
+    renderNotices(now);
+    renderTimeline(now);
   }
 
   for (const b of platBtns) {
     b.addEventListener('click', () => {
       curPlatform = b.dataset.plat || 'all';
-      selectedDate = '';
-      selectedDateLabel = '';
       syncUrl();
       paint(true);
     });
   }
   moreZeroBtn?.addEventListener('click', () => {
     showZeroPlats = !showZeroPlats;
-    paint(true);
-  });
-  dateChipBtn.addEventListener('click', () => {
-    selectedDate = '';
-    selectedDateLabel = '';
     paint(true);
   });
   for (const b of groupBtns) {
@@ -860,48 +611,20 @@ const codexLastAgo = codexLastGlobal ? agoParts(now - Date.parse(codexLastGlobal
       paint(true);
     });
   }
-  for (const b of heatDaysBtns) {
-    b.addEventListener('click', () => {
-      heatDays = Number(b.dataset.heatDays) === 30 ? 30 : 90;
-      paint(true);
+  for (const card of allCards) {
+    card.querySelectorAll<HTMLButtonElement>('[data-jump-plat]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const p = b.dataset.jumpPlat || 'all';
+        curPlatform = curPlatform === p ? 'all' : p;
+        syncUrl();
+        paint(true);
+      });
     });
   }
-  heatEl.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-heat-date]');
-    if (!btn) return;
-    const key = btn.dataset.heatDate || '';
-    if (selectedDate === key) {
-      selectedDate = '';
-      selectedDateLabel = '';
-    } else {
-      selectedDate = key;
-      selectedDateLabel = btn.dataset.heatLabel || key;
-    }
-    paint(true);
-  });
-  document.querySelectorAll<HTMLButtonElement>('[data-strip-plat]').forEach((b) => {
-    b.addEventListener('click', () => {
-      curPlatform = b.dataset.stripPlat || 'all';
-      selectedDate = '';
-      selectedDateLabel = '';
-      syncUrl();
-      paint(true);
-    });
-  });
-  document.querySelectorAll<HTMLButtonElement>('[data-jump-plat]').forEach((b) => {
-    b.addEventListener('click', () => {
-      const p = b.dataset.jumpPlat || 'all';
-      curPlatform = curPlatform === p ? 'all' : p;
-      selectedDate = '';
-      selectedDateLabel = '';
-      syncUrl();
-      paint(true);
-    });
-  });
 
   try { paint(true); }
   finally { document.documentElement.classList.remove('cr-wait'); }
-  setInterval(() => paint(false), 1000);
+  setInterval(() => paint(true), 60_000);
   onLang(() => paint(true));
   onTz(() => paint(true));
 </script>
@@ -910,294 +633,250 @@ const codexLastAgo = codexLastGlobal ? agoParts(now - Date.parse(codexLastGlobal
   html.cr-wait .cr-live { visibility: hidden; }
   .cr {
     --cr-terra: #c96a4b;
-    --cr-terra-bg: rgba(201, 106, 75, .12);
-    --cr-terra-bd: rgba(201, 106, 75, .42);
-    --cr-terra-solid: rgba(201, 106, 75, .82);
-    --cr-terra-solid-fg: #fff;
+    --cr-terra-bg: rgba(201, 106, 75, .11);
+    --cr-terra-bd: rgba(201, 106, 75, .36);
     --cr-green: #21794a;
     --cr-green-bg: #e5f5ec;
-    --cr-green-bd: rgba(47, 158, 99, .45);
-    --cr-green-solid: rgba(47, 158, 99, .68);
-    --cr-green-solid-fg: #fff;
+    --cr-green-bd: rgba(47, 158, 99, .38);
+    --cr-blue: #1f6c9f;
+    --cr-blue-bg: #e7f3f8;
+    --cr-blue-bd: rgba(35, 131, 226, .34);
+    --cr-amber: #a65d1e;
+    --cr-card: var(--card);
     --cr-surf: var(--prev);
-    --cr-bcard: var(--card);
+    --cr-spine: rgba(55, 53, 47, .16);
   }
   [data-theme=dark] .cr {
     --cr-terra: #e0a38a;
-    --cr-terra-bg: rgba(224, 163, 138, .15);
-    --cr-terra-bd: rgba(224, 163, 138, .4);
-    --cr-terra-solid: rgba(224, 163, 138, .76);
-    --cr-terra-solid-fg: #26140e;
+    --cr-terra-bg: rgba(224, 163, 138, .13);
+    --cr-terra-bd: rgba(224, 163, 138, .34);
     --cr-green: #8fd6ac;
-    --cr-green-bg: #21402f;
-    --cr-green-bd: rgba(143, 214, 172, .42);
-    --cr-green-solid: rgba(143, 214, 172, .58);
-    --cr-green-solid-fg: #0e2418;
-    --cr-surf: #212121;
-    --cr-bcard: #252525;
+    --cr-green-bg: rgba(143, 214, 172, .13);
+    --cr-green-bd: rgba(143, 214, 172, .34);
+    --cr-blue: #7ec3ee;
+    --cr-blue-bg: rgba(126, 195, 238, .13);
+    --cr-blue-bd: rgba(126, 195, 238, .32);
+    --cr-amber: #f0b47c;
+    --cr-card: #222222;
+    --cr-surf: #1f1f1f;
+    --cr-spine: rgba(255, 255, 255, .14);
   }
 
-  /* Header + Right KPIs */
+  /* Header */
   .cr-head {
     display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-    gap: 14px 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+    gap: 10px 24px; margin-bottom: 22px;
   }
   .cr-head-l { min-width: 0; flex: 1 1 min(420px, 100%); }
   .cr-title { font-size: clamp(26px, 3.6vw, 34px) !important; margin: 0 0 6px !important; line-height: 1.25; }
   .cr-mark { color: var(--cr-terra); font-weight: 500; }
-  .cr-intro { max-width: 76ch; margin: 0; font-size: 13.5px; line-height: 1.65; }
-  .cr-kpis { display: flex; flex-wrap: wrap; gap: 10px; flex: none; max-width: 100%; }
-  .cr-kpi {
-    padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--cr-surf); min-width: 0;
-  }
-  .cr-kpi-k { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
-  .cr-kpi-v { font-size: 13.5px; font-weight: 650; margin-top: 3px; line-height: 1.35; font-variant-numeric: tabular-nums; }
-  .cr-kpi-plat { color: var(--cr-terra); }
+  .cr-intro { max-width: 72ch; margin: 0; font-size: 13.5px; line-height: 1.65; }
+  .cr-meta { font-size: 12px; color: var(--muted); opacity: .82; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-  /* Unified Single-Row Filter Bar */
-  .cr-bar {
+  /* Conditional Top Notices */
+  .cr-notices { margin-bottom: 26px; }
+  .cr-notices[hidden] { display: none; }
+  .cr-nhead {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px 16px; margin: 16px 0 18px;
+    gap: 6px 14px; margin-bottom: 10px;
   }
-  .cr-plats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
-  .cr-pill {
+  .cr-ntag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 650; color: var(--cr-terra); }
+  .cr-pulse {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--cr-terra); box-shadow: 0 0 0 4px var(--cr-terra-bg);
+  }
+  .cr-nsub { font-size: 11.5px; color: var(--muted); opacity: .78; }
+  .cr-ngrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .cr-ngrid.single { grid-template-columns: minmax(0, 1fr); }
+  .cr-ncard {
+    padding: 15px 18px; border-radius: 12px; border: 1px solid var(--cr-terra-bd);
+    background: radial-gradient(360px 160px at 0% 0%, rgba(201, 106, 75, .08), transparent 72%), var(--cr-surf);
+    display: flex; flex-direction: column; gap: 7px; min-width: 0;
+  }
+  [data-theme=dark] .cr-ncard {
+    background: radial-gradient(360px 160px at 0% 0%, rgba(224, 163, 138, .11), transparent 72%), var(--cr-surf);
+  }
+  .cr-ncard.k-announce {
+    border-color: var(--cr-blue-bd);
+    background: radial-gradient(360px 160px at 0% 0%, rgba(35, 131, 226, .08), transparent 72%), var(--cr-surf);
+  }
+  [data-theme=dark] .cr-ncard.k-announce {
+    background: radial-gradient(360px 160px at 0% 0%, rgba(126, 195, 238, .12), transparent 72%), var(--cr-surf);
+  }
+  .cr-ncard.k-promo {
+    border-color: var(--cr-green-bd);
+    background: radial-gradient(360px 160px at 0% 0%, rgba(47, 158, 99, .08), transparent 72%), var(--cr-surf);
+  }
+  [data-theme=dark] .cr-ncard.k-promo {
+    background: radial-gradient(360px 160px at 0% 0%, rgba(143, 214, 172, .12), transparent 72%), var(--cr-surf);
+  }
+  .cr-ntime { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--cr-terra); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cr-ntime.k-announce { color: var(--cr-blue); }
+  .cr-ntime.k-promo { color: var(--cr-green); }
+  .cr-ntitle { font-size: 15px; font-weight: 700; color: var(--fg); line-height: 1.42; }
+  .cr-nbody { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
+  [data-theme=dark] .cr-nbody { color: #c9c9c9; }
+  .cr-nfoot {
+    margin-top: auto; padding-top: 9px; border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12px; color: var(--muted);
+  }
+
+  /* Clean Underline Platform Tabs + Inline Event Type Filter */
+  .cr-tabs {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 20px; border-bottom: 1px solid var(--line); margin-bottom: 26px;
+  }
+  .cr-ptabs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; min-width: 0; }
+  .cr-ptab {
     display: inline-flex; align-items: center; gap: 6px;
-    border: 1px solid var(--line); background: transparent; color: var(--muted);
-    border-radius: 999px; padding: 3px 11px; font: inherit; font-size: 12.5px; line-height: 20px;
-    cursor: pointer; transition: background .14s, color .14s, border-color .14s;
+    background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px;
+    padding: 8px 0 10px; color: var(--muted); font: inherit; font-size: 13.5px; line-height: 1.3;
+    cursor: pointer; transition: color .14s, border-color .14s; white-space: nowrap;
   }
-  .cr-pill[hidden] { display: none; }
-  .cr-pill:hover { background: var(--hover); color: var(--fg); }
-  .cr-pill.on { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 650; }
-  .cr-pill.on .cr-pdot { box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
-  .cr-pill.zero:not(.on) { opacity: .68; }
-  .cr-more-zero { border-style: dashed; opacity: .82; }
-  .cr-date-chip { background: var(--cr-terra) !important; color: var(--cr-terra-solid-fg) !important; border-color: transparent !important; }
-  .cr-cnt { font-size: 11.5px; opacity: .72; font-variant-numeric: tabular-nums; }
+  .cr-ptab[hidden] { display: none; }
+  .cr-ptab:hover { color: var(--fg); }
+  .cr-ptab.on { color: var(--fg); font-weight: 650; border-bottom-color: var(--cr-terra); }
+  .cr-ptab.zero:not(.on) { opacity: .68; }
+  .cr-more-zero { opacity: .78; font-size: 12.5px; }
+  .cr-cnt { font-size: 11.5px; opacity: .65; font-variant-numeric: tabular-nums; }
   .cr-pdot {
     display: inline-block; width: 6px; height: 6px; border-radius: 50%;
     background: var(--pc, var(--muted)); flex: none;
   }
-  .cr-pdot-lg { width: 8px; height: 8px; }
 
-  .cr-seg {
-    display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px;
-    background: var(--prev); border: 1px solid var(--line); flex: none;
+  .cr-types { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-bottom: 2px; }
+  .cr-types button {
+    background: none; border: none; padding: 6px 0; color: var(--muted);
+    font: inherit; font-size: 12.5px; cursor: pointer; transition: color .14s; white-space: nowrap;
   }
-  .cr-seg button {
-    border: none; background: transparent; color: var(--muted);
-    border-radius: 6px; padding: 3px 10px; font: inherit; font-size: 12.5px; line-height: 20px;
-    cursor: pointer; transition: background .14s, color .14s; white-space: nowrap;
-  }
-  .cr-seg button:hover { color: var(--fg); }
-  .cr-seg button.on {
-    background: var(--card); color: var(--fg); font-weight: 600;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, .14);
-  }
-  [data-theme=dark] .cr-seg button.on { background: var(--cr-bcard); box-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
-  .cr-seg-sm button { padding: 2px 8px; font-size: 11.5px; line-height: 18px; }
+  .cr-types button:hover { color: var(--fg); }
+  .cr-types button.on { color: var(--fg); font-weight: 650; }
 
-  /* Active Highlights Banner */
-  .cr-active { margin: 0 0 18px; }
-  .cr-active[hidden] { display: none; }
-  .cr-active-h { margin: 0 0 10px !important; }
-  .cr-active-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-  .cr-act-card {
-    display: flex; flex-direction: column; gap: 8px; padding: 12px 14px;
-    border: 1px solid var(--cr-green-bd); background: var(--cr-bcard); border-radius: 10px; color: var(--fg);
+  /* Empty State */
+  .cr-empty {
+    padding: 26px 20px; border: 1px dashed var(--line); border-radius: 12px;
+    color: var(--muted); font-size: 13.5px;
   }
-  .cr-act-card.announce { border-color: var(--cr-terra-bd); }
-  .cr-act-card:hover { background: var(--hover); text-decoration: none; }
-  .cr-act-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
-  .cr-act-rem { margin-left: auto; color: var(--cr-green); font-weight: 650; font-variant-numeric: tabular-nums; }
-  .cr-act-card.announce .cr-act-rem { color: var(--cr-terra); }
-  .cr-act-text { margin: 0; font-size: 13.5px; line-height: 1.55; }
-
-  /* Bento 12-Col Grid (7fr : 5fr) */
-  .cr-bento {
-    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 16px; margin-bottom: 16px; align-items: stretch;
-  }
-  .cr-bcard {
-    border: 1px solid var(--line); border-radius: 12px;
-    background: var(--cr-bcard); padding: 18px 20px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-width: 0;
-  }
-  .cr-hero {
-    background: radial-gradient(500px 210px at 0% 0%, rgba(201, 106, 75, .08), transparent 72%), var(--cr-bcard);
-  }
-  [data-theme=dark] .cr-hero {
-    background: radial-gradient(500px 210px at 0% 0%, rgba(224, 163, 138, .10), transparent 72%), var(--cr-bcard);
-  }
-  .cr-hero[hidden], .cr-platbox[hidden] { display: none; }
-  .cr-hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
-  .cr-hero-krow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .cr-kicker { font-size: 13px; font-weight: 650; color: var(--fg); }
-  .cr-badge {
-    display: inline-block; border-radius: 999px; padding: 0 9px; line-height: 20px; font-size: 11.5px; font-weight: 600;
-    background: var(--chip); color: var(--muted);
-  }
-  .cr-badge[data-level="announced"] { background: var(--cr-terra-bg); color: var(--cr-terra); }
-  .cr-badge[data-level="medium"] { background: var(--cr-terra-bg); color: var(--cr-terra); }
-  .cr-when { color: var(--cr-terra); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
-  .cr-clock-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 10px 0 4px; }
-  .cr-count {
-    margin: 0; font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.05;
-    letter-spacing: -0.04em; font-variant-numeric: tabular-nums; font-family: var(--font);
-  }
-  .cr-units { color: var(--muted); font-size: 12px; letter-spacing: .1em; }
-  .cr-soon { margin: 6px 0 0; color: var(--cr-terra); font-size: 13px; font-weight: 650; }
-  .cr-soon[hidden] { display: none; }
-  .cr-basis { margin: 6px 0 0; max-width: 60ch; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
-
-  .cr-chal { margin-top: 14px; max-width: 460px; }
-  .cr-chal[hidden] { display: none; }
-  .cr-chal-h { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; font-weight: 650; margin-bottom: 5px; }
-  .cr-track { height: 7px; background: var(--chip); border-radius: 99px; overflow: hidden; }
-  .cr-fill { height: 100%; width: 0; background: var(--cr-terra); border-radius: inherit; }
-  @media (prefers-reduced-motion: no-preference) { .cr-fill { transition: width .4s ease; } }
-
-  .cr-metrics {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px 14px; padding-top: 14px; border-top: 1px solid var(--line);
-  }
-  .cr-m-k { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
-  .cr-m-v { font-size: 13.5px; font-weight: 650; margin-top: 3px; line-height: 1.35; font-variant-numeric: tabular-nums; }
-
-  /* Platform Profile Card (left 7fr when non-Codex platform selected) */
-  .cr-platbox-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
-  .cr-platbox-id { display: flex; align-items: center; gap: 8px; }
-  .cr-platbox-name { font-size: 18px; font-weight: 700; }
-  .cr-platbox-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; }
-  .cr-platbox-watch { margin: 10px 0 0; font-size: 12.5px; line-height: 1.6; }
-
-  /* Right 5 cols: Heatmap Card */
-  .cr-heatcard { gap: 12px; }
-  .cr-heat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .cr-heat-title { font-size: 13px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .cr-heat-wrap { display: flex; flex-direction: column; gap: 6px; }
-  .cr-wdays {
-    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
-    max-width: 280px; margin: 0 auto; width: 100%; font-size: 11px; color: var(--muted); text-align: center;
-  }
-  .cr-wdays[hidden] { display: none; }
-  .cr-heat.d30 {
-    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
-    max-width: 280px; margin: 0 auto; width: 100%;
-  }
-  .cr-heat.d90 {
-    display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 4px; width: 100%;
-  }
-  .cr-cell, .cr-pad { aspect-ratio: 1; border-radius: 4px; }
-  .cr-cell {
-    display: flex; align-items: center; justify-content: center; font-size: 11px; padding: 0;
-    border: 1px solid transparent; background: var(--prev); color: var(--muted);
-    font: inherit; font-size: 11px; font-variant-numeric: tabular-nums;
-  }
-  .cr-heat.d90 .cr-cell { border-radius: 3.5px; }
-  .cr-cell.hit { cursor: pointer; transition: transform .12s ease, border-color .12s ease; }
-  .cr-cell.hit:hover { transform: translateY(-1px); border-color: var(--fg); }
-  .cr-cell.global { background: var(--cr-terra-solid); color: var(--cr-terra-solid-fg); font-weight: 700; }
-  .cr-cell.banked { background: var(--cr-terra-bg); color: var(--cr-terra); border-color: var(--cr-terra-bd); font-weight: 600; }
-  .cr-cell.promo { background: var(--cr-green-solid); color: var(--cr-green-solid-fg); font-weight: 700; }
-  .cr-cell.today { box-shadow: inset 0 0 0 1.5px var(--fg); color: var(--fg); }
-  .cr-cell.selected { outline: 2px solid var(--fg); outline-offset: 1px; }
-  .cr-heat-axis {
-    display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); opacity: .82;
-  }
-  .cr-heat-axis[hidden] { display: none; }
-  .cr-legend {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px;
-    font-size: 11.5px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--line);
-  }
-  .cr-leg-items { display: inline-flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .cr-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2.5px; vertical-align: -1px; margin-right: 4px; }
-  .cr-sw.global { background: var(--cr-terra-solid); }
-  .cr-sw.banked { background: var(--cr-terra-bg); box-shadow: inset 0 0 0 1px var(--cr-terra-bd); }
-  .cr-sw.promo { background: var(--cr-green-solid); }
-
-  /* Platform Pulse Strip (4-col equal width) */
-  .cr-strip {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px; margin-bottom: 24px;
-  }
-  .cr-strip[hidden] { display: none; }
-  .cr-pcard {
-    display: flex; flex-direction: column; gap: 4px; min-width: 0; overflow: hidden;
-    padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px;
-    background: var(--cr-surf); color: var(--fg); text-align: left; font: inherit;
-    cursor: pointer; transition: background .14s, border-color .14s;
-  }
-  .cr-pcard:hover { background: var(--hover); border-color: var(--cr-terra-bd); }
-  .cr-pcard-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; }
-  .cr-pcard-name { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; min-width: 0; white-space: nowrap; }
-  .cr-pcard-ago { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-  .cr-pcard-text {
-    margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .cr-pcard-foot { font-size: 11px; color: var(--muted); opacity: .78; margin-top: 2px; font-variant-numeric: tabular-nums; }
-
-  /* Section Headings & Cards */
-  .cr-block { margin-top: 6px; }
-  .cr-sec-h {
-    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-    gap: 6px 14px; margin: 22px 0 12px;
-  }
-  .cr h2.cr-sec { font-size: 15px; font-weight: 650; margin: 0; border: none; padding: 0; }
-  .cr-sec-cnt { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
-  .cr-sec-hint { font-size: 12px; }
-  .cr-empty { margin: 14px 0 0; padding: 18px 16px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 13.5px; }
   .cr-empty[hidden] { display: none; }
+  .cr-empty-msg { margin: 0; }
+  .cr-empty-links { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 10px; font-size: 13px; }
+  .cr-empty-links[hidden] { display: none; }
 
-  .cr-cards { list-style: none; padding: 0; margin: 0; }
-  .cr-card {
-    border: 1px solid var(--line); background: var(--cr-bcard); border-radius: 10px;
-    padding: 13px 16px; margin: 0 0 10px;
+  /* Continuous Unbroken Chronicle Timeline */
+  .cr-stream { position: relative; }
+  .cr-stream[hidden] { display: none; }
+  .cr-stream::before {
+    content: '';
+    position: absolute;
+    left: 134px; /* 112px date column + 22px gap */
+    top: 24px;
+    bottom: 18px;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      var(--cr-spine) 0%,
+      var(--cr-spine) calc(100% - 44px),
+      transparent 100%
+    );
+    pointer-events: none;
   }
-  .cr-card[data-kind="global"] { border-left: 3px solid var(--cr-terra-bd); }
-  .cr-card[data-kind="banked"] { border-left: 3px solid var(--cr-terra-bd); }
-  .cr-card[data-kind="promo"] { border-left: 3px solid var(--cr-green-bd); }
-  .cr-card[hidden] { display: none; }
-  .cr-card-top { display: flex; flex-wrap: wrap; gap: 6px 9px; align-items: center; font-size: 12.5px; }
-  .cr-card time { color: var(--muted); font-variant-numeric: tabular-nums; }
-  .cr-handle { color: var(--muted); font-size: 12px; opacity: .82; }
-  .cr-links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 12.5px; }
-  .cr-ptag {
-    display: inline-flex; align-items: center; gap: 5px;
-    border: 1px solid var(--line); background: var(--prev); color: var(--fg);
-    border-radius: 6px; padding: 0 8px; line-height: 20px; font: inherit; font-size: 11.5px; font-weight: 650;
-    cursor: pointer;
+
+  .cr-day {
+    display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 22px;
+    padding-bottom: 22px;
   }
-  .cr-ptag:hover { background: var(--hover); }
-  .cr-kind { font-size: 11.5px; line-height: 19px; border-radius: 999px; padding: 0 8px; border: 1px solid transparent; font-weight: 650; }
+  .cr-day:last-child { padding-bottom: 0; }
+
+  .cr-date {
+    text-align: right; padding-top: 6px;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+  }
+  .cr-yr { font-size: 11px; color: var(--muted); opacity: .75; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .cr-md { font-size: 18px; font-weight: 700; color: var(--fg); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .cr-dsub { font-size: 11.5px; color: var(--muted); opacity: .78; line-height: 1.3; font-variant-numeric: tabular-nums; }
+
+  .cr-rail {
+    padding-left: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  }
+
+  .cr-item {
+    position: relative; padding: 14px 18px; border-radius: 10px;
+    background: var(--cr-card); border: 1px solid var(--line); min-width: 0;
+  }
+  .cr-item[hidden] { display: none; }
+
+  /* Nodes centered pixel-precisely on the unbroken spine (134.5px) */
+  .cr-node {
+    position: absolute; left: -30px; top: 19px; width: 11px; height: 11px;
+    border-radius: 2px; transform: rotate(45deg);
+    border: 2px solid var(--bg); background: var(--cr-terra); z-index: 1;
+  }
+  .cr-node.dot {
+    left: -29px; top: 20px; width: 9px; height: 9px;
+    border-radius: 50%; transform: none;
+  }
+  .cr-node.k-promo { background: var(--cr-green); }
+  .cr-node.k-announce { background: var(--cr-blue); }
+  .cr-node.k-fix { background: var(--cr-amber); }
+  .cr-node.k-denied { background: var(--muted); }
+
+  .cr-item-top {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px;
+    font-size: 12px; color: var(--muted);
+  }
+  .cr-pname {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: none; border: none; padding: 0; color: var(--fg);
+    font: inherit; font-size: 12.5px; font-weight: 650; cursor: pointer;
+  }
+  .cr-pname:hover { color: var(--cr-terra); }
+  .cr-kind {
+    font-size: 11.5px; line-height: 19px; border-radius: 5px; padding: 0 7px;
+    border: 1px solid transparent; font-weight: 600; white-space: nowrap;
+  }
   .cr-kind.global { background: var(--cr-terra-bg); color: var(--cr-terra); }
   .cr-kind.banked { background: transparent; border-color: var(--cr-terra-bd); color: var(--cr-terra); }
   .cr-kind.promo { background: var(--cr-green-bg); color: var(--cr-green); }
-  .cr-kind.announce { background: var(--b1); color: var(--b1f); }
+  .cr-kind.announce { background: var(--cr-blue-bg); color: var(--cr-blue); }
   .cr-kind.denied { background: var(--chip); color: var(--muted); }
-  .cr-kind.fix { background: transparent; border-style: dashed; border-color: var(--cr-terra-bd); color: var(--cr-terra); }
-  .cr-st { font-size: 11px; line-height: 19px; border-radius: 999px; padding: 0 7px; font-weight: 650; }
+  .cr-kind.fix { background: transparent; border-style: dashed; border-color: var(--cr-amber); color: var(--cr-amber); }
+
+  .cr-st { font-size: 11px; line-height: 19px; border-radius: 5px; padding: 0 6px; font-weight: 600; }
   .cr-st.active { background: var(--cr-green-bg); color: var(--cr-green); }
-  .cr-st.upcoming { background: var(--b1); color: var(--b1f); }
+  .cr-st.upcoming { background: var(--cr-blue-bg); color: var(--cr-blue); }
   .cr-st.ended { background: var(--chip); color: var(--muted); }
-  .cr-card-title { margin: 8px 0 0; font-size: 14.5px; font-weight: 650; line-height: 1.45; }
-  .cr-card-meta { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+
+  .cr-time { font-variant-numeric: tabular-nums; }
+  .cr-handle { opacity: .8; }
+  .cr-links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 12px; }
+
+  .cr-item-title {
+    margin: 7px 0 0; font-size: 15px; font-weight: 650; line-height: 1.45; color: var(--fg);
+  }
   .cr-quote, .cr-confirm { white-space: pre-wrap; }
   .cr-quote {
-    margin: 9px 0 0; padding: 0 0 0 12px; border-left: 2px solid var(--cr-terra-bd);
-    font-style: normal; font-size: 13.5px; line-height: 1.68;
+    margin: 7px 0 0; padding: 0; border: none; font-style: normal;
+    font-size: 13.5px; line-height: 1.7; color: var(--fg); opacity: .88; max-width: 74ch;
   }
-  .cr-card[data-kind="promo"] .cr-quote { border-left-color: var(--cr-green-bd); }
-  .cr-confirm { margin: 8px 0 0; padding-left: 12px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .cr-confirm {
+    margin: 8px 0 0; padding-left: 11px; border-left: 2px solid var(--line);
+    color: var(--muted); font-size: 13px; line-height: 1.62;
+  }
+  .cr-item-foot {
+    margin-top: 8px; font-size: 12px; color: var(--muted); opacity: .8;
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
 
   /* Related Sites & Disclaimer */
-  .cr-sites-sec { margin-top: 28px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .cr-sites-sec { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .cr-sec-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; margin-bottom: 14px; }
+  .cr h2.cr-sec { font-size: 15px; font-weight: 650; margin: 0; border: none; padding: 0; }
+  .cr-sec-hint { font-size: 12px; }
   .cr-sites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .cr-site {
-    display: flex; flex-direction: column; gap: 7px; min-height: 132px; min-width: 0;
-    padding: 14px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--cr-bcard); color: var(--fg);
+    display: flex; flex-direction: column; gap: 7px; min-height: 130px; min-width: 0;
+    padding: 14px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--cr-card); color: var(--fg);
     transition: background .14s;
   }
   .cr-site:hover { background: var(--hover); text-decoration: none; }
@@ -1219,25 +898,29 @@ const codexLastAgo = codexLastGlobal ? agoParts(now - Date.parse(codexLastGlobal
   }
 
   /* Responsive */
-  @media (max-width: 920px) {
-    .cr-bento { grid-template-columns: 1fr; }
-    .cr-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 860px) {
+    .cr-ngrid { grid-template-columns: 1fr; }
     .cr-sites { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 640px) {
-    .cr-head { align-items: flex-start; }
-    .cr-kpis { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .cr-kpi { padding: 8px 10px; }
-    .cr-kpi-v { font-size: 12.5px; }
-    .cr-bar { flex-direction: column; align-items: stretch; gap: 10px; }
-    .cr-bar > .cr-seg { width: 100%; max-width: 100%; overflow-x: auto; }
-    .cr-bar > .cr-seg button { flex: 1 1 auto; text-align: center; padding: 3px 6px; font-size: 11.5px; }
-    .cr-bcard { padding: 14px 14px; }
-    .cr-heat.d90 { gap: 3px; }
-    .cr-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .cr-strip { grid-template-columns: 1fr; }
+  @media (max-width: 680px) {
+    .cr-tabs { flex-direction: column; align-items: stretch; gap: 4px; }
+    .cr-ptabs { flex-wrap: nowrap; overflow-x: auto; gap: 14px; scrollbar-width: none; }
+    .cr-ptabs::-webkit-scrollbar { display: none; }
+    .cr-types { padding: 6px 0 8px; border-top: 1px solid var(--line); }
+
+    /* Keep continuous unbroken spine on mobile too */
+    .cr-stream::before { left: 6px; top: 14px; bottom: 16px; }
+    .cr-day { display: block; padding-left: 24px; padding-bottom: 20px; }
+    .cr-date {
+      flex-direction: row; align-items: baseline; justify-content: flex-start;
+      text-align: left; gap: 8px; padding-top: 0; margin-bottom: 8px;
+    }
+    .cr-md { font-size: 15px; }
+    .cr-rail { padding-left: 0; }
+    .cr-item { padding: 12px 14px; }
+    .cr-node { left: -24px; top: 16px; }
+    .cr-node.dot { left: -23px; top: 17px; }
+    .cr-links { margin-left: 0; flex-basis: 100%; }
     .cr-sites { grid-template-columns: 1fr; }
-    .cr-links, .cr-platbox-links { margin-left: 0; flex-basis: 100%; }
-    .cr-heat-axis span:nth-child(2) { display: none; }
   }
 </style>
