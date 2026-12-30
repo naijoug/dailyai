@@ -1,0 +1,15 @@
+{
+  "id": "leanlean",
+  "name": "LeanLean",
+  "aliases": [],
+  "url": "https://leanlean.fillinger.xyz/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "Show HN 亮相的形式化验证编译器，可将普通 Lean 函数直接编译为 Linux 机器码，并附带机器校验的等价性证明与内存不足处理保证，示例已编译运行康威生命游戏。",
+  "oneLinerEn": "A formally verified compiler from Show HN that compiles ordinary Lean functions down to Li",
+  "score": 4,
+  "firstSeen": "2026-12-30",
+  "updated": "2026-12-30",
+  "tags": [],
+  "rankings": []
+}

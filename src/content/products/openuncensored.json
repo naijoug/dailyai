@@ -1,0 +1,15 @@
+{
+  "id": "openuncensored",
+  "name": "OpenUncensored",
+  "aliases": [],
+  "url": "https://openuncensored.com",
+  "category": "开发者平台",
+  "region": "global",
+  "oneLiner": "面向无审查/去拒绝模型的统一 OpenAI 兼容路由 API，聚合 83 个模型并按拒答率、稳定性和速度路由，提供免注册 Mac/Linux 桌面端与编程 Agent，以及面向 A",
+  "oneLinerEn": "An OpenRouter-style unified OpenAI-compatible API routing 83 uncensored and abliterated mo",
+  "score": 4,
+  "firstSeen": "2026-12-30",
+  "updated": "2026-12-30",
+  "tags": [],
+  "rankings": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "reference-checker",
+  "name": "Reference Checker",
+  "aliases": [],
+  "url": "https://referencechecker.app/",
+  "category": "研究",
+  "region": "global",
+  "oneLiner": "浏览器端免费文献引用核验工具，本地解析论文参考文献列表并对照数据库逐条校验，无需注册，免费版支持单次最多 25 条、每日 3 次核验。",
+  "oneLinerEn": "A browser-based citation verification tool from Show HN that parses manuscript reference l",
+  "score": 3,
+  "firstSeen": "2026-12-30",
+  "updated": "2026-12-30",
+  "tags": [],
+  "rankings": []
+}

@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2026-12-30",
+ "fetched": "2026-12-30T03:07:23.452Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "Roque",
+   "url": "https://www.producthunt.com/products/roque",
+   "value": "One workspace and shared memory for all your AI agents Discussion | Link",
+   "date": "2026-12-11"
+  },
+  {
+   "name": "Nuko",
+   "url": "https://www.producthunt.com/products/nuko",
+   "value": "AI-friendly browser-based motion design tool Discussion | Link",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Latte",
+   "url": "https://www.producthunt.com/products/latte",
+   "value": "Queue up Claude Code, close your laptop, go to bed Discussion | Link",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "ClipStyles",
+   "url": "https://www.producthunt.com/products/clipstyles",
+   "value": "The video editor for Claude that makes finished reels Discussion | Link",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Claude Saved Logins",
+   "url": "https://www.producthunt.com/products/claude",
+   "value": "Let Claude sign in to websites and keep working for you Discussion | Link",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Perplexity Guardian 1 Decider",
+   "url": "https://www.producthunt.com/products/perplexity-ai",
+   "value": "A fast security model that scores threats in one pass Discussion | Link",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "NVIDIA Open Computer Agent (NOCA)",
+   "url": "https://www.producthunt.com/products/nvidia",
+   "value": "Open-source AI agent for secure computer automation Discussion | Link",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "TinyASR by Telegram",
+   "url": "https://www.producthunt.com/products/telegram-messenger",
+   "value": "Offline speech to text in 75 languages, about 35 MB a model Discussion | Link",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Ask by AllthingsPM",
+   "url": "https://www.producthunt.com/products/all-things-pm-ai-pm-course",
+   "value": "Ask a product question, see who said it and where Discussion | Link",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Mito Upload Your Existing Labs",
+   "url": "https://www.producthunt.com/products/mito-health",
+   "value": "Upload your last labs, get a cheaper retest plan Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Neuralis",
+   "url": "https://www.producthunt.com/products/neuralis",
+   "value": "Self-hosted AI operating system for your team and agents Discussion | Link",
+   "date": "2026-11-17"
+  },
+  {
+   "name": "MiniArtisan",
+   "url": "https://www.producthunt.com/products/miniartisan",
+   "value": "Design laser cut book nooks & wooden models Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Invofox Field Provenance",
+   "url": "https://www.producthunt.com/products/invofox",
+   "value": "See where every extracted value came from Discussion | Link",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Step Code",
+   "url": "https://www.producthunt.com/products/step-3-5-flash",
+   "value": "StepFun’s coding agent for long-running tasks Discussion | Link",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Trinkets",
+   "url": "https://www.producthunt.com/products/trinkets",
+   "value": "Tiny animated SVG illustrations Discussion | Link",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Claude Cross-Project Messaging",
+   "url": "https://www.producthunt.com/products/claude",
+   "value": "Let your Claude projects talk to each other Discussion | Link",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "NotClass",
+   "url": "https://www.producthunt.com/products/notclass",
+   "value": "A whiteboard with an AI teacher that won’t think for you Discussion | Link",
+   "date": "2026-12-18"
+  },
+  {
+   "name": "Lanes by Polylane",
+   "url": "https://www.producthunt.com/products/polylane",
+   "value": "Autonomous agents that continually improve your software Discussion | Link",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Willow Notetaker for iOS",
+   "url": "https://www.producthunt.com/products/willow-voice",
+   "value": "Meeting notes you can take with you Discussion | Link",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "AIWriteBook",
+   "url": "https://www.producthunt.com/products/aiwritebook",
+   "value": "Write, edit, format and distribute books in your voice Discussion | Link",
+   "date": "2026-09-23"
+  },
+  {
+   "name": "World Model for Agentic Commerce",
+   "url": "https://www.producthunt.com/products/gordon-world-model",
+   "value": "Stress-test your store checkout with AI agents before launch Discussion | Link",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Conjuro",
+   "url": "https://www.producthunt.com/products/conjuro",
+   "value": "Client calls to tasks to invoices, nothing goes unbilled Discussion | Link",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "AI Engineering from Scratch",
+   "url": "https://www.producthunt.com/products/ai-engineering-from-scratch",
+   "value": "From neural nets to production AI in 542 free lessons Discussion | Link",
+   "date": "2026-12-18"
+  },
+  {
+   "name": "T3 Code v0.1.18",
+   "url": "https://www.producthunt.com/products/t3-code",
+   "value": "Run all your coding agents from one open source app Discussion | Link",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Hy4.1-flash",
+   "url": "https://www.producthunt.com/products/hunyuan-a13b",
+   "value": "Tencent's cost-efficient 220B model, 1M context, with vision Discussion | Link",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Learning Loop Lab",
+   "url": "https://www.producthunt.com/products/learning-loop-lab",
+   "value": "AI with moving diagrams Discussion | Link",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Reverse API Engineer",
+   "url": "https://www.producthunt.com/products/reverse-api-engineer",
+   "value": "Turn websites into typed API clients Discussion | Link",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Tower of HN",
+   "url": "https://www.producthunt.com/products/tower-of-hn",
+   "value": "Walk into Hacker News and hear the comments out loud Discussion | Link",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "KineForge Walker",
+   "url": "https://www.producthunt.com/products/kineforge-walker",
+   "value": "Watch a small robot learn to walk, live in your browser Discussion | Link",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "ElevenLabs Voice Design v4",
+   "url": "https://www.producthunt.com/products/elevenlabs",
+   "value": "Create realistic AI voices from a simple text description Discussion | Link",
+   "date": "2026-12-26"
+  }
+ ]
+}

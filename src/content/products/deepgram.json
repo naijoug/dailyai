@@ -1,0 +1,27 @@
+{
+  "id": "deepgram",
+  "name": "Deepgram",
+  "aliases": [
+    "Daily",
+    "Pipecat"
+  ],
+  "url": "https://deepgram.com",
+  "domains": [
+    "deepgram.com",
+    "pipecat.ai"
+  ],
+  "category": "音频",
+  "region": "global",
+  "maker": "Deepgram",
+  "oneLiner": "实时语音识别、语音合成与开源语音 Agent 基础设施平台",
+  "oneLinerEn": "Real-time speech-to-text, text-to-speech, and open-source voice agent infrastructure.",
+  "score": 4,
+  "firstSeen": "2026-12-30",
+  "updated": "2026-12-30",
+  "tags": [
+    "Agents",
+    "AI Engineering",
+    "Open Source"
+  ],
+  "rankings": []
+}
