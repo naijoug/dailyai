@@ -7,6 +7,18 @@
 
 ## 2026 年 12 月
 
+### 2026-12-30 · 星期三
+
+Wakefield 的 AI Agent 挖出潜伏 26 年的 glibc 本地提权漏洞（CVE-2026-136270）；Google 披露 Gemini 4 测试环境遭未授权入侵与代码窃取；OpenAI Codex 再次发放全局额度重置，称「短期内最后一次」
+
+🆕 今日新品：Deepgram、LeanLean、OpenUncensored +2
+
+🎙 访谈与播客：Latent Space
+
+AI Hot 9 · Tech 12 · 访谈/播客 1 · ⭐ 15 条高分
+
+[→ 查看当天详情](2026/12/2026-12-30.md)
+
 ### 2026-12-29 · 星期二
 
 Ansible 官方 Galaxy 仓库遭重大入侵；Codex Cloud 现在可以在 iPhone 上开发和预览 iPhone 应用；Lauren Tan 分享新项目中使用的 3 个 Skill
@@ -1175,6 +1187,7 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 
 ## 访谈与播客
 
+- [Latent Space：计算的未来是一场对话——专访 Deepgram 开源负责人 Kwindla Hultman Kramer](2026/12/2026-12-30.md#interviews) — 播客 · 2026-12-30 · [原文](https://latent.space/p/dailygram)
 - [The Growth Podcast (Aakash Gupta)：管理 Agent 团队的终极指南｜Rachel Dowling](2026/12/2026-12-29.md#interviews) — 播客 · 2026-12-29 · [原文](https://www.news.aakashg.com/p/rachel-dowling-podcast)
 - [The Growth Podcast (Aakash Gupta)：2027 年如何用好 AI｜Sprig CEO Ryan Glasgow](2026/12/2026-12-29.md#interviews) — 播客 · 2026-12-29 · [原文](https://www.news.aakashg.com/p/ryan-glasgow-podcast)
 - [How I AI：Loom 的 AI 实践：Codex、Cursor 与小团队](2026/12/2026-12-28.md#interviews) — 播客 · 2026-12-28 · [原文](https://podcasts.apple.com/us/podcast/inside-looms-ai-playbook-codex-cursor-and-tiny-teams/id1809663079?i=1000809770216)
