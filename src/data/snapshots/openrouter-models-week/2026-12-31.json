@@ -1,0 +1,114 @@
+{
+ "source": "openrouter",
+ "sourceName": "OpenRouter",
+ "kind": "models",
+ "badge": "OpenRouter 模型",
+ "list": "Models · 本周 token 用量（页面前 20）",
+ "metric": "prompt + completion tokens（本周）",
+ "url": "https://openrouter.ai/rankings",
+ "period": "2026-12-31",
+ "fetched": "2026-12-31T03:03:17.724Z",
+ "note": "按页面给出的本周 token 总量排序。",
+ "rows": [
+  {
+   "rank": 1,
+   "name": "deepseek/deepseek-v4.1-flash-20261214",
+   "value": "125.44T tokens"
+  },
+  {
+   "rank": 2,
+   "name": "deepseek/deepseek-v4.1-flash-20261017",
+   "value": "26.72T tokens"
+  },
+  {
+   "rank": 3,
+   "name": "tencent/hy4.1-flash-20261224",
+   "value": "24.89T tokens"
+  },
+  {
+   "rank": 4,
+   "name": "deepseek/deepseek-v4.1-flash-20260910",
+   "value": "9.26T tokens"
+  },
+  {
+   "rank": 5,
+   "name": "openai/gpt-6-luna-20260922",
+   "value": "7.06T tokens"
+  },
+  {
+   "rank": 6,
+   "name": "z-ai/glm-5.3-flash-20260826",
+   "value": "6.46T tokens"
+  },
+  {
+   "rank": 7,
+   "name": "moonshotai/kimi-k3.1-pro-20261023",
+   "value": "5.83T tokens"
+  },
+  {
+   "rank": 8,
+   "name": "meta/muse-ember-1.1-20261208",
+   "value": "5.61T tokens"
+  },
+  {
+   "rank": 9,
+   "name": "minimax/minimax-m4-20261203",
+   "value": "4.38T tokens"
+  },
+  {
+   "rank": 10,
+   "name": "anthropic/claude-opus-5.5-20260921",
+   "value": "4.05T tokens"
+  },
+  {
+   "rank": 11,
+   "name": "mistralai/mistral-5-flash-20261217",
+   "value": "3.54T tokens"
+  },
+  {
+   "rank": 12,
+   "name": "nvidia/nemotron-3.5-super-vl-20261015 (free)",
+   "value": "3.30T tokens"
+  },
+  {
+   "rank": 13,
+   "name": "perplexity/pplx-decider-v1.3-20261112 (free)",
+   "value": "3.09T tokens"
+  },
+  {
+   "rank": 14,
+   "name": "google/gemini-4-neon-20261118",
+   "value": "2.73T tokens"
+  },
+  {
+   "rank": 15,
+   "name": "anthropic/claude-haiku-5.5-20261007",
+   "value": "2.72T tokens"
+  },
+  {
+   "rank": 16,
+   "name": "moonshotai/kimi-k3.2-flash-20261221",
+   "value": "2.66T tokens"
+  },
+  {
+   "rank": 17,
+   "name": "minimax/minimax-m3.1-flash-20261019",
+   "value": "2.60T tokens"
+  },
+  {
+   "rank": 18,
+   "name": "typesafe/jev-1.16-20261216",
+   "value": "2.40T tokens"
+  },
+  {
+   "rank": 19,
+   "name": "qwen/qwen4-35b-a3b-20261203",
+   "value": "2.27T tokens"
+  },
+  {
+   "rank": 20,
+   "name": "typesafe/jev-1.13-20260917",
+   "value": "2.23T tokens"
+  }
+ ]
+}

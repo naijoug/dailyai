@@ -1,0 +1,223 @@
+{
+ "source": "hf",
+ "sourceName": "Hugging Face",
+ "kind": "feed",
+ "badge": "HF Spaces",
+ "list": "Trending Spaces",
+ "metric": "trendingScore 排序（API 顺序）",
+ "url": "https://huggingface.co/spaces?sort=trending",
+ "period": "2026-12-31",
+ "fetched": "2026-12-31T03:03:17.724Z",
+ "rows": [
+  {
+   "rank": 1,
+   "name": "OpenEvals/local-llm-leaderboard",
+   "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
+   "value": "♥ 1670",
+   "extra": "static"
+  },
+  {
+   "rank": 2,
+   "name": "Poij3012/Myspace",
+   "url": "https://huggingface.co/spaces/Poij3012/Myspace",
+   "value": "♥ 458",
+   "extra": "gradio"
+  },
+  {
+   "rank": 3,
+   "name": "Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
+   "url": "https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
+   "value": "♥ 443",
+   "extra": "gradio"
+  },
+  {
+   "rank": 4,
+   "name": "harness-hub/harness-leaderboard",
+   "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+   "value": "♥ 1190",
+   "extra": "docker"
+  },
+  {
+   "rank": 5,
+   "name": "hugging-apps/bfs-best-face-swap",
+   "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
+   "value": "♥ 1653",
+   "extra": "gradio"
+  },
+  {
+   "rank": 6,
+   "name": "neuphonic/neutts-mini-1",
+   "url": "https://huggingface.co/spaces/neuphonic/neutts-mini-1",
+   "value": "♥ 128",
+   "extra": "gradio"
+  },
+  {
+   "rank": 7,
+   "name": "mrfakename/tinyasr",
+   "url": "https://huggingface.co/spaces/mrfakename/tinyasr",
+   "value": "♥ 68",
+   "extra": "static"
+  },
+  {
+   "rank": 8,
+   "name": "PGausL/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
+   "url": "https://huggingface.co/spaces/PGausL/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
+   "value": "♥ 159",
+   "extra": "gradio"
+  },
+  {
+   "rank": 9,
+   "name": "Tbill7787/wan2-2-i2v-v3jm",
+   "url": "https://huggingface.co/spaces/Tbill7787/wan2-2-i2v-v3jm",
+   "value": "♥ 102",
+   "extra": "gradio"
+  },
+  {
+   "rank": 10,
+   "name": "Zenx122/Krea2T-Revamped",
+   "url": "https://huggingface.co/spaces/Zenx122/Krea2T-Revamped",
+   "value": "♥ 103",
+   "extra": "gradio"
+  },
+  {
+   "rank": 11,
+   "name": "HuggingFaceTB/smol-training-playbook",
+   "url": "https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook",
+   "value": "♥ 3629",
+   "extra": "docker"
+  },
+  {
+   "rank": 12,
+   "name": "TelperionAI/capabilities-index",
+   "url": "https://huggingface.co/spaces/TelperionAI/capabilities-index",
+   "value": "♥ 68",
+   "extra": "static"
+  },
+  {
+   "rank": 13,
+   "name": "Viggle/Qwen-Image-2.1-viggle-turbo",
+   "url": "https://huggingface.co/spaces/Viggle/Qwen-Image-2.1-viggle-turbo",
+   "value": "♥ 507",
+   "extra": "gradio"
+  },
+  {
+   "rank": 14,
+   "name": "rafaelcaricio/portrait-acting-studio",
+   "url": "https://huggingface.co/spaces/rafaelcaricio/portrait-acting-studio",
+   "value": "♥ 91",
+   "extra": "static"
+  },
+  {
+   "rank": 15,
+   "name": "facebook/ActionMeshV2",
+   "url": "https://huggingface.co/spaces/facebook/ActionMeshV2",
+   "value": "♥ 170",
+   "extra": "gradio"
+  },
+  {
+   "rank": 16,
+   "name": "codepawl/simready-glb-viewer",
+   "url": "https://huggingface.co/spaces/codepawl/simready-glb-viewer",
+   "value": "♥ 63",
+   "extra": "static"
+  },
+  {
+   "rank": 17,
+   "name": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+   "url": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+   "value": "♥ 4119",
+   "extra": "gradio"
+  },
+  {
+   "rank": 18,
+   "name": "Lakonik/pi-H3",
+   "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
+   "value": "♥ 629",
+   "extra": "gradio"
+  },
+  {
+   "rank": 19,
+   "name": "Amazon-FAR/Ora",
+   "url": "https://huggingface.co/spaces/Amazon-FAR/Ora",
+   "value": "♥ 134",
+   "extra": "docker"
+  },
+  {
+   "rank": 20,
+   "name": "selfit-camera/Omni-Image-Editor",
+   "url": "https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor",
+   "value": "♥ 3094",
+   "extra": "gradio"
+  },
+  {
+   "rank": 21,
+   "name": "Lynote/ai-study-guide-maker",
+   "url": "https://huggingface.co/spaces/Lynote/ai-study-guide-maker",
+   "value": "♥ 192",
+   "extra": "static"
+  },
+  {
+   "rank": 22,
+   "name": "Daankular/qwen-image-2.1-uncensored-aio-loras",
+   "url": "https://huggingface.co/spaces/Daankular/qwen-image-2.1-uncensored-aio-loras",
+   "value": "♥ 549",
+   "extra": "gradio"
+  },
+  {
+   "rank": 23,
+   "name": "Roh29/qwen-image-21-uncensored",
+   "url": "https://huggingface.co/spaces/Roh29/qwen-image-21-uncensored",
+   "value": "♥ 136",
+   "extra": "gradio"
+  },
+  {
+   "rank": 24,
+   "name": "MiniMaxAI/minimax-h3-image",
+   "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
+   "value": "♥ 778",
+   "extra": "gradio"
+  },
+  {
+   "rank": 25,
+   "name": "amisima1/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+   "url": "https://huggingface.co/spaces/amisima1/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+   "value": "♥ 64",
+   "extra": "gradio"
+  },
+  {
+   "rank": 26,
+   "name": "maltabarbearia1/qwen-image-21-studio",
+   "url": "https://huggingface.co/spaces/maltabarbearia1/qwen-image-21-studio",
+   "value": "♥ 51",
+   "extra": "static"
+  },
+  {
+   "rank": 27,
+   "name": "linoyts/gnm-face-expression-editor",
+   "url": "https://huggingface.co/spaces/linoyts/gnm-face-expression-editor",
+   "value": "♥ 43",
+   "extra": "gradio"
+  },
+  {
+   "rank": 28,
+   "name": "tencent/Hunyuan3D-2.1",
+   "url": "https://huggingface.co/spaces/tencent/Hunyuan3D-2.1",
+   "value": "♥ 2595",
+   "extra": "gradio"
+  },
+  {
+   "rank": 29,
+   "name": "AST-1320/Qwen-2511-Plus-Flux.2-klein",
+   "url": "https://huggingface.co/spaces/AST-1320/Qwen-2511-Plus-Flux.2-klein",
+   "value": "♥ 594",
+   "extra": "gradio"
+  },
+  {
+   "rank": 30,
+   "name": "webgpu-kernels/diffusers.js",
+   "url": "https://huggingface.co/spaces/webgpu-kernels/diffusers.js",
+   "value": "♥ 112",
+   "extra": "static"
+  }
+ ]
+}

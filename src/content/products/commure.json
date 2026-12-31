@@ -1,0 +1,25 @@
+{
+  "id": "commure",
+  "name": "Commure",
+  "aliases": [
+    "Commure",
+    "Athelas"
+  ],
+  "url": "https://www.commure.com/",
+  "domains": [
+    "commure.com"
+  ],
+  "category": "行业/医疗",
+  "region": "global",
+  "maker": "Commure",
+  "oneLiner": "面向医疗系统的 AI Agent 平台，覆盖临床病历记录、医保理赔申诉与收入周期自动化",
+  "oneLinerEn": "AI agent platform for healthcare systems covering clinical scribing, insurance appeals, and revenue-cycle automation.",
+  "score": 4,
+  "firstSeen": "2026-12-31",
+  "updated": "2026-12-31",
+  "tags": [
+    "Agents",
+    "Industry"
+  ],
+  "rankings": []
+}

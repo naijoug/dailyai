@@ -589,5 +589,9 @@
   "kradle": [
     "Kradle",
     "KradleBench"
+  ],
+  "commure": [
+    "Commure",
+    "Athelas"
   ]
 }

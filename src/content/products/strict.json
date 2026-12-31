@@ -1,0 +1,15 @@
+{
+  "id": "strict",
+  "name": "Strict",
+  "aliases": [],
+  "url": "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "基于 Tailscale 的 Apple Silicon Mac 点对点远程桌面工具，无需中继服务器和 VNC，面向无头 Mac mini 集群与 AI Agent Mac 农场（",
+  "oneLinerEn": "Peer-to-peer Apple Silicon Mac screen sharing over Tailscale with no relays and no VNC, ta",
+  "score": 3,
+  "firstSeen": "2026-12-31",
+  "updated": "2026-12-31",
+  "tags": [],
+  "rankings": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "warp-stt",
+  "name": "warp-stt",
+  "aliases": [],
+  "url": "https://chuanqisun.github.io/warp-stt/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "仅 16.9 MB 的纯 WebAssembly 浏览器端本地语音识别应用，支持 7 种语言（英/德/法/西/意/荷/波）以及全双工、半双工和批处理模式，模型可缓存于浏览器离线复用",
+  "oneLinerEn": "16.9 MB WebAssembly speech-recognition web app running completely locally in the browser a",
+  "score": 4,
+  "firstSeen": "2026-12-31",
+  "updated": "2026-12-31",
+  "tags": [],
+  "rankings": []
+}
