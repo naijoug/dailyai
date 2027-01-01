@@ -5,6 +5,18 @@
 
 **编程工具周报** · [2026-W53](weeks/2026-W53.md) · [2026-W52](weeks/2026-W52.md) · [2026-W51](weeks/2026-W51.md) · [2026-W50](weeks/2026-W50.md) · [2026-W49](weeks/2026-W49.md) · [2026-W48](weeks/2026-W48.md) · [2026-W47](weeks/2026-W47.md) · [2026-W46](weeks/2026-W46.md) · [2026-W45](weeks/2026-W45.md) · [2026-W44](weeks/2026-W44.md) · [2026-W43](weeks/2026-W43.md)
 
+## 2027 年 1 月
+
+### 2027-01-01 · 星期五
+
+SpaceXSI 发布 Grok 5 Beta，编程与工程基准重返第一梯队；River-1-Base；OpenAI 确认 Codex 与 ChatGPT Mac 客户端漏洞曾绕过隐私开关上传本地代码
+
+🆕 今日新品：SilentDiff、AutoEditor、Tambora
+
+AI Hot 7 · Tech 13 · ⭐ 16 条高分
+
+[→ 查看当天详情](2027/01/2027-01-01.md)
+
 ## 2026 年 12 月
 
 ### 2026-12-31 · 星期四
@@ -25,9 +37,9 @@ Wakefield 的 AI Agent 挖出潜伏 26 年的 glibc 本地提权漏洞（CVE-202
 
 🆕 今日新品：Deepgram、LeanLean、OpenUncensored +2
 
-🎙 访谈与播客：Latent Space
+🎙 访谈与播客：Founder Park、Latent Space
 
-AI Hot 9 · Tech 12 · 访谈/播客 1 · ⭐ 15 条高分
+AI Hot 9 · Tech 12 · 访谈/播客 2 · ⭐ 15 条高分
 
 [→ 查看当天详情](2026/12/2026-12-30.md)
 
@@ -1200,6 +1212,7 @@ sim-use - 给 agent 装上眼睛和手，让 mobile 开发跟上 AI 时代
 ## 访谈与播客
 
 - [Latent Space：AI Agent 如何重塑美国医疗：对话 Commure 联合创始人兼 CTO Dhruv Parthasarathy](2026/12/2026-12-31.md#interviews) — 播客 · 2026-12-31 · [原文](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/how_ai_agents_are_transforming_healthcare_dhruv_parthasarathy_commure)
+- [Founder Park：复盘 Pickle：6 人团队，如何做出韩国用户量第一的 Personal AI？](2026/12/2026-12-30.md#interviews) — 访谈 · 2026-12-30 · [原文](https://www.163.com/dy/article/LFDTQ3N205566TJ2.html)
 - [Latent Space：计算的未来是一场对话——专访 Deepgram 开源负责人 Kwindla Hultman Kramer](2026/12/2026-12-30.md#interviews) — 播客 · 2026-12-30 · [原文](https://latent.space/p/dailygram)
 - [The Growth Podcast (Aakash Gupta)：管理 Agent 团队的终极指南｜Rachel Dowling](2026/12/2026-12-29.md#interviews) — 播客 · 2026-12-29 · [原文](https://www.news.aakashg.com/p/rachel-dowling-podcast)
 - [The Growth Podcast (Aakash Gupta)：2027 年如何用好 AI｜Sprig CEO Ryan Glasgow](2026/12/2026-12-29.md#interviews) — 播客 · 2026-12-29 · [原文](https://www.news.aakashg.com/p/ryan-glasgow-podcast)
