@@ -1,0 +1,15 @@
+{
+  "id": "silentdiff",
+  "name": "SilentDiff",
+  "aliases": [],
+  "url": "https://cozec.github.io/silentdiff/",
+  "category": "编程/Agent",
+  "region": "global",
+  "oneLiner": "Show HN 推出的代码审计工具，用于核对 AI 编程 Agent 实际改动与用户原始需求之间的偏差，帮助开发者在合并前拦截多余或越界修改。",
+  "oneLinerEn": "Show HN auditing tool that compares what an AI coding agent actually modified in a reposit",
+  "score": 4,
+  "firstSeen": "2027-01-01",
+  "updated": "2027-01-01",
+  "tags": [],
+  "rankings": []
+}

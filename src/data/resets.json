@@ -710,6 +710,29 @@
         "en": "All Codex users",
         "zh": "Codex 全量用户"
       }
+    },
+    {
+      "id": "2138805081932001443",
+      "platform": "codex",
+      "at": "2027-01-01T01:10:43.000Z",
+      "kind": "global",
+      "url": "https://x.com/thsottiaux/status/2138805081932001443",
+      "quote": {
+        "en": "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027 ahead of us. Enjoy a full usage reset to start the year in style.",
+        "zh": "祝欧洲、亚洲以及即将跨年的全球用户新年快乐，送上 2027 元旦全量用量重置。"
+      },
+      "source": {
+        "name": "Thibault Sottiaux",
+        "handle": "thsottiaux"
+      },
+      "title": {
+        "en": "Codex New Year 2027 full usage reset",
+        "zh": "Codex 2027 元旦全量额度重置"
+      },
+      "scope": {
+        "en": "All Codex users",
+        "zh": "Codex 全量用户"
+      }
     }
   ],
   "sites": [
