@@ -1,0 +1,15 @@
+{
+  "id": "arcee-neo",
+  "name": "Arcee Neo-Flash & Neo-Lite",
+  "aliases": [],
+  "url": "https://www.techmeme.com/270101/p13",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "美国模型公司 Arcee AI 开源两款基座模型，包括约 19 天训练完成的 426B 参数 Neo-Flash 以及基于 65T token 训练的 206B 参数 Neo-Li",
+  "oneLinerEn": "US-based Arcee AI released two open-weight base models—the 426B-parameter Neo-Flash traine",
+  "score": 5,
+  "firstSeen": "2027-01-02",
+  "updated": "2027-01-02",
+  "tags": [],
+  "rankings": []
+}

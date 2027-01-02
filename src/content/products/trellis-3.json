@@ -1,0 +1,15 @@
+{
+  "id": "trellis-3",
+  "name": "TRELLIS.3",
+  "aliases": [],
+  "url": "https://microsoft.github.io/TRELLIS.3/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "微软发布统一的无 VAE 3D 流匹配生成模型（HN 706 赞），直接作用于显式几何结构，支持创作者与 AI Agent 在推理期自由组合局部修改、部件生成与整物建模工作流。",
+  "oneLinerEn": "Microsoft released a unified VAE-free 3D flow-matching model operating directly on explici",
+  "score": 5,
+  "firstSeen": "2027-01-02",
+  "updated": "2027-01-02",
+  "tags": [],
+  "rankings": []
+}

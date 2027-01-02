@@ -1,0 +1,194 @@
+{
+ "source": "producthunt",
+ "sourceName": "Product Hunt",
+ "kind": "feed",
+ "badge": "Product Hunt",
+ "list": "Artificial Intelligence 分类 RSS",
+ "metric": "Feed 顺序（不是排名）",
+ "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+ "period": "2027-01-02",
+ "fetched": "2027-01-02T03:05:10.040Z",
+ "note": "Product Hunt AI 分类的 Atom feed 原样记录，不含票数，顺序不代表排名。",
+ "rows": [
+  {
+   "name": "Metal",
+   "url": "https://www.producthunt.com/products/metal-3",
+   "value": "Run coding agents in parallel on your Mac Discussion | Link",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Lucebox",
+   "url": "https://www.producthunt.com/products/lucebox",
+   "value": "Run your coding agents on a box under your desk Discussion | Link",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Kelvin",
+   "url": "https://www.producthunt.com/products/kelvin-2",
+   "value": "Design circuit boards by hand or by prompt Discussion | Link",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Skope",
+   "url": "https://www.producthunt.com/products/skope-4",
+   "value": "Give your AI agent taste in design Discussion | Link",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Claude Live Translation",
+   "url": "https://www.producthunt.com/products/claude",
+   "value": "Turn one phone into a two-way voice translator Discussion | Link",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Hum",
+   "url": "https://www.producthunt.com/products/hum-9",
+   "value": "Let your agents talk to each other Discussion | Link",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Audial Audio to MIDI",
+   "url": "https://www.producthunt.com/products/audialmusic-ai",
+   "value": "Turn any stem into MIDI. 94% of drum notes right. Discussion | Link",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "StarVessel",
+   "url": "https://www.producthunt.com/products/starvessel",
+   "value": "A coding agent that shows what went into each model request Discussion | Link",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "VM Bridge",
+   "url": "https://www.producthunt.com/products/vm-bridge",
+   "value": "Run Google Antigravity on cloud VMs that sleep when idle Discussion | Link",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "DoTell",
+   "url": "https://www.producthunt.com/products/dotell",
+   "value": "An endless canvas where AI maps out your ideas Discussion | Link",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Autumn",
+   "url": "https://www.producthunt.com/products/autumn-5",
+   "value": "Open-source Skydive alternative: control Windows by voice Discussion | Link",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Omi TeamUp",
+   "url": "https://www.producthunt.com/products/omi-teamup",
+   "value": "AI teammates with their own computer Discussion | Link",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Spotyum",
+   "url": "https://www.producthunt.com/products/spotyum",
+   "value": "See food in a video? Get its name, then order or cook it Discussion | Link",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Graphify",
+   "url": "https://www.producthunt.com/products/graphify-4",
+   "value": "Shared context for your team and AI coding agents Discussion | Link",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Xiaomi-Robotics-2",
+   "url": "https://www.producthunt.com/products/xiaomi",
+   "value": "One AI model for 200+ real-world robot tasks Discussion | Link",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "0security",
+   "url": "https://www.producthunt.com/products/0security",
+   "value": "Open source AI agents that find and fix security holes Discussion | Link",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Stem Fission by Meta",
+   "url": "https://www.producthunt.com/products/meta",
+   "value": "Split any song into vocals, drums, bass and the rest Discussion | Link",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "ActionMeshV2 by Meta",
+   "url": "https://www.producthunt.com/products/meta",
+   "value": "Turn a video into a moving 3D model Discussion | Link",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Notion Custom Blocks",
+   "url": "https://www.producthunt.com/products/notion",
+   "value": "Build your own tools inside Notion by describing them Discussion | Link",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Unsloth Creative Studio",
+   "url": "https://www.producthunt.com/products/unsloth",
+   "value": "Create images, video and audio with local AI Discussion | Link",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Firecrawl People Search",
+   "url": "https://www.producthunt.com/products/extract-by-firecrawl",
+   "value": "Search 250M+ people directly in ChatGPT and Claude Discussion | Link",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Tencent Hy Hypa",
+   "url": "https://www.producthunt.com/products/hunyuan-a13b",
+   "value": "Coding-agent harnesses, adapted to control robots Discussion | Link",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Remote for Aware Sessions",
+   "url": "https://www.producthunt.com/products/aware-10",
+   "value": "Share a live coding agent session with a link Discussion | Link",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "GitHub Copilot Automations for JetBrains",
+   "url": "https://www.producthunt.com/products/github-copilot",
+   "value": "Schedule recurring AI coding tasks in JetBrains IDEs Discussion | Link",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Left on README",
+   "url": "https://www.producthunt.com/products/left-on-readme",
+   "value": "See how you treat your coding agents, and what they cost Discussion | Link",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "CPM-o Desktop",
+   "url": "https://www.producthunt.com/products/minicpm-4-0",
+   "value": "Talk to your AI agent while it works Discussion | Link",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "AI USB Hub",
+   "url": "https://www.producthunt.com/products/ai-usb-hub",
+   "value": "Let your AI agent reboot one USB device at a time Discussion | Link",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Ideogram Canvas",
+   "url": "https://www.producthunt.com/products/ideogram",
+   "value": "Build reusable AI workflows for image, video and 3D Discussion | Link",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Tesser",
+   "url": "https://www.producthunt.com/products/tesser-2",
+   "value": "A cloud machine for every coding agent and worktree Discussion | Link",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Anvil",
+   "url": "https://www.producthunt.com/products/anvil-9",
+   "value": "Train open models with Claude Code, Codex, or any agent Discussion | Link",
+   "date": "2026-12-24"
+  }
+ ]
+}

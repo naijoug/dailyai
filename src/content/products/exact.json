@@ -1,0 +1,15 @@
+{
+  "id": "exact",
+  "name": "Exact",
+  "aliases": [],
+  "url": "https://www.infoq.cn/article/gmJL3rYjeTjzGHulm9qf",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "Expo 团队推出的 Rust 基础多平台智能体原生框架，以缩进式强类型语言 Contract 统一声明 UI、数据与同步逻辑，支持 TypeScript 与 Rust 混合开发及",
+  "oneLinerEn": "A Rust-based agent-native cross-platform framework from the Expo team using a strongly typ",
+  "score": 4,
+  "firstSeen": "2027-01-02",
+  "updated": "2027-01-02",
+  "tags": [],
+  "rankings": []
+}

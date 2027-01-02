@@ -1,0 +1,15 @@
+{
+  "id": "plaud",
+  "name": "Plaud",
+  "aliases": [],
+  "url": "https://www.plaud.ai/",
+  "category": "其他",
+  "region": "global",
+  "oneLiner": "Plaud 公告称 12 月 15 日发现一起未授权访问事件，攻击者接触了部分用户的录音文件、转写文本及 AI 摘要。",
+  "oneLinerEn": "Plaud said an unauthorized actor accessed some customers' audio recordings, transcriptions",
+  "score": 4,
+  "firstSeen": "2027-01-02",
+  "updated": "2027-01-02",
+  "tags": [],
+  "rankings": []
+}

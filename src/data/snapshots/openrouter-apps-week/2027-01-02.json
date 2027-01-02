@@ -1,0 +1,134 @@
+{
+ "source": "openrouter",
+ "sourceName": "OpenRouter",
+ "kind": "products",
+ "badge": "OpenRouter",
+ "list": "Apps · 本周 token 用量",
+ "metric": "经 OpenRouter 的 token 总量（本周）",
+ "url": "https://openrouter.ai/rankings#apps",
+ "period": "2027-01-02",
+ "fetched": "2027-01-02T03:05:10.040Z",
+ "note": "rank 取 OpenRouter 页面原值；页面只公开部分 App，排名可能不连续。",
+ "rows": [
+  {
+   "rank": 3,
+   "name": "pi",
+   "url": "https://pi.dev/",
+   "value": "11.78T tokens"
+  },
+  {
+   "rank": 4,
+   "name": "Claude Code",
+   "url": "https://claude.ai/code",
+   "value": "11.38T tokens"
+  },
+  {
+   "rank": 5,
+   "name": "Hermes Agent",
+   "url": "https://hermes-agent.nousresearch.com/",
+   "value": "14.58T tokens"
+  },
+  {
+   "rank": 6,
+   "name": "Kilo Code",
+   "url": "https://kilocode.ai/",
+   "value": "5.29T tokens"
+  },
+  {
+   "rank": 9,
+   "name": "Codex",
+   "url": "https://openai.com/codex/",
+   "value": "3.91T tokens"
+  },
+  {
+   "rank": 10,
+   "name": "Strix",
+   "url": "https://strix.ai/",
+   "value": "3.65T tokens"
+  },
+  {
+   "rank": 11,
+   "name": "DeepSeek Harness",
+   "url": "https://github.com/deepseek-ai/deepseek-harness",
+   "value": "3.00T tokens"
+  },
+  {
+   "rank": 12,
+   "name": "omp",
+   "url": "https://omp.sh/",
+   "value": "2.43T tokens"
+  },
+  {
+   "rank": 13,
+   "name": "OpenClaw",
+   "url": "https://openclaw.ai/",
+   "value": "1.85T tokens"
+  },
+  {
+   "rank": 14,
+   "name": "Portkey AI",
+   "url": "https://portkey.ai/",
+   "value": "1.41T tokens"
+  },
+  {
+   "rank": 15,
+   "name": "HighLevel",
+   "url": "https://www.gohighlevel.com/",
+   "value": "1.09T tokens"
+  },
+  {
+   "rank": 16,
+   "name": "ISEKAI ZERO",
+   "url": "https://www.isekai.world/",
+   "value": "1.06T tokens"
+  },
+  {
+   "rank": 18,
+   "name": "OpenHands",
+   "url": "https://docs.all-hands.dev/",
+   "value": "847.1B tokens"
+  },
+  {
+   "rank": 19,
+   "name": "HackerAI",
+   "url": "https://hackerai.co/",
+   "value": "676.6B tokens"
+  },
+  {
+   "rank": 20,
+   "name": "Sekai Agent",
+   "url": "https://local.sekai_agent/",
+   "value": "613.5B tokens"
+  },
+  {
+   "rank": 21,
+   "name": "Hello Minds, powered by Ethoswarm",
+   "url": "https://www.hellominds.ai/",
+   "value": "564.0B tokens"
+  },
+  {
+   "rank": 22,
+   "name": "Orbio",
+   "url": "https://orbio.so/",
+   "value": "559.8B tokens"
+  },
+  {
+   "rank": 25,
+   "name": "Freebuff",
+   "url": "https://freebuff.com/",
+   "value": "405.6B tokens"
+  },
+  {
+   "rank": 28,
+   "name": "Prime Intellect",
+   "url": "https://app.primeintellect.ai/",
+   "value": "365.7B tokens"
+  },
+  {
+   "rank": 29,
+   "name": "Nous Research API",
+   "url": "https://api.nousresearch.com/",
+   "value": "342.9B tokens"
+  }
+ ]
+}
